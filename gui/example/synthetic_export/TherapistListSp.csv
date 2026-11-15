@@ -1,0 +1,12 @@
+﻿שם_מטפל,TherapistUserName,Unit,Textbox32,Textbox34,TherapistType,Sunday_Patient,Monday_Pateint,Tuesday_Patient,WendesDayPateint,Thursday_Pateint,TherapistType1
+מטפל synpt1,loewenstein\synpt1,מחלקה סינתטית,19,פיזיותרפיה,unit,5,5,4,5,4,unit
+מטפל synpt2,loewenstein\synpt2,מחלקה סינתטית,19,פיזיותרפיה,unit,4,4,4,4,4,unit
+מטפל synpt3,loewenstein\synpt3,מחלקה סינתטית,19,פיזיותרפיה,unit,5,4,5,4,5,unit
+מטפל synpt4,loewenstein\synpt4,מחלקה סינתטית,19,פיזיותרפיה,,3,3,3,3,3,
+מטפל synot1,loewenstein\synot1,מחלקה סינתטית,20,ריפוי בעיסוק,unit,,,,,,unit
+מטפל synot2,loewenstein\synot2,מחלקה סינתטית,20,ריפוי בעיסוק,unit,,,,,,unit
+מטפל synot3,loewenstein\synot3,מחלקה סינתטית,20,ריפוי בעיסוק,,,,,,,
+מטפל synps1,loewenstein\synps1,מחלקה סינתטית,21,פסיכולוגיה,,,,,,,
+מטפל synps2,loewenstein\synps2,מחלקה סינתטית,21,פסיכולוגיה,,,,,,,
+מטפל synmd1,loewenstein\synmd1,מחלקה סינתטית,24,רפואה,,,,,,,
+מטפל synst1,loewenstein\synst1,מחלקה סינתטית,29,תקשורת,,,,,,,

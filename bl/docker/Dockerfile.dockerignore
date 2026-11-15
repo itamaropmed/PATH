@@ -1,0 +1,8 @@
+*
+!docker/requirements-public.txt
+!code/pkgs
+!code/svc-algo-optimizations
+code/pkgs/*/.git
+code/svc-algo-optimizations/.git
+code/svc-algo-optimizations/tests
+code/svc-algo-optimizations/.venv

@@ -1,0 +1,8 @@
+# Patient data never goes into this repository
+data/
+runs/
+*.pkl
+**/schedule.json
+**/history_runs/
+!gui/example/**
+__pycache__/

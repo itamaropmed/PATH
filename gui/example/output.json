@@ -1,0 +1,7022 @@
+{
+  "pods": {},
+  "providers": {
+    "loewenstein\\synpt1": {
+      "id": "loewenstein\\synpt1",
+      "name": "מטפל synpt1",
+      "treatment_list": [
+        "2",
+        "3",
+        "4",
+        "75",
+        "77",
+        "143",
+        "167",
+        "186",
+        "213",
+        "230",
+        "260",
+        "282",
+        "283",
+        "303",
+        "348",
+        "350",
+        "418",
+        "420",
+        "490",
+        "533",
+        "553",
+        "556",
+        "628"
+      ],
+      "pod_list": []
+    },
+    "loewenstein\\synpt2": {
+      "id": "loewenstein\\synpt2",
+      "name": "מטפל synpt2",
+      "treatment_list": [
+        "29",
+        "30",
+        "94",
+        "146",
+        "233",
+        "234",
+        "304",
+        "372",
+        "441",
+        "443",
+        "512",
+        "513",
+        "577",
+        "646",
+        "649",
+        "650"
+      ],
+      "pod_list": []
+    },
+    "loewenstein\\synpt3": {
+      "id": "loewenstein\\synpt3",
+      "name": "מטפל synpt3",
+      "treatment_list": [
+        "51",
+        "52",
+        "53",
+        "117",
+        "118",
+        "119",
+        "168",
+        "190",
+        "212",
+        "263",
+        "323",
+        "324",
+        "327",
+        "397",
+        "398",
+        "460",
+        "463",
+        "464",
+        "536",
+        "602",
+        "605",
+        "670",
+        "671",
+        "690",
+        "693",
+        "694",
+        "697",
+        "698",
+        "699",
+        "701",
+        "709",
+        "711",
+        "716",
+        "720",
+        "722",
+        "723",
+        "725",
+        "726",
+        "728"
+      ],
+      "pod_list": []
+    },
+    "loewenstein\\synpt4": {
+      "id": "loewenstein\\synpt4",
+      "name": "מטפל synpt4",
+      "treatment_list": [],
+      "pod_list": []
+    },
+    "loewenstein\\synot1": {
+      "id": "loewenstein\\synot1",
+      "name": "מטפל synot1",
+      "treatment_list": [
+        "13",
+        "14",
+        "61",
+        "63",
+        "104",
+        "105",
+        "153",
+        "156",
+        "196",
+        "200",
+        "243",
+        "244",
+        "292",
+        "293",
+        "333",
+        "334",
+        "382",
+        "385",
+        "428",
+        "430",
+        "470",
+        "474",
+        "522",
+        "523",
+        "563",
+        "566",
+        "612",
+        "615",
+        "656",
+        "659"
+      ],
+      "pod_list": []
+    },
+    "loewenstein\\synot2": {
+      "id": "loewenstein\\synot2",
+      "name": "מטפל synot2",
+      "treatment_list": [
+        "39",
+        "40",
+        "85",
+        "87",
+        "128",
+        "129",
+        "177",
+        "178",
+        "222",
+        "223",
+        "270",
+        "273",
+        "313",
+        "314",
+        "358",
+        "360",
+        "407",
+        "408",
+        "451",
+        "453",
+        "500",
+        "502",
+        "543",
+        "546",
+        "587",
+        "590",
+        "638",
+        "639",
+        "680",
+        "681",
+        "730",
+        "732",
+        "733",
+        "734",
+        "735"
+      ],
+      "pod_list": []
+    },
+    "loewenstein\\synot3": {
+      "id": "loewenstein\\synot3",
+      "name": "מטפל synot3",
+      "treatment_list": [],
+      "pod_list": []
+    },
+    "loewenstein\\synps1": {
+      "id": "loewenstein\\synps1",
+      "name": "מטפל synps1",
+      "treatment_list": [
+        "21",
+        "71",
+        "114",
+        "165",
+        "209",
+        "253",
+        "301",
+        "346",
+        "394",
+        "437",
+        "482",
+        "532",
+        "575",
+        "624",
+        "669"
+      ],
+      "pod_list": []
+    },
+    "loewenstein\\synps2": {
+      "id": "loewenstein\\synps2",
+      "name": "מטפל synps2",
+      "treatment_list": [],
+      "pod_list": []
+    },
+    "loewenstein\\synmd1": {
+      "id": "loewenstein\\synmd1",
+      "name": "מטפל synmd1",
+      "treatment_list": [
+        "18",
+        "44",
+        "68",
+        "92",
+        "109",
+        "132",
+        "158",
+        "183",
+        "201",
+        "228",
+        "245",
+        "278",
+        "298",
+        "318",
+        "342",
+        "365",
+        "387",
+        "413",
+        "435",
+        "456",
+        "479",
+        "505",
+        "527",
+        "548",
+        "568",
+        "592",
+        "617",
+        "643",
+        "661",
+        "685"
+      ],
+      "pod_list": []
+    },
+    "loewenstein\\synst1": {
+      "id": "loewenstein\\synst1",
+      "name": "מטפל synst1",
+      "treatment_list": [
+        "28",
+        "137",
+        "254",
+        "368",
+        "484",
+        "600"
+      ],
+      "pod_list": []
+    }
+  },
+  "patients": {
+    "9100001": {
+      "id": "9100001",
+      "name": "מטופל סינתטי 1",
+      "treatment_list": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "13",
+        "14",
+        "18",
+        "21",
+        "28",
+        "730"
+      ],
+      "pod": null
+    },
+    "9100002": {
+      "id": "9100002",
+      "name": "מטופל סינתטי 2",
+      "treatment_list": [
+        "29",
+        "30",
+        "35",
+        "39",
+        "40",
+        "44",
+        "690"
+      ],
+      "pod": null
+    },
+    "9100003": {
+      "id": "9100003",
+      "name": "מטופל סינתטי 3",
+      "treatment_list": [
+        "51",
+        "52",
+        "53",
+        "54",
+        "61",
+        "63",
+        "68",
+        "71",
+        "711",
+        "732"
+      ],
+      "pod": null
+    },
+    "9100004": {
+      "id": "9100004",
+      "name": "מטופל סינתטי 4",
+      "treatment_list": [
+        "75",
+        "77",
+        "82",
+        "85",
+        "87",
+        "92",
+        "733"
+      ],
+      "pod": null
+    },
+    "9100005": {
+      "id": "9100005",
+      "name": "מטופל סינתטי 5",
+      "treatment_list": [
+        "94",
+        "100",
+        "104",
+        "105",
+        "109",
+        "114",
+        "734"
+      ],
+      "pod": null
+    },
+    "9100006": {
+      "id": "9100006",
+      "name": "מטופל סינתטי 6",
+      "treatment_list": [
+        "117",
+        "118",
+        "119",
+        "126",
+        "128",
+        "129",
+        "132",
+        "137",
+        "693",
+        "735"
+      ],
+      "pod": null
+    },
+    "9100007": {
+      "id": "9100007",
+      "name": "מטופל סינתטי 7",
+      "treatment_list": [
+        "143",
+        "146",
+        "148",
+        "153",
+        "156",
+        "158",
+        "165"
+      ],
+      "pod": null
+    },
+    "9100008": {
+      "id": "9100008",
+      "name": "מטופל סינתטי 8",
+      "treatment_list": [
+        "167",
+        "168",
+        "172",
+        "177",
+        "178",
+        "183",
+        "694"
+      ],
+      "pod": null
+    },
+    "9100009": {
+      "id": "9100009",
+      "name": "מטופל סינתטי 9",
+      "treatment_list": [
+        "186",
+        "190",
+        "191",
+        "196",
+        "200",
+        "201",
+        "209"
+      ],
+      "pod": null
+    },
+    "9100010": {
+      "id": "9100010",
+      "name": "מטופל סינתטי 10",
+      "treatment_list": [
+        "212",
+        "213",
+        "217",
+        "222",
+        "223",
+        "228"
+      ],
+      "pod": null
+    },
+    "9100011": {
+      "id": "9100011",
+      "name": "מטופל סינתטי 11",
+      "treatment_list": [
+        "230",
+        "233",
+        "234",
+        "237",
+        "243",
+        "244",
+        "245",
+        "253",
+        "254",
+        "716"
+      ],
+      "pod": null
+    },
+    "9100012": {
+      "id": "9100012",
+      "name": "מטופל סינתטי 12",
+      "treatment_list": [
+        "260",
+        "263",
+        "265",
+        "270",
+        "273",
+        "278",
+        "697"
+      ],
+      "pod": null
+    },
+    "9100013": {
+      "id": "9100013",
+      "name": "מטופל סינתטי 13",
+      "treatment_list": [
+        "282",
+        "283",
+        "287",
+        "292",
+        "293",
+        "298",
+        "301"
+      ],
+      "pod": null
+    },
+    "9100014": {
+      "id": "9100014",
+      "name": "מטופל סינתטי 14",
+      "treatment_list": [
+        "303",
+        "304",
+        "309",
+        "313",
+        "314",
+        "318",
+        "698"
+      ],
+      "pod": null
+    },
+    "9100015": {
+      "id": "9100015",
+      "name": "מטופל סינתטי 15",
+      "treatment_list": [
+        "323",
+        "324",
+        "327",
+        "330",
+        "333",
+        "334",
+        "342",
+        "346",
+        "699",
+        "738"
+      ],
+      "pod": null
+    },
+    "9100016": {
+      "id": "9100016",
+      "name": "מטופל סינתטי 16",
+      "treatment_list": [
+        "348",
+        "350",
+        "353",
+        "358",
+        "360",
+        "365",
+        "368"
+      ],
+      "pod": null
+    },
+    "9100017": {
+      "id": "9100017",
+      "name": "מטופל סינתטי 17",
+      "treatment_list": [
+        "372",
+        "380",
+        "382",
+        "385",
+        "387",
+        "394",
+        "720"
+      ],
+      "pod": null
+    },
+    "9100018": {
+      "id": "9100018",
+      "name": "מטופל סינתטי 18",
+      "treatment_list": [
+        "397",
+        "398",
+        "402",
+        "407",
+        "408",
+        "413",
+        "701"
+      ],
+      "pod": null
+    },
+    "9100019": {
+      "id": "9100019",
+      "name": "מטופל סינתטי 19",
+      "treatment_list": [
+        "418",
+        "420",
+        "425",
+        "428",
+        "430",
+        "435",
+        "437"
+      ],
+      "pod": null
+    },
+    "9100020": {
+      "id": "9100020",
+      "name": "מטופל סינתטי 20",
+      "treatment_list": [
+        "441",
+        "443",
+        "448",
+        "451",
+        "453",
+        "456",
+        "722"
+      ],
+      "pod": null
+    },
+    "9100021": {
+      "id": "9100021",
+      "name": "מטופל סינתטי 21",
+      "treatment_list": [
+        "460",
+        "463",
+        "464",
+        "465",
+        "470",
+        "474",
+        "479",
+        "482",
+        "484",
+        "723"
+      ],
+      "pod": null
+    },
+    "9100022": {
+      "id": "9100022",
+      "name": "מטופל סינתטי 22",
+      "treatment_list": [
+        "490",
+        "495",
+        "500",
+        "502",
+        "505"
+      ],
+      "pod": null
+    },
+    "9100023": {
+      "id": "9100023",
+      "name": "מטופל סינתטי 23",
+      "treatment_list": [
+        "512",
+        "513",
+        "518",
+        "522",
+        "523",
+        "527",
+        "532"
+      ],
+      "pod": null
+    },
+    "9100024": {
+      "id": "9100024",
+      "name": "מטופל סינתטי 24",
+      "treatment_list": [
+        "533",
+        "536",
+        "541",
+        "543",
+        "546",
+        "548",
+        "725"
+      ],
+      "pod": null
+    },
+    "9100025": {
+      "id": "9100025",
+      "name": "מטופל סינתטי 25",
+      "treatment_list": [
+        "553",
+        "556",
+        "558",
+        "563",
+        "566",
+        "568",
+        "575"
+      ],
+      "pod": null
+    },
+    "9100026": {
+      "id": "9100026",
+      "name": "מטופל סינתטי 26",
+      "treatment_list": [
+        "577",
+        "585",
+        "587",
+        "590",
+        "592",
+        "600",
+        "726"
+      ],
+      "pod": null
+    },
+    "9100027": {
+      "id": "9100027",
+      "name": "מטופל סינתטי 27",
+      "treatment_list": [
+        "602",
+        "605",
+        "610",
+        "612",
+        "615",
+        "617",
+        "624"
+      ],
+      "pod": null
+    },
+    "9100028": {
+      "id": "9100028",
+      "name": "מטופל סינתטי 28",
+      "treatment_list": [
+        "628",
+        "633",
+        "638",
+        "639",
+        "643"
+      ],
+      "pod": null
+    },
+    "9100029": {
+      "id": "9100029",
+      "name": "מטופל סינתטי 29",
+      "treatment_list": [
+        "646",
+        "649",
+        "650",
+        "654",
+        "656",
+        "659",
+        "661",
+        "669",
+        "728",
+        "745"
+      ],
+      "pod": null
+    },
+    "9100030": {
+      "id": "9100030",
+      "name": "מטופל סינתטי 30",
+      "treatment_list": [
+        "670",
+        "671",
+        "676",
+        "680",
+        "681",
+        "685",
+        "709"
+      ],
+      "pod": null
+    }
+  },
+  "treatments": {
+    "2": {
+      "id": "2",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T10:15:00",
+      "end_time": "2026-10-27T10:45:00",
+      "patient_list": [
+        "9100001"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "3": {
+      "id": "3",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T13:15:00",
+      "end_time": "2026-10-28T13:45:00",
+      "patient_list": [
+        "9100001"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "4": {
+      "id": "4",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T12:45:00",
+      "end_time": "2026-10-29T13:15:00",
+      "patient_list": [
+        "9100001"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "5": {
+      "id": "5",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T08:00:00",
+      "end_time": "2026-10-25T08:30:00",
+      "patient_list": [
+        "9100001"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "13": {
+      "id": "13",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T14:00:00",
+      "end_time": "2026-10-28T14:30:00",
+      "patient_list": [
+        "9100001"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "14": {
+      "id": "14",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T13:30:00",
+      "end_time": "2026-10-29T14:00:00",
+      "patient_list": [
+        "9100001"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "18": {
+      "id": "18",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T14:45:00",
+      "end_time": "2026-10-28T15:15:00",
+      "patient_list": [
+        "9100001"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "21": {
+      "id": "21",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T09:15:00",
+      "end_time": "2026-10-27T10:00:00",
+      "patient_list": [
+        "9100001"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "28": {
+      "id": "28",
+      "type": "29",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T11:30:00",
+      "end_time": "2026-10-29T12:00:00",
+      "patient_list": [
+        "9100001"
+      ],
+      "provider_list": [
+        "loewenstein\\synst1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "331"
+    },
+    "730": {
+      "id": "730",
+      "type": "OT",
+      "session_type": "group",
+      "name": "OT:411",
+      "start_time": "2026-10-27T11:00:00",
+      "end_time": "2026-10-27T11:45:00",
+      "patient_list": [
+        "9100001"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 3.0,
+        "billable_contribution": 1,
+        "group_id": "411__2026-10-27_1100"
+      },
+      "pod": null,
+      "treatment_code": "411"
+    },
+    "29": {
+      "id": "29",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T14:30:00",
+      "end_time": "2026-10-25T15:00:00",
+      "patient_list": [
+        "9100002"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "30": {
+      "id": "30",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T11:30:00",
+      "end_time": "2026-10-26T12:00:00",
+      "patient_list": [
+        "9100002"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "35": {
+      "id": "35",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T10:45:00",
+      "end_time": "2026-10-26T11:15:00",
+      "patient_list": [
+        "9100002"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "39": {
+      "id": "39",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T13:00:00",
+      "end_time": "2026-10-25T13:30:00",
+      "patient_list": [
+        "9100002"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "40": {
+      "id": "40",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T12:45:00",
+      "end_time": "2026-10-26T13:15:00",
+      "patient_list": [
+        "9100002"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "44": {
+      "id": "44",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T13:45:00",
+      "end_time": "2026-10-25T14:15:00",
+      "patient_list": [
+        "9100002"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "690": {
+      "id": "690",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-26T10:00:00",
+      "end_time": "2026-10-26T10:30:00",
+      "patient_list": [
+        "9100002"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-26_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "51": {
+      "id": "51",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T10:15:00",
+      "end_time": "2026-10-27T10:45:00",
+      "patient_list": [
+        "9100003"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "52": {
+      "id": "52",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T11:45:00",
+      "end_time": "2026-10-28T12:15:00",
+      "patient_list": [
+        "9100003"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "53": {
+      "id": "53",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T11:00:00",
+      "end_time": "2026-10-29T11:30:00",
+      "patient_list": [
+        "9100003"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "54": {
+      "id": "54",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T11:45:00",
+      "end_time": "2026-10-25T12:15:00",
+      "patient_list": [
+        "9100003"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "61": {
+      "id": "61",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T12:30:00",
+      "end_time": "2026-10-27T13:00:00",
+      "patient_list": [
+        "9100003"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "63": {
+      "id": "63",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T10:15:00",
+      "end_time": "2026-10-29T10:45:00",
+      "patient_list": [
+        "9100003"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "68": {
+      "id": "68",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T09:30:00",
+      "end_time": "2026-10-29T10:00:00",
+      "patient_list": [
+        "9100003"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "71": {
+      "id": "71",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T10:45:00",
+      "end_time": "2026-10-28T11:30:00",
+      "patient_list": [
+        "9100003"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "711": {
+      "id": "711",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-28T10:00:00",
+      "end_time": "2026-10-28T10:30:00",
+      "patient_list": [
+        "9100003"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-28_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "732": {
+      "id": "732",
+      "type": "OT",
+      "session_type": "group",
+      "name": "OT:411",
+      "start_time": "2026-10-27T11:00:00",
+      "end_time": "2026-10-27T11:45:00",
+      "patient_list": [
+        "9100003"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 3.0,
+        "billable_contribution": 1,
+        "group_id": "411__2026-10-27_1100"
+      },
+      "pod": null,
+      "treatment_code": "411"
+    },
+    "75": {
+      "id": "75",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T12:00:00",
+      "end_time": "2026-10-27T12:30:00",
+      "patient_list": [
+        "9100004"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "77": {
+      "id": "77",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T10:30:00",
+      "end_time": "2026-10-29T11:00:00",
+      "patient_list": [
+        "9100004"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "82": {
+      "id": "82",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T12:30:00",
+      "end_time": "2026-10-29T13:00:00",
+      "patient_list": [
+        "9100004"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "85": {
+      "id": "85",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T13:15:00",
+      "end_time": "2026-10-27T13:45:00",
+      "patient_list": [
+        "9100004"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "87": {
+      "id": "87",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T09:45:00",
+      "end_time": "2026-10-29T10:15:00",
+      "patient_list": [
+        "9100004"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "92": {
+      "id": "92",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T11:15:00",
+      "end_time": "2026-10-29T11:45:00",
+      "patient_list": [
+        "9100004"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "733": {
+      "id": "733",
+      "type": "OT",
+      "session_type": "group",
+      "name": "OT:411",
+      "start_time": "2026-10-27T11:00:00",
+      "end_time": "2026-10-27T11:45:00",
+      "patient_list": [
+        "9100004"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 3.0,
+        "billable_contribution": 1,
+        "group_id": "411__2026-10-27_1100"
+      },
+      "pod": null,
+      "treatment_code": "411"
+    },
+    "94": {
+      "id": "94",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T14:00:00",
+      "end_time": "2026-10-26T14:30:00",
+      "patient_list": [
+        "9100005"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "100": {
+      "id": "100",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T09:15:00",
+      "end_time": "2026-10-27T09:45:00",
+      "patient_list": [
+        "9100005"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "104": {
+      "id": "104",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T15:30:00",
+      "end_time": "2026-10-26T16:00:00",
+      "patient_list": [
+        "9100005"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "105": {
+      "id": "105",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T12:00:00",
+      "end_time": "2026-10-27T12:30:00",
+      "patient_list": [
+        "9100005"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "109": {
+      "id": "109",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T14:45:00",
+      "end_time": "2026-10-26T15:15:00",
+      "patient_list": [
+        "9100005"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "114": {
+      "id": "114",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T10:00:00",
+      "end_time": "2026-10-27T10:45:00",
+      "patient_list": [
+        "9100005"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "734": {
+      "id": "734",
+      "type": "OT",
+      "session_type": "group",
+      "name": "OT:411",
+      "start_time": "2026-10-27T11:00:00",
+      "end_time": "2026-10-27T11:45:00",
+      "patient_list": [
+        "9100005"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 3.0,
+        "billable_contribution": 1,
+        "group_id": "411__2026-10-27_1100"
+      },
+      "pod": null,
+      "treatment_code": "411"
+    },
+    "117": {
+      "id": "117",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T08:00:00",
+      "end_time": "2026-10-25T08:30:00",
+      "patient_list": [
+        "9100006"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "118": {
+      "id": "118",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T08:30:00",
+      "end_time": "2026-10-26T09:00:00",
+      "patient_list": [
+        "9100006"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "119": {
+      "id": "119",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T12:30:00",
+      "end_time": "2026-10-27T13:00:00",
+      "patient_list": [
+        "9100006"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "126": {
+      "id": "126",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T08:00:00",
+      "end_time": "2026-10-29T08:30:00",
+      "patient_list": [
+        "9100006"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "128": {
+      "id": "128",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T09:15:00",
+      "end_time": "2026-10-26T09:45:00",
+      "patient_list": [
+        "9100006"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "129": {
+      "id": "129",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T10:15:00",
+      "end_time": "2026-10-27T10:45:00",
+      "patient_list": [
+        "9100006"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "132": {
+      "id": "132",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T08:45:00",
+      "end_time": "2026-10-25T09:15:00",
+      "patient_list": [
+        "9100006"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "137": {
+      "id": "137",
+      "type": "29",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T09:30:00",
+      "end_time": "2026-10-25T10:00:00",
+      "patient_list": [
+        "9100006"
+      ],
+      "provider_list": [
+        "loewenstein\\synst1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "331"
+    },
+    "693": {
+      "id": "693",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-26T10:00:00",
+      "end_time": "2026-10-26T10:30:00",
+      "patient_list": [
+        "9100006"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-26_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "735": {
+      "id": "735",
+      "type": "OT",
+      "session_type": "group",
+      "name": "OT:411",
+      "start_time": "2026-10-27T11:00:00",
+      "end_time": "2026-10-27T11:45:00",
+      "patient_list": [
+        "9100006"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 3.0,
+        "billable_contribution": 1,
+        "group_id": "411__2026-10-27_1100"
+      },
+      "pod": null,
+      "treatment_code": "411"
+    },
+    "143": {
+      "id": "143",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T09:30:00",
+      "end_time": "2026-10-26T10:00:00",
+      "patient_list": [
+        "9100007"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "146": {
+      "id": "146",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T11:30:00",
+      "end_time": "2026-10-29T12:00:00",
+      "patient_list": [
+        "9100007"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "148": {
+      "id": "148",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T10:15:00",
+      "end_time": "2026-10-26T10:45:00",
+      "patient_list": [
+        "9100007"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "153": {
+      "id": "153",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T08:45:00",
+      "end_time": "2026-10-26T09:15:00",
+      "patient_list": [
+        "9100007"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "156": {
+      "id": "156",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T12:45:00",
+      "end_time": "2026-10-29T13:15:00",
+      "patient_list": [
+        "9100007"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "158": {
+      "id": "158",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T08:00:00",
+      "end_time": "2026-10-26T08:30:00",
+      "patient_list": [
+        "9100007"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "165": {
+      "id": "165",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T10:30:00",
+      "end_time": "2026-10-29T11:15:00",
+      "patient_list": [
+        "9100007"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "167": {
+      "id": "167",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T12:45:00",
+      "end_time": "2026-10-26T13:15:00",
+      "patient_list": [
+        "9100008"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "168": {
+      "id": "168",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T14:00:00",
+      "end_time": "2026-10-27T14:30:00",
+      "patient_list": [
+        "9100008"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "172": {
+      "id": "172",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T10:45:00",
+      "end_time": "2026-10-26T11:15:00",
+      "patient_list": [
+        "9100008"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "177": {
+      "id": "177",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T11:30:00",
+      "end_time": "2026-10-26T12:00:00",
+      "patient_list": [
+        "9100008"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "178": {
+      "id": "178",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T14:45:00",
+      "end_time": "2026-10-27T15:15:00",
+      "patient_list": [
+        "9100008"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "183": {
+      "id": "183",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T13:15:00",
+      "end_time": "2026-10-27T13:45:00",
+      "patient_list": [
+        "9100008"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "694": {
+      "id": "694",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-26T10:00:00",
+      "end_time": "2026-10-26T10:30:00",
+      "patient_list": [
+        "9100008"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-26_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "186": {
+      "id": "186",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T09:30:00",
+      "end_time": "2026-10-25T10:00:00",
+      "patient_list": [
+        "9100009"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "190": {
+      "id": "190",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T11:30:00",
+      "end_time": "2026-10-29T12:00:00",
+      "patient_list": [
+        "9100009"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "191": {
+      "id": "191",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T10:15:00",
+      "end_time": "2026-10-25T10:45:00",
+      "patient_list": [
+        "9100009"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "196": {
+      "id": "196",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T08:45:00",
+      "end_time": "2026-10-25T09:15:00",
+      "patient_list": [
+        "9100009"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "200": {
+      "id": "200",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T10:45:00",
+      "end_time": "2026-10-29T11:15:00",
+      "patient_list": [
+        "9100009"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "201": {
+      "id": "201",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T08:00:00",
+      "end_time": "2026-10-25T08:30:00",
+      "patient_list": [
+        "9100009"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "209": {
+      "id": "209",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T09:45:00",
+      "end_time": "2026-10-29T10:30:00",
+      "patient_list": [
+        "9100009"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "212": {
+      "id": "212",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T09:00:00",
+      "end_time": "2026-10-27T09:30:00",
+      "patient_list": [
+        "9100010"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "213": {
+      "id": "213",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T08:30:00",
+      "end_time": "2026-10-28T09:00:00",
+      "patient_list": [
+        "9100010"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "217": {
+      "id": "217",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T08:15:00",
+      "end_time": "2026-10-27T08:45:00",
+      "patient_list": [
+        "9100010"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "222": {
+      "id": "222",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T09:45:00",
+      "end_time": "2026-10-27T10:15:00",
+      "patient_list": [
+        "9100010"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "223": {
+      "id": "223",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T10:00:00",
+      "end_time": "2026-10-28T10:30:00",
+      "patient_list": [
+        "9100010"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "228": {
+      "id": "228",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T09:15:00",
+      "end_time": "2026-10-28T09:45:00",
+      "patient_list": [
+        "9100010"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "230": {
+      "id": "230",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T14:15:00",
+      "end_time": "2026-10-25T14:45:00",
+      "patient_list": [
+        "9100011"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "233": {
+      "id": "233",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T11:00:00",
+      "end_time": "2026-10-28T11:30:00",
+      "patient_list": [
+        "9100011"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "234": {
+      "id": "234",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T13:30:00",
+      "end_time": "2026-10-29T14:00:00",
+      "patient_list": [
+        "9100011"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "237": {
+      "id": "237",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T12:45:00",
+      "end_time": "2026-10-27T13:15:00",
+      "patient_list": [
+        "9100011"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "243": {
+      "id": "243",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T12:30:00",
+      "end_time": "2026-10-28T13:00:00",
+      "patient_list": [
+        "9100011"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "244": {
+      "id": "244",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T14:15:00",
+      "end_time": "2026-10-29T14:45:00",
+      "patient_list": [
+        "9100011"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "245": {
+      "id": "245",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T12:45:00",
+      "end_time": "2026-10-25T13:15:00",
+      "patient_list": [
+        "9100011"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "253": {
+      "id": "253",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T15:00:00",
+      "end_time": "2026-10-29T15:45:00",
+      "patient_list": [
+        "9100011"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "254": {
+      "id": "254",
+      "type": "29",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T13:30:00",
+      "end_time": "2026-10-25T14:00:00",
+      "patient_list": [
+        "9100011"
+      ],
+      "provider_list": [
+        "loewenstein\\synst1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "331"
+    },
+    "716": {
+      "id": "716",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-28T10:00:00",
+      "end_time": "2026-10-28T10:30:00",
+      "patient_list": [
+        "9100011"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-28_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "260": {
+      "id": "260",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T08:45:00",
+      "end_time": "2026-10-26T09:15:00",
+      "patient_list": [
+        "9100012"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "263": {
+      "id": "263",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T10:30:00",
+      "end_time": "2026-10-29T11:00:00",
+      "patient_list": [
+        "9100012"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "265": {
+      "id": "265",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T09:15:00",
+      "end_time": "2026-10-26T09:45:00",
+      "patient_list": [
+        "9100012"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "270": {
+      "id": "270",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T08:00:00",
+      "end_time": "2026-10-26T08:30:00",
+      "patient_list": [
+        "9100012"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "273": {
+      "id": "273",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T11:15:00",
+      "end_time": "2026-10-29T11:45:00",
+      "patient_list": [
+        "9100012"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "278": {
+      "id": "278",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T12:30:00",
+      "end_time": "2026-10-29T13:00:00",
+      "patient_list": [
+        "9100012"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "697": {
+      "id": "697",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-26T10:00:00",
+      "end_time": "2026-10-26T10:30:00",
+      "patient_list": [
+        "9100012"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-26_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "282": {
+      "id": "282",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T13:45:00",
+      "end_time": "2026-10-28T14:15:00",
+      "patient_list": [
+        "9100013"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "283": {
+      "id": "283",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T09:15:00",
+      "end_time": "2026-10-29T09:45:00",
+      "patient_list": [
+        "9100013"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "287": {
+      "id": "287",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T13:00:00",
+      "end_time": "2026-10-28T13:30:00",
+      "patient_list": [
+        "9100013"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "292": {
+      "id": "292",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T15:30:00",
+      "end_time": "2026-10-28T16:00:00",
+      "patient_list": [
+        "9100013"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "293": {
+      "id": "293",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T08:30:00",
+      "end_time": "2026-10-29T09:00:00",
+      "patient_list": [
+        "9100013"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "298": {
+      "id": "298",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T10:00:00",
+      "end_time": "2026-10-29T10:30:00",
+      "patient_list": [
+        "9100013"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "301": {
+      "id": "301",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T14:30:00",
+      "end_time": "2026-10-28T15:15:00",
+      "patient_list": [
+        "9100013"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "303": {
+      "id": "303",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T10:00:00",
+      "end_time": "2026-10-25T10:30:00",
+      "patient_list": [
+        "9100014"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "304": {
+      "id": "304",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T09:15:00",
+      "end_time": "2026-10-26T09:45:00",
+      "patient_list": [
+        "9100014"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "309": {
+      "id": "309",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T10:45:00",
+      "end_time": "2026-10-26T11:15:00",
+      "patient_list": [
+        "9100014"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "313": {
+      "id": "313",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T08:30:00",
+      "end_time": "2026-10-25T09:00:00",
+      "patient_list": [
+        "9100014"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "314": {
+      "id": "314",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T08:30:00",
+      "end_time": "2026-10-26T09:00:00",
+      "patient_list": [
+        "9100014"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "318": {
+      "id": "318",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T09:15:00",
+      "end_time": "2026-10-25T09:45:00",
+      "patient_list": [
+        "9100014"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "698": {
+      "id": "698",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-26T10:00:00",
+      "end_time": "2026-10-26T10:30:00",
+      "patient_list": [
+        "9100014"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-26_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "323": {
+      "id": "323",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T10:00:00",
+      "end_time": "2026-10-25T10:30:00",
+      "patient_list": [
+        "9100015"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "324": {
+      "id": "324",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T10:45:00",
+      "end_time": "2026-10-26T11:15:00",
+      "patient_list": [
+        "9100015"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "327": {
+      "id": "327",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T14:30:00",
+      "end_time": "2026-10-29T15:00:00",
+      "patient_list": [
+        "9100015"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "330": {
+      "id": "330",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T08:00:00",
+      "end_time": "2026-10-27T08:30:00",
+      "patient_list": [
+        "9100015"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "333": {
+      "id": "333",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T10:45:00",
+      "end_time": "2026-10-25T11:15:00",
+      "patient_list": [
+        "9100015"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "334": {
+      "id": "334",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T09:15:00",
+      "end_time": "2026-10-26T09:45:00",
+      "patient_list": [
+        "9100015"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "342": {
+      "id": "342",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T15:15:00",
+      "end_time": "2026-10-29T15:45:00",
+      "patient_list": [
+        "9100015"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "346": {
+      "id": "346",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T13:30:00",
+      "end_time": "2026-10-29T14:15:00",
+      "patient_list": [
+        "9100015"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "699": {
+      "id": "699",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-26T10:00:00",
+      "end_time": "2026-10-26T10:30:00",
+      "patient_list": [
+        "9100015"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-26_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "738": {
+      "id": "738",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:501",
+      "start_time": "2026-10-25T09:00:00",
+      "end_time": "2026-10-25T09:30:00",
+      "patient_list": [
+        "9100015"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 1.0,
+        "billable_contribution": 1,
+        "group_id": "501__2026-10-25_0900"
+      },
+      "pod": null,
+      "treatment_code": "501"
+    },
+    "348": {
+      "id": "348",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T08:00:00",
+      "end_time": "2026-10-26T08:30:00",
+      "patient_list": [
+        "9100016"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "350": {
+      "id": "350",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T14:45:00",
+      "end_time": "2026-10-28T15:15:00",
+      "patient_list": [
+        "9100016"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "353": {
+      "id": "353",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T09:30:00",
+      "end_time": "2026-10-26T10:00:00",
+      "patient_list": [
+        "9100016"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "358": {
+      "id": "358",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T10:15:00",
+      "end_time": "2026-10-26T10:45:00",
+      "patient_list": [
+        "9100016"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "360": {
+      "id": "360",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T14:00:00",
+      "end_time": "2026-10-28T14:30:00",
+      "patient_list": [
+        "9100016"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "365": {
+      "id": "365",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T15:30:00",
+      "end_time": "2026-10-28T16:00:00",
+      "patient_list": [
+        "9100016"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "368": {
+      "id": "368",
+      "type": "29",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T08:45:00",
+      "end_time": "2026-10-26T09:15:00",
+      "patient_list": [
+        "9100016"
+      ],
+      "provider_list": [
+        "loewenstein\\synst1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "331"
+    },
+    "372": {
+      "id": "372",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T13:45:00",
+      "end_time": "2026-10-25T14:15:00",
+      "patient_list": [
+        "9100017"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "380": {
+      "id": "380",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T10:45:00",
+      "end_time": "2026-10-28T11:15:00",
+      "patient_list": [
+        "9100017"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "382": {
+      "id": "382",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T14:30:00",
+      "end_time": "2026-10-25T15:00:00",
+      "patient_list": [
+        "9100017"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "385": {
+      "id": "385",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T13:00:00",
+      "end_time": "2026-10-28T13:30:00",
+      "patient_list": [
+        "9100017"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "387": {
+      "id": "387",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T15:15:00",
+      "end_time": "2026-10-25T15:45:00",
+      "patient_list": [
+        "9100017"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "394": {
+      "id": "394",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T11:30:00",
+      "end_time": "2026-10-28T12:15:00",
+      "patient_list": [
+        "9100017"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "720": {
+      "id": "720",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-28T10:00:00",
+      "end_time": "2026-10-28T10:30:00",
+      "patient_list": [
+        "9100017"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-28_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "397": {
+      "id": "397",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T11:30:00",
+      "end_time": "2026-10-26T12:00:00",
+      "patient_list": [
+        "9100018"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "398": {
+      "id": "398",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T13:30:00",
+      "end_time": "2026-10-27T14:00:00",
+      "patient_list": [
+        "9100018"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "402": {
+      "id": "402",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T10:45:00",
+      "end_time": "2026-10-26T11:15:00",
+      "patient_list": [
+        "9100018"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "407": {
+      "id": "407",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T12:15:00",
+      "end_time": "2026-10-26T12:45:00",
+      "patient_list": [
+        "9100018"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "408": {
+      "id": "408",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T14:15:00",
+      "end_time": "2026-10-27T14:45:00",
+      "patient_list": [
+        "9100018"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "413": {
+      "id": "413",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T12:15:00",
+      "end_time": "2026-10-27T12:45:00",
+      "patient_list": [
+        "9100018"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "701": {
+      "id": "701",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-26T10:00:00",
+      "end_time": "2026-10-26T10:30:00",
+      "patient_list": [
+        "9100018"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-26_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "418": {
+      "id": "418",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T14:30:00",
+      "end_time": "2026-10-27T15:00:00",
+      "patient_list": [
+        "9100019"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "420": {
+      "id": "420",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T09:45:00",
+      "end_time": "2026-10-29T10:15:00",
+      "patient_list": [
+        "9100019"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "425": {
+      "id": "425",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T09:00:00",
+      "end_time": "2026-10-29T09:30:00",
+      "patient_list": [
+        "9100019"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "428": {
+      "id": "428",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T15:15:00",
+      "end_time": "2026-10-27T15:45:00",
+      "patient_list": [
+        "9100019"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "430": {
+      "id": "430",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T11:15:00",
+      "end_time": "2026-10-29T11:45:00",
+      "patient_list": [
+        "9100019"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "435": {
+      "id": "435",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T10:30:00",
+      "end_time": "2026-10-29T11:00:00",
+      "patient_list": [
+        "9100019"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "437": {
+      "id": "437",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T13:30:00",
+      "end_time": "2026-10-27T14:15:00",
+      "patient_list": [
+        "9100019"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "441": {
+      "id": "441",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T13:00:00",
+      "end_time": "2026-10-26T13:30:00",
+      "patient_list": [
+        "9100020"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "443": {
+      "id": "443",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T11:30:00",
+      "end_time": "2026-10-28T12:00:00",
+      "patient_list": [
+        "9100020"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "448": {
+      "id": "448",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T12:15:00",
+      "end_time": "2026-10-28T12:45:00",
+      "patient_list": [
+        "9100020"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "451": {
+      "id": "451",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T14:30:00",
+      "end_time": "2026-10-26T15:00:00",
+      "patient_list": [
+        "9100020"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "453": {
+      "id": "453",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T10:45:00",
+      "end_time": "2026-10-28T11:15:00",
+      "patient_list": [
+        "9100020"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "456": {
+      "id": "456",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T13:45:00",
+      "end_time": "2026-10-26T14:15:00",
+      "patient_list": [
+        "9100020"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "722": {
+      "id": "722",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-28T10:00:00",
+      "end_time": "2026-10-28T10:30:00",
+      "patient_list": [
+        "9100020"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-28_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "460": {
+      "id": "460",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T09:15:00",
+      "end_time": "2026-10-25T09:45:00",
+      "patient_list": [
+        "9100021"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "463": {
+      "id": "463",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T09:15:00",
+      "end_time": "2026-10-28T09:45:00",
+      "patient_list": [
+        "9100021"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "464": {
+      "id": "464",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T14:00:00",
+      "end_time": "2026-10-29T14:30:00",
+      "patient_list": [
+        "9100021"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "465": {
+      "id": "465",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T08:30:00",
+      "end_time": "2026-10-25T09:00:00",
+      "patient_list": [
+        "9100021"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "470": {
+      "id": "470",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T10:00:00",
+      "end_time": "2026-10-25T10:30:00",
+      "patient_list": [
+        "9100021"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "474": {
+      "id": "474",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T15:30:00",
+      "end_time": "2026-10-29T16:00:00",
+      "patient_list": [
+        "9100021"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "479": {
+      "id": "479",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T14:45:00",
+      "end_time": "2026-10-29T15:15:00",
+      "patient_list": [
+        "9100021"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "482": {
+      "id": "482",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T08:15:00",
+      "end_time": "2026-10-28T09:00:00",
+      "patient_list": [
+        "9100021"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "484": {
+      "id": "484",
+      "type": "29",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T10:45:00",
+      "end_time": "2026-10-25T11:15:00",
+      "patient_list": [
+        "9100021"
+      ],
+      "provider_list": [
+        "loewenstein\\synst1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "331"
+    },
+    "723": {
+      "id": "723",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-28T10:00:00",
+      "end_time": "2026-10-28T10:30:00",
+      "patient_list": [
+        "9100021"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-28_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "490": {
+      "id": "490",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T13:15:00",
+      "end_time": "2026-10-26T13:45:00",
+      "patient_list": [
+        "9100022"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "495": {
+      "id": "495",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T14:45:00",
+      "end_time": "2026-10-26T15:15:00",
+      "patient_list": [
+        "9100022"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "500": {
+      "id": "500",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T14:00:00",
+      "end_time": "2026-10-26T14:30:00",
+      "patient_list": [
+        "9100022"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "502": {
+      "id": "502",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T14:30:00",
+      "end_time": "2026-10-28T15:00:00",
+      "patient_list": [
+        "9100022"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "505": {
+      "id": "505",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T15:30:00",
+      "end_time": "2026-10-26T16:00:00",
+      "patient_list": [
+        "9100022"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "512": {
+      "id": "512",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T10:30:00",
+      "end_time": "2026-10-28T11:00:00",
+      "patient_list": [
+        "9100023"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "513": {
+      "id": "513",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T09:00:00",
+      "end_time": "2026-10-29T09:30:00",
+      "patient_list": [
+        "9100023"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "518": {
+      "id": "518",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T10:30:00",
+      "end_time": "2026-10-29T11:00:00",
+      "patient_list": [
+        "9100023"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "522": {
+      "id": "522",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T12:00:00",
+      "end_time": "2026-10-28T12:30:00",
+      "patient_list": [
+        "9100023"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "523": {
+      "id": "523",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T09:45:00",
+      "end_time": "2026-10-29T10:15:00",
+      "patient_list": [
+        "9100023"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "527": {
+      "id": "527",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T11:15:00",
+      "end_time": "2026-10-28T11:45:00",
+      "patient_list": [
+        "9100023"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "532": {
+      "id": "532",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T08:00:00",
+      "end_time": "2026-10-29T08:45:00",
+      "patient_list": [
+        "9100023"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "533": {
+      "id": "533",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T13:30:00",
+      "end_time": "2026-10-25T14:00:00",
+      "patient_list": [
+        "9100024"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "536": {
+      "id": "536",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T10:45:00",
+      "end_time": "2026-10-28T11:15:00",
+      "patient_list": [
+        "9100024"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "541": {
+      "id": "541",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T08:30:00",
+      "end_time": "2026-10-28T09:00:00",
+      "patient_list": [
+        "9100024"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "543": {
+      "id": "543",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T15:00:00",
+      "end_time": "2026-10-25T15:30:00",
+      "patient_list": [
+        "9100024"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "546": {
+      "id": "546",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T09:15:00",
+      "end_time": "2026-10-28T09:45:00",
+      "patient_list": [
+        "9100024"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "548": {
+      "id": "548",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T14:15:00",
+      "end_time": "2026-10-25T14:45:00",
+      "patient_list": [
+        "9100024"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "725": {
+      "id": "725",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-28T10:00:00",
+      "end_time": "2026-10-28T10:30:00",
+      "patient_list": [
+        "9100024"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-28_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "553": {
+      "id": "553",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T12:45:00",
+      "end_time": "2026-10-25T13:15:00",
+      "patient_list": [
+        "9100025"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "556": {
+      "id": "556",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T12:45:00",
+      "end_time": "2026-10-28T13:15:00",
+      "patient_list": [
+        "9100025"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "558": {
+      "id": "558",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T10:45:00",
+      "end_time": "2026-10-25T11:15:00",
+      "patient_list": [
+        "9100025"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "563": {
+      "id": "563",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T13:30:00",
+      "end_time": "2026-10-25T14:00:00",
+      "patient_list": [
+        "9100025"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "566": {
+      "id": "566",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T14:30:00",
+      "end_time": "2026-10-28T15:00:00",
+      "patient_list": [
+        "9100025"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "568": {
+      "id": "568",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T11:30:00",
+      "end_time": "2026-10-25T12:00:00",
+      "patient_list": [
+        "9100025"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "575": {
+      "id": "575",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T13:30:00",
+      "end_time": "2026-10-28T14:15:00",
+      "patient_list": [
+        "9100025"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "577": {
+      "id": "577",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T08:15:00",
+      "end_time": "2026-10-25T08:45:00",
+      "patient_list": [
+        "9100026"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "585": {
+      "id": "585",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T09:15:00",
+      "end_time": "2026-10-28T09:45:00",
+      "patient_list": [
+        "9100026"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "587": {
+      "id": "587",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T09:00:00",
+      "end_time": "2026-10-25T09:30:00",
+      "patient_list": [
+        "9100026"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "590": {
+      "id": "590",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T11:30:00",
+      "end_time": "2026-10-28T12:00:00",
+      "patient_list": [
+        "9100026"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "592": {
+      "id": "592",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T09:45:00",
+      "end_time": "2026-10-25T10:15:00",
+      "patient_list": [
+        "9100026"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "600": {
+      "id": "600",
+      "type": "29",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T10:45:00",
+      "end_time": "2026-10-28T11:15:00",
+      "patient_list": [
+        "9100026"
+      ],
+      "provider_list": [
+        "loewenstein\\synst1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "331"
+    },
+    "726": {
+      "id": "726",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-28T10:00:00",
+      "end_time": "2026-10-28T10:30:00",
+      "patient_list": [
+        "9100026"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-28_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "602": {
+      "id": "602",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T10:30:00",
+      "end_time": "2026-10-25T11:00:00",
+      "patient_list": [
+        "9100027"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "605": {
+      "id": "605",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T13:30:00",
+      "end_time": "2026-10-28T14:00:00",
+      "patient_list": [
+        "9100027"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "610": {
+      "id": "610",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T14:15:00",
+      "end_time": "2026-10-28T14:45:00",
+      "patient_list": [
+        "9100027"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "612": {
+      "id": "612",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T11:15:00",
+      "end_time": "2026-10-25T11:45:00",
+      "patient_list": [
+        "9100027"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "615": {
+      "id": "615",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T15:00:00",
+      "end_time": "2026-10-28T15:30:00",
+      "patient_list": [
+        "9100027"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "617": {
+      "id": "617",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T12:00:00",
+      "end_time": "2026-10-25T12:30:00",
+      "patient_list": [
+        "9100027"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "624": {
+      "id": "624",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T12:30:00",
+      "end_time": "2026-10-28T13:15:00",
+      "patient_list": [
+        "9100027"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "628": {
+      "id": "628",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T13:15:00",
+      "end_time": "2026-10-27T13:45:00",
+      "patient_list": [
+        "9100028"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "633": {
+      "id": "633",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T14:45:00",
+      "end_time": "2026-10-27T15:15:00",
+      "patient_list": [
+        "9100028"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "638": {
+      "id": "638",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T12:30:00",
+      "end_time": "2026-10-27T13:00:00",
+      "patient_list": [
+        "9100028"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "639": {
+      "id": "639",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T12:00:00",
+      "end_time": "2026-10-28T12:30:00",
+      "patient_list": [
+        "9100028"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "643": {
+      "id": "643",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-27T14:00:00",
+      "end_time": "2026-10-27T14:30:00",
+      "patient_list": [
+        "9100028"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "646": {
+      "id": "646",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T12:30:00",
+      "end_time": "2026-10-25T13:00:00",
+      "patient_list": [
+        "9100029"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "649": {
+      "id": "649",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T12:30:00",
+      "end_time": "2026-10-28T13:00:00",
+      "patient_list": [
+        "9100029"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "650": {
+      "id": "650",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T10:30:00",
+      "end_time": "2026-10-29T11:00:00",
+      "patient_list": [
+        "9100029"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "654": {
+      "id": "654",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T11:00:00",
+      "end_time": "2026-10-28T11:30:00",
+      "patient_list": [
+        "9100029"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "656": {
+      "id": "656",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T14:00:00",
+      "end_time": "2026-10-25T14:30:00",
+      "patient_list": [
+        "9100029"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "659": {
+      "id": "659",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-28T13:30:00",
+      "end_time": "2026-10-28T14:00:00",
+      "patient_list": [
+        "9100029"
+      ],
+      "provider_list": [
+        "loewenstein\\synot1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "661": {
+      "id": "661",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T13:15:00",
+      "end_time": "2026-10-25T13:45:00",
+      "patient_list": [
+        "9100029"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "669": {
+      "id": "669",
+      "type": "21",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-29T11:15:00",
+      "end_time": "2026-10-29T12:00:00",
+      "patient_list": [
+        "9100029"
+      ],
+      "provider_list": [
+        "loewenstein\\synps1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "321"
+    },
+    "728": {
+      "id": "728",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-28T10:00:00",
+      "end_time": "2026-10-28T10:30:00",
+      "patient_list": [
+        "9100029"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-28_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    },
+    "745": {
+      "id": "745",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:501",
+      "start_time": "2026-10-29T09:30:00",
+      "end_time": "2026-10-29T10:00:00",
+      "patient_list": [
+        "9100029"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 1.0,
+        "billable_contribution": 1,
+        "group_id": "501__2026-10-29_0930"
+      },
+      "pod": null,
+      "treatment_code": "501"
+    },
+    "670": {
+      "id": "670",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T08:45:00",
+      "end_time": "2026-10-25T09:15:00",
+      "patient_list": [
+        "9100030"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "671": {
+      "id": "671",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T09:15:00",
+      "end_time": "2026-10-26T09:45:00",
+      "patient_list": [
+        "9100030"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "301"
+    },
+    "676": {
+      "id": "676",
+      "type": "19",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T11:30:00",
+      "end_time": "2026-10-26T12:00:00",
+      "patient_list": [
+        "9100030"
+      ],
+      "provider_list": [],
+      "scheduling_metadata": {
+        "billable_contribution": 0
+      },
+      "pod": null,
+      "treatment_code": "601"
+    },
+    "680": {
+      "id": "680",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T09:30:00",
+      "end_time": "2026-10-25T10:00:00",
+      "patient_list": [
+        "9100030"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "681": {
+      "id": "681",
+      "type": "20",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-26T10:45:00",
+      "end_time": "2026-10-26T11:15:00",
+      "patient_list": [
+        "9100030"
+      ],
+      "provider_list": [
+        "loewenstein\\synot2"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "311"
+    },
+    "685": {
+      "id": "685",
+      "type": "24",
+      "session_type": "one_on_one",
+      "name": "Treatment",
+      "start_time": "2026-10-25T10:15:00",
+      "end_time": "2026-10-25T10:45:00",
+      "patient_list": [
+        "9100030"
+      ],
+      "provider_list": [
+        "loewenstein\\synmd1"
+      ],
+      "scheduling_metadata": {
+        "billable_contribution": 1
+      },
+      "pod": null,
+      "treatment_code": "341"
+    },
+    "709": {
+      "id": "709",
+      "type": "PT",
+      "session_type": "group",
+      "name": "PT:401",
+      "start_time": "2026-10-26T10:00:00",
+      "end_time": "2026-10-26T10:30:00",
+      "patient_list": [
+        "9100030"
+      ],
+      "provider_list": [
+        "loewenstein\\synpt3"
+      ],
+      "scheduling_metadata": {
+        "is_auxiliary": false,
+        "must_assign": false,
+        "priority_multiplier": 0.5,
+        "billable_contribution": 1,
+        "group_id": "401__2026-10-26_1000"
+      },
+      "pod": null,
+      "treatment_code": "401"
+    }
+  },
+  "stats": {
+    "mandatory_violations": {
+      "violations": []
+    },
+    "not_with_violations": {
+      "violations": []
+    },
+    "prefer_not_with": {
+      "pairs": []
+    },
+    "group_capacity_violations": {
+      "violations": []
+    },
+    "weekly_capacity_violations": {
+      "violations": []
+    },
+    "max_treatments_with_gym_violations": {
+      "violations": []
+    },
+    "provider_overlap_violations": {
+      "violations": []
+    },
+    "admin_meeting_overlap_violations": {
+      "violations": []
+    },
+    "provider_time_window_violations": {
+      "violations": []
+    },
+    "schedule_quality": {
+      "billable_days": 64,
+      "total_patient_days": 72,
+      "patient_days_with_treatments": 72,
+      "billable_days_rate": 88.89,
+      "gym_positioning": {
+        "gym_assigned_and_last": 0,
+        "gym_assigned_not_last": 0,
+        "gym_not_assigned": 0,
+        "total_gym_days": 0,
+        "objective_score": 0
+      },
+      "first_duration_choice_count": 0,
+      "duration_breakdown": {
+        "total": 0,
+        "by_minutes": {}
+      },
+      "fill_breakdown": {
+        "assigned_incl_equipment": 226,
+        "possible_incl_equipment": 231,
+        "rate_incl_equipment": 97.84,
+        "assigned_excl_equipment": 226,
+        "possible_excl_equipment": 231,
+        "rate_excl_equipment": 97.84
+      },
+      "over_schedule_days": {
+        "days_with_at_least_4": 24,
+        "days_with_at_least_5": 0,
+        "days_with_at_least_6": 0,
+        "days_with_at_least_7": 0,
+        "days_with_at_least_8": 0
+      }
+    },
+    "session_types": {
+      "gym_sessions": {
+        "assigned": 0,
+        "possible": 0
+      },
+      "antigravity_sessions": {
+        "assigned": 0,
+        "possible": 0
+      },
+      "group_sessions": {
+        "assigned": 5,
+        "possible": 5
+      },
+      "main_provider_assignments": {
+        "assigned": 0,
+        "possible": 173
+      },
+      "sub_provider_assignments": {
+        "assigned": 0
+      },
+      "mandatory_provider_assignments": {
+        "assigned": 0,
+        "possible": 0
+      },
+      "mandatory_provider_compliance": {
+        "matched": 0,
+        "assigned": 0
+      },
+      "dropped_missing_main_cg": {
+        "count": 0,
+        "by_patient": {}
+      },
+      "discipline_breakdown": {
+        "29": {
+          "assigned": 6,
+          "possible": 6
+        },
+        "21": {
+          "assigned": 15,
+          "possible": 15
+        },
+        "19": {
+          "assigned": 92,
+          "possible": 120
+        },
+        "24": {
+          "assigned": 30,
+          "possible": 30
+        },
+        "20": {
+          "assigned": 60,
+          "possible": 60
+        }
+      },
+      "days_without_pt": {},
+      "days_without_ot": {},
+      "mandatory_by_type": {}
+    },
+    "provider_workload": {},
+    "group_occupancy": {
+      "total_groups": 5,
+      "active_groups": 5,
+      "total_assignments": 23,
+      "average_occupancy": 4.6,
+      "occupancy_distribution": {
+        "8": 2,
+        "5": 1,
+        "1": 2
+      },
+      "required_patient_groups": 31,
+      "patients_short": [
+        "מטופל סינתטי 1",
+        "מטופל סינתטי 2",
+        "מטופל סינתטי 22",
+        "מטופל סינתטי 23",
+        "מטופל סינתטי 27",
+        "מטופל סינתטי 5",
+        "מטופל סינתטי 8",
+        "מטופל סינתטי 9"
+      ]
+    },
+    "break_analysis": {
+      "no_breaks_0min": 1,
+      "optimal_breaks_15min": 134,
+      "breaks_30min": 5,
+      "forbidden_breaks_45min_plus": 14,
+      "forbidden_breaks_45min_plus_minutes": 660,
+      "max_gap_minutes": 60,
+      "total_gap_minutes": 2820
+    },
+    "fillable_holes": {
+      "summary": {
+        "total_holes": 28,
+        "total_unassigned": 0,
+        "total_fillable": 0,
+        "fillable_rate": 0.0,
+        "gym_unassigned": 0,
+        "gym_fillable": 0,
+        "non_billable_days": 3,
+        "non_billable_days_improvable": 0,
+        "unscored_holes": 28
+      },
+      "by_patient": {
+        "9100002": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100004": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100005": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 2,
+          "holes": []
+        },
+        "9100007": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100008": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100009": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100010": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100012": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100013": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100014": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100016": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100017": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 2,
+          "holes": []
+        },
+        "9100018": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100019": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100020": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100022": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 2,
+          "holes": []
+        },
+        "9100023": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100024": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100025": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100026": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 2,
+          "holes": []
+        },
+        "9100027": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        },
+        "9100028": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 2,
+          "holes": []
+        },
+        "9100030": {
+          "unassigned": 0,
+          "fillable": 0,
+          "unscored": 1,
+          "holes": []
+        }
+      }
+    },
+    "kpi_report": {
+      "kpis": {
+        "billable_days": {
+          "billable_days": 64,
+          "active_patient_days": 72,
+          "rate": 88.89,
+          "preferred": {
+            "billable_days": 59,
+            "active_patient_days": 67,
+            "rate": 88.06
+          },
+          "non_preferred": {
+            "billable_days": 5,
+            "active_patient_days": 5,
+            "rate": 100.0
+          }
+        },
+        "preferred_day_rate": {
+          "on_preferred_sessions": 191,
+          "scored_sessions": 203,
+          "patients_without_preference": 0,
+          "rate": 94.09
+        },
+        "frequency_compliance": {
+          "per_patient": {
+            "9100001": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 3,
+                "met": true
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "331",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100002": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100003": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 3,
+                "met": true
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100004": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100005": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 1,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100006": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 3,
+                "met": true
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "331",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100007": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100008": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100009": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100010": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100011": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 3,
+                "met": true
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "331",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100012": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100013": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100014": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100015": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 3,
+                "met": true
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100016": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "331",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100017": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 1,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100018": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100019": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100020": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100021": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 3,
+                "met": true
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "331",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100022": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 1,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100023": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100024": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100025": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100026": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 1,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "331",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100027": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100028": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 1,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100029": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 3,
+                "met": true
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "321",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ],
+            "9100030": [
+              {
+                "treatment_id": "301",
+                "planned": 3,
+                "actual": 2,
+                "met": false
+              },
+              {
+                "treatment_id": "601",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              },
+              {
+                "treatment_id": "311",
+                "planned": 2,
+                "actual": 2,
+                "met": true
+              },
+              {
+                "treatment_id": "341",
+                "planned": 1,
+                "actual": 1,
+                "met": true
+              }
+            ]
+          },
+          "per_discipline": {
+            "DOCTOR": {
+              "assigned": 30,
+              "demanded": 30,
+              "fill_rate": 100.0
+            },
+            "OT": {
+              "assigned": 60,
+              "demanded": 60,
+              "fill_rate": 100.0
+            },
+            "PSYCH": {
+              "assigned": 15,
+              "demanded": 15,
+              "fill_rate": 100.0
+            },
+            "PT": {
+              "assigned": 92,
+              "demanded": 120,
+              "fill_rate": 76.67
+            },
+            "ST": {
+              "assigned": 6,
+              "demanded": 6,
+              "fill_rate": 100.0
+            }
+          },
+          "total_demand_lines": 141,
+          "demand_lines_met": 118,
+          "compliance_rate": 83.69,
+          "demanded_sessions": 231,
+          "assigned_sessions": 203,
+          "session_fill_rate": 87.88,
+          "excluded_impossible_sessions": 0,
+          "demanded_sessions_raw": 231,
+          "assigned_sessions_raw": 203,
+          "session_fill_rate_raw": 87.88
+        },
+        "gap_analysis": {
+          "count": 168,
+          "buckets": {
+            "0": 5,
+            "15": 157,
+            "30": 6,
+            "45+": 0
+          },
+          "over_30_count": 0,
+          "mean": 15.1,
+          "median": 15
+        },
+        "provider_utilization": {
+          "main_count": 119,
+          "sub_count": 9,
+          "other_count": 0,
+          "unassigned_count": 0,
+          "main_rate": 92.97,
+          "per_category": {
+            "19": {
+              "main": 53,
+              "sub": 9,
+              "other": 0,
+              "unassigned": 0,
+              "label": "PT"
+            },
+            "20": {
+              "main": 60,
+              "sub": 0,
+              "other": 0,
+              "unassigned": 0,
+              "label": "OT"
+            },
+            "29": {
+              "main": 6,
+              "sub": 0,
+              "other": 0,
+              "unassigned": 0,
+              "label": "ST"
+            }
+          }
+        },
+        "gym_last": {
+          "gym_sessions": 0,
+          "gym_last_count": 0,
+          "rate": 0.0
+        },
+        "session_durations": {
+          "individual": {
+            "30": 188,
+            "45": 15
+          },
+          "group": {
+            "30": 4,
+            "45": 1
+          }
+        },
+        "group_fill_by_code": {
+          "401": {
+            "name": "קבוצה מוטורית - 30",
+            "seats_filled": 16,
+            "seats_available": 16,
+            "fill_rate": 100.0,
+            "demanders": 20,
+            "capacity_limited": true
+          },
+          "411": {
+            "name": "קבוצת חשיבה - 45",
+            "seats_filled": 5,
+            "seats_available": 6,
+            "fill_rate": 83.33,
+            "demanders": 6,
+            "capacity_limited": false
+          },
+          "501": {
+            "name": "הידרותרפיה - 30",
+            "seats_filled": 2,
+            "seats_available": 2,
+            "fill_rate": 100.0,
+            "demanders": 5,
+            "capacity_limited": true
+          }
+        },
+        "client_kpis": {
+          "valid_treatment_days": 64,
+          "partial_treatment_days": 8,
+          "individual_treatments_by_sector": {
+            "OT": 60,
+            "PSYCH": 15,
+            "PT": 64,
+            "ST": 6
+          },
+          "patients_with_three_valid_days": 7,
+          "patients_with_partial_schedule": 8,
+          "individual_treatments_by_unit_therapists": 122,
+          "patients_treated_by_unit_therapists": 30,
+          "group_seats_filled": 21,
+          "valid_day_min_categories": 2
+        }
+      },
+      "violations": {
+        "total": 0,
+        "categories": {
+          "must_schedule": {
+            "count": 0,
+            "examples": []
+          },
+          "working_hours": {
+            "count": 0,
+            "examples": []
+          },
+          "treatment_allowed_windows": {
+            "count": 0,
+            "examples": []
+          },
+          "gap_buffers": {
+            "count": 0,
+            "examples": []
+          },
+          "group_preparation_time": {
+            "count": 0,
+            "examples": []
+          },
+          "hard_capacity_rules": {
+            "count": 0,
+            "examples": []
+          },
+          "primary_therapist_policy": {
+            "count": 0,
+            "examples": []
+          },
+          "device_no_provider": {
+            "count": 0,
+            "examples": []
+          },
+          "same_code_once_per_day": {
+            "count": 0,
+            "examples": []
+          },
+          "weekly_day_cap": {
+            "count": 5,
+            "examples": [
+              "patient=9100001: 4 distinct treatment-days used, cap is 3",
+              "patient=9100003: 4 distinct treatment-days used, cap is 3",
+              "patient=9100006: 4 distinct treatment-days used, cap is 3",
+              "patient=9100011: 4 distinct treatment-days used, cap is 3",
+              "patient=9100015: 4 distinct treatment-days used, cap is 3"
+            ]
+          },
+          "group_capacity": {
+            "count": 0,
+            "examples": []
+          },
+          "group_leadership": {
+            "count": 0,
+            "examples": []
+          },
+          "unresolved_group_sessions": {
+            "count": 0,
+            "examples": []
+          },
+          "unavailability": {
+            "count": 0,
+            "examples": []
+          },
+          "nonpreferred_day_billable": {
+            "count": 0,
+            "examples": []
+          },
+          "min_individual_treatments": {
+            "count": 3,
+            "examples": [
+              "patient=9100010 day=2026-10-27: 2 billable treatments (need >=3)",
+              "patient=9100028 day=2026-10-28: 1 billable treatments (need >=3)",
+              "patient=9100022 day=2026-10-28: 1 billable treatments (need >=3)"
+            ]
+          },
+          "preferred_first_order": {
+            "count": 0,
+            "examples": []
+          },
+          "max_non_billable_days": {
+            "count": 0,
+            "examples": []
+          },
+          "max_self_work_per_day": {
+            "count": 0,
+            "examples": []
+          },
+          "max_treatments_per_day": {
+            "count": 0,
+            "examples": []
+          },
+          "soft_capacity_rules": {
+            "count": 0,
+            "examples": []
+          }
+        },
+        "informational_categories": [
+          "max_non_billable_days",
+          "max_self_work_per_day",
+          "max_treatments_per_day",
+          "min_individual_treatments",
+          "preferred_first_order",
+          "soft_capacity_rules",
+          "weekly_day_cap"
+        ]
+      },
+      "unscheduled": {
+        "lines": [
+          {
+            "patient_id": "9100002",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100004",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100005",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 1,
+            "missing": 2,
+            "missing_impossible": 0,
+            "missing_contended": 2,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100007",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100008",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100009",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100010",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100012",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100013",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100014",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100016",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100017",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 1,
+            "missing": 2,
+            "missing_impossible": 0,
+            "missing_contended": 2,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100018",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100019",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100020",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100022",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 1,
+            "missing": 2,
+            "missing_impossible": 0,
+            "missing_contended": 2,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100023",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100024",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100025",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100026",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 1,
+            "missing": 2,
+            "missing_impossible": 0,
+            "missing_contended": 2,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100027",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100028",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 1,
+            "missing": 2,
+            "missing_impossible": 0,
+            "missing_contended": 2,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          },
+          {
+            "patient_id": "9100030",
+            "treatment_id": "301",
+            "demanded": 3,
+            "assigned": 2,
+            "missing": 1,
+            "missing_impossible": 0,
+            "missing_contended": 1,
+            "missing_awaiting_team": 0,
+            "missing_excluded_patient": 0,
+            "verdict": "contended",
+            "reasons": [
+              {
+                "key": "contended"
+              }
+            ]
+          }
+        ],
+        "zero_session_patients": [],
+        "summary": {
+          "missing_total": 28,
+          "impossible": 0,
+          "contended": 28,
+          "awaiting_team": 0,
+          "excluded_patient": 0
+        }
+      }
+    },
+    "global_kpi_report": {
+      "sessions_fill": {
+        "overall": {
+          "scheduled": 203,
+          "demanded": 231,
+          "fill_rate": 87.88
+        },
+        "per_discipline": {
+          "29": {
+            "scheduled": 6,
+            "demanded": 6,
+            "fill_rate": 100.0
+          },
+          "21": {
+            "scheduled": 15,
+            "demanded": 15,
+            "fill_rate": 100.0
+          },
+          "19": {
+            "scheduled": 92,
+            "demanded": 120,
+            "fill_rate": 76.67
+          },
+          "24": {
+            "scheduled": 30,
+            "demanded": 30,
+            "fill_rate": 100.0
+          },
+          "20": {
+            "scheduled": 60,
+            "demanded": 60,
+            "fill_rate": 100.0
+          }
+        },
+        "non_demand_sessions": 0
+      },
+      "groups": {
+        "scheduled_count": 5,
+        "occupancy": {
+          "total_capacity": 24,
+          "total_attendees": 23,
+          "occupancy_rate": 95.83,
+          "average_occupancy": 4.6
+        },
+        "plan_attainment": {
+          "unit": "group_code",
+          "planned": 31,
+          "attained": 23,
+          "attainment_rate": 74.19
+        },
+        "unresolved_group_sessions": 0
+      },
+      "providers": {
+        "total_individual_sessions": 203,
+        "mandatory": {
+          "count": 45,
+          "share": 22.17
+        },
+        "main": {
+          "count": 119,
+          "share": 58.62
+        },
+        "sub": {
+          "count": 9,
+          "share": 4.43
+        },
+        "other": {
+          "count": 30,
+          "share": 14.78
+        },
+        "unknown": {
+          "count": 0,
+          "share": 0.0
+        }
+      },
+      "basic_discipline_coverage": {
+        "missing_patient_days": 2,
+        "total_attendance_days": 72,
+        "missing_rate": 2.78,
+        "per_discipline": {
+          "19": 2
+        },
+        "basic_disciplines_used": [
+          "19",
+          "20",
+          "21",
+          "24",
+          "29"
+        ]
+      }
+    }
+  },
+  "objective": {
+    "objective_value": 10380.0,
+    "total_unfulfilled": 28.0
+  },
+  "optimization_metadata": {
+    "wall_time": 18.338274587,
+    "best_bound": 8686.0,
+    "optimality_gap": 0.1631984585741811
+  }
+}

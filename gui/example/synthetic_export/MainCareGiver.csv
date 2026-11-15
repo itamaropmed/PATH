@@ -1,0 +1,151 @@
+﻿CustomerId,PatientID,TreatmentCategory,TreatmentCategoryID,TherapistUserName
+6890,9100001,פיזיותרפיה,19,loewenstein\synpt1
+6890,9100001,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100001,פסיכולוגיה,21,loewenstein\synps1
+6890,9100001,רפואה,24,loewenstein\synmd1
+6890,9100001,תקשורת,29,loewenstein\synst1
+6890,9100002,פיזיותרפיה,19,loewenstein\synpt2
+6890,9100002,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100002,פסיכולוגיה,21,loewenstein\synps2
+6890,9100002,רפואה,24,loewenstein\synmd1
+6890,9100002,תקשורת,29,loewenstein\synst1
+6890,9100003,פיזיותרפיה,19,loewenstein\synpt3
+6890,9100003,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100003,פסיכולוגיה,21,loewenstein\synps1
+6890,9100003,רפואה,24,loewenstein\synmd1
+6890,9100003,תקשורת,29,loewenstein\synst1
+6890,9100004,פיזיותרפיה,19,loewenstein\synpt1
+6890,9100004,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100004,פסיכולוגיה,21,loewenstein\synps2
+6890,9100004,רפואה,24,loewenstein\synmd1
+6890,9100004,תקשורת,29,loewenstein\synst1
+6890,9100005,פיזיותרפיה,19,loewenstein\synpt2
+6890,9100005,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100005,פסיכולוגיה,21,loewenstein\synps1
+6890,9100005,רפואה,24,loewenstein\synmd1
+6890,9100005,תקשורת,29,loewenstein\synst1
+6890,9100006,פיזיותרפיה,19,loewenstein\synpt3
+6890,9100006,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100006,פסיכולוגיה,21,loewenstein\synps2
+6890,9100006,רפואה,24,loewenstein\synmd1
+6890,9100006,תקשורת,29,loewenstein\synst1
+6890,9100007,פיזיותרפיה,19,loewenstein\synpt1
+6890,9100007,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100007,פסיכולוגיה,21,loewenstein\synps1
+6890,9100007,רפואה,24,loewenstein\synmd1
+6890,9100007,תקשורת,29,loewenstein\synst1
+6890,9100008,פיזיותרפיה,19,loewenstein\synpt2
+6890,9100008,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100008,פסיכולוגיה,21,loewenstein\synps2
+6890,9100008,רפואה,24,loewenstein\synmd1
+6890,9100008,תקשורת,29,loewenstein\synst1
+6890,9100009,פיזיותרפיה,19,loewenstein\synpt3
+6890,9100009,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100009,פסיכולוגיה,21,loewenstein\synps1
+6890,9100009,רפואה,24,loewenstein\synmd1
+6890,9100009,תקשורת,29,loewenstein\synst1
+6890,9100010,פיזיותרפיה,19,loewenstein\synpt1
+6890,9100010,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100010,פסיכולוגיה,21,loewenstein\synps2
+6890,9100010,רפואה,24,loewenstein\synmd1
+6890,9100010,תקשורת,29,loewenstein\synst1
+6890,9100011,פיזיותרפיה,19,loewenstein\synpt2
+6890,9100011,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100011,פסיכולוגיה,21,loewenstein\synps1
+6890,9100011,רפואה,24,loewenstein\synmd1
+6890,9100011,תקשורת,29,loewenstein\synst1
+6890,9100012,פיזיותרפיה,19,loewenstein\synpt3
+6890,9100012,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100012,פסיכולוגיה,21,loewenstein\synps2
+6890,9100012,רפואה,24,loewenstein\synmd1
+6890,9100012,תקשורת,29,loewenstein\synst1
+6890,9100013,פיזיותרפיה,19,loewenstein\synpt1
+6890,9100013,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100013,פסיכולוגיה,21,loewenstein\synps1
+6890,9100013,רפואה,24,loewenstein\synmd1
+6890,9100013,תקשורת,29,loewenstein\synst1
+6890,9100014,פיזיותרפיה,19,loewenstein\synpt2
+6890,9100014,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100014,פסיכולוגיה,21,loewenstein\synps2
+6890,9100014,רפואה,24,loewenstein\synmd1
+6890,9100014,תקשורת,29,loewenstein\synst1
+6890,9100015,פיזיותרפיה,19,loewenstein\synpt3
+6890,9100015,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100015,פסיכולוגיה,21,loewenstein\synps1
+6890,9100015,רפואה,24,loewenstein\synmd1
+6890,9100015,תקשורת,29,loewenstein\synst1
+6890,9100016,פיזיותרפיה,19,loewenstein\synpt1
+6890,9100016,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100016,פסיכולוגיה,21,loewenstein\synps2
+6890,9100016,רפואה,24,loewenstein\synmd1
+6890,9100016,תקשורת,29,loewenstein\synst1
+6890,9100017,פיזיותרפיה,19,loewenstein\synpt2
+6890,9100017,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100017,פסיכולוגיה,21,loewenstein\synps1
+6890,9100017,רפואה,24,loewenstein\synmd1
+6890,9100017,תקשורת,29,loewenstein\synst1
+6890,9100018,פיזיותרפיה,19,loewenstein\synpt3
+6890,9100018,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100018,פסיכולוגיה,21,loewenstein\synps2
+6890,9100018,רפואה,24,loewenstein\synmd1
+6890,9100018,תקשורת,29,loewenstein\synst1
+6890,9100019,פיזיותרפיה,19,loewenstein\synpt1
+6890,9100019,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100019,פסיכולוגיה,21,loewenstein\synps1
+6890,9100019,רפואה,24,loewenstein\synmd1
+6890,9100019,תקשורת,29,loewenstein\synst1
+6890,9100020,פיזיותרפיה,19,loewenstein\synpt2
+6890,9100020,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100020,פסיכולוגיה,21,loewenstein\synps2
+6890,9100020,רפואה,24,loewenstein\synmd1
+6890,9100020,תקשורת,29,loewenstein\synst1
+6890,9100021,פיזיותרפיה,19,loewenstein\synpt3
+6890,9100021,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100021,פסיכולוגיה,21,loewenstein\synps1
+6890,9100021,רפואה,24,loewenstein\synmd1
+6890,9100021,תקשורת,29,loewenstein\synst1
+6890,9100022,פיזיותרפיה,19,loewenstein\synpt1
+6890,9100022,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100022,פסיכולוגיה,21,loewenstein\synps2
+6890,9100022,רפואה,24,loewenstein\synmd1
+6890,9100022,תקשורת,29,loewenstein\synst1
+6890,9100023,פיזיותרפיה,19,loewenstein\synpt2
+6890,9100023,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100023,פסיכולוגיה,21,loewenstein\synps1
+6890,9100023,רפואה,24,loewenstein\synmd1
+6890,9100023,תקשורת,29,loewenstein\synst1
+6890,9100024,פיזיותרפיה,19,loewenstein\synpt3
+6890,9100024,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100024,פסיכולוגיה,21,loewenstein\synps2
+6890,9100024,רפואה,24,loewenstein\synmd1
+6890,9100024,תקשורת,29,loewenstein\synst1
+6890,9100025,פיזיותרפיה,19,loewenstein\synpt1
+6890,9100025,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100025,פסיכולוגיה,21,loewenstein\synps1
+6890,9100025,רפואה,24,loewenstein\synmd1
+6890,9100025,תקשורת,29,loewenstein\synst1
+6890,9100026,פיזיותרפיה,19,loewenstein\synpt2
+6890,9100026,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100026,פסיכולוגיה,21,loewenstein\synps2
+6890,9100026,רפואה,24,loewenstein\synmd1
+6890,9100026,תקשורת,29,loewenstein\synst1
+6890,9100027,פיזיותרפיה,19,loewenstein\synpt3
+6890,9100027,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100027,פסיכולוגיה,21,loewenstein\synps1
+6890,9100027,רפואה,24,loewenstein\synmd1
+6890,9100027,תקשורת,29,loewenstein\synst1
+6890,9100028,פיזיותרפיה,19,loewenstein\synpt1
+6890,9100028,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100028,פסיכולוגיה,21,loewenstein\synps2
+6890,9100028,רפואה,24,loewenstein\synmd1
+6890,9100028,תקשורת,29,loewenstein\synst1
+6890,9100029,פיזיותרפיה,19,loewenstein\synpt2
+6890,9100029,ריפוי בעיסוק,20,loewenstein\synot1
+6890,9100029,פסיכולוגיה,21,loewenstein\synps1
+6890,9100029,רפואה,24,loewenstein\synmd1
+6890,9100029,תקשורת,29,loewenstein\synst1
+6890,9100030,פיזיותרפיה,19,loewenstein\synpt3
+6890,9100030,ריפוי בעיסוק,20,loewenstein\synot2
+6890,9100030,פסיכולוגיה,21,loewenstein\synps2
+6890,9100030,רפואה,24,loewenstein\synmd1
+6890,9100030,תקשורת,29,loewenstein\synst1

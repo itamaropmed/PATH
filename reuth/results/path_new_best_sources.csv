@@ -1,0 +1,8 @@
+run,all_cpsat,all_alns,all_master,all_crossover,after15min_cpsat,after15min_alns,after15min_master,after15min_crossover
+energy1_256_cores/path256-s0,190,40,18,0,1,4,1,0
+energy1_256_cores/path256-s1,211,51,17,0,2,4,2,0
+energy1_256_cores/path256-s2,234,34,16,2,1,6,2,1
+energy2_core_scaling/path128-s0,224,41,23,2,0,6,5,1
+energy2_core_scaling/path16-s0,239,35,25,1,24,11,9,1
+energy2_core_scaling/path32-s0,114,32,28,2,1,5,2,0
+energy2_core_scaling/path64-s0,454,17,23,1,0,7,0,1

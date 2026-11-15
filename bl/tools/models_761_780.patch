@@ -1,0 +1,919 @@
+diff --git a/src/models/rehab/algo_input/__init__.py b/src/models/rehab/algo_input/__init__.py
+index 9aa9b94..b4b136a 100644
+--- a/src/models/rehab/algo_input/__init__.py
++++ b/src/models/rehab/algo_input/__init__.py
+@@ -4,20 +4,21 @@ from .capacity import Capacity, CapacityPeriod, CapacityUnit
+ from .condition import ConditionKind, PresentThroughWindow
+ from .conditional_session import ConditionalSession
+ from .continuity import ContinuityPair
+-from .current_schedule import CurrentScheduleInput
++from .current_schedule import CurrentScheduleInput, CurrentScheduleTreatment, ScheduleEvent
+ from .eligible_provider import EligibleProvider, ProviderRelationship
+ from .group_treatment import GroupTreatment
+ from .objective_spec import ObjectiveSpec
+-from .patient import Patient, TreatmentDaysCap
++from .patient import IntensityRule, Patient, TreatmentDaysCap
+ from .patient_link import PatientLink
+ from .person_attributes import Attributes
+-from .provider import Provider
++from .provider import EarlyRelease, Provider
+ from .provider_preference import ProviderPreference, ProviderRole
+ from .provider_shift import ProviderShift
+ from .presolve_phase_spec import PresolvePhaseId, PresolvePhaseSpec
+ from .rehabilitation_input import (
+     DEFAULT_BILLABLE_DAY_THRESHOLD,
+     DEFAULT_TIME_STEP_MINUTES,
++    BillableDayUnits,
+     RehabilitationInput,
+     SolverEngine,
+ )
+@@ -25,6 +26,7 @@ from .resource import Resource, ResourceType
+ from .rest_room import RestRoom, RestRoomCapacity
+ from .rest_specification import RestSpecification
+ from .soft_time_window_preference import SoftTimeWindowPreference
++from .tenant_settings import ActivationTier, TenantSettings
+ from .treatment_attributes import DEFAULT_PRIORITY_MULTIPLIER, TreatmentAttributes
+ from .treatment_code_policy import TreatmentCodePolicy
+ from .code_relation import CodeRelation
+@@ -41,6 +43,13 @@ __all__ = [
+     'ConditionalSession',
+     'ContinuityPair',
+     'CurrentScheduleInput',
++    'CurrentScheduleTreatment',
++    'ScheduleEvent',
++    'ActivationTier',
++    'BillableDayUnits',
++    'EarlyRelease',
++    'IntensityRule',
++    'TenantSettings',
+     'EligibleProvider',
+     'GroupTreatment',
+     'ObjectiveSpec',
+diff --git a/src/models/rehab/algo_input/capacity.py b/src/models/rehab/algo_input/capacity.py
+index f2118dd..ac1527e 100644
+--- a/src/models/rehab/algo_input/capacity.py
++++ b/src/models/rehab/algo_input/capacity.py
+@@ -50,6 +50,14 @@ class Capacity(BaseModel):
+         'RehabilitationInput.capacity_over_penalty rather than forbidden. Engines without '
+         'soft-limit support ignore it. Must be < limit.',
+     )
++    base: Optional[float] = Field(
++        default=None,
++        gt=0,
++        allow_inf_nan=False,
++        description='Provider daily-hours rows only: hours present from the start of the shift before the '
++        'provider may be released early (Provider.early_release=after_base). Counts time in the facility, '
++        'not treated time.',
++    )
+ 
+     @model_validator(mode='after')
+     def _soft_limit_below_limit(self) -> 'Capacity':
+@@ -57,6 +65,18 @@ class Capacity(BaseModel):
+             raise ValueError('soft_limit must be < limit')
+         return self
+ 
++    @model_validator(mode='after')
++    def _base_within_limit(self) -> 'Capacity':
++        if self.base is not None and self.base > self.limit:
++            raise ValueError('base must be <= limit: it is the hours present before an early release')
++        return self
++
++    @model_validator(mode='after')
++    def _base_is_daily_hours(self) -> 'Capacity':
++        if self.base is not None and (self.unit is not CapacityUnit.HOURS or self.period is not CapacityPeriod.DAY):
++            raise ValueError('base applies only to an hours per day capacity')
++        return self
++
+     @model_validator(mode='after')
+     def _session_limits_are_whole(self) -> 'Capacity':
+         # A fractional session ceiling has no defined meaning and each engine would independently
+diff --git a/src/models/rehab/algo_input/code_relation.py b/src/models/rehab/algo_input/code_relation.py
+index 0e79eaa..76c7700 100644
+--- a/src/models/rehab/algo_input/code_relation.py
++++ b/src/models/rehab/algo_input/code_relation.py
+@@ -1,4 +1,5 @@
+ from collections.abc import Iterable, Mapping
++from datetime import time
+ from typing import Any, Literal, Optional
+ 
+ from pydantic import BaseModel, ConfigDict, Field, model_validator
+@@ -9,8 +10,8 @@ class CodeRelation(BaseModel):
+ 
+     Strength is part of each value: ``forbid``, ``require`` and ``after_other`` are hard;
+     ``discourage`` and ``per_session_between`` are soft, weighted by the engine's objective stack.
+-    ``forbid`` and ``discourage`` are symmetric; ``require``, ``order`` and ``proximity`` are
+-    directional, with the carrier as the dependent session.
++    ``forbid`` and ``discourage`` are symmetric; ``require``, ``order``, ``proximity`` and
++    ``min_gap_hours`` are directional, with the carrier as the dependent session.
+     """
+ 
+     model_config = ConfigDict(frozen=True)
+@@ -30,15 +31,36 @@ class CodeRelation(BaseModel):
+         description='per_session_between: each of the patient sessions placed between that session of code '
+         'and the carrier costs a penalty (soft). Requires order.',
+     )
++    min_gap_hours: Optional[float] = Field(
++        default=None,
++        gt=0,
++        allow_inf_nan=False,
++        description='The carrier may not start within this many hours after a same-day session of code ends '
++        '(hard). One way only: write a second relation on code for the other direction.',
++    )
++    window: Optional[tuple[time, time]] = Field(
++        default=None,
++        description='Limits min_gap_hours to a time of day: it applies only when the session of code ends '
++        'inside [start, end). Requires min_gap_hours. None = all day.',
++    )
+ 
+     @model_validator(mode='after')
+     def _relates_something_coherent(self) -> 'CodeRelation':
+-        if self.same_day is None and self.order is None and self.proximity is None:
+-            raise ValueError('a CodeRelation must set at least one of same_day, order or proximity')
++        if all(value is None for value in (self.same_day, self.order, self.proximity, self.min_gap_hours)):
++            raise ValueError('a CodeRelation must set at least one of same_day, order, proximity or min_gap_hours')
+         if self.proximity is not None and self.order is None:
+             raise ValueError('proximity requires order')
+         if self.same_day in ('forbid', 'discourage') and (self.order is not None or self.proximity is not None):
+             raise ValueError(f'same_day={self.same_day} cannot be combined with order or proximity')
++        if self.same_day == 'forbid' and self.min_gap_hours is not None:
++            raise ValueError('same_day=forbid cannot be combined with min_gap_hours')
++        if self.window is not None:
++            if self.min_gap_hours is None:
++                raise ValueError('window requires min_gap_hours')
++            if (self.window[0].tzinfo is None) != (self.window[1].tzinfo is None):
++                raise ValueError('window start and end must both be naive or both carry a timezone')
++            if self.window[1] <= self.window[0]:
++                raise ValueError('window end must be after its start')
+         return self
+ 
+ 
+diff --git a/src/models/rehab/algo_input/current_schedule.py b/src/models/rehab/algo_input/current_schedule.py
+index 7d7e422..9db4bd2 100644
+--- a/src/models/rehab/algo_input/current_schedule.py
++++ b/src/models/rehab/algo_input/current_schedule.py
+@@ -1,10 +1,69 @@
+ """Published schedule a re-solve is anchored to."""
+ 
+-from typing import Dict
++from datetime import datetime
++from typing import Dict, Optional
+ 
+-from pydantic import BaseModel
++from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
+ 
+ from ..algo_output import Patient, Provider, Treatment
++from .patient import ordered_time_pairs
++
++
++class CurrentScheduleTreatment(Treatment):
++    """A published session, optionally pinned so the re-solve keeps it exactly as it is."""
++
++    model_config = ConfigDict(from_attributes=True)
++
++    frozen: StrictBool = Field(
++        default=False,
++        description='The session cannot move, change provider or be dropped: it is past or in progress at '
++        'RehabilitationInput.solve_time. Past frozen sessions are also the compliance history the engine '
++        'counts.',
++    )
++
++    @model_validator(mode='after')
++    def _frozen_ends_after_it_starts(self) -> 'CurrentScheduleTreatment':
++        if self.frozen and self.end_time <= self.start_time:
++            raise ValueError(f'frozen treatment {self.id} must end after it starts')
++        return self
++
++
++class ScheduleEvent(BaseModel):
++    """Something that happened to the published schedule since it was published.
++
++    Read only to explain the re-solve: each changed session in the response names the events it traces back
++    to. The solve itself never reads it; the producer applies the event to the rest of the input.
++    """
++
++    type: Optional[str] = Field(default=None, description='Free text for the report, e.g. "Staff callout".')
++    received_at: Optional[datetime] = Field(
++        default=None,
++        description='When the event arrived. When two events reach the same session the earlier one is named '
++        'first. None = after every timed event.',
++    )
++    treatments: list[str] = Field(
++        default_factory=list,
++        description='Ids of the published sessions the event hits directly. An id that is no longer in '
++        'current_schedule.treatments (removed with its patient) is reported as cancelled by this event.',
++    )
++    patient_ids: list[str] = Field(default_factory=list, description='The patients the event is about.')
++    provider_ids: list[str] = Field(default_factory=list, description='The providers the event is about.')
++    windows: list[list[datetime]] = Field(
++        default_factory=list,
++        description='Times the event blocks for its patients and providers, each [start, end]. A published '
++        'session of theirs inside one is hit directly.',
++    )
++    disciplines: list[str] = Field(
++        default_factory=list,
++        description='Treatment types the event leaves short or adds for its patients (a refusal, a new plan '
++        'item). A new session for one of its patients in one of these types is caused by the event. '
++        'Empty = any type.',
++    )
++
++    @field_validator('windows')
++    @classmethod
++    def _windows_are_ordered_pairs(cls, windows: list[list[datetime]]) -> list[list[datetime]]:
++        return ordered_time_pairs(windows, 'window')
+ 
+ 
+ class CurrentScheduleInput(BaseModel):
+@@ -12,4 +71,20 @@ class CurrentScheduleInput(BaseModel):
+ 
+     providers: Dict[str, Provider]
+     patients: Dict[str, Patient]
+-    treatments: Dict[str, Treatment]
++    treatments: Dict[str, CurrentScheduleTreatment]
++    events: Dict[str, ScheduleEvent] = Field(
++        default_factory=dict,
++        description='Events applied since the schedule was published, by event id. Empty = the response '
++        'carries no event attribution.',
++    )
++
++    @model_validator(mode='after')
++    def _frozen_people_are_on_the_roster(self) -> 'CurrentScheduleInput':
++        for treatment_id, treatment in self.treatments.items():
++            if not treatment.frozen:
++                continue
++            unknown = [p for p in treatment.patient_list if p not in self.patients]
++            unknown += [p for p in treatment.provider_list if p not in self.providers]
++            if unknown:
++                raise ValueError(f'frozen treatment {treatment_id} names {unknown}, not in this schedule')
++        return self
+diff --git a/src/models/rehab/algo_input/patient.py b/src/models/rehab/algo_input/patient.py
+index 7880ba0..810d922 100644
+--- a/src/models/rehab/algo_input/patient.py
++++ b/src/models/rehab/algo_input/patient.py
+@@ -1,4 +1,5 @@
+ from datetime import date, datetime
++from enum import StrEnum
+ from typing import Optional, Union
+ 
+ from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
+@@ -12,6 +13,13 @@ from .treatment_demand import TreatmentDemand
+ from .treatment_opportunity import TreatmentOpportunity
+ 
+ 
++class IntensityRule(StrEnum):
++    """CMS therapy-intensity rule for an inpatient rehab patient."""
++
++    THREE_HOURS_FIVE_DAYS = '3H-5D'
++    FIFTEEN_HOURS_SEVEN_DAYS = '15H-7D'
++
++
+ class TreatmentDaysCap(BaseModel):
+     """Cap on the number of distinct days a patient may receive treatments.
+ 
+@@ -34,11 +42,31 @@ class TreatmentDaysCap(BaseModel):
+         return self
+ 
+ 
++def ordered_time_pairs(pairs: list[list[datetime]], noun: str) -> list[list[datetime]]:
++    """``pairs`` when each is ``[start, end]`` with the end after the start, else a ValueError naming ``noun``."""
++    for pair in pairs:
++        if len(pair) != 2:
++            raise ValueError(f'each {noun} must be exactly [start, end], got {len(pair)} values')
++        try:
++            ordered = pair[1] > pair[0]
++        except TypeError as exc:
++            raise ValueError(f'a {noun} must be both naive or both timezone-aware') from exc
++        if not ordered:
++            raise ValueError(f'a {noun} must end after it starts')
++    return pairs
++
++
+ class Patient(BaseModel):
+     """Patient model with treatment demands and group assignments"""
+ 
+     name: str
+     availability: list[list[datetime]]
++    blocked_times: list[list[datetime]] = Field(
++        default_factory=list,
++        description='Times inside availability when the patient cannot be treated, each [start, end] '
++        '(lunch, another department, an absence). Subtracted from availability. Lets a producer send '
++        'one availability window per day and name the holes in it. Empty = nothing blocked.',
++    )
+     treatment_demand: dict[str, TreatmentDemand]
+     treatment_opportunity: Optional[list[TreatmentOpportunity]] = Field(
+         default_factory=list,
+@@ -129,6 +157,31 @@ class Patient(BaseModel):
+         'for the dimension is not excluded. Each name must appear in `attributes`, or the rule has no '
+         'value to compare against.',
+     )
++    admitted_at: Optional[datetime] = Field(
++        default=None,
++        description='Admission date and time. Compliance weeks are 7-day blocks counted from the admission '
++        'day, and the engine finds the week that holds RehabilitationInput.solve_time.',
++    )
++    intensity: Optional[IntensityRule] = Field(
++        default=None,
++        description='CMS intensity rule. 3H-5D requires qualifying days (billable days) on 5 days of each '
++        'compliance week; 15H-7D takes the patient out of the daily count and sets a weekly minutes target. '
++        'The engine holds the rule numbers. With a rule set, TreatmentDemand.max_treatments_per_day is the '
++        'exact number of sessions on each therapy day. None = no intensity rule.',
++    )
++    max_gap_hours: Optional[float] = Field(
++        default=None,
++        gt=0,
++        allow_inf_nan=False,
++        description='Maximum idle time between two consecutive sessions of this patient on a day. The minimum '
++        "is TreatmentAttributes.min_rest_minutes on the patient's treatments.",
++    )
++
++    @model_validator(mode='after')
++    def _intensity_needs_admission(self) -> 'Patient':
++        if self.intensity is not None and self.admitted_at is None:
++            raise ValueError('intensity requires admitted_at')
++        return self
+ 
+     @field_validator('max_treatment_days', mode='before')
+     @classmethod
+@@ -155,6 +208,18 @@ class Patient(BaseModel):
+ 
+     _no_duplicate_unit_period = field_validator('capacities')(no_duplicate_unit_period)
+ 
++    @field_validator('blocked_times')
++    @classmethod
++    def _blocks_are_ordered_pairs(cls, blocks: list[list[datetime]]) -> list[list[datetime]]:
++        return ordered_time_pairs(blocks, 'blocked time')
++
++    @field_validator('capacities')
++    @classmethod
++    def _no_release_base(cls, capacities: Optional[list[Capacity]]) -> Optional[list[Capacity]]:
++        if any(capacity.base is not None for capacity in capacities or []):
++            raise ValueError('base is a provider release rule; a patient capacity cannot carry it')
++        return capacities
++
+     @property
+     def is_rest(self) -> bool:
+         """Whether patient needs mandatory rest periods"""
+diff --git a/src/models/rehab/algo_input/presolve_phase_spec.py b/src/models/rehab/algo_input/presolve_phase_spec.py
+index 2de186d..9a5d2ee 100644
+--- a/src/models/rehab/algo_input/presolve_phase_spec.py
++++ b/src/models/rehab/algo_input/presolve_phase_spec.py
+@@ -7,6 +7,9 @@ class PresolvePhaseId(StrEnum):
+     BILLABLE_DAYS = 'billable_days'
+     OPTIONAL_ATTENDANCE = 'optional_attendance'
+     GROUP_OPTIONAL_PROVIDERS = 'group_optional_providers'
++    WEEKLY_COMPLIANCE = 'weekly_compliance'
++    PRODUCTIVITY = 'productivity'
++    STAFFING_COST = 'staffing_cost'
+ 
+ 
+ class PresolvePhaseSpec(BaseModel):
+diff --git a/src/models/rehab/algo_input/provider.py b/src/models/rehab/algo_input/provider.py
+index 6109102..0959179 100644
+--- a/src/models/rehab/algo_input/provider.py
++++ b/src/models/rehab/algo_input/provider.py
+@@ -1,16 +1,26 @@
+ from datetime import datetime
++from enum import StrEnum
+ from typing import Annotated, Optional
+ 
+-from pydantic import AliasChoices, BaseModel, Field, field_validator
++from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
+ from pydantic_core.core_schema import ValidationInfo
+ 
+ from ..threebirds import TreatmentType
+ from .capacity import Capacity, no_duplicate_unit_period
+ from .person_attributes import Attributes, normalize_attributes, reject_blank_entries
+ from .provider_shift import ProviderShift
++from .tenant_settings import ActivationTier
+ from .treatment_attributes import GridAligned
+ 
+ 
++class EarlyRelease(StrEnum):
++    """When a provider may be released before the end of their availability."""
++
++    NEVER = 'never'
++    AFTER_BASE = 'after_base'
++    ANY = 'any'
++
++
+ class Provider(BaseModel):
+     """Provider model with capabilities and capacity"""
+ 
+@@ -23,8 +33,16 @@ class Provider(BaseModel):
+         description='Set of skills this provider has',
+         validation_alias=AliasChoices('skills', 'treatment_types'),
+     )
+-    min_capacity: float = Field(ge=0, description='Minimum capacity this provider can handle')
+-    max_capacity: float = Field(ge=0, description='Maximum capacity this provider can handle')
++    min_capacity: float = Field(
++        default=0.0, ge=0, description='Minimum sessions this provider handles. Optional when capacities is sent.'
++    )
++    max_capacity: float = Field(
++        default=0.0,
++        ge=0,
++        description='Maximum sessions this provider handles over the run. Optional when capacities is sent: '
++        'left out it is 0, which CP-SAT reads as "the capacities decide". Hexaly reads 0 as a cap of 0, so a '
++        'producer for a Hexaly site sends it. Required without capacities, and whenever min_capacity is above 0.',
++    )
+     capacities: Optional[list[Capacity]] = Field(
+         default=None,
+         description='Load-capacity rules (unit x period, hard + optional soft limit) that AND together, and '
+@@ -74,6 +92,37 @@ class Provider(BaseModel):
+         "Matched against Patient.required_provider_attributes, and compared against a patient's own value "
+         'for their exclusive_attributes. A dimension carried here that no patient asks about is inert.',
+     )
++    early_release: EarlyRelease = Field(
++        default=EarlyRelease.NEVER,
++        description='When the provider may leave before the end of their availability: never, after_base '
++        '(once the base of the hours per day capacity has passed since the start of the shift) or any time.',
++    )
++    activation_tier: ActivationTier = Field(
++        default=ActivationTier.STANDARD,
++        description='The call-out step this provider belongs to; its cost per day used comes from '
++        'RehabilitationInput.tenant_settings.activation_cost.',
++    )
++
++    @property
++    def release_base_hours(self) -> Optional[float]:
++        """The ``base`` of the hours per day capacity: hours present before an early release."""
++        return next((c.base for c in self.capacities or [] if c.base is not None), None)
++
++    @model_validator(mode='after')
++    def _after_base_needs_a_base(self) -> 'Provider':
++        if self.early_release is EarlyRelease.AFTER_BASE and self.release_base_hours is None:
++            raise ValueError('early_release=after_base requires a base on the hours per day capacity')
++        return self
++
++    @model_validator(mode='after')
++    def _session_count_or_capacities(self) -> 'Provider':
++        if 'max_capacity' in self.model_fields_set:
++            return self
++        if not self.capacities:
++            raise ValueError('max_capacity is required when capacities is not sent')
++        if self.min_capacity > 0:
++            raise ValueError('max_capacity is required when min_capacity is above 0')
++        return self
+ 
+     @field_validator('max_capacity')
+     @classmethod
+diff --git a/src/models/rehab/algo_input/rehabilitation_input.py b/src/models/rehab/algo_input/rehabilitation_input.py
+index 777c5b5..6fad390 100644
+--- a/src/models/rehab/algo_input/rehabilitation_input.py
++++ b/src/models/rehab/algo_input/rehabilitation_input.py
+@@ -1,4 +1,5 @@
+ from collections.abc import Iterator, Mapping
++from datetime import datetime
+ from enum import StrEnum
+ from typing import Annotated, Any, Literal, Optional
+ 
+@@ -28,6 +29,7 @@ from .provider import Provider
+ from .resource import Resource
+ from .rest_room import RestRoom
+ from .soft_time_window_preference import SoftTimeWindowPreference
++from .tenant_settings import TenantSettings
+ from .treatment_attributes import PRIORITY_FIELDS, TreatmentAttributes, _TreatmentAttributesBase, grid_aligned_fields
+ from .treatment_code_policy import TreatmentCodePolicy
+ from .treatment_constraints import TreatmentConstraints
+@@ -41,6 +43,8 @@ from .treatment_demand import (
+ )
+ from .treatment_order import TreatmentOrder, TreatmentOrderEndpoint
+ 
++MINUTES_PER_HOUR = 60
++
+ DEFAULT_BILLABLE_DAY_THRESHOLD = 3
+ DEFAULT_TIME_STEP_MINUTES = 15
+ 
+@@ -53,10 +57,21 @@ class SolverEngine(StrEnum):
+     CPSAT = 'cpsat'
+ 
+ 
++class BillableDayUnits(StrEnum):
++    """What ``RehabilitationInput.billable_day_threshold`` counts on a patient-day."""
++
++    SESSIONS = 'sessions'
++    MINUTES = 'minutes'
++
++
+ def _minutes_off_grid(value: Optional[int], step: int) -> bool:
+     return value is not None and value % step != 0
+ 
+ 
++def _hours_off_grid(hours: float, step: int) -> bool:
++    return round(hours * MINUTES_PER_HOUR, 6) % step != 0
++
++
+ def _unvalidated(info: ValidationInfo, *fields: str) -> bool:
+     """Whether any of ``fields`` is missing from the fields validated so far — i.e. was rejected.
+ 
+@@ -295,6 +310,21 @@ class RehabilitationInput(BaseModel):
+         'never serialize this contract with exclude_none=True — that drops an explicit null and silently '
+         f're-enables the objective at {DEFAULT_BILLABLE_DAY_THRESHOLD}.',
+     )
++    billable_day_units: BillableDayUnits = Field(
++        default=BillableDayUnits.SESSIONS,
++        description='What billable_day_threshold counts: sessions (the count of billable sessions) or minutes '
++        '(the scheduled minutes of billable sessions) on the patient-day.',
++    )
++    solve_time: Optional[datetime] = Field(
++        default=None,
++        description='The current time of this run. Sessions in current_schedule that are past or in progress '
++        'at this time are facts, and the compliance week of each patient is the one holding this time. '
++        'None = no current time: nothing is treated as past.',
++    )
++    tenant_settings: Optional[TenantSettings] = Field(
++        default=None,
++        description='Client-wide settings for every provider of the run. None = every setting off.',
++    )
+     max_days_below_billable_threshold: Optional[StrictInt] = Field(
+         default=None,
+         ge=0,
+@@ -507,6 +537,23 @@ class RehabilitationInput(BaseModel):
+                     raise ValueError(f'Patient {patient_id} references non-existent group treatment {group_id}')
+         return self
+ 
++    @model_validator(mode='after')
++    def validate_gap_hours_on_grid(self) -> 'RehabilitationInput':
++        step = self.time_step_minutes
++        for label, hours in self._gap_hours():
++            if _hours_off_grid(hours, step):
++                raise ValueError(f'{label} must be a multiple of time_step_minutes ({step} min), got {hours} h')
++        return self
++
++    def _gap_hours(self) -> Iterator[tuple[str, float]]:
++        for patient_id, patient in self.patients.items():
++            if patient.max_gap_hours is not None:
++                yield f'patients[{patient_id}].max_gap_hours', patient.max_gap_hours
++        for label, holder in self._buffered_treatments():
++            for relation in holder.relations:
++                if relation.min_gap_hours is not None:
++                    yield f'{label}.relations[{relation.code}].min_gap_hours', relation.min_gap_hours
++
+     @model_validator(mode='after')
+     def validate_patient_link_references(self) -> 'RehabilitationInput':
+         for link in self.patient_links or []:
+diff --git a/src/models/rehab/algo_input/tenant_settings.py b/src/models/rehab/algo_input/tenant_settings.py
+new file mode 100644
+index 0000000..22665f5
+--- /dev/null
++++ b/src/models/rehab/algo_input/tenant_settings.py
+@@ -0,0 +1,43 @@
++from enum import StrEnum
++from typing import Optional
++
++from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator
++
++
++class ActivationTier(StrEnum):
++    """The call-out step a provider belongs to."""
++
++    STANDARD = 'standard'
++    SENIOR = 'senior'
++    PRN = 'prn'
++
++
++class TenantSettings(BaseModel):
++    """Client-wide scheduling settings that apply to every provider of the run."""
++
++    model_config = ConfigDict(extra='forbid')
++
++    productivity_target_percent: Optional[StrictInt] = Field(
++        default=None,
++        ge=1,
++        le=100,
++        description='Target share of each provider-day spent on productive codes, as a whole percent of the '
++        'time between the start of the shift and the provider leaving. None = no productivity goal.',
++    )
++    compact_from_shift_start: StrictBool = Field(
++        default=False,
++        description="Every provider's sessions run back to back from the start of their shift, so idle "
++        'time only falls at the end of the day.',
++    )
++    activation_cost: dict[ActivationTier, StrictInt] = Field(
++        default_factory=dict,
++        description='Cost in the staffing objective of using a provider of each tier, charged once per day '
++        'the provider has at least one session. A tier left out costs nothing.',
++    )
++
++    @field_validator('activation_cost')
++    @classmethod
++    def _costs_are_non_negative(cls, v: dict[ActivationTier, int]) -> dict[ActivationTier, int]:
++        if any(cost < 0 for cost in v.values()):
++            raise ValueError('activation_cost values must be >= 0')
++        return v
+diff --git a/src/models/rehab/algo_input/treatment_attributes.py b/src/models/rehab/algo_input/treatment_attributes.py
+index 9ca7ef0..cf6c2a3 100644
+--- a/src/models/rehab/algo_input/treatment_attributes.py
++++ b/src/models/rehab/algo_input/treatment_attributes.py
+@@ -10,6 +10,7 @@ from pydantic import (
+     Field,
+     StrictBool,
+     StrictInt,
++    StringConstraints,
+     field_validator,
+     model_validator,
+ )
+@@ -261,6 +262,21 @@ class TreatmentAttributes(_TreatmentAttributesBase):
+         'unrestricted in practice but excludes the final minute of the day — a time cannot express 24:00, '
+         'so a session ending exactly at midnight is not representable.',
+     )
++    overlap_allowed_with: Annotated[
++        list[Annotated[str, StringConstraints(min_length=1)]],
++        NotFolded('combined with the site registry by consumers (entry + site, always both), like relations'),
++    ] = Field(
++        default_factory=list,
++        description='Treatment codes whose sessions may overlap a session of this treatment on the patient '
++        'timeline, priced by the soft_overlap objective. Applies both ways once either code lists the '
++        "other. A session's effective list is its own plus its code's site-registry list. Empty = the "
++        'patient timeline stays strictly one thing at a time.',
++    )
++
++    @field_validator('overlap_allowed_with')
++    @classmethod
++    def _overlap_codes_are_unique(cls, v: list[str]) -> list[str]:
++        return _deduped(v)
+ 
+     @field_validator('allowed_windows')
+     @classmethod
+diff --git a/src/models/rehab/algo_input/treatment_demand.py b/src/models/rehab/algo_input/treatment_demand.py
+index 7dd3cdb..6b56751 100644
+--- a/src/models/rehab/algo_input/treatment_demand.py
++++ b/src/models/rehab/algo_input/treatment_demand.py
+@@ -2,9 +2,19 @@ from collections.abc import Mapping
+ from inspect import getattr_static
+ from typing import Annotated, Any, Optional
+ 
+-from pydantic import AfterValidator, AliasChoices, BaseModel, BeforeValidator, Field, TypeAdapter, field_validator
++from pydantic import (
++    AfterValidator,
++    AliasChoices,
++    BaseModel,
++    BeforeValidator,
++    Field,
++    TypeAdapter,
++    field_validator,
++    model_validator,
++)
+ from pydantic_core.core_schema import ValidationInfo
+ 
++from ..threebirds import TreatmentType
+ from .code_relation import reject_legacy_relation_keys
+ from .eligible_provider import EligibleProvider
+ from .treatment_attributes import _ProviderIds, TreatmentAttributes, _TreatmentAttributesBase
+@@ -102,6 +112,26 @@ class TreatmentCodeEntry(TreatmentAttributes):
+         'allowed_windows, where a soft miss would silently violate a contractual scheduling rule rather '
+         'than just lower fill.',
+     )
++    must_attend_disciplines: Optional[list[TreatmentType]] = Field(
++        default=None,
++        description='A joint session attended by one provider of each listed discipline, all chosen by the '
++        "engine from that discipline's eligible pool and all busy for the same interval. The patient is in "
++        'one session, so its minutes count once. Exclusive with must_attend_providers. None = an ordinary '
++        'single-provider session.',
++    )
++
++    @field_validator('must_attend_disciplines')
++    @classmethod
++    def _joint_disciplines_are_distinct(cls, v: Optional[list[TreatmentType]]) -> Optional[list[TreatmentType]]:
++        if v is not None and (len(v) < 2 or len(set(v)) != len(v)):
++            raise ValueError('must_attend_disciplines needs at least two distinct disciplines')
++        return v
++
++    @model_validator(mode='after')
++    def _one_attendance_rule(self) -> 'TreatmentCodeEntry':
++        if self.must_attend_disciplines is not None and self.must_attend_providers:
++            raise ValueError('set must_attend_disciplines or must_attend_providers, not both')
++        return self
+ 
+ 
+ def _mapping_data(value: Any) -> dict[str, Any]:
+@@ -303,8 +333,18 @@ class TreatmentDemand(_TreatmentAttributesBase):
+       them at this level. Declare them on the breakdown entries instead.
+     """
+ 
+-    min_capacity: float = Field(ge=0, description='Minimum capacity requirement')
+-    max_capacity: float = Field(ge=0, description='Maximum capacity requirement')
++    min_capacity: float = Field(
++        default=0.0,
++        ge=0,
++        description='Minimum number of sessions of this discipline over the run. Optional; 0 when left out.',
++    )
++    max_capacity: float = Field(
++        default=0.0,
++        ge=0,
++        description='Maximum number of sessions of this discipline over the run. Optional with a '
++        "treatment_codes_breakdown: left out, it is the sum of the entries' demand. Required without one, "
++        'because it is then the only session count.',
++    )
+     max_treatments_per_day: int = Field(gt=0, default=1, description='Maximum number of treatments per day')
+     duration: float | list[float] = Field(
+         default=1, validate_default=True, description='Treatment duration(s) in hours'
+@@ -370,3 +410,16 @@ class TreatmentDemand(_TreatmentAttributesBase):
+         if info.data and 'min_capacity' in info.data and v < info.data['min_capacity']:
+             raise ValueError('Maximum capacity must be >= minimum capacity')
+         return v
++
++    @model_validator(mode='after')
++    def _max_capacity_from_breakdown(self) -> 'TreatmentDemand':
++        """A demand that leaves max_capacity out takes it from its breakdown; without one it must send it."""
++        if 'max_capacity' in self.model_fields_set:
++            return self
++        if not self.treatment_codes_breakdown:
++            raise ValueError('max_capacity is required when there is no treatment_codes_breakdown')
++        total = float(sum(entry.demand for entry in self.treatment_codes_breakdown))
++        if total < self.min_capacity:
++            raise ValueError('Maximum capacity must be >= minimum capacity')
++        object.__setattr__(self, 'max_capacity', total)  # filled, not sent: stays out of an exclude_unset dump
++        return self
+diff --git a/src/models/rehab/algo_output/__init__.py b/src/models/rehab/algo_output/__init__.py
+index 058bdf0..ea3ffe0 100644
+--- a/src/models/rehab/algo_output/__init__.py
++++ b/src/models/rehab/algo_output/__init__.py
+@@ -5,6 +5,15 @@ Pydantic models for algorithm output response data structures.
+ from .patient import Patient
+ from .pod import Pod
+ from .provider import Provider
++from .replan_metadata import (
++    REPLAN_METADATA_KEY,
++    CancelledSession,
++    EventAttribution,
++    EventLink,
++    ReplanMetadata,
++    SessionChange,
++    SessionKind,
++)
+ from .response import RehabilitationInfeasibleResponse, RehabilitationResponse
+ from .treatment import Treatment
+ 
+@@ -15,4 +24,11 @@ __all__ = [
+     'Treatment',
+     'RehabilitationResponse',
+     'RehabilitationInfeasibleResponse',
++    'REPLAN_METADATA_KEY',
++    'CancelledSession',
++    'EventAttribution',
++    'EventLink',
++    'ReplanMetadata',
++    'SessionChange',
++    'SessionKind',
+ ]
+diff --git a/src/models/rehab/algo_output/replan_metadata.py b/src/models/rehab/algo_output/replan_metadata.py
+new file mode 100644
+index 0000000..625474d
+--- /dev/null
++++ b/src/models/rehab/algo_output/replan_metadata.py
+@@ -0,0 +1,101 @@
++from enum import StrEnum
++from typing import Literal, Optional
++
++from pydantic import BaseModel, ConfigDict, Field
++
++from ..scheduling_metadata import SchedulingMetadata
++
++REPLAN_METADATA_KEY = 'replan'
++
++
++class SessionKind(StrEnum):
++    """What kind of session a response treatment is, as the scheduler shows it."""
++
++    INDIVIDUAL = 'individual'
++    EVALUATION = 'evaluation'
++    MAKE_UP = 'make_up'
++    CO_TREAT = 'co_treat'
++    HOME_ASSESSMENT = 'home_assessment'
++    FAMILY_TRAINING = 'family_training'
++
++
++class SessionChange(StrEnum):
++    """How a response session differs from the current-schedule session it came from."""
++
++    KEPT = 'kept'
++    MOVED = 'moved'
++    REASSIGNED = 'reassigned'
++    MOVED_AND_REASSIGNED = 'moved_and_reassigned'
++    ADDED = 'added'
++
++
++class EventLink(StrEnum):
++    """How a changed session traces back to an event.
++
++    listed: the event names the session. window: the session sat inside time the event blocked for its
++    patient or provider. demand: a new session for minutes the event left short or added. fill: the session
++    moved into time an event-linked session gave up. push: an event-linked session took the session's time.
++    unattributed: no event reaches the session; the solver changed it for its own goals.
++    """
++
++    LISTED = 'listed'
++    WINDOW = 'window'
++    DEMAND = 'demand'
++    FILL = 'fill'
++    PUSH = 'push'
++    UNATTRIBUTED = 'unattributed'
++
++
++class EventAttribution(BaseModel):
++    """The events a re-solve change traces back to. Empty when the input sent no events."""
++
++    event_ids: list[str] = Field(
++        default_factory=list,
++        description='The events this change traces back to, the primary one first. Empty = kept, no events '
++        'sent, or no event reaches it.',
++    )
++    via: Optional[EventLink] = Field(
++        default=None, description='How the primary event reaches this session. None = kept or no events sent.'
++    )
++    hops: Optional[int] = Field(
++        default=None,
++        ge=0,
++        description='Links between this session and the session the primary event hit: 0 = hit directly. '
++        'None = no event reaches it.',
++    )
++    chain: list[str] = Field(
++        default_factory=list,
++        description='Session ids from this session back to the one the primary event hit, nearest first.',
++    )
++
++
++class ReplanMetadata(EventAttribution):
++    """What a re-solve did to one response session, stored under ``scheduling_metadata['replan']``."""
++
++    model_config = ConfigDict(extra='ignore')
++
++    kind: SessionKind = SessionKind.INDIVIDUAL
++    kept_from: Optional[str] = Field(
++        default=None,
++        description='Id of the current-schedule treatment this session continues. None = a new session.',
++    )
++    change: SessionChange = SessionChange.ADDED
++
++    @classmethod
++    def from_metadata(cls, metadata: SchedulingMetadata) -> 'ReplanMetadata':
++        return cls.model_validate(metadata.get(REPLAN_METADATA_KEY, {}))
++
++    def as_metadata(self, base: Optional[SchedulingMetadata] = None) -> SchedulingMetadata:
++        """``base`` with the replan entry set; other keys are kept. The event fields are left out when no event
++        attribution ran."""
++        unsent = set() if self.via is not None else set(EventAttribution.model_fields)
++        return {**(base or {}), REPLAN_METADATA_KEY: self.model_dump(mode='json', exclude=unsent)}
++
++
++class CancelledSession(EventAttribution):
++    """A current-schedule session the re-solve dropped, reported in ``client_report['changes']``."""
++
++    session: str
++    change: Literal['cancelled'] = 'cancelled'
++    code: Optional[str] = Field(default=None, description='None = the session was only named by an event.')
++    patients: list[str] = Field(default_factory=list)
+diff --git a/src/models/staff_rostering/gen2/input.py b/src/models/staff_rostering/gen2/input.py
+index 7930d8c..6ed00f1 100644
+--- a/src/models/staff_rostering/gen2/input.py
++++ b/src/models/staff_rostering/gen2/input.py
+@@ -1,5 +1,5 @@
+ import math
+-from datetime import date, timedelta
++from datetime import date, datetime, timedelta
+ from typing import Literal, overload
+ 
+ from pydantic import BaseModel, Field, model_validator
+@@ -28,6 +28,27 @@ class Gen2Input(BaseModel):
+     rules: Gen2Rules = Gen2Rules()
+     policy_groups: dict[str, Gen2PolicyGroupOverrides] = Field(default_factory=dict)
+     baseline_plan: BaselineSchedule | None = None
++    baseline_locked_until: datetime | None = Field(
++        default=None,
++        description=(
++            'Positions of shifts starting before this time are frozen to their baseline_plan staff: those '
++            'assignments are kept even if the person is no longer eligible, and nobody else is added. They still '
++            'count toward every rule that also involves a later shift. Later shifts keep the soft baseline. '
++            'Requires baseline_plan; same timezone awareness as the shift times.'
++        ),
++    )
++
++    @model_validator(mode='after')
++    def _validate_baseline_lock(self) -> 'Gen2Input':
++        if self.baseline_locked_until is None:
++            return self
++        if self.baseline_plan is None:
++            raise ValueError('baseline_locked_until requires baseline_plan')
++        lock_is_aware = self.baseline_locked_until.tzinfo is not None
++        if any((shift.start_time.tzinfo is not None) != lock_is_aware for shift in self.shifts):
++            expected = 'timezone-aware' if not lock_is_aware else 'timezone-naive'
++            raise ValueError(f'baseline_locked_until must be {expected}, like the shift start times')
++        return self
+ 
+     @model_validator(mode='after')
+     def _validate_enforceable_floors(self) -> 'Gen2Input':
+diff --git a/src/models/staff_rostering/gen2/staff.py b/src/models/staff_rostering/gen2/staff.py
+index 9dd135f..4285e6c 100644
+--- a/src/models/staff_rostering/gen2/staff.py
++++ b/src/models/staff_rostering/gen2/staff.py
+@@ -48,11 +48,6 @@ class Gen2PtoPeriod(BaseModel):
+         default=OutageRequestStatus.APPROVED,
+         description='APPROVED = hard block (solver cannot assign real shifts in this window). PENDING = soft constraint (solver prefers to avoid it).',
+     )
+-    capacity_hours: int | None = Field(
+-        default=None,
+-        ge=0,
+-        description='Override for the PTO weight in hours. When set, replaces the computed value (capacity_per_working_day × effective_working_days).',
+-    )
+ 
+     @field_validator('status')
+     @classmethod
