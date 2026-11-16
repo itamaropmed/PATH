@@ -1,0 +1,335 @@
+{
+ "objective": 18318.0,
+ "billable": 250,
+ "capped_billable": 229,
+ "accepted": 47,
+ "elapsed": 7201.84937050892,
+ "trace": [
+  [
+   714.5450438370463,
+   24773.0,
+   "246 capped 229",
+   "provider"
+  ],
+  [
+   738.3837846969254,
+   24476.0,
+   "247 capped 229",
+   "provider"
+  ],
+  [
+   751.7258395510726,
+   24307.0,
+   "248 capped 229",
+   "provider"
+  ],
+  [
+   885.3991968480404,
+   23977.0,
+   "249 capped 229",
+   "group"
+  ],
+  [
+   904.9931032699533,
+   23557.0,
+   "250 capped 229",
+   "group"
+  ],
+  [
+   2152.927939879941,
+   18593.0,
+   250,
+   "global"
+  ],
+  [
+   2174.0838230100926,
+   18591.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   2185.164741045097,
+   18577.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   2226.9491598280147,
+   18575.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   2401.862909950083,
+   18563.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   2684.679200980114,
+   18559.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   2686.6727394019254,
+   18547.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   2732.159765020013,
+   18546.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   2765.815003389027,
+   18541.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   2770.505087438971,
+   18540.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   2773.1847142190672,
+   18535.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   2793.918106235098,
+   18532.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   2795.7325067669153,
+   18530.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   2862.3488515559584,
+   18529.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   2865.6517992760055,
+   18525.0,
+   "250 capped 229",
+   "group"
+  ],
+  [
+   3168.6456347329076,
+   18539.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   3181.689842476975,
+   18530.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   3205.1596848270856,
+   18528.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   3212.816742367111,
+   18521.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   3232.757114140084,
+   18517.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   3240.033607126912,
+   18515.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   3764.3571898329537,
+   18360.0,
+   250,
+   "global"
+  ],
+  [
+   3767.123574427096,
+   18359.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   3980.9364618828986,
+   18358.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   4062.422598273959,
+   18357.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   4143.093850932084,
+   18340.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   4267.0027549830265,
+   18339.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   4279.28171673906,
+   18338.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   4299.325318538118,
+   18332.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   4600.700831193943,
+   18358.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   4914.069949663011,
+   18358.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   5485.754101149039,
+   18335.0,
+   250,
+   "global"
+  ],
+  [
+   5792.385923094116,
+   18357.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   5794.862491633045,
+   18356.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   5796.426566899987,
+   18354.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   5798.4560030479915,
+   18351.0,
+   "250 capped 229",
+   "group"
+  ],
+  [
+   5800.070457732072,
+   18350.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   5806.201889885124,
+   18349.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   6107.438642268069,
+   18338.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   6128.492242302978,
+   18337.0,
+   "250 capped 229",
+   "master"
+  ],
+  [
+   6258.234188175993,
+   18336.0,
+   "250 capped 229",
+   "provider"
+  ],
+  [
+   7183.673782264115,
+   18318.0,
+   250,
+   "global"
+  ]
+ ],
+ "pool": 52064,
+ "stats": {
+  "billable:provider:False": 87,
+  "outcome:provider:not-better": 46,
+  "billable:group:False": 89,
+  "outcome:group:not-better": 23,
+  "billable:provider:True": 3,
+  "outcome:provider:accepted": 19,
+  "billable:day:False": 78,
+  "outcome:day:none": 653,
+  "billable:patients:False": 93,
+  "outcome:patients:none": 736,
+  "billable:costly:False": 71,
+  "outcome:costly:none": 682,
+  "outcome:provider:none": 473,
+  "outcome:group:none": 556,
+  "outcome:group:invalid-week": 6,
+  "outcome:day:invalid-week": 3,
+  "outcome:provider:invalid-week": 1,
+  "outcome:day:not-better": 8,
+  "billable:group:True": 2,
+  "outcome:group:accepted": 4,
+  "outcome:group:stale-mode": 1,
+  "lost-jobs": 32,
+  "weighted:global:True": 4,
+  "weighted:master:False": 3904,
+  "outcome:master:not-better": 3871,
+  "weighted:gen:False": 1728,
+  "outcome:gen:none": 1728,
+  "weighted:patients:False": 643,
+  "weighted:provider:False": 677,
+  "weighted:day:False": 601,
+  "weighted:group:False": 625,
+  "weighted:provider:True": 16,
+  "outcome:master:invalid-week": 33,
+  "weighted:costly:False": 611,
+  "outcome:provider:no-own-gain": 244,
+  "outcome:group:no-own-gain": 128,
+  "outcome:day:no-own-gain": 15,
+  "weighted:master:True": 20,
+  "outcome:master:accepted": 20,
+  "weighted:group:True": 2,
+  "restarts": 7
+ }
+}

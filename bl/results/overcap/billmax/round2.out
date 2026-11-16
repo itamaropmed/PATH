@@ -1,0 +1,3 @@
+start: billable 255, capped 230
+status FEASIBLE; lexicographic bound 81001 -> capped <= 230, total <= 271 at that capped
+best: billable 256

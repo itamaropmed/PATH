@@ -30,12 +30,14 @@ from collections import Counter, defaultdict
 from ortools.sat.python import cp_model
 
 from rehabilitation_allocation.rehab_cpsat.model.objective import tier_coefficient
+from rehabilitation_allocation.rehab_cpsat.model.scheduling import exceedable_day_caps
 
 from path.core import Session, load_instance
 from path.prod import full_model
 from path.week import group_constant, split_schedule
 
 W: dict = {}
+CAPPED_BONUS = 200
 KINDS = ('patients', 'provider', 'day', 'group', 'costly')
 
 
@@ -47,11 +49,22 @@ def init_worker(input_path: str, workers: int = 1) -> None:
     W['proto'] = fm.built.model.Proto()
     W['vi'] = fm.var_index
     W['lits'] = [v.Index() for v in fm.built.billable_literals.values()]
+    by_patient = defaultdict(list)
+    for (pid, _day), v in fm.built.billable_literals.items():
+        by_patient[pid].append(v.Index())
+    W['lits_by_patient'] = dict(by_patient)
+    W['caps'] = ({p: min(c, len(by_patient.get(p, ()))) for p, c in exceedable_day_caps(inst.sched).items()}
+                 if inst.sched.allow_days_over_cap else {})
     tier = defaultdict(list)
     for c in inst.sched.candidates:
         if not c.is_group and c.priority is not None and c.id in fm.var_index:
             tier[c.priority].append((fm.var_index[c.id]['present'], tier_coefficient(c.priority_multiplier)))
     W['tier'] = dict(tier)
+
+
+def capped_days(billable_by_patient: dict) -> int:
+    """Billable days counted only up to each patient's weekly cap; 0 when caps may not be exceeded."""
+    return sum(min(cap, billable_by_patient.get(pid, 0)) for pid, cap in W['caps'].items())
 
 
 def values_of(vals: dict, cid: str):
@@ -93,13 +106,35 @@ def solve(args):
     for i, val in hints:
         proto.solution_hint.vars.append(i)
         proto.solution_hint.values.append(val)
-    billable_floor, tier_floor = floors
-    m.Add(sum(m.GetBoolVarFromProtoIndex(i) for i in W['lits']) >= billable_floor)
+    billable_floor, tier_floor, capped_floor = (*floors, 0)[:3]
+    total = sum(m.GetBoolVarFromProtoIndex(i) for i in W['lits'])
+    m.Add(total >= billable_floor)
     for pr, floor in tier_floor.items():
         m.Add(sum(w * m.GetBoolVarFromProtoIndex(i) for i, w in W['tier'].get(pr, ())) >= floor)
-    if mode == 'billable':
+    counted = []
+    if W['caps'] and (capped_floor or mode in ('billable', 'global_billable', 'global_capped')):
+        for pid, cap in W['caps'].items():
+            c = m.NewIntVar(0, cap, f'lns_capped_{pid}')
+            m.Add(c <= sum(m.GetBoolVarFromProtoIndex(i) for i in W['lits_by_patient'].get(pid, ())))
+            counted.append(c)
+        m.Add(sum(counted) >= capped_floor)
+    if mode in ('billable', 'global_billable'):
         m.ClearObjective()
-        m.Minimize(-sum(m.GetBoolVarFromProtoIndex(i) for i in W['lits']))
+        m.Minimize(-((len(W['lits']) + 1) * sum(counted) + total))
+    if mode == 'global_capped' and counted:
+        objective = m.Proto().objective
+        for c in counted:
+            objective.vars.append(c.Index())
+            objective.coeffs.append(-CAPPED_BONUS)
+    k = W.get('local_branch', 0)
+    if k and mode in ('global', 'global_capped'):
+        flips = []
+        for cid, idx in vi.items():
+            x = m.GetBoolVarFromProtoIndex(idx['present'])
+            flips.append(x.Not() if vals.get(cid) else x)
+        m.Add(sum(flips) <= k)
+    if mode in ('global', 'global_billable', 'global_capped'):
+        complete_hint(m, hints, seed)
     solver = cp_model.CpSolver()
     solver.parameters.num_search_workers = W.get('workers', 1)
     solver.parameters.max_memory_in_mb = 200_000
@@ -107,9 +142,60 @@ def solve(args):
         solver.parameters.repair_hint = True
     solver.parameters.max_time_in_seconds = seconds
     solver.parameters.random_seed = seed
-    status = solver.Solve(m)
+    harvest = Harvest(m) if mode in ('global', 'global_billable', 'global_capped') else None
+    W['harvest'] = harvest.solutions if harvest is not None else []
+    status = solver.Solve(m, harvest) if harvest is not None else solver.Solve(m)
+    W['last_status'] = solver.StatusName(status)
+    W['last_bound'] = solver.BestObjectiveBound()
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         return None
+    out = read_solution(solver, m)
+    billable = sum(solver.Value(m.GetBoolVarFromProtoIndex(i)) for i in W['lits'])
+    tier = {pr: sum(w * solver.Value(m.GetBoolVarFromProtoIndex(i)) for i, w in ts) for pr, ts in W['tier'].items()}
+    return solver.ObjectiveValue(), out, billable, tier
+
+
+def complete_hint(m: cp_model.CpModel, hints: list, seed: int) -> None:
+    """Replace the hint on ``m`` with a full solution that agrees with ``hints``, found by fixing every hinted variable."""
+    fixed = cp_model.CpModel()
+    fixed.Proto().copy_from(m.Proto())
+    for i, v in hints:
+        dom = fixed.Proto().variables[i].domain
+        dom.clear()
+        dom.extend([v, v])
+    fixed.ClearHints()
+    solver = cp_model.CpSolver()
+    solver.parameters.num_search_workers = W.get('workers', 1)
+    solver.parameters.max_time_in_seconds = 120
+    solver.parameters.random_seed = seed
+    if solver.Solve(fixed) not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return
+    m.ClearHints()
+    for i, v in enumerate(solver.ResponseProto().solution):
+        m.Proto().solution_hint.vars.append(i)
+        m.Proto().solution_hint.values.append(v)
+
+
+class Harvest(cp_model.CpSolverSolutionCallback):
+    """Keeps the schedules of a whole-model search's improving solutions (the last ``keep``), for the pathway pool."""
+
+    def __init__(self, m: cp_model.CpModel, keep: int = 12, min_gap: float = 20.0):
+        super().__init__()
+        self.m, self.keep, self.min_gap = m, keep, min_gap
+        self.solutions: list[dict] = []
+        self._last = -1e9
+
+    def on_solution_callback(self) -> None:
+        if self.WallTime() - self._last < self.min_gap:
+            return
+        self._last = self.WallTime()
+        self.solutions.append(read_solution(self, self.m))
+        del self.solutions[:-self.keep]
+
+
+def read_solution(solver, m: cp_model.CpModel) -> dict:
+    """The schedule of a solved copy of the full model: cand_id -> (start, duration, provider, attendees)."""
+    inst, vi = W['inst'], W['vi']
     out = {}
     pname = {info.index: pid for pid, info in inst.sched.providers.items()}
     for cid, idx in vi.items():
@@ -119,9 +205,7 @@ def solve(args):
         att = tuple(sorted(pid for pid, ai in idx['attend'].items() if solver.Value(m.GetBoolVarFromProtoIndex(ai))))
         out[cid] = (solver.Value(m.GetIntVarFromProtoIndex(idx['start'])),
                     solver.Value(m.GetIntVarFromProtoIndex(idx['duration'])), prov, att)
-    billable = sum(solver.Value(m.GetBoolVarFromProtoIndex(i)) for i in W['lits'])
-    tier = {pr: sum(w * solver.Value(m.GetBoolVarFromProtoIndex(i)) for i, w in ts) for pr, ts in W['tier'].items()}
-    return solver.ObjectiveValue(), out, billable, tier
+    return out
 
 
 class Neighbourhoods:
@@ -136,7 +220,8 @@ class Neighbourhoods:
                 self.by_provider[pid].add((c.patient_id, c.day))
         self.providers = sorted(self.by_provider)
         self.weights = {k: 1.0 for k in KINDS}
-        self.size = {'patients': 8, 'provider': 14, 'day': 18, 'group': 14, 'costly': 8}
+        self.size = {'patients': 8, 'provider': 14, 'day': 18, 'group': 14, 'costly': 8, 'billable': 4}
+        self.short: list = []
 
     def week(self, patients):
         return {k for k in self.inst.by_pd if k[0] in patients}
@@ -162,6 +247,18 @@ class Neighbourhoods:
             for pid in cs[0].mandatory_provider_ids:
                 free |= {k for k in self.by_provider.get(pid, ()) if k[1] == day}
             free = set(self.rng.sample(sorted(free), min(len(free), n * 2)))
+        elif kind == 'billable' and self.short:
+            chosen = self.rng.sample(self.short, min(n, len(self.short)))
+            free = self.week(chosen)
+            day = self.rng.choice(self.days)
+            for pid in self.rng.sample(self.providers, 2):
+                free |= {k for k in self.by_provider[pid] if k[1] == day}
+            for p in chosen:
+                for pid in self.providers:
+                    keys = [k for k in self.by_provider[pid] if k[0] == p]
+                    if keys and self.rng.random() < 0.15:
+                        d = self.rng.choice(keys)[1]
+                        free |= {k for k in self.by_provider[pid] if k[1] == d}
         else:
             ranked = sorted(costs, key=lambda p: -costs[p])[: n * 3]
             free = self.week(self.rng.sample(ranked, min(n, len(ranked))))

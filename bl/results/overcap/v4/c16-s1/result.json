@@ -1,0 +1,527 @@
+{
+ "objective": 18120.0,
+ "billable": 251,
+ "capped_billable": 230,
+ "accepted": 78,
+ "elapsed": 7200.515660774894,
+ "trace": [
+  [
+   901.0185855289456,
+   24077.0,
+   238,
+   "global"
+  ],
+  [
+   915.2742840009741,
+   23903.0,
+   "239 capped 229",
+   "provider"
+  ],
+  [
+   936.8296929018106,
+   23904.0,
+   "241 capped 229",
+   "day"
+  ],
+  [
+   953.0250760880299,
+   23911.0,
+   "242 capped 229",
+   "group"
+  ],
+  [
+   959.6522273409646,
+   24036.0,
+   "243 capped 229",
+   "day"
+  ],
+  [
+   976.6649479358457,
+   23933.0,
+   "244 capped 229",
+   "group"
+  ],
+  [
+   1032.6196602648124,
+   23860.0,
+   "245 capped 229",
+   "day"
+  ],
+  [
+   1064.0769658468198,
+   23986.0,
+   "246 capped 229",
+   "group"
+  ],
+  [
+   1100.4402357789222,
+   23936.0,
+   "247 capped 229",
+   "group"
+  ],
+  [
+   1147.9872741419822,
+   23771.0,
+   "248 capped 229",
+   "provider"
+  ],
+  [
+   1181.6918286499567,
+   23716.0,
+   "248 capped 230",
+   "day"
+  ],
+  [
+   1196.2657022839412,
+   23436.0,
+   "249 capped 230",
+   "group"
+  ],
+  [
+   1212.1503564468585,
+   23313.0,
+   "250 capped 230",
+   "group"
+  ],
+  [
+   1529.9430111809634,
+   23158.0,
+   251,
+   "global"
+  ],
+  [
+   2138.8807745729573,
+   19094.0,
+   251,
+   "global"
+  ],
+  [
+   2147.5193295648787,
+   19080.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2157.549225667957,
+   19078.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   2186.294119948987,
+   19077.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2194.385027952958,
+   19069.0,
+   "251 capped 230",
+   "group"
+  ],
+  [
+   2202.8338920569513,
+   19064.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2204.1286125939805,
+   19063.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2209.40024973196,
+   19061.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2221.580956676975,
+   19060.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   2228.421553927008,
+   19058.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   2249.7639531539753,
+   19051.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   2258.105257660849,
+   19042.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2260.1059225148056,
+   19041.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2267.677148727933,
+   19002.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   2268.2418877689634,
+   19000.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2284.3349391599186,
+   18998.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2286.931596191833,
+   18966.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2312.3176092270296,
+   18939.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2368.2623418159783,
+   18938.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   2375.87055621692,
+   18936.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   2379.880523701897,
+   18934.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2415.573827145854,
+   18907.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2443.8693682248704,
+   18905.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2473.004248920828,
+   18770.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   2580.5791342479642,
+   18750.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   2596.987496223999,
+   18709.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2605.309412600007,
+   18708.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2605.6782147518825,
+   18707.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   2625.3782244178,
+   18703.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3059.9599673808552,
+   18491.0,
+   251,
+   "global"
+  ],
+  [
+   3063.6480425999034,
+   18462.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3067.8238996588625,
+   18461.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3087.8906162998173,
+   18460.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   3119.7566890260205,
+   18459.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3421.076799220871,
+   18668.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3421.6885686158203,
+   18661.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3422.006400167942,
+   18610.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3422.405604060972,
+   18598.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3423.3931029259693,
+   18592.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3424.990515288897,
+   18588.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3428.8442181958817,
+   18582.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3432.6114597099368,
+   18579.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3979.9734300100245,
+   18334.0,
+   251,
+   "global"
+  ],
+  [
+   3982.5667129978538,
+   18333.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3983.854416328948,
+   18332.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   3986.953316731844,
+   18319.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   4369.898061098997,
+   18305.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   4899.3729696918745,
+   18225.0,
+   251,
+   "global"
+  ],
+  [
+   5201.00537819881,
+   18318.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   5201.4328672899865,
+   18317.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   5202.736230602022,
+   18301.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   5206.406948696822,
+   18300.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   5207.4945731849875,
+   18255.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   5485.9011993969325,
+   18225.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   5817.915743792895,
+   18132.0,
+   251,
+   "global"
+  ],
+  [
+   6118.77749930881,
+   18255.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   6119.403530602809,
+   18253.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   6120.038105614949,
+   18252.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   6120.909685996827,
+   18220.0,
+   "251 capped 230",
+   "master"
+  ],
+  [
+   6237.297617821023,
+   18218.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   6736.309514730936,
+   18128.0,
+   251,
+   "global"
+  ],
+  [
+   6821.865976057947,
+   18127.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   6860.452457902953,
+   18126.0,
+   "251 capped 230",
+   "provider"
+  ],
+  [
+   7075.669279474998,
+   18120.0,
+   "251 capped 230",
+   "master"
+  ]
+ ],
+ "pool": 57523,
+ "stats": {
+  "billable:global:True": 2,
+  "billable:provider:False": 59,
+  "outcome:provider:not-better": 21,
+  "billable:provider:True": 2,
+  "outcome:provider:accepted": 17,
+  "outcome:provider:invalid-week": 2,
+  "billable:group:False": 89,
+  "outcome:group:none": 571,
+  "billable:patients:False": 49,
+  "outcome:patients:none": 635,
+  "billable:costly:False": 57,
+  "outcome:costly:none": 664,
+  "coupling-logged:provider": 3,
+  "outcome:provider:coupling": 3,
+  "outcome:group:invalid-week": 11,
+  "coupling-logged:group": 2,
+  "outcome:group:coupling": 2,
+  "billable:day:False": 79,
+  "outcome:day:none": 703,
+  "billable:day:True": 4,
+  "outcome:day:accepted": 4,
+  "outcome:provider:none": 496,
+  "outcome:day:not-better": 12,
+  "outcome:group:not-better": 30,
+  "billable:group:True": 6,
+  "outcome:group:accepted": 7,
+  "outcome:day:invalid-week": 7,
+  "weighted:global:True": 6,
+  "weighted:master:False": 4146,
+  "outcome:master:not-better": 4119,
+  "weighted:gen:False": 1863,
+  "outcome:gen:none": 1863,
+  "weighted:master:True": 42,
+  "outcome:master:accepted": 42,
+  "weighted:costly:False": 607,
+  "weighted:patients:False": 586,
+  "weighted:group:False": 595,
+  "outcome:group:no-own-gain": 70,
+  "weighted:provider:False": 727,
+  "outcome:provider:no-own-gain": 264,
+  "weighted:provider:True": 15,
+  "outcome:master:invalid-week": 27,
+  "weighted:day:False": 654,
+  "weighted:group:True": 1,
+  "outcome:day:no-own-gain": 11,
+  "restarts": 4,
+  "lost-jobs": 1
+ }
+}

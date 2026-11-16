@@ -41,6 +41,12 @@ from path.week import group_constant, make_column, patients, split_schedule, wee
 
 INST = None
 _PRICING: dict = {}
+BILLABLE = {'on': False, 'caps': {}}
+
+
+def column_value(col) -> float:
+    """The master's (maximised) objective coefficient of a column."""
+    return col.billable_days if BILLABLE['on'] else -col.cost
 
 
 def _domain_values(proto, var) -> list[int]:
@@ -156,6 +162,14 @@ class Pricing:
                             m.AddBoolOr([w.Not(), s.Not(), u])
             m.Add(sum(ws) == pres)
         self.base = wm.built.weighted_objective
+        if BILLABLE['on']:
+            lits = [lit for (p, _), lit in wm.built.billable_literals.items() if p == patient]
+            self.base = -sum(lits)
+            cap = BILLABLE['caps'].get(patient)
+            if cap is not None and lits:
+                counted = m.NewIntVar(0, min(cap, len(lits)), 'counted')
+                m.Add(counted <= sum(lits))
+                self.terms.append((('capped',), counted, 1.0))
 
     def solve(self, duals: dict, seconds: float, seed: int, workers: int = 1):
         coef: dict = defaultdict(float)
@@ -232,7 +246,10 @@ class MasterLP:
                         t_inc[rest[0]] += a
             for pr, v in t_inc.items():
                 row(('tier', pr), v, inf)
-            row(('bill',), sum(c.billable_days for c in incumbent.values()), inf)
+            if not BILLABLE['on']:
+                row(('bill',), sum(c.billable_days for c in incumbent.values()), inf)
+        if BILLABLE['on'] and BILLABLE.get('capped_floor') is not None:
+            row(('capped',), BILLABLE['capped_floor'], inf)
         self.y = {}
         self.y_rows: dict[str, list[tuple[tuple, float]]] = defaultdict(list)
         held_prio = 0
@@ -266,9 +283,12 @@ class MasterLP:
             return False
         self.sig.add(col.signature)
         x = self.lp.NumVar(0, self.lp.infinity(), '')
-        self.objective.SetCoefficient(x, -col.cost)
+        self.objective.SetCoefficient(x, column_value(col))
         self.rows[('conv', col.patient)].SetCoefficient(x, 1)
-        for (kind, *rest), a in column_rows(self.inst, col):
+        rows = column_rows(self.inst, col)
+        if BILLABLE['on'] and col.patient in BILLABLE['caps']:
+            rows = [*rows, (('capped',), min(BILLABLE['caps'][col.patient], col.billable_days))]
+        for (kind, *rest), a in rows:
             key = (kind, *rest)
             r = self.rows.get(key)
             if r is None and kind in self.makers:
@@ -304,7 +324,10 @@ class MasterLP:
         return total
 
     def reduced_cost(self, duals, col) -> float:
-        return -col.cost - duals[('conv', col.patient)] - sum(duals.get(k, 0.0) * a for k, a in column_rows(self.inst, col))
+        rows = column_rows(self.inst, col)
+        if BILLABLE['on'] and col.patient in BILLABLE['caps']:
+            rows = [*rows, (('capped',), min(BILLABLE['caps'][col.patient], col.billable_days))]
+        return column_value(col) - duals[('conv', col.patient)] - sum(duals.get(k, 0.0) * a for k, a in rows)
 
 
 def read_sessions(path: str) -> list[Session]:
@@ -323,6 +346,8 @@ def main():
     ap.add_argument('--procs', type=int, default=16)
     ap.add_argument('--price-seconds', type=float, default=20)
     ap.add_argument('--no-locks', action='store_true')
+    ap.add_argument('--billable', action='store_true', help='bound total billable days instead of the weighted objective')
+    ap.add_argument('--capped-floor', type=int, default=None, help='with --billable: capped billable days at least this')
     ap.add_argument('--alpha', type=float, default=0.8, help='dual smoothing toward the best Lagrangian duals')
     a = ap.parse_args()
     os.umask(0o077)
@@ -338,6 +363,12 @@ def main():
         log.flush()
 
     inst = INST = load_instance(a.input)
+    if a.billable:
+        from rehabilitation_allocation.rehab_cpsat.model.scheduling import exceedable_day_caps
+        BILLABLE.update(on=True, capped_floor=a.capped_floor,
+                        caps=exceedable_day_caps(inst.sched) if inst.sched.allow_days_over_cap else {})
+        tag = 'bound_billable'
+        log = open(os.path.join(a.out, f'{tag}.log'), 'a')
     gc = group_constant(inst)
     incumbent = split_schedule(inst, read_sessions(a.schedule), 'incumbent')
     inc_obj = sum(c.cost for c in incumbent.values()) - gc
@@ -355,6 +386,7 @@ def main():
 
     procs = mp.get_context('fork').Pool(a.procs)
     best = -math.inf
+    best_ub = math.inf
     center, center_value = None, math.inf
     history = []
     it = 0
@@ -372,6 +404,21 @@ def main():
             if col is not None and master.reduced_cost(duals, col) > 1e-6 and master.add(col):
                 added += 1
         value = master.lagrangian(price_duals, lbs)
+        if BILLABLE['on']:
+            if value < center_value:
+                center, center_value = price_duals, value
+            best_ub = min(best_ub, value)
+            history.append({'iter': it, 't': time.monotonic() - t0, 'lp': z_lp, 'lagrangian': value, 'bound': best_ub,
+                            'columns': len(master.cols), 'added': added, 'pricing_unfinished': unfinished})
+            say(f'iter {it}: LP {z_lp:.2f}  Lagrangian {value:.2f}  billable bound {best_ub:.2f} (int {math.floor(best_ub + 1e-6)})'
+                f'  columns {len(master.cols)} (+{added})  unfinished pricing {unfinished}')
+            json.dump({'incumbent_billable': sum(c.billable_days for c in incumbent.values()), 'bound': best_ub,
+                       'bound_int': math.floor(best_ub + 1e-6), 'capped_floor': a.capped_floor, 'history': history},
+                      open(os.path.join(a.out, f'{tag}.json'), 'w'), indent=1)
+            it += 1
+            if best_ub - z_lp < 0.5 or time.monotonic() - t0 > a.seconds:
+                break
+            continue
         if value < center_value:
             center, center_value = price_duals, value
             stall = 0

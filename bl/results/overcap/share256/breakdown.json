@@ -1,0 +1,23 @@
+{
+ "status": "OPTIMAL",
+ "sessions": 953,
+ "unknown_sessions": 0,
+ "objective": 17427.0,
+ "terms": {
+  "unfulfilled_sessions": 3320.0,
+  "group_seat_shortfall": 0.0,
+  "non_billable_days": 9400,
+  "gaps": 215.0,
+  "durations": 336.0,
+  "prefer_last": 0.0,
+  "provider_choice": 1536.0,
+  "optional_attendance": 0.0,
+  "prefer_not_with": 0.0,
+  "per_session_between": 0.0,
+  "time_preferences": 0.0,
+  "daily_goal": 1980.0,
+  "_billable_days": 256,
+  "_billable_literals": 350
+ },
+ "other_terms": 640.0
+}

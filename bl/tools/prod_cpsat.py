@@ -78,7 +78,7 @@ def main() -> None:
     with open(os.path.join(a.out, 'stdout.txt'), 'w') as report:
         sys.stdout = report
         try:
-            run(Path(a.input), None, a.seconds, None, Path(a.out, 'response.json'))
+            run(Path(a.input), None, a.seconds, None, Path(a.out, 'response.json'), allow_exclusions=True)
         finally:
             sys.stdout = stdout
     final = phases[-1] if phases else {}

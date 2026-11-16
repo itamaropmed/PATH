@@ -1,0 +1,34 @@
+[
+ {
+  "phase": 0,
+  "start": 2.293582557933405,
+  "wall": 4.510478843003511,
+  "status": "OPTIMAL",
+  "objective": 0.0,
+  "bound": 0.0
+ },
+ {
+  "phase": 1,
+  "start": 7.369035884970799,
+  "wall": 900.6949004968628,
+  "status": "FEASIBLE",
+  "objective": 10.0,
+  "bound": 9.0
+ },
+ {
+  "phase": 2,
+  "start": 908.5837417368311,
+  "wall": 900.9756150799803,
+  "status": "FEASIBLE",
+  "objective": 102.0,
+  "bound": 77.0
+ },
+ {
+  "phase": 3,
+  "start": 1810.6637126998976,
+  "wall": 5393.212951198919,
+  "status": "FEASIBLE",
+  "objective": 18842.0,
+  "bound": 10819.0
+ }
+]

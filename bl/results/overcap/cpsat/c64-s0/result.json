@@ -1,0 +1,51 @@
+{
+ "config": {
+  "input": "data/bl_overcap_input.json",
+  "out": "runs/overcap/cpsat/c64-s0",
+  "seconds": 7200,
+  "seed": 0,
+  "cores": 64
+ },
+ "elapsed": 7215.361181691987,
+ "final": 18229.0,
+ "final_bound": 11799.0,
+ "final_status": "FEASIBLE",
+ "phases": [
+  {
+   "phase": 0,
+   "start": 2.7071790168993175,
+   "wall": 17.68196818814613,
+   "status": "OPTIMAL",
+   "objective": 0.0,
+   "bound": 0.0
+  },
+  {
+   "phase": 1,
+   "start": 21.05125904502347,
+   "wall": 205.6680614729412,
+   "status": "OPTIMAL",
+   "objective": 9.0,
+   "bound": 9.0
+  },
+  {
+   "phase": 2,
+   "start": 227.62606244185008,
+   "wall": 903.2198787531815,
+   "status": "FEASIBLE",
+   "objective": 101.0,
+   "bound": 79.0
+  },
+  {
+   "phase": 3,
+   "start": 1131.4932219740003,
+   "wall": 6081.383160833968,
+   "status": "FEASIBLE",
+   "objective": 18229.0,
+   "bound": 11799.0
+  }
+ ],
+ "response_objective": {
+  "objective_value": 18229.0,
+  "total_unfulfilled": 83.0
+ }
+}

@@ -77,3 +77,11 @@ the pinned commit and `code/pkgs/` with the four Opmed packages), then e.g.:
 code/py.sh --cpus 16 -m path.pathbl data/<input>.json none runs/pathbl/c16-s0 --procs 15 --seconds 7200 --seed 0
 code/py.sh -m path.breakdown data/<input>.json runs/pathbl/c16-s0/schedule.json   # objective by term
 ```
+
+
+## Update 16 Nov 2026: BL with the over-cap rule (AL-1233)
+- PATH beats production CP-SAT on equal cores: 16 cores mean 17,954-17,998 vs 18,289; 64 cores 17,460 vs 18,229.
+- 256 total billable days at 230 capped (production 254, previous best 255), polished to 17,253.
+- Billable upper bound 258 from a relaxation of the production model (two solvers agree); LP bound 264 certified
+  without a solver. Optimum in [256, 258].
+- Details: `bl/results/overcap/README.md`, `bl/docs/08_path_overcap_notes.md`, `bl/docs/09_billable_upper_bound_258.md`.
