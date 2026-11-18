@@ -1,0 +1,48 @@
+{
+ "path": {
+  "hgs": {
+   "region": "mix",
+   "adapt": true,
+   "master_share": 0.1
+  },
+  "ils": {
+   "accept": "sa",
+   "a0": 3.0,
+   "a1": 0.03,
+   "harvest": "acc",
+   "region": "mix",
+   "adapt": true,
+   "share_min": 0.01,
+   "first_master": 0.7,
+   "harvest_start": 0.6,
+   "master_share": 0.05,
+   "inject": "best",
+   "region_min_routes": 4,
+   "region_max": 200
+  },
+  "ils_old": {
+   "harvest": "acc",
+   "region": "mix",
+   "adapt": true,
+   "master_share": 0.05,
+   "share_min": 0.01
+  },
+  "hgs_long": {
+   "region": "mix",
+   "adapt": true,
+   "master_share": 0.05,
+   "first_master": 0.5,
+   "share_min": 0.01
+  }
+ },
+ "cpsat": {
+  "ws": 0.9
+ },
+ "ortools": {
+  "first": "PARALLEL_CHEAPEST_INSERTION"
+ },
+ "sa": {
+  "a0": 3.0,
+  "a1": 0.03
+ }
+}

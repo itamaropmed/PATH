@@ -1,0 +1,84 @@
+{
+ "hartmann_sm": {
+  "1000": {
+   "pop": 40,
+   "init": "lftlst",
+   "dedup": true
+  },
+  "5000": {
+   "pop": 90,
+   "init": "lftlst",
+   "dedup": true
+  },
+  "50000": {
+   "pop": 500,
+   "init": "lftlst",
+   "dedup": false
+  }
+ },
+ "hartmann_mm": {
+  "1000": {
+   "pop": 40,
+   "islands": 1,
+   "restart": null
+  },
+  "5000": {
+   "pop": 50,
+   "islands": 2,
+   "restart": null
+  },
+  "50000": {
+   "pop": 50,
+   "islands": 2,
+   "restart": null
+  }
+ },
+ "path_mm": {
+  "1000": {
+   "ga_ls": true,
+   "ga_pop": 50,
+   "cp_frac": 0.0
+  },
+  "5000": {
+   "ga_ls": true,
+   "ga_pop": 50,
+   "gen_frac_B": 0.8,
+   "cp_frac": 0.0
+  },
+  "50000": {
+   "ga_ls": true,
+   "ga_pop": 100,
+   "gen_frac_B": 0.9,
+   "cp_frac": 0.7
+  },
+  "time": {
+   "ga_ls": true,
+   "ga_pop": 100,
+   "gen_frac_B": 0.9,
+   "cp_frac": 0.7
+  }
+ },
+ "path_sm": {
+  "1000": {},
+  "5000": {
+   "sa_frac": 0.3,
+   "sa_n_max": 32
+  },
+  "50000": {
+   "sa_frac": 0.5,
+   "sa_n_max": 32
+  },
+  "time": {
+   "sa_frac": 0.5,
+   "sa_n_max": 32,
+   "gen_frac": 0.85,
+   "gen_cap_s": 1000000000.0
+  }
+ },
+ "cpsat_ws": {
+  "1000": "ga:0.9",
+  "5000": "ga:0.9",
+  "50000": "ga:0.7",
+  "time": "ga:0.5@5000"
+ }
+}

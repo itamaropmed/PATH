@@ -1,0 +1,16 @@
+
+mmlib50 (test split, equal time on one core)
+  path      t1:    2.26  t10:    1.00  t60:    0.69
+  hartmann  t1:    4.37  t10:    3.41  t60:    3.02
+  sa        t1:    4.33  t10:    2.50  t60:    1.76
+  cpsat     t1:    2.33  t10:    1.24  t60:    0.94
+  chuffed   t1:   15.66  t10:   12.91  t60:   11.67
+  gnn       t1:   21.32  t10:   20.41  t60:   19.81
+
+mmlib100 (test split, equal time on one core)
+  path      t1:    8.07  t10:    3.06  t60:    1.96
+  hartmann  t1:   10.03  t10:    5.96  t60:    5.22
+  sa        t1:   10.15  t10:    5.79  t60:    4.45
+  cpsat     t1:    9.37  t10:    3.34  t60:    2.44
+  chuffed   t1:   16.63  t10:   12.45  t60:    9.68
+  gnn       t1:   25.04  t10:   24.04  t60:   23.38

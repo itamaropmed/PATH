@@ -1,0 +1,85 @@
+/home/math/zarniti/PATH_Benchmarks/code/analyze.py:166: RuntimeWarning: Mean of empty slice
+  curves[m] = (np.nanmean([a for a, _ in per_seed], 0), np.mean([b for _, b in per_seed], 0), len(per_seed))
+/home/math/zarniti/PATH_Benchmarks/code/analyze.py:166: RuntimeWarning: Mean of empty slice
+  curves[m] = (np.nanmean([a for a, _ in per_seed], 0), np.mean([b for _, b in per_seed], 0), len(per_seed))
+# PATH_Benchmarks results
+
+Kolisch-Hartmann schedule budgets; every SGS pass = 1 schedule; CP-SAT time charged at the instance SGS rate.
+J30: % above optimum; J60/J90/J120: % above critical-path LB; MMLIB: % above official v2.1 BKS.
+
+## MMLIB50 (all)
+
+| Method | seeds | 1k: % above ref (sd) / % at ref / % feasible | 5k: % above ref (sd) / % at ref / % feasible | 50k: % above ref (sd) / % at ref / % feasible |
+|---|---|---|---|---|
+| PATH | 5 | 9.77 (0.17) / 24.6 / 100.0 | 5.95 (0.09) / 31.9 / 100.0 | 2.14 (0.02) / 62.6 / 100.0 |
+| Hartmann GA | 5 | 10.95 (0.10) / 22.3 / 100.0 | 6.59 (0.09) / 28.3 / 100.0 | 3.85 (0.03) / 36.3 / 100.0 |
+| CP-SAT | 5 | 11.45 (0.13) / 21.5 / 100.0 | 6.91 (0.11) / 27.9 / 100.0 | 3.07 (0.04) / 50.9 / 100.0 |
+| Chuffed (MiniZinc) | 5 | 26.45 (0.04) / 13.2 / 100.0 | 24.59 (0.16) / 15.1 / 100.0 | 19.05 (0.45) / 26.7 / 100.0 |
+| SA (B&L) | 5 | 16.31 (0.26) / 15.4 / 100.0 | 9.05 (0.18) / 23.0 / 100.0 | 4.13 (0.05) / 37.8 / 100.0 |
+| GNN | 5 | 23.43 (0.08) / 14.5 / 100.0 | 22.46 (0.05) / 15.3 / 100.0 | 21.30 (0.08) / 15.8 / 100.0 |
+| Priority rules | 1 | 27.88 (0.00) / 11.9 / 100.0 | 27.88 (0.00) / 11.9 / 100.0 | 27.88 (0.00) / 11.9 / 100.0 |
+
+- PATH vs Hartmann GA (better/worse/tie): 1k: 264/162/114 (p=2.1e-10); 5k: 240/163/137 (p=1.5e-05); 50k: 293/66/181 (p=9.3e-38)
+- PATH vs CP-SAT (better/worse/tie): 1k: 276/142/122 (p=5.8e-18); 5k: 247/152/141 (p=7.2e-10); 50k: 232/60/248 (p=5.1e-25)
+- PATH vs Chuffed (MiniZinc) (better/worse/tie): 1k: 458/9/73 (p=9.2e-78); 5k: 457/3/80 (p=5.2e-77); 50k: 424/1/115 (p=2.5e-71)
+- PATH vs SA (B&L) (better/worse/tie): 1k: 426/40/74 (p=2.1e-69); 5k: 384/47/109 (p=7.9e-55); 50k: 301/45/194 (p=6.5e-42)
+- PATH vs GNN (better/worse/tie): 1k: 451/11/78 (p=5.6e-76); 5k: 454/2/84 (p=2.1e-76); 50k: 456/0/84 (p=1.9e-76)
+- PATH vs Priority rules (better/worse/tie): 1k: 467/6/67 (p=6.4e-79); 5k: 473/0/67 (p=3.2e-79); 50k: 475/0/65 (p=1.5e-79)
+
+## MMLIB50 (test)
+
+| Method | seeds | 1k: % above ref (sd) / % at ref / % feasible | 5k: % above ref (sd) / % at ref / % feasible | 50k: % above ref (sd) / % at ref / % feasible |
+|---|---|---|---|---|
+| PATH | 5 | 9.75 (0.16) / 24.7 / 100.0 | 5.96 (0.10) / 32.0 / 100.0 | 2.14 (0.03) / 62.5 / 100.0 |
+| Hartmann GA | 5 | 10.93 (0.09) / 22.3 / 100.0 | 6.60 (0.09) / 28.2 / 100.0 | 3.86 (0.03) / 36.0 / 100.0 |
+| CP-SAT | 5 | 11.45 (0.13) / 21.6 / 100.0 | 6.92 (0.10) / 27.8 / 100.0 | 3.07 (0.05) / 50.8 / 100.0 |
+| Chuffed (MiniZinc) | 5 | 26.31 (0.04) / 13.1 / 100.0 | 24.45 (0.17) / 15.1 / 100.0 | 18.94 (0.44) / 26.7 / 100.0 |
+| SA (B&L) | 5 | 16.28 (0.28) / 15.3 / 100.0 | 9.03 (0.18) / 23.0 / 100.0 | 4.13 (0.04) / 37.9 / 100.0 |
+| GNN | 5 | 23.32 (0.07) / 14.5 / 100.0 | 22.36 (0.05) / 15.3 / 100.0 | 21.19 (0.08) / 15.8 / 100.0 |
+| Priority rules | 1 | 27.74 (0.00) / 11.7 / 100.0 | 27.74 (0.00) / 11.7 / 100.0 | 27.74 (0.00) / 11.7 / 100.0 |
+
+- PATH vs Hartmann GA (better/worse/tie): 1k: 252/153/108 (p=4.2e-10); 5k: 230/152/131 (p=1.3e-05); 50k: 278/64/171 (p=1.1e-35)
+- PATH vs CP-SAT (better/worse/tie): 1k: 264/133/116 (p=8.7e-18); 5k: 235/142/136 (p=7.6e-10); 50k: 220/57/236 (p=1.3e-23)
+- PATH vs Chuffed (MiniZinc) (better/worse/tie): 1k: 436/8/69 (p=3.1e-74); 5k: 435/3/75 (p=2.1e-73); 50k: 403/1/109 (p=6.8e-68)
+- PATH vs SA (B&L) (better/worse/tie): 1k: 405/38/70 (p=7.8e-66); 5k: 364/46/103 (p=1.5e-51); 50k: 285/44/184 (p=3.0e-39)
+- PATH vs GNN (better/worse/tie): 1k: 429/10/74 (p=1.7e-72); 5k: 432/2/79 (p=8.2e-73); 50k: 433/0/80 (p=1.1e-72)
+- PATH vs Priority rules (better/worse/tie): 1k: 445/5/63 (p=2.3e-75); 5k: 451/0/62 (p=1.3e-75); 50k: 452/0/61 (p=8.7e-76)
+
+## MMLIB100 (all)
+
+| Method | seeds | 1k: % above ref (sd) / % at ref / % feasible | 5k: % above ref (sd) / % at ref / % feasible | 50k: % above ref (sd) / % at ref / % feasible |
+|---|---|---|---|---|
+| PATH | 5 | 15.04 (0.16) / 16.9 / 100.0 | 9.87 (0.10) / 25.6 / 100.0 | 5.56 (0.04) / 45.2 / 100.0 |
+| Hartmann GA | 5 | 17.56 (0.10) / 15.8 / 100.0 | 12.35 (0.06) / 21.9 / 100.0 | 6.56 (0.06) / 29.1 / 100.0 |
+| CP-SAT | 5 | 17.86 (0.05) / 15.9 / 100.0 | 12.79 (0.07) / 21.1 / 100.0 | 6.61 (0.07) / 33.0 / 100.0 |
+| Chuffed (MiniZinc) | 5 | 28.33 (0.03) / 13.0 / 100.0 | 25.66 (0.06) / 15.8 / 100.0 | 17.37 (0.14) / 31.7 / 100.0 |
+| SA (B&L) | 5 | 24.79 (0.06) / 11.0 / 100.0 | 18.23 (0.16) / 12.9 / 100.0 | 8.54 (0.09) / 25.3 / 100.0 |
+| GNN | 5 | 26.68 (0.05) / 12.0 / 100.0 | 25.67 (0.03) / 12.4 / 100.0 | 24.55 (0.05) / 13.1 / 100.0 |
+| Priority rules | 1 | 31.19 (0.00) / 10.9 / 100.0 | 31.19 (0.00) / 10.9 / 100.0 | 31.19 (0.00) / 10.9 / 100.0 |
+
+- PATH vs Hartmann GA (better/worse/tie): 1k: 297/162/81 (p=5.5e-21); 5k: 294/124/122 (p=7.8e-28); 50k: 250/134/156 (p=6.4e-08)
+- PATH vs CP-SAT (better/worse/tie): 1k: 309/137/94 (p=2.5e-26); 5k: 309/122/109 (p=3.6e-34); 50k: 253/117/170 (p=7.3e-11)
+- PATH vs Chuffed (MiniZinc) (better/worse/tie): 1k: 457/16/67 (p=1.7e-76); 5k: 443/21/76 (p=4.6e-76); 50k: 354/28/158 (p=3.1e-59)
+- PATH vs SA (B&L) (better/worse/tie): 1k: 477/8/55 (p=2.7e-79); 5k: 465/16/59 (p=8.2e-79); 50k: 347/72/121 (p=4.5e-38)
+- PATH vs GNN (better/worse/tie): 1k: 459/15/66 (p=2.0e-77); 5k: 470/2/68 (p=9.4e-79); 50k: 471/0/69 (p=6.9e-79)
+- PATH vs Priority rules (better/worse/tie): 1k: 474/4/62 (p=8.5e-80); 5k: 478/1/61 (p=3.4e-80); 50k: 480/0/60 (p=2.3e-80)
+
+## MMLIB100 (test)
+
+| Method | seeds | 1k: % above ref (sd) / % at ref / % feasible | 5k: % above ref (sd) / % at ref / % feasible | 50k: % above ref (sd) / % at ref / % feasible |
+|---|---|---|---|---|
+| PATH | 5 | 14.95 (0.16) / 16.8 / 100.0 | 9.81 (0.10) / 25.7 / 100.0 | 5.56 (0.04) / 45.1 / 100.0 |
+| Hartmann GA | 5 | 17.48 (0.11) / 15.8 / 100.0 | 12.32 (0.06) / 22.3 / 100.0 | 6.53 (0.06) / 29.6 / 100.0 |
+| CP-SAT | 5 | 17.75 (0.06) / 16.0 / 100.0 | 12.75 (0.07) / 21.4 / 100.0 | 6.64 (0.08) / 33.0 / 100.0 |
+| Chuffed (MiniZinc) | 5 | 28.21 (0.03) / 12.9 / 100.0 | 25.49 (0.05) / 15.8 / 100.0 | 17.32 (0.14) / 31.7 / 100.0 |
+| SA (B&L) | 5 | 24.76 (0.08) / 10.8 / 100.0 | 18.16 (0.15) / 12.8 / 100.0 | 8.50 (0.11) / 25.6 / 100.0 |
+| GNN | 5 | 26.60 (0.04) / 11.9 / 100.0 | 25.61 (0.01) / 12.2 / 100.0 | 24.51 (0.05) / 13.0 / 100.0 |
+| Priority rules | 1 | 31.10 (0.00) / 10.7 / 100.0 | 31.10 (0.00) / 10.7 / 100.0 | 31.10 (0.00) / 10.7 / 100.0 |
+
+- PATH vs Hartmann GA (better/worse/tie): 1k: 283/154/76 (p=1.8e-20); 5k: 282/116/115 (p=1.5e-27); 50k: 235/129/149 (p=2.1e-07)
+- PATH vs CP-SAT (better/worse/tie): 1k: 294/130/89 (p=4.3e-25); 5k: 296/114/103 (p=1.8e-33); 50k: 237/113/163 (p=1.5e-10)
+- PATH vs Chuffed (MiniZinc) (better/worse/tie): 1k: 435/15/63 (p=7.4e-73); 5k: 421/20/72 (p=2.6e-72); 50k: 337/25/151 (p=9.8e-57)
+- PATH vs SA (B&L) (better/worse/tie): 1k: 455/7/51 (p=1.9e-76); 5k: 443/15/55 (p=1.3e-75); 50k: 329/67/117 (p=1.8e-36)
+- PATH vs GNN (better/worse/tie): 1k: 436/15/62 (p=1.1e-73); 5k: 447/2/64 (p=5.6e-75); 50k: 448/0/65 (p=3.9e-75)
+- PATH vs Priority rules (better/worse/tie): 1k: 451/4/58 (p=5.0e-76); 5k: 455/1/57 (p=2.0e-76); 50k: 457/0/56 (p=1.3e-76)
+

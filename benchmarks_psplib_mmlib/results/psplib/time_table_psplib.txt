@@ -1,0 +1,32 @@
+
+j30 (test split, equal time on one core)
+  path      t1:    0.01  t10:    0.00  t60:    0.00
+  hartmann  t1:    0.12  t10:    0.10  t60:    0.10
+  sa        t1:    0.01  t10:    0.00  t60:    0.00
+  cpsat     t1:    0.06  t10:    0.02  t60:    0.00
+  chuffed   t1:    0.06  t10:    0.01  t60:    0.00
+  gnn       t1:    0.96  t10:    0.77  t60:    0.66
+
+j60 (test split, equal time on one core)
+  path      t1:   10.87  t10:   10.79  t60:   10.75
+  hartmann  t1:   11.67  t10:   11.51  t60:   11.46
+  sa        t1:   11.19  t10:   10.87  t60:   10.70
+  cpsat     t1:   11.48  t10:   11.21  t60:   11.04
+  chuffed   t1:   12.29  t10:   11.56  t60:   11.24
+  gnn       t1:   13.04  t10:   12.72  t60:   12.50
+
+j90 (test split, equal time on one core)
+  path      t1:   10.26  t10:   10.20  t60:   10.16
+  hartmann  t1:   11.34  t10:   11.07  t60:   11.03
+  sa        t1:   11.07  t10:   10.70  t60:   10.49
+  cpsat     t1:   11.18  t10:   10.86  t60:   10.68
+  chuffed   t1:   12.34  t10:   11.60  t60:   11.21
+  gnn       t1:   12.70  t10:   12.37  t60:   12.16
+
+j120 (test split, equal time on one core)
+  path      t1:   32.10  t10:   31.73  t60:   31.61
+  hartmann  t1:   36.00  t10:   34.40  t60:   34.29
+  sa        t1:   34.77  t10:   33.72  t60:   33.12
+  cpsat     t1:   34.98  t10:   33.96  t60:   33.47
+  chuffed   t1:   38.32  t10:   36.42  t60:   35.37
+  gnn       t1:   38.98  t10:   38.14  t60:   37.56

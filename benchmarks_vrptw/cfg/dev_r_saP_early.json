@@ -1,0 +1,1 @@
+{"path": {"accept": "sa", "a0": 3.0, "a1": 0.03, "harvest": "acc", "region": "mix", "adapt": true, "share_min": 0.01, "first_master": 0.4, "harvest_start": 0.3, "master_share": 0.05, "inject": "best", "region_min_routes": 4, "region_max": 200}}

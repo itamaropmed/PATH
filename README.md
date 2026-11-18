@@ -1,4 +1,4 @@
-# PATH on Opmed rehab scheduling — Reuth and Beit Loewenstein
+# PATH — Opmed rehab scheduling (Reuth, Beit Loewenstein) and public benchmarks
 
 PATH (pathway hypergraph search) applied to Opmed's production rehab scheduler (CP-SAT, `svc-algo-optimizations`)
 on two clients: **Reuth** and **Beit Loewenstein (BL)**. Code, models, rules, docs, results, and a schedule viewer.
@@ -28,6 +28,10 @@ bl/                    Beit Loewenstein study (Nov 2026)
   docker/              Dockerfile + exact uv.lock pins of production main dbf902e
   results/             per-run tables (no patient data): energy1 = production CP-SAT 16-256 cores and PATH-BL
                        16-core seeds; energy2 = PATH-BL 64-core runs
+benchmarks_psplib_mmlib/  PATH vs Hartmann GA, CP-SAT, Chuffed, SA, GNN, priority rules on PSPLIB J30-J120 and
+                       MMLIB50/100: code, configs, models, reference optima/BKS, results, all runs (README.md inside)
+benchmarks_vrptw/      PATH vs PyVRP-HGS, PyVRP-ILS, SA, CP-SAT, OR-Tools, GNN, Solomon I1 on Solomon + GH200-GH1000
+                       (all classes), fair rerun: code, configs, GNN models, per-run CSV, all runs (README.md inside)
 gui/                   index.html: schedule viewer (input -> output): KPIs, Gantt by therapist / by patient,
                        input tables, KPI report; example/ = synthetic BL export, input.json, output.json
 ```
@@ -85,3 +89,19 @@ code/py.sh -m path.breakdown data/<input>.json runs/pathbl/c16-s0/schedule.json 
 - Billable upper bound 258 from a relaxation of the production model (two solvers agree); LP bound 264 certified
   without a solver. Optimum in [256, 258].
 - Details: `bl/results/overcap/README.md`, `bl/docs/08_path_overcap_notes.md`, `bl/docs/09_billable_upper_bound_258.md`.
+
+## Public benchmarks (Nov 2026)
+
+Test split, 5 seeds per method, % above the reference (lower is better). Full details, every configuration and every
+run are in each folder's README.
+
+| Benchmark | Protocol | PATH | Best other method |
+|---|---|---|---|
+| PSPLIB J120 | 50k schedules | **32.19** | CP-SAT 34.45, Hartmann GA 34.58 |
+| PSPLIB J120 | 60 s, 1 core | **31.61** | SA 33.12 |
+| MMLIB100 | 50k schedules | **5.56** | Hartmann GA 6.53 |
+| MMLIB100 | 60 s, 1 core | **1.96** | CP-SAT 2.44 |
+| VRPTW, all 320 test instances | 0.3 s / customer | **0.460** | SA 0.491, ILS 0.655, HGS 0.725 |
+| VRPTW, all 320 test instances | 0.06 s / customer | **0.867** | SA 0.894, ILS 1.102 |
+
+Exceptions (ties or losses) are listed in `benchmarks_psplib_mmlib/README.md` and `benchmarks_vrptw/README.md`.
