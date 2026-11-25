@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "capacitated-vehicle-routing-problem-cvrp",
+  "title": "Capacitated Vehicle Routing Problem (CVRP)",
+  "category": "Routing",
+  "reference_url": "https://www.hexaly.com/templates/capacitated-vehicle-routing-problem-cvrp",
+  "status": "reference",
+  "builder": "cvrp",
+  "scope": "Bounded finite reference; not a large-instance performance claim",
+  "suggested_decomposition": "vehicle route",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

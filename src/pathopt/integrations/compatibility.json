@@ -1,0 +1,8 @@
+{
+  "engine_repository": "Greatmix-AI/svc-algo-optimizations",
+  "engine_revision": "991e9d27c002f56c2dcf35bc0dc4aecc080299c3",
+  "models_version": "8.1.0",
+  "ortools": "9.15.6755",
+  "python": "3.14",
+  "verification": "Synthetic native-model contract tests; live private-runtime parity not yet verified"
+}

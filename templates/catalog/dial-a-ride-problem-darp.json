@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "dial-a-ride-problem-darp",
+  "title": "Dial-A-Ride Problem (DARP)",
+  "category": "Routing",
+  "reference_url": "https://www.hexaly.com/templates/dial-a-ride-problem-darp",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "vehicle route",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

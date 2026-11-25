@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "steel-mill-slab-design-problem",
+  "title": "Steel Mill Slab Design Problem",
+  "category": "Packing",
+  "reference_url": "https://www.hexaly.com/templates/steel-mill-slab-design-problem",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "feasible packing pattern",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

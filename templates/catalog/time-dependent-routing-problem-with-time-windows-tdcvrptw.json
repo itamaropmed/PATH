@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "time-dependent-routing-problem-with-time-windows-tdcvrptw",
+  "title": "Time-Dependent Routing Problem with Time Windows (TDCVRPTW)",
+  "category": "Routing",
+  "reference_url": "https://www.hexaly.com/templates/time-dependent-routing-problem-with-time-windows-tdcvrptw",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "vehicle route",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

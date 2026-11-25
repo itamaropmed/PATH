@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "clustered-vehicle-routing-cluvrp",
+  "title": "Clustered Vehicle Routing (cluVRP)",
+  "category": "Routing",
+  "reference_url": "https://www.hexaly.com/templates/clustered-vehicle-routing-cluvrp",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "vehicle route",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

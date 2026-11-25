@@ -1,0 +1,18 @@
+{
+  "horizon": 2,
+  "resources": [
+    {
+      "id": "r"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "a",
+      "duration": 1
+    },
+    {
+      "id": "b",
+      "duration": 1
+    }
+  ]
+}

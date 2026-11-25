@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "shelf-packing-problem",
+  "title": "Shelf Packing Problem",
+  "category": "Packing",
+  "reference_url": "https://www.hexaly.com/templates/shelf-packing-problem",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "feasible packing pattern",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

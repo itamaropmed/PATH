@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "prize-collecting-vehicle-routing-problem-pcvrp",
+  "title": "Prize-Collecting Vehicle Routing Problem (PCVRP)",
+  "category": "Routing",
+  "reference_url": "https://www.hexaly.com/templates/prize-collecting-vehicle-routing-problem-pcvrp",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "vehicle route",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

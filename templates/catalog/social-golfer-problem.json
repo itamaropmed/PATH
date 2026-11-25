@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "social-golfer-problem",
+  "title": "Social Golfer Problem",
+  "category": "Scheduling",
+  "reference_url": "https://www.hexaly.com/templates/social-golfer-problem",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "job, machine schedule, or activity group",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

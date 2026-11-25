@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "colored-bin-packing-problem-cbpp",
+  "title": "Colored Bin Packing Problem (CBPP)",
+  "category": "Packing",
+  "reference_url": "https://www.hexaly.com/templates/colored-bin-packing-problem-cbpp",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "feasible packing pattern",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

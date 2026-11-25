@@ -1,0 +1,30 @@
+{
+  "customers": [
+    {
+      "id": "a",
+      "position": [
+        1,
+        0
+      ],
+      "window": [
+        0,
+        3
+      ],
+      "service": 1
+    },
+    {
+      "id": "b",
+      "position": [
+        0,
+        1
+      ],
+      "window": [
+        0,
+        5
+      ]
+    }
+  ],
+  "vehicles": 1,
+  "capacity": 2,
+  "horizon": 10
+}

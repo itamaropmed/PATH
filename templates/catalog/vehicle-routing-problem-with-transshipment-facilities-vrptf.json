@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "vehicle-routing-problem-with-transshipment-facilities-vrptf",
+  "title": "Vehicle Routing Problem with Transshipment Facilities (VRPTF)",
+  "category": "Routing",
+  "reference_url": "https://www.hexaly.com/templates/vehicle-routing-problem-with-transshipment-facilities-vrptf",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "vehicle route",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

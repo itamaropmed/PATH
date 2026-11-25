@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "job-shop-scheduling-problem-jssp",
+  "title": "Job Shop Scheduling Problem (JSSP)",
+  "category": "Scheduling",
+  "reference_url": "https://www.hexaly.com/templates/job-shop-scheduling-problem-jssp",
+  "status": "reference",
+  "builder": "job_shop",
+  "scope": "Bounded finite reference; not a large-instance performance claim",
+  "suggested_decomposition": "job, machine schedule, or activity group",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

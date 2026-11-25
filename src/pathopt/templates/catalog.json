@@ -1,0 +1,768 @@
+{
+  "version": "1.0",
+  "source": "https://www.hexaly.com/templates",
+  "retrieved": "2026-11-25",
+  "note": "Names/categories/links used for coverage discovery. No Hexaly model or solution source copied.",
+  "templates": [
+    {
+      "id": "advertising-campaign-problem",
+      "title": "Advertising Campaign Problem",
+      "category": "Nonlinear",
+      "reference_url": "https://www.hexaly.com/templates/advertising-campaign-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "decision-variable block"
+    },
+    {
+      "id": "aircraft-landing-problem-2",
+      "title": "Aircraft Landing Problem",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/aircraft-landing-problem-2",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "batch-scheduling-problem",
+      "title": "Batch Scheduling Problem",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/batch-scheduling-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "bin-packing-problem-bpp",
+      "title": "Bin Packing Problem (BPP)",
+      "category": "Packing",
+      "reference_url": "https://www.hexaly.com/templates/bin-packing-problem-bpp",
+      "status": "reference",
+      "builder": "bin_packing",
+      "scope": "Bounded finite reference; not a large-instance performance claim",
+      "suggested_decomposition": "feasible packing pattern"
+    },
+    {
+      "id": "bin-packing-problem-with-conflicts-bppc",
+      "title": "Bin Packing Problem with Conflicts (BPPC)",
+      "category": "Packing",
+      "reference_url": "https://www.hexaly.com/templates/bin-packing-problem-with-conflicts-bppc",
+      "status": "reference",
+      "builder": "bin_packing",
+      "scope": "Bounded finite reference; not a large-instance performance claim",
+      "suggested_decomposition": "feasible packing pattern"
+    },
+    {
+      "id": "branin-function",
+      "title": "Branin Function",
+      "category": "Nonlinear",
+      "reference_url": "https://www.hexaly.com/templates/branin-function",
+      "status": "reference",
+      "builder": "branin",
+      "scope": "Small original reference model; variant features require explicit adapter support",
+      "suggested_decomposition": "decision-variable block"
+    },
+    {
+      "id": "cantilevered-beam-problem",
+      "title": "Cantilevered Beam Problem",
+      "category": "Simulation",
+      "reference_url": "https://www.hexaly.com/templates/cantilevered-beam-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "simulator decision block"
+    },
+    {
+      "id": "capacitated-arc-routing-problem-carp",
+      "title": "Capacitated Arc Routing Problem (CARP)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/capacitated-arc-routing-problem-carp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "capacitated-facility-location-problem-cflp",
+      "title": "Capacitated Facility Location Problem (CFLP)",
+      "category": "Location",
+      "reference_url": "https://www.hexaly.com/templates/capacitated-facility-location-problem-cflp",
+      "status": "reference",
+      "builder": "facility_location",
+      "scope": "Bounded finite reference; not a large-instance performance claim",
+      "suggested_decomposition": "facility assignment/configuration"
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-cvrp",
+      "title": "Capacitated Vehicle Routing Problem (CVRP)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/capacitated-vehicle-routing-problem-cvrp",
+      "status": "reference",
+      "builder": "cvrp",
+      "scope": "Bounded finite reference; not a large-instance performance claim",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-with-time-windows-and-regular-breaks",
+      "title": "Capacitated Vehicle Routing Problem with Time Windows and Regular Breaks",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/capacitated-vehicle-routing-problem-with-time-windows-and-regular-breaks",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "car-sequencing",
+      "title": "Car Sequencing Problem",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/car-sequencing",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "car-sequencing-problem-with-colors",
+      "title": "Car Sequencing Problem with Colors",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/car-sequencing-problem-with-colors",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "clustered-vehicle-routing-cluvrp",
+      "title": "Clustered Vehicle Routing (cluVRP)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/clustered-vehicle-routing-cluvrp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "colored-bin-packing-problem-cbpp",
+      "title": "Colored Bin Packing Problem (CBPP)",
+      "category": "Packing",
+      "reference_url": "https://www.hexaly.com/templates/colored-bin-packing-problem-cbpp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "feasible packing pattern"
+    },
+    {
+      "id": "constrained-pit-limit-cpit",
+      "title": "Constrained Pit Limit Problem (CPIT)",
+      "category": "Packing",
+      "reference_url": "https://www.hexaly.com/templates/constrained-pit-limit-cpit",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "feasible packing pattern"
+    },
+    {
+      "id": "curve-fitting-problem",
+      "title": "Curve Fitting Problem",
+      "category": "Nonlinear",
+      "reference_url": "https://www.hexaly.com/templates/curve-fitting-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "decision-variable block"
+    },
+    {
+      "id": "cutting-stock-problem",
+      "title": "Cutting Stock Problem",
+      "category": "Packing",
+      "reference_url": "https://www.hexaly.com/templates/cutting-stock-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "feasible packing pattern"
+    },
+    {
+      "id": "dial-a-ride-problem-darp",
+      "title": "Dial-A-Ride Problem (DARP)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/dial-a-ride-problem-darp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "title": "Facility Location Problem (FLP)",
+      "category": "Location",
+      "reference_url": "https://www.hexaly.com/templates/facility-location-problem-flp",
+      "status": "reference",
+      "builder": "facility_location",
+      "scope": "Bounded finite reference; not a large-instance performance claim",
+      "suggested_decomposition": "facility assignment/configuration"
+    },
+    {
+      "id": "flexible-job-shop-problem-fjsp",
+      "title": "Flexible Job Shop Problem (FJSP)",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/flexible-job-shop-problem-fjsp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "flexible-job-shop-problem-with-machine-changeover-times",
+      "title": "Flexible Job Shop Problem with Machine Changeover Times",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/flexible-job-shop-problem-with-machine-changeover-times",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "flexible-job-shop-problem-with-setup-times-fjsp-sdst",
+      "title": "Flexible Job Shop Problem with Setup Times (FJSP-SDST)",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/flexible-job-shop-problem-with-setup-times-fjsp-sdst",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "flexible-resource-constrained-project-scheduling-problem",
+      "title": "Flexible Resource-Constrained Project Scheduling Problem",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/flexible-resource-constrained-project-scheduling-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "flexible-resource-constrained-project-scheduling-problem-with-states-frcpsps",
+      "title": "Flexible Resource-Constrained Project Scheduling Problem with States (FRCPSPS)",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/flexible-resource-constrained-project-scheduling-problem-with-states-frcpsps",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "flow-shop-problem",
+      "title": "Flow Shop Problem",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/flow-shop-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "group-seat-reservation-knapsack-problem-gsr-kp",
+      "title": "Group Seat Reservation Knapsack Problem (GSR-KP)",
+      "category": "Packing",
+      "reference_url": "https://www.hexaly.com/templates/group-seat-reservation-knapsack-problem-gsr-kp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "feasible packing pattern"
+    },
+    {
+      "id": "hosaki-function",
+      "title": "Hosaki Function",
+      "category": "Simulation",
+      "reference_url": "https://www.hexaly.com/templates/hosaki-function",
+      "status": "reference",
+      "builder": "hosaki",
+      "scope": "Small original reference model; variant features require explicit adapter support",
+      "suggested_decomposition": "simulator decision block"
+    },
+    {
+      "id": "inventory-routing-problem-irp",
+      "title": "Inventory Routing Problem (IRP)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/inventory-routing-problem-irp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "job-shop-scheduling-problem-jssp",
+      "title": "Job Shop Scheduling Problem (JSSP)",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/job-shop-scheduling-problem-jssp",
+      "status": "reference",
+      "builder": "job_shop",
+      "scope": "Bounded finite reference; not a large-instance performance claim",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "job-shop-scheduling-problem-with-intensity",
+      "title": "Job Shop Scheduling Problem with Intensity",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/job-shop-scheduling-problem-with-intensity",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "k-means-clustering-problem-mssc",
+      "title": "K-Means Clustering Problem (MSSC)",
+      "category": "Location",
+      "reference_url": "https://www.hexaly.com/templates/k-means-clustering-problem-mssc",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "facility assignment/configuration"
+    },
+    {
+      "id": "knapsack-problem",
+      "title": "Knapsack Problem",
+      "category": "Packing",
+      "reference_url": "https://www.hexaly.com/templates/knapsack-problem",
+      "status": "reference",
+      "builder": "knapsack",
+      "scope": "Small original reference model; variant features require explicit adapter support",
+      "suggested_decomposition": "feasible packing pattern"
+    },
+    {
+      "id": "location-routing-problem-lrp",
+      "title": "Location Routing Problem (LRP)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/location-routing-problem-lrp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "max-cut-problem",
+      "title": "Max-Cut Problem",
+      "category": "Location",
+      "reference_url": "https://www.hexaly.com/templates/max-cut-problem",
+      "status": "reference",
+      "builder": "max_cut",
+      "scope": "Bounded finite reference; not a large-instance performance claim",
+      "suggested_decomposition": "facility assignment/configuration"
+    },
+    {
+      "id": "movie-shoot-scheduling-problem-2",
+      "title": "Movie Shoot Scheduling Problem",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/movie-shoot-scheduling-problem-2",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "multi-depot-vehicle-routing-problem-mdvrp",
+      "title": "Multi Depot Vehicle Routing Problem (MDVRP)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/multi-depot-vehicle-routing-problem-mdvrp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "multi-mode-resource-constrained-project-scheduling-mrcpsp",
+      "title": "Multi-Mode Resource-Constrained Project Scheduling (MRCPSP)",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/multi-mode-resource-constrained-project-scheduling-mrcpsp",
+      "status": "reference",
+      "builder": "mrcpsp",
+      "scope": "Small original reference model; variant features require explicit adapter support",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "multi-trip-capacitated-vehicle-routing-problem-mtcvrp",
+      "title": "Multi-Trip Capacitated Vehicle Routing Problem (MTCVRP)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/multi-trip-capacitated-vehicle-routing-problem-mtcvrp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "open-shop-scheduling-problem-ossp",
+      "title": "Open Shop Scheduling Problem (OSSP)",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/open-shop-scheduling-problem-ossp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "optimal-bucket-problem",
+      "title": "Optimal Bucket Problem",
+      "category": "Nonlinear",
+      "reference_url": "https://www.hexaly.com/templates/optimal-bucket-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "decision-variable block"
+    },
+    {
+      "id": "order-batching-problem",
+      "title": "Order Batching Problem",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/order-batching-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "order-picking-problem",
+      "title": "Order Picking Problem",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/order-picking-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "oven-scheduling-problem-osp",
+      "title": "Oven Scheduling Problem (OSP)",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/oven-scheduling-problem-osp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "parallel-machine-scheduling-problem-pms",
+      "title": "Parallel Machine Scheduling Problem (PMS)",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/parallel-machine-scheduling-problem-pms",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "pickup-and-delivery-problem-with-time-windows-pdptw",
+      "title": "Pickup and Delivery Problem with Time Windows (PDPTW)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/pickup-and-delivery-problem-with-time-windows-pdptw",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "pooling",
+      "title": "Pooling Problem",
+      "category": "Nonlinear",
+      "reference_url": "https://www.hexaly.com/templates/pooling",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "decision-variable block"
+    },
+    {
+      "id": "portfolio-selection-optimization-problem",
+      "title": "Portfolio Selection Optimization Problem",
+      "category": "Nonlinear",
+      "reference_url": "https://www.hexaly.com/templates/portfolio-selection-optimization-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "decision-variable block"
+    },
+    {
+      "id": "preemptive-resource-constrained-project-scheduling-problem-prcpsp",
+      "title": "Preemptive Resource-Constrained Project Scheduling Problem (PRCPSP)",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/preemptive-resource-constrained-project-scheduling-problem-prcpsp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "prize-collecting-vehicle-routing-problem-pcvrp",
+      "title": "Prize-Collecting Vehicle Routing Problem (PCVRP)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/prize-collecting-vehicle-routing-problem-pcvrp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "project-scheduling-with-production-and-consumption-of-resources",
+      "title": "Project Scheduling with Production and Consumption of Resources",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/project-scheduling-with-production-and-consumption-of-resources",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "title": "Quadratic\u00a0Assignment Problem (QAP)",
+      "category": "Location",
+      "reference_url": "https://www.hexaly.com/templates/quadratic-assignment-problem-qap",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "facility assignment/configuration"
+    },
+    {
+      "id": "resource-availability-cost-problem-racp",
+      "title": "Resource Availability Cost Problem (RACP)",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/resource-availability-cost-problem-racp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "resource-constrained-parallel-machine-scheduling",
+      "title": "Resource-Constrained Parallel Machine Scheduling Problem",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/resource-constrained-parallel-machine-scheduling",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "resource-constrained-project-scheduling-problem-rcpsp",
+      "title": "Resource-Constrained Project Scheduling Problem (RCPSP)",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/resource-constrained-project-scheduling-problem-rcpsp",
+      "status": "reference",
+      "builder": "rcpsp",
+      "scope": "Bounded finite reference; not a large-instance performance claim",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "revenue-management-problem",
+      "title": "Revenue Management Problem",
+      "category": "Simulation",
+      "reference_url": "https://www.hexaly.com/templates/revenue-management-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "simulator decision block"
+    },
+    {
+      "id": "shelf-packing-problem",
+      "title": "Shelf Packing Problem",
+      "category": "Packing",
+      "reference_url": "https://www.hexaly.com/templates/shelf-packing-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "feasible packing pattern"
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "title": "Simple Assembly Line Balancing Problem (SALBP)",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/simple-assembly-line-balancing-problem-salbp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "smallest-circle-problem",
+      "title": "Smallest Circle Problem",
+      "category": "Location",
+      "reference_url": "https://www.hexaly.com/templates/smallest-circle-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "facility assignment/configuration"
+    },
+    {
+      "id": "social-golfer-problem",
+      "title": "Social Golfer Problem",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/social-golfer-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "split-delivery-vehicle-routing-sdvrp",
+      "title": "Split Delivery Vehicle Routing Problem (SDVRP)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/split-delivery-vehicle-routing-sdvrp",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "title": "Steel Mill Slab Design Problem",
+      "category": "Packing",
+      "reference_url": "https://www.hexaly.com/templates/steel-mill-slab-design-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "feasible packing pattern"
+    },
+    {
+      "id": "stochastic-job-shop-scheduling-problem",
+      "title": "Stochastic Job Shop Scheduling Problem",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/stochastic-job-shop-scheduling-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "stochastic-packing-problem",
+      "title": "Stochastic Packing Problem",
+      "category": "Packing",
+      "reference_url": "https://www.hexaly.com/templates/stochastic-packing-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "feasible packing pattern"
+    },
+    {
+      "id": "surgery-scheduling-problem",
+      "title": "Surgery Scheduling Problem",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/surgery-scheduling-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "time-dependent-routing-problem-with-time-windows-tdcvrptw",
+      "title": "Time-Dependent Routing Problem with Time Windows (TDCVRPTW)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/time-dependent-routing-problem-with-time-windows-tdcvrptw",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "toy",
+      "title": "Toy",
+      "category": "Packing",
+      "reference_url": "https://www.hexaly.com/templates/toy",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "feasible packing pattern"
+    },
+    {
+      "id": "traveling-salesman-problem-tsp",
+      "title": "Traveling Salesman Problem (TSP)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/traveling-salesman-problem-tsp",
+      "status": "reference",
+      "builder": "tsp",
+      "scope": "Bounded finite reference; not a large-instance performance claim",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "traveling-salesman-problem-with-draft-limits-tspdl",
+      "title": "Traveling Salesman Problem with Draft Limits (TSPDL)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/traveling-salesman-problem-with-draft-limits-tspdl",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "truck-loading-problem",
+      "title": "Truck Loading Problem",
+      "category": "Packing",
+      "reference_url": "https://www.hexaly.com/templates/truck-loading-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "feasible packing pattern"
+    },
+    {
+      "id": "vehicle-routing-with-backhauls-vrpb",
+      "title": "Vehicle Routing Problem with Backhauls (VRPB)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/vehicle-routing-with-backhauls-vrpb",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "vehicle-routing-problem-with-time-windows-cvrptw",
+      "title": "Vehicle Routing Problem with Time Windows (CVRPTW)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/vehicle-routing-problem-with-time-windows-cvrptw",
+      "status": "reference",
+      "builder": "vrptw",
+      "scope": "Small original reference model; variant features require explicit adapter support",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "vehicle-routing-problem-with-transshipment-facilities-vrptf",
+      "title": "Vehicle Routing Problem with Transshipment Facilities (VRPTF)",
+      "category": "Routing",
+      "reference_url": "https://www.hexaly.com/templates/vehicle-routing-problem-with-transshipment-facilities-vrptf",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "vehicle route"
+    },
+    {
+      "id": "wind-farm-layout-optimization-problem-wflop",
+      "title": "Wind Farm Layout Optimization Problem (WFLOP)",
+      "category": "Location",
+      "reference_url": "https://www.hexaly.com/templates/wind-farm-layout-optimization-problem-wflop",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "facility assignment/configuration"
+    },
+    {
+      "id": "workforce-scheduling-problem",
+      "title": "Workforce Scheduling Problem",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/workforce-scheduling-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    },
+    {
+      "id": "workforce-shift-scheduling-problem",
+      "title": "Workforce Shift Scheduling Problem",
+      "category": "Scheduling",
+      "reference_url": "https://www.hexaly.com/templates/workforce-shift-scheduling-problem",
+      "status": "planned",
+      "builder": null,
+      "scope": "Extension blueprint; no solver implementation claimed",
+      "suggested_decomposition": "job, machine schedule, or activity group"
+    }
+  ]
+}

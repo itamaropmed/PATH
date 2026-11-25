@@ -1,0 +1,19 @@
+# Release gates and remaining coverage
+
+This is SDK 0.1.0 **release-candidate implementation**, not authorization to replace a production scheduler.
+
+Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
+optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
+plateau diagnostics and real replay confirmation, native-model bridge contracts, numerical black-box search,
+CLI and template catalogue packaging.
+
+Outstanding production gate: install the optional bridge in the pinned private runtime, execute approved
+synthetic integration inputs and a permitted private offline validation set, compare every native objective term
+and every hard rule with the production response/evaluator, then record the verified revision and results.
+No production deployment, real-patient benchmark run or Greatmix write is performed by this SDK task.
+
+Template status is explicit: 16 built-in builder ids currently cover bounded examples across multiple families;
+76 versioned coverage blueprints index the requested catalogue. `planned` entries do not solve that problem yet.
+Complex variants (routing breaks, stochastic scheduling, nonlinear blending, specialized simulation, etc.) need
+their own exact adapters/operators and acceptance tests. A generic plugin interface does not establish their
+correctness or performance. Rust acceleration and additional built-in metaheuristics remain deferred.

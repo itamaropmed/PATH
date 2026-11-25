@@ -1,0 +1,74 @@
+# PATH optimization SDK
+
+`pathopt-sdk` is the standalone Python 3.14 SDK in this private repository. Import it as `pathopt`.
+The original BL, Reuth and benchmark implementations/results are preserved.
+
+## Start in your PyCharm project
+
+```bash
+cd ~/PycharmProjects/PATH
+uv sync --extra dev
+uv run python examples/sdk/scheduling.py
+uv run python examples/sdk/custom_optimizer.py
+uv run python examples/sdk/blackbox.py
+uv run pytest tests/sdk
+```
+
+The existing PyCharm interpreter `.venv/bin/python` is also configured and installed editable.
+Open an example file and Run it; the original `main.py` starter remains local and unchanged.
+
+```python
+from pathopt import PluginSpec, SolveConfig, solve
+from pathopt.templates import build
+
+problem = build("knapsack", {
+    "capacity": 5,
+    "items": [{"id": "A", "weight": 3, "value": 7},
+              {"id": "B", "weight": 4, "value": 8}],
+})
+result = solve(problem, SolveConfig(time_limit_s=2, alpha=20))
+print(result.status, result.objective.raw, result.solution)
+```
+
+## Implemented
+
+- Typed/versioned problem, KPI, objective, constraint, candidate, result and configuration contracts.
+- Scalar or named-vector lambda; gains minus penalties; explicit normalization; lexicographic phases.
+- Local and global KPIs, soft violations, capacity, exact/interval coverage, incompatibility, conditional groups,
+  group activation usage, precedence and limits on active resources.
+- CP-SAT/LNS, GA and SA generators; open generator **and** selector registration.
+- Independent full-solution checking; CP-SAT objective encodings checked against numerical KPI evaluators.
+- Bounded banks protecting coverage and incumbents; atomic checkpoints, resume and changed-input revalidation.
+- Full-budget alpha exploration, plateau diagnostics, equal-time confirmation and held-out profile validation.
+- Optional read-only BL/Reuth bridge retaining the complete native production CP-SAT model.
+- Numerical/black-box adapter for custom deterministic or fixed-seed sample-average simulation evaluators.
+- CLI and **16 runnable bounded reference templates**, plus **76 catalogue coverage blueprints**.
+
+These references demonstrate correct small formulations, not large-instance performance. The API supports lazy
+custom adapters/generators; it does not enumerate every feasible route or schedule for a large production problem.
+
+## Template catalogue and CLI
+
+```bash
+uv run pathopt templates --implemented
+uv run pathopt templates
+uv run pathopt templates bin-packing-problem-bpp
+uv run pathopt solve examples/sdk/knapsack.json --template knapsack --seconds 2
+```
+
+The coverage catalogue maps the public [Hexaly template index](https://www.hexaly.com/templates), retrieved
+2026-11-25, to PATH's own extension blueprints. Only names, categories and reference links were used; no vendor
+model or solution code was copied. `status=planned` entries are **not implemented solvers**. See
+[template coverage](docs/sdk/templates.md).
+
+## Important status
+
+This is an initial SDK release candidate. Synthetic core/bridge tests run independently of Greatmix. Live
+parity against engine `991e9d2` with `models==8.1.0` must be run inside that private environment before production
+rollout. See [production bridge](docs/sdk/production-bridge.md) and [release gates](docs/sdk/STATUS.md).
+A restricted-bank proof is never presented as global optimality of the original problem.
+
+- [Architecture and APIs](docs/sdk/architecture.md)
+- [Calibration and replanning](docs/sdk/calibration.md)
+- [Adding any optimizer](examples/sdk/custom_optimizer.py)
+- [Contributing a template](docs/sdk/templates.md)

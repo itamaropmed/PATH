@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "multi-depot-vehicle-routing-problem-mdvrp",
+  "title": "Multi Depot Vehicle Routing Problem (MDVRP)",
+  "category": "Routing",
+  "reference_url": "https://www.hexaly.com/templates/multi-depot-vehicle-routing-problem-mdvrp",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "vehicle route",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

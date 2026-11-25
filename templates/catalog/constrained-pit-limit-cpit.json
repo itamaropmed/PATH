@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "constrained-pit-limit-cpit",
+  "title": "Constrained Pit Limit Problem (CPIT)",
+  "category": "Packing",
+  "reference_url": "https://www.hexaly.com/templates/constrained-pit-limit-cpit",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "feasible packing pattern",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "horizon": 4,
+  "jobs": [
+    {
+      "id": "a",
+      "operations": [
+        {
+          "machine": "m",
+          "duration": 1
+        },
+        {
+          "machine": "n",
+          "duration": 2
+        }
+      ]
+    }
+  ]
+}

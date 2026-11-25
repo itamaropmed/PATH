@@ -1,0 +1,30 @@
+{
+  "facilities": [
+    {
+      "id": "f",
+      "fixed_cost": 3,
+      "capacity": 2
+    },
+    {
+      "id": "g",
+      "fixed_cost": 4,
+      "capacity": 2
+    }
+  ],
+  "clients": [
+    {
+      "id": "a",
+      "costs": {
+        "f": 1,
+        "g": 2
+      }
+    },
+    {
+      "id": "b",
+      "costs": {
+        "f": 1,
+        "g": 1
+      }
+    }
+  ]
+}

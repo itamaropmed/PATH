@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "quadratic-assignment-problem-qap",
+  "title": "Quadratic\u00a0Assignment Problem (QAP)",
+  "category": "Location",
+  "reference_url": "https://www.hexaly.com/templates/quadratic-assignment-problem-qap",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "facility assignment/configuration",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

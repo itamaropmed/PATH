@@ -1,0 +1,28 @@
+{
+  "horizon": 4,
+  "capacities": {
+    "r": 1
+  },
+  "tasks": [
+    {
+      "id": "a",
+      "duration": 1,
+      "demands": {
+        "r": 1
+      }
+    },
+    {
+      "id": "b",
+      "duration": 2,
+      "demands": {
+        "r": 1
+      }
+    }
+  ],
+  "precedence": [
+    [
+      "a",
+      "b"
+    ]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "revenue-management-problem",
+  "title": "Revenue Management Problem",
+  "category": "Simulation",
+  "reference_url": "https://www.hexaly.com/templates/revenue-management-problem",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "simulator decision block",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

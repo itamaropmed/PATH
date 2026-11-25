@@ -1,0 +1,269 @@
+from __future__ import annotations
+
+import random
+import threading
+import time
+from collections import deque
+from dataclasses import replace
+
+from .bank import PathBank
+from .budget import Budget
+from .errors import BudgetExpired, CheckpointError, ConfigurationError, ValidationError
+from .evaluation import better, evaluate, validate_candidate, validate_capabilities, validate_selection
+from .isolation import isolated_call
+from .models import ProblemSpec, ProgressEvent, SolveConfig, SolveResult, Status
+from .persistence import load_checkpoint, save_checkpoint, tuples
+from .protocols import SearchContext
+from .registry import default_registry
+
+
+class Optimizer:
+    def __init__(self, registry=None):
+        self.registry = registry or default_registry()
+
+    def solve(
+        self,
+        problem: ProblemSpec,
+        config: SolveConfig | None = None,
+        *,
+        adapter=None,
+        cancel: threading.Event | None = None,
+        on_progress=None,
+        on_snapshot=None,
+        resume_from=None,
+        replan=False,
+        codec=None,
+        profile=None,
+        full_budget=False,
+    ):
+        config = config or SolveConfig()
+        if profile is not None:
+            profile.check(problem, config)
+            config = config.model_copy(update={"alpha": profile.alpha_for(problem)})
+        started = time.monotonic()
+        budget = Budget.seconds(config.time_limit_s, config.workers, cancel)
+        # Own a deep snapshot: external edits to the caller's input cannot change a running problem.
+        problem = ProblemSpec.model_validate(problem.model_dump(mode="json"))
+        identity = problem.fingerprint
+        original_problem = problem.model_copy(deep=True)
+        adapter = adapter or self.registry.get("adapter", problem.adapter)
+        binder = getattr(adapter, "bind_budget", None)
+        if binder:
+            binder(budget)
+        adapter.validate_problem(problem)
+        validate_capabilities(problem, self.registry)
+        selector = self.registry.create("selector", config.selector)
+        selector.validate_capabilities(problem, self.registry)
+        generators = [self.registry.create("generator", s) for s in config.generators]
+        bank = PathBank(problem.partitions, config.alpha, config.per_partition_limit)
+        rng = random.Random(config.seed)
+        context = SearchContext(problem, adapter, self.registry, rng)
+        incumbent, report, trace, errors = (), None, deque(maxlen=config.max_trace_events), []
+        last_snapshot_s = -float("inf")
+        last = None
+        last_bank = ()
+        stop_reason = "deadline"
+        search_budget = budget.child(budget.remaining * (1 - config.validation_reserve_fraction))
+
+        def valid(p):
+            return not validate_candidate(problem, p, adapter, self.registry)
+
+        def score(p):
+            scorer = getattr(adapter, "candidate_score", None)
+            if scorer:
+                return scorer(problem, p)
+            return evaluate(problem, (p,), self.registry).phase_values
+
+        if resume_from:
+            saved = load_checkpoint(resume_from, codec)
+            same = saved["problem_fingerprint"] == identity
+            if not same and not replan:
+                raise CheckpointError("problem changed; use replan=True to revalidate cached paths")
+            if same:
+                if saved["search"] != [s.model_dump(mode="json") for s in config.generators] or saved[
+                    "selector"
+                ] != config.selector.model_dump(mode="json"):
+                    raise CheckpointError(
+                        "search configuration changed; replan from validated candidates instead"
+                    )
+                rng.setstate(tuples(saved["rng"]))
+                if len(saved["states"]) != len(generators):
+                    raise CheckpointError("generator-state count mismatch")
+                for g, state in zip(generators, saved["states"]):
+                    if state is not None:
+                        restore = getattr(g, "restore_state", None)
+                        if not restore:
+                            raise CheckpointError("generator cannot restore its state")
+                        restore(state)
+            refresh = getattr(adapter, "refresh_candidate", lambda p, x: x)
+            refreshed_inc = [refresh(problem, p) if not same else p for p in saved["incumbent"]]
+            refreshed_inc = tuple(p for p in refreshed_inc if p is not None and valid(p))
+            if len(refreshed_inc) == len(problem.partitions):
+                try:
+                    if not validate_selection(problem, refreshed_inc, adapter, self.registry, budget):
+                        incumbent, report = refreshed_inc, evaluate(problem, refreshed_inc, self.registry)
+                except BudgetExpired:
+                    pass
+            bank.protect(incumbent)
+            for p in [*incumbent, *saved["candidates"]]:
+                if budget.expired:
+                    break
+                p = p if same else refresh(problem, p)
+                if p is not None:
+                    bank.admit(p, valid, score)
+        try:
+            while not search_budget.expired:
+                if problem.fingerprint != identity:
+                    raise ValidationError("plugin mutated the running problem")
+                tick = search_budget.child(config.checkpoint_interval_s)
+                generation_seconds = tick.remaining * (1 - config.selection_fraction)
+                for gi, generator in enumerate(generators):
+                    if tick.expired:
+                        break
+                    child = tick.child(generation_seconds / len(generators))
+                    context = replace(context, incumbent=incumbent, bank=bank.candidates)
+                    if binder:
+                        binder(child)
+                    spec = config.generators[gi]
+                    isolated = spec.execution == "process" or (
+                        spec.execution == "auto" and not getattr(generator, "cooperative", False)
+                    )
+                    if isolated:
+                        generators[gi], batch = isolated_call(generator, context, child, "generator")
+                    else:
+                        batch = generator.generate(context, child)
+                    for path in batch:
+                        if child.expired:
+                            break
+                        bank.admit(path, valid, score)
+                if problem.fingerprint != identity:
+                    raise ValidationError("plugin mutated the running problem")
+                if binder:
+                    binder(budget)
+                context = replace(context, incumbent=incumbent, bank=bank.candidates)
+                if bank.active:
+                    selection_budget = search_budget.child(
+                        max(0.001, config.checkpoint_interval_s * config.selection_fraction)
+                    )
+                    if not selection_budget.expired:
+                        spec = config.selector
+                        isolated = spec.execution == "process" or (
+                            spec.execution == "auto" and not getattr(selector, "cooperative", False)
+                        )
+                        if isolated:
+                            selector, last = isolated_call(
+                                selector, context, selection_budget, "selector", bank.candidates, incumbent
+                            )
+                        else:
+                            last = selector.solve(context, bank.candidates, selection_budget, incumbent)
+                        last_bank = tuple(p.id for p in bank.candidates)
+                        if problem.fingerprint != identity:
+                            raise ValidationError("selector mutated the running problem")
+                        if last.selected:
+                            validation_budget = budget.child(budget.remaining)
+                            if validate_selection(
+                                problem, last.selected, adapter, self.registry, validation_budget
+                            ):
+                                raise ValidationError(
+                                    "selector returned a solution violating the original problem"
+                                )
+                            value = evaluate(problem, last.selected, self.registry)
+                            if better(value, report):
+                                incumbent, report = last.selected, value
+                                bank.protect(incumbent)
+                event = ProgressEvent(
+                    elapsed_s=time.monotonic() - started,
+                    active_alpha=bank.active,
+                    generated=bank.counts["generated"],
+                    objective=report.value if report else None,
+                    phase_values=report.phase_values if report else (),
+                    selector_status=last.status if last else "UNKNOWN",
+                    phase_optimal=last.phase_optimal if last else (),
+                )
+                trace.append(event)
+                if on_progress:
+                    on_progress(event)
+                if on_snapshot and event.elapsed_s - last_snapshot_s >= getattr(on_snapshot, "interval_s", 0):
+                    on_snapshot(event, bank.candidates, incumbent)
+                    last_snapshot_s = event.elapsed_s
+                if config.checkpoint_path and not budget.expired:
+                    save_checkpoint(
+                        config.checkpoint_path, problem, config, bank, incumbent, generators, rng, codec
+                    )
+                if (
+                    not full_budget
+                    and all(getattr(g, "exhausted", False) for g in generators)
+                    and last
+                    and (last.proof_scope == "bank" or last.status == "INFEASIBLE_RESTRICTED_BANK")
+                ):
+                    stop_reason = "generator_exhausted"
+                    break
+        except BudgetExpired:
+            pass
+        except ConfigurationError:
+            raise
+        except Exception as e:
+            errors.append(f"{type(e).__name__}: {e}")
+            stop_reason = "error"
+        if on_snapshot and trace:
+            final_event = ProgressEvent(
+                elapsed_s=time.monotonic() - started,
+                active_alpha=bank.active,
+                generated=bank.counts["generated"],
+                objective=report.value if report else None,
+                phase_values=report.phase_values if report else (),
+                selector_status=last.status if last else "UNKNOWN",
+                phase_optimal=last.phase_optimal if last else (),
+            )
+            try:
+                on_snapshot(final_event, bank.candidates, incumbent)
+            except Exception as e:
+                errors.append(f"final snapshot failed: {type(e).__name__}: {e}")
+                stop_reason = "error"
+        if budget.cancelled.is_set():
+            status, stop_reason = Status.CANCELLED, "cancelled"
+        elif errors:
+            status = Status.ERROR
+        elif incumbent:
+            status = Status.FEASIBLE
+        elif last and last.status == "INFEASIBLE_RESTRICTED_BANK":
+            status = Status.INFEASIBLE_RESTRICTED_BANK
+        else:
+            status = Status.NO_FEASIBLE_SOLUTION
+        proof = "none"
+        phase_optimal, bound = (), None
+        if (
+            last
+            and last.selected
+            and {p.id for p in last.selected} == {p.id for p in incumbent}
+            and last_bank == tuple(p.id for p in bank.candidates)
+            and not errors
+        ):
+            proof, phase_optimal, bound = last.proof_scope, last.phase_optimal, last.bound
+        solution = None
+        if incumbent:
+            try:
+                solution = adapter.reconstruct(original_problem, incumbent)
+            except Exception as e:
+                errors.append(f"reconstruction failed: {type(e).__name__}: {e}")
+                status, stop_reason, proof = Status.ERROR, "error", "none"
+        # Only publish an incumbent which completed independent validation while time remained.
+        return SolveResult(
+            status=status,
+            selected=incumbent,
+            solution=solution,
+            objective=report,
+            elapsed_s=time.monotonic() - started,
+            bank_counts=bank.report(),
+            trace=tuple(trace),
+            errors=tuple(errors),
+            phase_optimal=phase_optimal,
+            proof_scope=proof,
+            bound=bound,
+            stop_reason=stop_reason,
+            fingerprint=identity,
+        )
+
+
+def solve(problem, config=None, **kwargs):
+    return Optimizer().solve(problem, config, **kwargs)

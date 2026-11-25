@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "simple-assembly-line-balancing-problem-salbp",
+  "title": "Simple Assembly Line Balancing Problem (SALBP)",
+  "category": "Scheduling",
+  "reference_url": "https://www.hexaly.com/templates/simple-assembly-line-balancing-problem-salbp",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "job, machine schedule, or activity group",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

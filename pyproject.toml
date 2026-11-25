@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pathopt-sdk"
+version = "0.1.0"
+description = "Extensible pathway-bank optimization with explicit objectives and validation"
+readme = "SDK_README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = ["pydantic>=2.12,<3", "ortools==9.15.6755", "PyYAML>=6,<7", "cloudpickle>=3,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10", "ruff>=0.14"]
+
+[project.scripts]
+pathopt = "pathopt.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pathopt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/sdk"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 110
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/docs/sdk", "/examples/sdk", "/tests/sdk", "/templates", "/schemas/sdk", "/pyproject.toml", "/SDK_README.md", "/uv.lock"]

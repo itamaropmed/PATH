@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "bin-packing-problem-with-conflicts-bppc",
+  "title": "Bin Packing Problem with Conflicts (BPPC)",
+  "category": "Packing",
+  "reference_url": "https://www.hexaly.com/templates/bin-packing-problem-with-conflicts-bppc",
+  "status": "reference",
+  "builder": "bin_packing",
+  "scope": "Bounded finite reference; not a large-instance performance claim",
+  "suggested_decomposition": "feasible packing pattern",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

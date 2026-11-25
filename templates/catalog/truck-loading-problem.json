@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "truck-loading-problem",
+  "title": "Truck Loading Problem",
+  "category": "Packing",
+  "reference_url": "https://www.hexaly.com/templates/truck-loading-problem",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "feasible packing pattern",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

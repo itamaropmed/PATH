@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "wind-farm-layout-optimization-problem-wflop",
+  "title": "Wind Farm Layout Optimization Problem (WFLOP)",
+  "category": "Location",
+  "reference_url": "https://www.hexaly.com/templates/wind-farm-layout-optimization-problem-wflop",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "facility assignment/configuration",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

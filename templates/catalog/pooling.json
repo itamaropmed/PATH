@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "pooling",
+  "title": "Pooling Problem",
+  "category": "Nonlinear",
+  "reference_url": "https://www.hexaly.com/templates/pooling",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "decision-variable block",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

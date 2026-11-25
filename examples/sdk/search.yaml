@@ -1,0 +1,14 @@
+schema_version: '1.0'
+time_limit_s: 5
+alpha: 100
+seed: 0
+workers: 1
+generators:
+  - name: cpsat_lns
+    parameters: {batch_size: 8}
+  - name: ga
+    parameters: {population_size: 16, mutation_rate: 0.25}
+  - name: sa
+    parameters: {temperature: 1.0, cooling: 0.98}
+selector: {name: cpsat}
+checkpoint_path: .sdk-state/example.json
