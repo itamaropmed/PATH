@@ -8,6 +8,7 @@ from collections.abc import Sequence
 
 from pydantic import Field
 
+from ._version import __version__
 from .budget import Budget
 from .engine import Optimizer
 from .errors import BudgetExpired, ProfileMismatch
@@ -37,7 +38,7 @@ class CalibrationProfile(Spec):
     observations: tuple[dict, ...] = ()
     feature_ranges: dict[str, tuple[float, float]] = Field(default_factory=dict)
     python: str = platform.python_version()
-    sdk_version: str = "0.1.0"
+    sdk_version: str = __version__
     solver_version: str = "9.15.6755"
 
     def alpha_for(self, problem):
@@ -47,7 +48,7 @@ class CalibrationProfile(Spec):
         import importlib.metadata
 
         if (
-            self.sdk_version != "0.1.0"
+            self.sdk_version != __version__
             or self.solver_version != importlib.metadata.version("ortools")
             or self.python.split(".")[:2] != platform.python_version().split(".")[:2]
         ):

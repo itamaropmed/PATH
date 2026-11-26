@@ -37,6 +37,7 @@ class Optimizer:
         full_budget=False,
     ):
         config = config or SolveConfig()
+        config = SolveConfig.model_validate(config.model_dump(mode="json"))
         if profile is not None:
             profile.check(problem, config)
             config = config.model_copy(update={"alpha": profile.alpha_for(problem)})
@@ -65,8 +66,15 @@ class Optimizer:
         stop_reason = "deadline"
         search_budget = budget.child(budget.remaining * (1 - config.validation_reserve_fraction))
 
+        def snapshot(paths):
+            return tuple(p.model_copy(deep=True) for p in paths)
+
         def valid(p):
-            return not validate_candidate(problem, p, adapter, self.registry)
+            before = p.model_dump(mode="json")
+            violations = validate_candidate(problem, p, adapter, self.registry)
+            if p.model_dump(mode="json") != before:
+                raise ValidationError("validator mutated a candidate")
+            return not violations
 
         def score(p):
             scorer = getattr(adapter, "candidate_score", None)
@@ -74,12 +82,28 @@ class Optimizer:
                 return scorer(problem, p)
             return evaluate(problem, (p,), self.registry).phase_values
 
+        def validated_report(paths, *, allow_infeasible=False):
+            before = tuple(p.model_dump(mode="json") for p in paths)
+            violations = validate_selection(problem, paths, adapter, self.registry, budget)
+            if tuple(p.model_dump(mode="json") for p in paths) != before:
+                raise ValidationError("solution validation mutated candidates")
+            if violations:
+                if allow_infeasible:
+                    return None
+                raise ValidationError("selector returned a solution violating the original problem")
+            value = evaluate(problem, paths, self.registry)
+            if tuple(p.model_dump(mode="json") for p in paths) != before:
+                raise ValidationError("solution validation or evaluation mutated candidates")
+            if problem.fingerprint != identity:
+                raise ValidationError("solution evaluation mutated the running problem")
+            return value
+
         if resume_from:
             saved = load_checkpoint(resume_from, codec)
             same = saved["problem_fingerprint"] == identity
             if not same and not replan:
                 raise CheckpointError("problem changed; use replan=True to revalidate cached paths")
-            if same:
+            if same and not replan:
                 if saved["search"] != [s.model_dump(mode="json") for s in config.generators] or saved[
                     "selector"
                 ] != config.selector.model_dump(mode="json"):
@@ -100,10 +124,13 @@ class Optimizer:
             refreshed_inc = tuple(p for p in refreshed_inc if p is not None and valid(p))
             if len(refreshed_inc) == len(problem.partitions):
                 try:
-                    if not validate_selection(problem, refreshed_inc, adapter, self.registry, budget):
-                        incumbent, report = refreshed_inc, evaluate(problem, refreshed_inc, self.registry)
+                    value = validated_report(refreshed_inc, allow_infeasible=True)
+                    if value is not None:
+                        incumbent, report = snapshot(refreshed_inc), value
                 except BudgetExpired:
                     pass
+                except ValidationError as exc:
+                    raise CheckpointError(str(exc)) from exc
             bank.protect(incumbent)
             for p in [*incumbent, *saved["candidates"]]:
                 if budget.expired:
@@ -121,7 +148,7 @@ class Optimizer:
                     if tick.expired:
                         break
                     child = tick.child(generation_seconds / len(generators))
-                    context = replace(context, incumbent=incumbent, bank=bank.candidates)
+                    context = replace(context, incumbent=snapshot(incumbent), bank=bank.candidates)
                     if binder:
                         binder(child)
                     spec = config.generators[gi]
@@ -140,7 +167,7 @@ class Optimizer:
                     raise ValidationError("plugin mutated the running problem")
                 if binder:
                     binder(budget)
-                context = replace(context, incumbent=incumbent, bank=bank.candidates)
+                context = replace(context, incumbent=snapshot(incumbent), bank=bank.candidates)
                 if bank.active:
                     selection_budget = search_budget.child(
                         max(0.001, config.checkpoint_interval_s * config.selection_fraction)
@@ -152,24 +179,33 @@ class Optimizer:
                         )
                         if isolated:
                             selector, last = isolated_call(
-                                selector, context, selection_budget, "selector", bank.candidates, incumbent
+                                selector,
+                                context,
+                                selection_budget,
+                                "selector",
+                                bank.candidates,
+                                snapshot(incumbent),
                             )
                         else:
-                            last = selector.solve(context, bank.candidates, selection_budget, incumbent)
+                            last = selector.solve(
+                                context, bank.candidates, selection_budget, snapshot(incumbent)
+                            )
                         last_bank = tuple(p.id for p in bank.candidates)
                         if problem.fingerprint != identity:
                             raise ValidationError("selector mutated the running problem")
                         if last.selected:
-                            validation_budget = budget.child(budget.remaining)
-                            if validate_selection(
-                                problem, last.selected, adapter, self.registry, validation_budget
+                            selected = snapshot(last.selected)
+                            current = {
+                                p.id: p.model_dump(exclude={"source", "revision"}) for p in bank.candidates
+                            }
+                            if any(
+                                current.get(p.id) != p.model_dump(exclude={"source", "revision"})
+                                for p in selected
                             ):
-                                raise ValidationError(
-                                    "selector returned a solution violating the original problem"
-                                )
-                            value = evaluate(problem, last.selected, self.registry)
+                                raise ValidationError("selector returned paths outside the current bank")
+                            value = validated_report(selected)
                             if better(value, report):
-                                incumbent, report = last.selected, value
+                                incumbent, report = snapshot(selected), value
                                 bank.protect(incumbent)
                 event = ProgressEvent(
                     elapsed_s=time.monotonic() - started,
@@ -184,7 +220,7 @@ class Optimizer:
                 if on_progress:
                     on_progress(event)
                 if on_snapshot and event.elapsed_s - last_snapshot_s >= getattr(on_snapshot, "interval_s", 0):
-                    on_snapshot(event, bank.candidates, incumbent)
+                    on_snapshot(event, bank.candidates, snapshot(incumbent))
                     last_snapshot_s = event.elapsed_s
                 if config.checkpoint_path and not budget.expired:
                     save_checkpoint(
@@ -216,7 +252,7 @@ class Optimizer:
                 phase_optimal=last.phase_optimal if last else (),
             )
             try:
-                on_snapshot(final_event, bank.candidates, incumbent)
+                on_snapshot(final_event, bank.candidates, snapshot(incumbent))
             except Exception as e:
                 errors.append(f"final snapshot failed: {type(e).__name__}: {e}")
                 stop_reason = "error"
@@ -243,7 +279,7 @@ class Optimizer:
         solution = None
         if incumbent:
             try:
-                solution = adapter.reconstruct(original_problem, incumbent)
+                solution = adapter.reconstruct(original_problem, snapshot(incumbent))
             except Exception as e:
                 errors.append(f"reconstruction failed: {type(e).__name__}: {e}")
                 status, stop_reason, proof = Status.ERROR, "error", "none"

@@ -22,7 +22,9 @@ class SearchContext:
     def rank(self, path: PathCandidate) -> tuple[float, ...]:
         scorer = getattr(self.adapter, "candidate_score", None)
         if scorer:
-            return (float(scorer(self.problem, path)),)
+            from .evaluation import normalize_rank
+
+            return normalize_rank(scorer(self.problem, path))
         from .evaluation import evaluate
 
         return evaluate(self.problem, (path,), self.registry).phase_values

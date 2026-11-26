@@ -7,6 +7,17 @@ from .errors import ConfigurationError, ValidationError
 from .models import ObjectiveReport
 
 
+def normalize_rank(value) -> tuple[float, ...]:
+    """Validate a scalar or lexicographic candidate rank before comparing candidates."""
+    try:
+        rank = tuple(float(v) for v in value) if isinstance(value, (tuple, list)) else (float(value),)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValidationError("candidate rank must contain finite numbers") from exc
+    if not rank or not all(math.isfinite(v) for v in rank):
+        raise ValidationError("candidate rank must be nonempty and finite")
+    return rank
+
+
 def validate_capabilities(problem, registry):
     for s in problem.constraints:
         registry.require_version("constraint", s.plugin, s.version)

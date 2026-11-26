@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.1.0 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.1.1 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -17,3 +17,23 @@ Template status is explicit: 16 built-in builder ids currently cover bounded exa
 Complex variants (routing breaks, stochastic scheduling, nonlinear blending, specialized simulation, etc.) need
 their own exact adapters/operators and acceptance tests. A generic plugin interface does not establish their
 correctness or performance. Rust acceleration and additional built-in metaheuristics remain deferred.
+
+## 0.1.1 hardening
+
+Candidate admission is transactional, including eviction scores and counts. Invalid/empty/nonfinite ranking
+vectors and inconsistent rank dimensions fail before admission. Protection reserves enough bank capacity for
+missing partitions and checks per-partition limits. Candidate validation and scoring may inspect, but cannot
+rewrite, candidate values. Callbacks receive owned copies; retained callback references cannot rewrite the bank.
+
+Generators, selectors, snapshot callbacks and reconstruction receive separate incumbent snapshots. The engine
+checks selected decisions and metrics against the current bank and detects candidate mutation during final
+validation/evaluation. A plugin failure preserves the last independently validated incumbent and clears proof
+claims. These are correctness boundaries for plugins, not a sandbox for untrusted Python code.
+
+Explicit `replan=True` starts fresh search state, including when the problem is unchanged and generator/selector
+settings change. Ordinary resume still requires compatible search settings and restores checkpoint search state.
+Profiles from 0.1.0 require recalibration because runtime compatibility includes the SDK version.
+
+See [the development roadmap](ROADMAP.md) for the remaining release work. Stateful adapter instances must not
+be shared between concurrent solves. Cooperative adapter/KPI/callback hooks must obey their budget contracts;
+process-isolated generator/selector deadlines do not establish a hard end-to-end deadline for arbitrary hooks.

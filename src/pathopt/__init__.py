@@ -1,5 +1,6 @@
 """PATH: user-defined objectives, pluggable path search, constrained bank recombination."""
 
+from ._version import __version__ as __version__
 from .bank import PathBank
 from .engine import Optimizer, solve
 from .models import (
@@ -17,7 +18,6 @@ from .models import (
 )
 from .registry import Registry, default_registry
 
-__version__ = "0.1.0"
 __all__ = [
     "Optimizer",
     "solve",

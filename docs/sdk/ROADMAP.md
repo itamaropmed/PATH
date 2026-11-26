@@ -1,0 +1,51 @@
+# PATH SDK development roadmap
+
+The current artifact is 0.1.1, a standalone release candidate. Each step below has an acceptance gate; broad
+problem coverage will come from independently verified adapters, not a claim that one decomposition fits all.
+
+## 1. Execution isolation and checkpoint compatibility
+
+Introduce per-run adapter factories or a documented clone contract, eliminating shared caches and budget bindings.
+Test simultaneous solves with distinct problems, cancellation and plugin failures. Extend checkpoint manifests
+with explicit runtime/component compatibility and corruption diagnostics. Require restart/replan whenever saved
+search state is incompatible. Measure validation and callback costs; define which hooks can be isolated and which
+must be cooperative, without promising arbitrary Python callbacks can be forcibly stopped in-process.
+
+Acceptance: concurrent runs cannot share mutable solver state; interrupted/corrupt checkpoints never replace a
+valid incumbent; compatible resumes reproduce seeded search behavior within documented solver limits.
+
+## 2. BL/Reuth production bridge parity
+
+Run approved synthetic cases inside the pinned private environment (engine 991e9d2, models 8.1.0), then a permitted
+offline validation set. Compare every objective contribution, constant, priority phase, capacity, group rule and
+weekly coupling against a fresh full model. Record revisions and discrepancy reports. Greatmix remains read-only.
+
+Acceptance: independently recomputed objectives and all hard rules agree; unsupported native terms fail clearly.
+
+## 3. Domain adapters and realistic benchmark harness
+
+Extend scheduling, routing/time windows, assignment and packing beyond bounded reference builders. Use lazy domain
+operators and compact payloads rather than materializing entire solution spaces. Keep training, hyperparameter
+calibration and held-out comparisons separate. Record feasibility, objective, wall time, CPU allowance, seeds,
+solver versions and restricted-bank proof scope. Never relabel historical research results as SDK results.
+
+Acceptance per template: tiny exhaustive oracle, infeasible and boundary cases, independent final validation,
+a runnable documented example, and multi-seed comparisons at equal resource budgets on representative instances.
+
+## 4. Calibration and replanning at scale
+
+Exercise late improvements, partition imbalance, changed resource availability, rule drift and incomplete searches.
+Measure memory and checkpoint growth as alpha increases. Include candidate provenance and invalidation reasons.
+Profiles require independent holdouts before being labelled validated; unsupported plateaus remain inconclusive.
+
+Acceptance: bank limits preserve incumbent/coverage; new data triggers the documented refresh rules; calibration
+and replay fit a single campaign budget and preserve the user's objective and fixed normalization.
+
+## 5. Distribution and service readiness
+
+Add clean-install and supported-platform CI, dependency/security maintenance, API compatibility policy, structured
+progress/failure telemetry and performance regression gates. Profile first; accelerate hot paths in Rust only
+when measurements justify it. Keep business data and optional private dependencies out of core distributions.
+
+Acceptance: reproducible builds and documented operating limits; no production-ready label until parity,
+isolation and representative-scale acceptance gates have evidence.

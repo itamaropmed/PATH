@@ -63,7 +63,7 @@ model or solution code was copied. `status=planned` entries are **not implemente
 
 ## Important status
 
-This is an initial SDK release candidate. Synthetic core/bridge tests run independently of Greatmix. Live
+This is SDK 0.1.1, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
 parity against engine `991e9d2` with `models==8.1.0` must be run inside that private environment before production
 rollout. See [production bridge](docs/sdk/production-bridge.md) and [release gates](docs/sdk/STATUS.md).
 A restricted-bank proof is never presented as global optimality of the original problem.
@@ -72,3 +72,6 @@ A restricted-bank proof is never presented as global optimality of the original 
 - [Calibration and replanning](docs/sdk/calibration.md)
 - [Adding any optimizer](examples/sdk/custom_optimizer.py)
 - [Contributing a template](docs/sdk/templates.md)
+
+- [Current validation evidence](docs/sdk/VALIDATION.md)
+- [Development roadmap and acceptance gates](docs/sdk/ROADMAP.md)

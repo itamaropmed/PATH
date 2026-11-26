@@ -3,7 +3,8 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Callable, Iterable
 
-from .errors import ConfigurationError
+from .errors import ConfigurationError, ValidationError
+from .evaluation import normalize_rank
 from .models import PathCandidate
 
 
@@ -31,52 +32,72 @@ class PathBank:
         return len(self._paths)
 
     def protect(self, paths: Iterable[PathCandidate]):
-        ids = {p.id for p in paths}
-        if len(ids) > self.alpha:
-            raise ConfigurationError("alpha is smaller than the protected incumbent")
-        self._protected = ids
+        protected = {p.id: p for p in paths}
+        per = Counter(p.partition for p in protected.values())
+        if set(per) - set(self.partitions):
+            raise ConfigurationError("protected paths contain an unknown partition")
+        minimum = len(protected) + len(set(self.partitions) - set(per))
+        if minimum > self.alpha:
+            raise ConfigurationError("alpha cannot accommodate protected paths and partition coverage")
+        if self.per_partition_limit and any(n > self.per_partition_limit for n in per.values()):
+            raise ConfigurationError("protected paths exceed per-partition limit")
+        self._protected = set(protected)
 
     def admit(self, path: PathCandidate, validate: Callable, score: Callable) -> bool:
+        """Admit atomically; callbacks own copies and must not rewrite candidate decisions."""
         self.counts["generated"] += 1
-        if path.partition not in self.partitions or not validate(path):
-            self.counts["rejected"] += 1
-            return False
-        key = path.signature
-        if key in self._paths:
-            self.counts["duplicate"] += 1
-            return False
-        p = path.model_copy(deep=True)
-        old = dict(self._paths)
-        value = score(p)
-        rank = tuple(float(v) for v in value) if isinstance(value, (tuple, list)) else (float(value),)
-        self._paths[key], self._scores[key] = p, rank
-        while True:
-            per = Counter(v.partition for v in self._paths.values())
-            excessive = {
-                k for k, n in per.items() if self.per_partition_limit and n > self.per_partition_limit
-            }
-            if not excessive and len(self._paths) <= self.alpha:
-                break
-            removable = [
-                k
-                for k, v in self._paths.items()
-                if k not in self._protected
-                and per[v.partition] > 1
-                and (not excessive or v.partition in excessive)
-            ]
-            if not removable:
-                self._paths = old
-                self._scores.pop(key, None)
+        try:
+            p = PathCandidate.model_validate(path.model_dump(mode="json"))
+            before = p.model_dump(mode="json")
+            if p.partition not in self.partitions:
                 self.counts["rejected"] += 1
                 return False
-            victim = min(removable, key=lambda k: (self._scores[k], k))
-            self._paths.pop(victim)
-            self._scores.pop(victim)
-            if victim != key:
-                self.counts["evicted"] += 1
-        if key not in self._paths:
+            valid = validate(p)
+            if p.model_dump(mode="json") != before:
+                raise ValidationError("validator mutated a candidate")
+            if not valid:
+                self.counts["rejected"] += 1
+                return False
+            key = p.signature
+            if key in self._paths:
+                self.counts["duplicate"] += 1
+                return False
+            rank = normalize_rank(score(p))
+            if p.model_dump(mode="json") != before:
+                raise ValidationError("scorer mutated a candidate")
+            if self._scores and len(rank) != len(next(iter(self._scores.values()))):
+                raise ValidationError("candidate rank dimensions changed within the bank")
+            paths, scores = dict(self._paths), dict(self._scores)
+            # Never retain references handed to user callbacks.
+            paths[key], scores[key] = p.model_copy(deep=True), rank
+            while True:
+                per = Counter(v.partition for v in paths.values())
+                excessive = {
+                    k for k, n in per.items() if self.per_partition_limit and n > self.per_partition_limit
+                }
+                if not excessive and len(paths) <= self.alpha:
+                    break
+                removable = [
+                    k
+                    for k, v in paths.items()
+                    if k not in self._protected
+                    and per[v.partition] > 1
+                    and (not excessive or v.partition in excessive)
+                ]
+                if not removable:
+                    self.counts["rejected"] += 1
+                    return False
+                victim = min(removable, key=lambda k: (scores[k], k))
+                paths.pop(victim)
+                scores.pop(victim)
+            if key not in paths:
+                self.counts["rejected"] += 1
+                return False
+        except Exception:
             self.counts["rejected"] += 1
-            return False
+            raise
+        self.counts["evicted"] += len(set(self._paths) - set(paths))
+        self._paths, self._scores = paths, scores
         self.counts["admitted"] += 1
         return True
 
