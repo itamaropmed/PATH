@@ -5,12 +5,14 @@ from collections import defaultdict
 
 from .errors import ConfigurationError, UnsupportedFeature
 from .selectors import solve_cp
+from .search import partition_order, require_operators
 
 
 class CPSATLNSGenerator:
     """CP-SAT local search over finite domains, or an adapter's native local-model generator."""
 
     cooperative = True
+    native_hook = "generate_local"
 
     def __init__(self, batch_size=32):
         if batch_size < 1:
@@ -28,17 +30,17 @@ class CPSATLNSGenerator:
 
     def generate(self, context, budget):
         adapter, problem = context.adapter, context.problem
-        if callable(getattr(adapter, "generate_local", None)):
-            yield from adapter.generate_local(context, budget)
+        native = getattr(adapter, self.native_hook, None)
+        if callable(native):
+            yield from native(context, budget)
             return
         if not callable(getattr(adapter, "catalog", None)):
-            raise UnsupportedFeature("CP-SAT/LNS generator needs catalog() or generate_local()")
-        from ortools.sat.python import cp_model
+            raise UnsupportedFeature(f"generator needs catalog() or {self.native_hook}()")
 
         produced = 0
         while not budget.expired and produced < self.batch_size:
             progress = False
-            for partition in problem.partitions:
+            for partition in partition_order(context):
                 if budget.expired or produced >= self.batch_size:
                     break
                 choices = [
@@ -49,23 +51,53 @@ class CPSATLNSGenerator:
                 if not choices:
                     continue
                 progress = True
-                m = cp_model.CpModel()
-                vs = [m.new_bool_var(str(i)) for i in range(len(choices))]
-                m.add_exactly_one(vs)
-                # Objective is for candidate generation only; global constraints belong to the selector.
-                ranks = {rank: i for i, rank in enumerate(sorted({context.rank(p) for p in choices}))}
-                m.maximize(sum(ranks[context.rank(p)] * v for p, v in zip(choices, vs)))
-                solver, status = solve_cp(
-                    m, budget.child(min(0.1, budget.remaining)), context.rng.randrange(2**30)
-                )
-                if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-                    p = next(p for p, v in zip(choices, vs) if solver.value(v))
+                p = self._choose(choices, context, budget)
+                if p is not None:
                     self.seen[partition].add(p.id)
                     produced += 1
                     yield p
             if not progress:
                 self.exhausted = True
                 break
+
+    def _choose(self, choices, context, budget):
+        from ortools.sat.python import cp_model
+
+        m = cp_model.CpModel()
+        vs = [m.new_bool_var(str(i)) for i in range(len(choices))]
+        m.add_exactly_one(vs)
+        # Local ranks guide generation; every global rule remains the selector's responsibility.
+        ranks = {rank: i for i, rank in enumerate(sorted({context.rank(p) for p in choices}))}
+        m.maximize(sum(ranks[context.rank(p)] * v for p, v in zip(choices, vs)))
+        solver, status = solve_cp(m, budget.child(min(0.1, budget.remaining)), context.rng.randrange(2**30))
+        if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            return next(p for p, v in zip(choices, vs) if solver.value(v))
+        return None
+
+
+class MILPGenerator(CPSATLNSGenerator):
+    """MILP finite-domain harvesting or a domain's generate_milp_local hook."""
+
+    native_hook = "generate_milp_local"
+
+    def __init__(self, backend="SCIP", batch_size=32):
+        super().__init__(batch_size=batch_size)
+        self.backend = backend
+
+    def _choose(self, choices, context, budget):
+        from .milp import MILPCompilation, solve_milp
+
+        c = MILPCompilation(context.problem, choices, self.backend)
+        m = c.model
+        if not m.SetNumThreads(budget.workers):
+            raise UnsupportedFeature("MILP generator cannot honor the worker allowance")
+        m.Add(m.Sum(c.choices) == 1)
+        ranks = {rank: i for i, rank in enumerate(sorted({context.rank(p) for p in choices}))}
+        m.Maximize(m.Sum(ranks[context.rank(p)] * v for p, v in zip(choices, c.choices)))
+        status = solve_milp(m, budget.child(min(0.1, budget.remaining)))
+        if status in (m.OPTIMAL, m.FEASIBLE):
+            return next(p for p, v in zip(choices, c.choices) if v.solution_value() > 0.5)
+        return None
 
 
 class GeneticGenerator:
@@ -89,10 +121,12 @@ class GeneticGenerator:
 
     def generate(self, context, budget):
         a, p, rng = context.adapter, context.problem, context.rng
+        require_operators(a, "random_candidate", "mutate", "repair", "crossover")
+        partitions = partition_order(context)
         for i in range(self.batch_size):
             if budget.expired:
                 break
-            key = p.partitions[i % len(p.partitions)]
+            key = partitions[i % len(partitions)]
             pop = self.populations[key]
             if len(pop) < 2:
                 child = a.random_candidate(p, key, rng)
@@ -132,10 +166,12 @@ class SimulatedAnnealingGenerator:
 
     def generate(self, context, budget):
         a, p, rng = context.adapter, context.problem, context.rng
+        require_operators(a, "random_candidate", "mutate", "repair")
+        partitions = partition_order(context)
         for i in range(self.batch_size):
             if budget.expired:
                 break
-            key = p.partitions[i % len(p.partitions)]
+            key = partitions[i % len(partitions)]
             old = self.current.get(key) or a.random_candidate(p, key, rng)
             child = a.repair(p, a.mutate(p, old, rng), rng)
             if child is not None and context.valid(child):

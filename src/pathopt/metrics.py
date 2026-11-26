@@ -7,6 +7,14 @@ from .errors import ConfigurationError
 class PairMetric:
     """A genuinely global interaction: count whether both task sets are represented."""
 
+    def encode_milp(self, c, p):
+        a, b = c.tasks_active(p["left"]), c.tasks_active(p["right"])
+        both = c.model.BoolVar("pair")
+        c.model.Add(both <= a)
+        c.model.Add(both <= b)
+        c.model.Add(both >= a + b - 1)
+        return p.get("value", 1) * both
+
     def evaluate(self, problem, selected, p):
         tasks = {t for x in selected for t in x.tasks}
         return (
@@ -28,6 +36,9 @@ class PairMetric:
 
 
 class ActiveMetric:
+    def encode_milp(self, c, p):
+        return c.model.Sum(c.active(k) for k in p["keys"])
+
     def evaluate(self, problem, selected, p):
         n = totals(selected)
         return float(sum(n[k] > 0 for k in p["keys"]))
@@ -37,6 +48,9 @@ class ActiveMetric:
 
 
 class ThresholdMetric:
+    def encode_milp(self, c, p):
+        return c.model.Sum(c.threshold(k, p["threshold"]) for k in p["keys"])
+
     def evaluate(self, problem, selected, p):
         n = totals(selected)
         return float(sum(n[k] >= p["threshold"] for k in p["keys"]))
@@ -61,6 +75,9 @@ def register_metrics(registry):
 
 
 class ActivationCost:
+    def encode_milp(self, c, p):
+        return c.model.Sum(cost * c.active(key) for key, cost in p["costs"].items())
+
     def evaluate(self, problem, selected, p):
         n = totals(selected)
         return float(sum(cost for key, cost in p["costs"].items() if n[key] > 0))
@@ -72,6 +89,9 @@ class ActivationCost:
 
 
 class MaxPayload:
+    def encode_milp(self, c, p):
+        return c.maximum_selected([x.payload.get(p["field"], 0) for x in c.paths])
+
     def evaluate(self, problem, selected, p):
         return float(max((x.payload.get(p["field"], 0) for x in selected), default=0))
 
@@ -85,6 +105,23 @@ class MaxPayload:
 
 
 class CutMetric:
+    def encode_milp(self, c, p):
+        side = {
+            k: c.model.Sum(
+                v for x, v in zip(c.paths, c.choices) if x.partition == k and x.payload["side"] == 1
+            )
+            for k in c.problem.partitions
+        }
+        terms = []
+        for a, b, weight in p["edges"]:
+            cut = c.model.BoolVar("cut")
+            c.model.Add(cut >= side[a] - side[b])
+            c.model.Add(cut >= side[b] - side[a])
+            c.model.Add(cut <= side[a] + side[b])
+            c.model.Add(cut <= 2 - side[a] - side[b])
+            terms.append(weight * cut)
+        return c.model.Sum(terms)
+
     def evaluate(self, problem, selected, p):
         sides = {x.partition: x.payload["side"] for x in selected}
         return float(sum(w for a, b, w in p["edges"] if a in sides and b in sides and sides[a] != sides[b]))

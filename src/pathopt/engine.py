@@ -96,6 +96,7 @@ class Optimizer:
                 raise ValidationError("solution validation or evaluation mutated candidates")
             if problem.fingerprint != identity:
                 raise ValidationError("solution evaluation mutated the running problem")
+            budget.check()
             return value
 
         if resume_from:
@@ -119,7 +120,7 @@ class Optimizer:
                         if not restore:
                             raise CheckpointError("generator cannot restore its state")
                         restore(state)
-            refresh = getattr(adapter, "refresh_candidate", lambda p, x: x)
+            refresh = getattr(adapter, "refresh_candidate", None) or (lambda p, x: x)
             refreshed_inc = [refresh(problem, p) if not same else p for p in saved["incumbent"]]
             refreshed_inc = tuple(p for p in refreshed_inc if p is not None and valid(p))
             if len(refreshed_inc) == len(problem.partitions):

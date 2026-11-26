@@ -3,6 +3,7 @@ from pathopt import Optimizer, PluginSpec, SolveConfig
 from pathopt.budget import Budget
 from pathopt.evaluation import evaluate
 from pathopt.selectors import CPSATSelector, EnumeratingSelector
+from pathopt.milp import MILPSelector
 from pathopt.templates import build, catalog
 
 CASES = {
@@ -85,12 +86,13 @@ CASES = {
 }
 
 
+@pytest.mark.parametrize("selector", [CPSATSelector, MILPSelector])
 @pytest.mark.parametrize("name", CASES)
-def test_reference_templates_match_exhaustive(name, context):
+def test_reference_templates_match_exhaustive(name, context, selector):
     p = build(name, CASES[name])
     ctx = context(p)
     bank = tuple(ctx.adapter.catalog(p))
-    cp = CPSATSelector().solve(ctx, bank, Budget.seconds(2))
+    cp = selector().solve(ctx, bank, Budget.seconds(2))
     exact = EnumeratingSelector().solve(ctx, bank, Budget.seconds(2))
     assert cp.selected and exact.selected
     assert (

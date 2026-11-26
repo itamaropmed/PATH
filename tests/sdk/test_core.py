@@ -19,6 +19,7 @@ from pathopt.budget import Budget
 from pathopt.errors import ConfigurationError, UnsupportedFeature
 from pathopt.evaluation import evaluate
 from pathopt.selectors import CPSATSelector, EnumeratingSelector
+from pathopt.milp import MILPSelector
 
 
 def test_cp_matches_exhaustive_knapsack(knapsack, context):
@@ -31,7 +32,8 @@ def test_cp_matches_exhaustive_knapsack(knapsack, context):
     assert cp.proof_scope == "bank"
 
 
-def test_lambda_vector_scalar_and_lexicographic(context):
+@pytest.mark.parametrize("selector", [CPSATSelector, MILPSelector])
+def test_lambda_vector_scalar_and_lexicographic(context, selector):
     with pytest.raises(ValidationError):
         ObjectiveSpec(kpis=(KPISpec(id="a"), KPISpec(id="b")), weights=2)
     with pytest.raises(ValidationError):
@@ -52,7 +54,7 @@ def test_lambda_vector_scalar_and_lexicographic(context):
         data={"candidates": [x.model_dump() for x in paths]},
     )
     ctx = context(p)
-    r = CPSATSelector().solve(ctx, tuple(paths), Budget.seconds(2))
+    r = selector().solve(ctx, tuple(paths), Budget.seconds(2))
     report = evaluate(p, r.selected, ctx.registry)
     assert report.raw == {"gain": 10, "cost": 100}
     assert report.value == -93 and report.phase_values == (10, -100)
@@ -127,13 +129,14 @@ def test_nonadditive_pair_and_soft_constraint(context):
         data={"candidates": [x.model_dump() for x in paths]},
     )
     ctx = context(p)
-    for selector in [CPSATSelector(), EnumeratingSelector()]:
+    for selector in [CPSATSelector(), EnumeratingSelector(), MILPSelector()]:
         r = selector.solve(ctx, tuple(paths), Budget.seconds(2))
         report = evaluate(p, r.selected, ctx.registry)
         assert report.value == 3 and report.raw["pair"] == 0
 
 
-def test_conditional_groups_charge_shared_leader_once(context):
+@pytest.mark.parametrize("selector", [CPSATSelector, MILPSelector])
+def test_conditional_groups_charge_shared_leader_once(context, selector):
     paths = []
     for k in ["a", "b", "c"]:
         paths.append(PathCandidate(partition=k, payload={"v": 0}, metrics={"gain": 0}))
@@ -164,7 +167,7 @@ def test_conditional_groups_charge_shared_leader_once(context):
         data={"candidates": [p.model_dump() for p in paths]},
     )
     ctx = context(p)
-    r = CPSATSelector().solve(ctx, tuple(paths), Budget.seconds(2))
+    r = selector().solve(ctx, tuple(paths), Budget.seconds(2))
     assert evaluate(p, r.selected, ctx.registry).value == 10
 
 

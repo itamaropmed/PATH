@@ -1,8 +1,8 @@
 # SDK validation — 2026-11-26
 
-Environment: CPython 3.14.9, OR-Tools 9.15.6755, SDK 0.1.1.
+Environment: CPython 3.14.9, OR-Tools 9.15.6755, SDK 0.2.0.
 
-- `pytest tests/sdk -q`: **68 passed**.
+- `pytest tests/sdk -q`: **111 passed**.
 - Ruff undefined/unused-name checks: passed.
 - Ruff format check: passed.
 - Dependency lock validation: passed.
@@ -32,3 +32,19 @@ solution-validator mutation and old-version profile rejection.
 
 All three documented examples and `pathopt templates --implemented` pass. `uv build --offline` builds the wheel
 and source archive. `uv lock --check --offline` validates the unchanged dependency resolution at version 0.1.1.
+
+## 0.2.0 onboarding and search evidence
+
+- Synthetic clients with different column conventions share a canonical contract; day/week grouping is explicit.
+- Missing/unknown fields, duplicate IDs, bad references, fractional integers and mapping/policy/decomposition
+  profile drift fail clearly. Function-based generators/adapters and changed-input replanning run end to end.
+- Tabu, random restart, adaptive portfolios and SCIP generation solve the tiny synthetic objective and resume
+  from checkpoints. Portfolio allocation tries its children and bounds its novelty history.
+- All six applicable generators cover missing partitions before adding alternatives in the coverage regression.
+- SCIP MILP selection matches exhaustive evaluation on 12 discrete template families, lexical objectives,
+  non-additive pair penalties and shared group-leader capacity. Missing/wrong custom MILP encodings fail clearly.
+- Four runnable examples, CLI, dependency lock, Ruff checks and distribution builds pass locally.
+- Three upstream SWIG import deprecation warnings are present; no test failures.
+
+No fast-convergence claim on real BL/Reuth data, native HiGHS validation, learned GNN baseline or production
+parity is established by these synthetic tests. Timed callback hooks remain cooperative as documented.

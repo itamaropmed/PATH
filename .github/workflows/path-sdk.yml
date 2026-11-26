@@ -22,5 +22,6 @@ jobs:
       - run: python examples/sdk/scheduling.py
       - run: python examples/sdk/custom_optimizer.py
       - run: python examples/sdk/blackbox.py
+      - run: python examples/sdk/client_onboarding.py
       - run: python -m pip wheel --no-deps . -w dist
       - run: pathopt templates --implemented

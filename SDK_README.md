@@ -36,7 +36,7 @@ print(result.status, result.objective.raw, result.solution)
 - Scalar or named-vector lambda; gains minus penalties; explicit normalization; lexicographic phases.
 - Local and global KPIs, soft violations, capacity, exact/interval coverage, incompatibility, conditional groups,
   group activation usage, precedence and limits on active resources.
-- CP-SAT/LNS, GA and SA generators; open generator **and** selector registration.
+- CP-SAT/LNS, GA, SA, tabu, random-restart and adaptive-portfolio generators; open generator **and** selector registration.
 - Independent full-solution checking; CP-SAT objective encodings checked against numerical KPI evaluators.
 - Bounded banks protecting coverage and incumbents; atomic checkpoints, resume and changed-input revalidation.
 - Full-budget alpha exploration, plateau diagnostics, equal-time confirmation and held-out profile validation.
@@ -63,7 +63,7 @@ model or solution code was copied. `status=planned` entries are **not implemente
 
 ## Important status
 
-This is SDK 0.1.1, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
+This is SDK 0.2.0, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
 parity against engine `991e9d2` with `models==8.1.0` must be run inside that private environment before production
 rollout. See [production bridge](docs/sdk/production-bridge.md) and [release gates](docs/sdk/STATUS.md).
 A restricted-bank proof is never presented as global optimality of the original problem.
@@ -75,3 +75,9 @@ A restricted-bank proof is never presented as global optimality of the original 
 
 - [Current validation evidence](docs/sdk/VALIDATION.md)
 - [Development roadmap and acceptance gates](docs/sdk/ROADMAP.md)
+
+- [New-client mapping, reusable searches, timed runs and alpha exploration](docs/sdk/client-onboarding.md)
+
+New in 0.2.0: explicit input/decomposition contracts, function-based adapter/generator helpers, coverage-first
+search scheduling, tabu and adaptive portfolios, `run_for`/`explore`, and a SCIP-backed MILP selector with independent
+objective checks. These reduce client integration work without inferring business rules or claiming universal solvers.

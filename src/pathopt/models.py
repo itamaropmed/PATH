@@ -176,6 +176,7 @@ class ProblemSpec(Spec):
                 "schema": self.schema_version,
                 "family": self.family,
                 "adapter": [self.adapter, self.adapter_version],
+                "model_contract": self.data.get("model_contract"),
                 "objective": self.objective.model_dump(mode="json"),
                 "constraints": sorted(
                     {

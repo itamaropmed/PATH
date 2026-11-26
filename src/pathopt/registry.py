@@ -43,21 +43,28 @@ def default_registry():
     from .adapters.finite import FiniteAdapter
     from .adapters.blackbox import BlackBoxAdapter
     from .constraints import register_constraints
-    from .generators import CPSATLNSGenerator, GeneticGenerator, SimulatedAnnealingGenerator
+    from .generators import CPSATLNSGenerator, GeneticGenerator, MILPGenerator, SimulatedAnnealingGenerator
     from .metrics import register_metrics
     from .selectors import CPSATSelector, EnumeratingSelector
+    from .search import PortfolioGenerator, RandomRestartGenerator, TabuGenerator
+    from .milp import MILPSelector
 
     registry = Registry()
     registry.register("adapter", "finite", FiniteAdapter())
     registry.register("adapter", "blackbox", BlackBoxAdapter())
     for name, cls in [
         ("cpsat_lns", CPSATLNSGenerator),
+        ("milp", MILPGenerator),
         ("ga", GeneticGenerator),
         ("sa", SimulatedAnnealingGenerator),
+        ("random_restart", RandomRestartGenerator),
+        ("tabu", TabuGenerator),
+        ("portfolio", PortfolioGenerator),
     ]:
         registry.register("generator", name, cls)
     registry.register("selector", "cpsat", CPSATSelector)
     registry.register("selector", "enumerate", EnumeratingSelector)
+    registry.register("selector", "milp", MILPSelector)
     register_constraints(registry)
     register_metrics(registry)
     return registry

@@ -62,3 +62,21 @@ __all__ += [
     "SearchContext",
     "Migrations",
 ]
+
+from .extensions import AdapterFunctions, register_generator_function
+from .onboarding import DataContract, DecompositionSpec, FieldMap, MappingResult, Reference, TableMap
+from .workflows import explore, run_for, suggest_generators
+
+__all__ += [
+    "AdapterFunctions",
+    "register_generator_function",
+    "DataContract",
+    "DecompositionSpec",
+    "FieldMap",
+    "MappingResult",
+    "Reference",
+    "TableMap",
+    "explore",
+    "run_for",
+    "suggest_generators",
+]

@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.1.1 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.0 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -37,3 +37,13 @@ Profiles from 0.1.0 require recalibration because runtime compatibility includes
 See [the development roadmap](ROADMAP.md) for the remaining release work. Stateful adapter instances must not
 be shared between concurrent solves. Cooperative adapter/KPI/callback hooks must obey their budget contracts;
 process-isolated generator/selector deadlines do not establish a hard end-to-end deadline for arbitrary hooks.
+
+## 0.2.0 client onboarding and solver extensions
+
+Added reusable strict table/field/reference mapping and configurable decomposition; function-based adapter and
+generator hooks; random-restart/tabu generation; coverage-first generation; a checkpointable adaptive portfolio;
+public `run_for` and `explore` workflows; and a SCIP-backed MILP bank selector with explicit constraint/global-KPI
+encodings and independent numerical checks. See `client-onboarding.md` for examples, scope and operating limits.
+
+GNN, ant-colony, MCTS and general nonlinear backends remain custom integrations, not tested built-ins. No private
+BL/Reuth data was committed or live production scheduling run performed in this development batch.
