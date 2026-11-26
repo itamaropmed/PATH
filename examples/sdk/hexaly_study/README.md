@@ -88,3 +88,26 @@ explicit and versioned in the example code; they are not generic automatic templ
 `tests/sdk/test_hexaly_pilot.py` compares standalone CP-SAT and SCIP with tiny exhaustive oracles, exercises the
 PATH pipeline on all three families, checks nonadjacent aircraft separations and rejects mixed-duration batches.
 Tests use only synthetic inputs, plus malformed synthetic parser fixtures.
+
+## Additional advertising formulations
+
+After the initial exploratory models, `ad_log_models.py` adds CP-SAT and SCIP log-exposure/concave-envelope
+alternatives. Both are reported separately, rather than replacing an unfavorable result from the first formulation.
+The original reach profit is still recomputed for every returned assignment. They use fixed log scale 10,000,
+profit scale 10,000, tail 12 and an adaptive tangent grid with base step 0.02. The numerical envelope-error bound
+includes log rounding, the tail, tangent interpolation and coefficient rounding; each run records that bound.
+A globally optimal envelope solution is not an exact nonlinear optimum certificate. This is exploratory model
+engineering on the downloaded data, with no held-out generalization claim.
+
+```bash
+python -m examples.sdk.hexaly_study.run_ad_log --data-dir /absolute/path/to/data \
+  --output /absolute/path/to/results --seconds 5 --seeds 3
+python -m examples.sdk.hexaly_study.summarize /absolute/path/to/results
+```
+
+The summary includes medians, original-score winners and a separate equal-target timing file. SCIP return-time
+observations are not used to manufacture first-incumbent speedups.
+
+SCIP uses backend-default randomization in this pilot. Its three trial labels denote repeated runs; they are not
+three different SCIP RNG seeds. CP-SAT, PATH and direct local search use the recorded trial index as their seed.
+Do not interpret variation over three trials as a statistical significance estimate.

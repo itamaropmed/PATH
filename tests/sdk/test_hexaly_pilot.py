@@ -116,3 +116,39 @@ def test_advertising_reader_rejects_missing_and_duplicate_probability(tmp_path):
     path.write_text("1 2\n5\n8\n0 0 .5\n0 0 .3\n0 1 .2\n")
     with pytest.raises(ValueError, match="duplicate"):
         load(path)
+
+
+@pytest.mark.parametrize("backend", ["CP-SAT log-PWL", "SCIP log-PWL"])
+def test_log_exposure_alternatives_match_oracle_within_declared_bound(backend):
+    from examples.sdk.hexaly_study.ad_log_models import build, error_bound
+
+    data = advertising()
+    budget = Budget.seconds(2)
+    model, decode, scale = build(data, budget, greedy(data), backend)
+    if backend.startswith("CP-SAT"):
+        solver, status, solution = solve_model(model, decode, budget, 0)
+        assert status == cp_model.OPTIMAL
+        proxy = solver.objective_value / scale
+    else:
+        assert solve_milp(model, budget) == model.OPTIMAL
+        solution = decode(model)
+        proxy = model.Objective().Value() / scale
+    actual = data.evaluate(solution)
+    assert abs(proxy - actual) <= error_bound(data)
+    assert oracle(data) - actual <= 2 * error_bound(data)
+
+
+def test_log_exposure_envelope_bound_for_every_tiny_assignment():
+    from examples.sdk.hexaly_study.ad_log_models import build, error_bound
+
+    data = advertising()
+    for choices in itertools.product(range(data.m), repeat=data.n):
+        budget = Budget.seconds(1)
+        model, decode, scale = build(data, budget, choices, "CP-SAT log-PWL")
+        for s, ad in enumerate(choices):
+            for a in range(data.m):
+                model.add(model.get_bool_var_from_proto_index(s * data.m + a) == int(a == ad))
+        solver, status, solution = solve_model(model, decode, budget, 0)
+        assert status == cp_model.OPTIMAL
+        assert solution == list(choices)
+        assert abs(solver.objective_value / scale - data.evaluate(choices)) <= error_bound(data)
