@@ -187,3 +187,14 @@ def load(path):
         duration.append(d)
         successors.append(succ)
     return Batch(n, m, capacities, types, resource, duration, successors)
+
+
+def discover(directory):
+    """Only actual instance files; ignore OS metadata sidecars in transferred archives."""
+    root = Path(directory)
+    return sorted(
+        p
+        for pattern in ("advertising_campaign/*.txt", "aircraft_landing/*.txt", "batch_scheduling/*.nfb")
+        for p in root.glob(pattern)
+        if not p.name.startswith(".")
+    )

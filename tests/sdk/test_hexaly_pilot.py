@@ -152,3 +152,14 @@ def test_log_exposure_envelope_bound_for_every_tiny_assignment():
         assert status == cp_model.OPTIMAL
         assert solution == list(choices)
         assert abs(solver.objective_value / scale - data.evaluate(choices)) <= error_bound(data)
+
+
+def test_instance_discovery_ignores_macos_metadata(tmp_path):
+    from examples.sdk.hexaly_study.data import discover
+
+    folder = tmp_path / "aircraft_landing"
+    folder.mkdir()
+    (folder / "airland1.txt").write_text("synthetic placeholder")
+    (folder / "._airland1.txt").write_bytes(bytes([0, 255, 163]))
+    (folder / ".hidden.txt").write_text("metadata")
+    assert [p.name for p in discover(tmp_path)] == ["airland1.txt"]

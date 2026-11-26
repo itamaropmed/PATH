@@ -12,7 +12,7 @@ from pathopt.errors import BudgetExpired
 from pathopt.milp import solve_milp
 
 from .ad_log_models import build, error_bound
-from .data import load
+from .data import discover, load
 from .models import Trace, greedy
 
 
@@ -22,9 +22,12 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seconds", type=float, default=5)
     parser.add_argument("--seeds", type=int, default=3)
+    parser.add_argument("--only", default="")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    for path in sorted(args.data_dir.glob("advertising_campaign/*.txt")):
+    for path in discover(args.data_dir):
+        if not path.name.startswith("ad_campaign") or (args.only and args.only not in path.name):
+            continue
         data = load(path)
         for seed in range(args.seeds):
             methods = (

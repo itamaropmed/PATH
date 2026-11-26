@@ -15,7 +15,7 @@ from pathopt import Optimizer, PluginSpec, SolveConfig, default_registry
 from pathopt.budget import Budget
 from pathopt.errors import BudgetExpired
 
-from .data import load
+from .data import discover, load
 from .competitors import local_search, scip_model
 from pathopt.milp import solve_milp
 from .models import (
@@ -160,13 +160,7 @@ def main():
     parser.add_argument("--only", default="")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    paths = sorted(
-        [
-            *args.data_dir.glob("advertising_campaign/*.txt"),
-            *args.data_dir.glob("aircraft_landing/*.txt"),
-            *args.data_dir.glob("batch_scheduling/*.nfb"),
-        ]
-    )
+    paths = discover(args.data_dir)
     if args.only:
         paths = [p for p in paths if args.only in p.name]
     metadata = {
@@ -183,7 +177,10 @@ def main():
         "scope": "public linked instance pilot; no Hexaly solver comparison; no test-directed tuning; alpha cap max(100,8*partitions) uncalibrated",
         "instances": [{"file": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths],
     }
-    (args.output / "environment.json").write_text(json.dumps(metadata, indent=2))
+    environment_file = (
+        "environment.json" if not args.only else "environment-" + Path(args.only).name + ".json"
+    )
+    (args.output / environment_file).write_text(json.dumps(metadata, indent=2))
     for path in paths:
         data = load(path)
         for seed in range(args.seeds):
