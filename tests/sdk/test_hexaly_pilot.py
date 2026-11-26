@@ -163,3 +163,30 @@ def test_instance_discovery_ignores_macos_metadata(tmp_path):
     (folder / "._airland1.txt").write_bytes(bytes([0, 255, 163]))
     (folder / ".hidden.txt").write_text("metadata")
     assert [p.name for p in discover(tmp_path)] == ["airland1.txt"]
+
+
+@pytest.mark.parametrize("method", ["CP-SAT", "SCIP", "CP-SAT log-PWL", "SCIP log-PWL"])
+def test_common_seed_hints_do_not_lock_advertising_decisions(method):
+    from examples.sdk.hexaly_study.ad_log_models import build, error_bound
+
+    data = advertising()
+    bad_seed = [0] * data.n
+    budget = Budget.seconds(2)
+    assert data.evaluate(bad_seed) < oracle(data)
+    if "log-PWL" in method:
+        model, decode, scale = build(data, budget, bad_seed, method)
+        tolerance = 2 * error_bound(data)
+    elif method == "CP-SAT":
+        model, decode, scale = advertising_model(data, budget, bad_seed)
+        tolerance = 3 * data.n * max(data.values) / SURVIVAL_SCALE
+    else:
+        model, decode, scale = scip_model(data, budget, bad_seed)
+        tolerance = 1e-6
+    if method.startswith("CP-SAT"):
+        solver, status, solution = solve_model(model, decode, budget, 0)
+        assert status == cp_model.OPTIMAL
+    else:
+        assert solve_milp(model, budget) == model.OPTIMAL
+        solution = decode(model)
+    assert data.evaluate(solution) > data.evaluate(bad_seed)
+    assert oracle(data) - data.evaluate(solution) <= tolerance
