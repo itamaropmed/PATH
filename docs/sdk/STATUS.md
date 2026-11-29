@@ -51,3 +51,13 @@ BL/Reuth data was committed or live production scheduling run performed in this 
 ## Native/Hexaly development milestone (2026-11-29)
 
 An opt-in Rust exact restricted-bank selector and independently validated optional licensed Hexaly comparison models are implemented. This is not a full Rust rewrite or all-template certification. See [native scope and build instructions](native-backend.md) and the [licensed comparison protocol](../../examples/sdk/hexaly_study/LICENSED_COMPARISON.md). The template coverage inventory explicitly marks outstanding gates.
+
+## Coordinated scheduling development (2026-11-29)
+
+Complete-solution proposals now support atomic cross-partition incumbent replacement, with
+independent validation and owned incumbent callbacks. Experimental job-shop, aircraft and
+batch scheduling plugins include coordinated repair, a native Rust critical-path tabu
+executable, and a separately named adaptive search variant. The SDK regression suite reports
+147 passing cases, with four licensed tests requiring explicit opt-in. Matched Energy1
+experiments are in progress; no across-family superiority claim is established.
+See [scheduling search and comparison protocol](scheduling-search.md).

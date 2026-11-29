@@ -6,7 +6,7 @@ from random import Random
 from typing import Any, Protocol
 
 from .budget import Budget
-from .models import PathCandidate, ProblemSpec, SelectionResult
+from .models import PathCandidate, ProblemSpec, SelectionResult, SolutionProposal
 
 
 @dataclass
@@ -63,7 +63,9 @@ class ProblemAdapter(Protocol):
 
 
 class PathGenerator(Protocol):
-    def generate(self, context: SearchContext, budget: Budget) -> Iterable[PathCandidate]: ...
+    def generate(
+        self, context: SearchContext, budget: Budget
+    ) -> Iterable[PathCandidate | SolutionProposal]: ...
 
 
 class BankSelector(Protocol):

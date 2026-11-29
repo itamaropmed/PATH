@@ -135,6 +135,12 @@ class PathCandidate(Spec):
         return self.signature
 
 
+class SolutionProposal(Spec):
+    """A generator's complete solution suggestion; always independently validated."""
+
+    paths: tuple[PathCandidate, ...] = Field(min_length=1)
+
+
 class ProblemSpec(Spec):
     schema_version: Literal["1.0"] = "1.0"
     id: str

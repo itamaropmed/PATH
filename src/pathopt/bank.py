@@ -101,5 +101,36 @@ class PathBank:
         self.counts["admitted"] += 1
         return True
 
+    def admit_solution(self, paths, validate, score):
+        """Atomically retain a full validated proposal, replacing old protection only on success.
+
+        Full global feasibility/objective validation belongs to the caller. This
+        method owns copies, enforces exact partition coverage, and rolls back all
+        candidate/counter/protection changes on any failed admission.
+        """
+        paths = tuple(p.model_copy(deep=True) for p in paths)
+        if Counter(p.partition for p in paths) != Counter(self.partitions):
+            raise ValidationError("solution proposal must cover each partition exactly once")
+        temporary = PathBank(self.partitions, self.alpha, self.per_partition_limit)
+        temporary._paths = {k: p.model_copy(deep=True) for k, p in self._paths.items()}
+        temporary._scores = dict(self._scores)
+        temporary.counts = self.counts.copy()
+        temporary.protect(paths)
+        for p in paths:
+            old = temporary._paths.get(p.id)
+            if old is not None and old.model_dump(exclude={"source", "revision"}) != p.model_dump(
+                exclude={"source", "revision"}
+            ):
+                raise ValidationError("proposal conflicts with existing candidate data")
+            duplicates_before = temporary.counts["duplicate"]
+            admitted = temporary.admit(p, validate, score)
+            if not admitted and temporary.counts["duplicate"] == duplicates_before:
+                return False
+        if not all(p.id in temporary._paths for p in paths):
+            raise ValidationError("atomic solution admission lost a protected candidate")
+        self._paths, self._scores = temporary._paths, temporary._scores
+        self._protected, self.counts = temporary._protected, temporary.counts
+        return True
+
     def report(self):
         return dict(self.counts) | {"active": self.active, "protected": len(self._protected)}

@@ -11,7 +11,7 @@ from .budget import Budget
 from .errors import BudgetExpired, CheckpointError, ConfigurationError, ValidationError
 from .evaluation import better, evaluate, validate_candidate, validate_capabilities, validate_selection
 from .isolation import isolated_call
-from .models import ProblemSpec, ProgressEvent, SolveConfig, SolveResult, Status
+from .models import ProblemSpec, ProgressEvent, SolutionProposal, SolveConfig, SolveResult, Status
 from .persistence import load_checkpoint, save_checkpoint, tuples
 from .protocols import SearchContext
 from .registry import default_registry
@@ -30,6 +30,7 @@ class Optimizer:
         cancel: threading.Event | None = None,
         on_progress=None,
         on_snapshot=None,
+        on_incumbent=None,
         resume_from=None,
         replan=False,
         codec=None,
@@ -163,7 +164,29 @@ class Optimizer:
                     for path in batch:
                         if child.expired:
                             break
-                        bank.admit(path, valid, score)
+                        if isinstance(path, SolutionProposal):
+                            proposed = snapshot(path.paths)
+                            value = validated_report(proposed, allow_infeasible=True)
+                            if value is None:
+                                bank.counts["generated"] += len(proposed)
+                                bank.counts["rejected"] += len(proposed)
+                                continue
+                            if better(value, report):
+                                if bank.admit_solution(proposed, valid, score):
+                                    incumbent, report = snapshot(proposed), value
+                                    if on_incumbent:
+                                        on_incumbent(
+                                            time.monotonic() - started,
+                                            snapshot(incumbent),
+                                            report.model_copy(deep=True),
+                                        )
+                            else:
+                                for candidate in proposed:
+                                    if child.expired:
+                                        break
+                                    bank.admit(candidate, valid, score)
+                        else:
+                            bank.admit(path, valid, score)
                 if problem.fingerprint != identity:
                     raise ValidationError("plugin mutated the running problem")
                 if binder:
@@ -208,6 +231,12 @@ class Optimizer:
                             if better(value, report):
                                 incumbent, report = snapshot(selected), value
                                 bank.protect(incumbent)
+                                if on_incumbent:
+                                    on_incumbent(
+                                        time.monotonic() - started,
+                                        snapshot(incumbent),
+                                        report.model_copy(deep=True),
+                                    )
                 event = ProgressEvent(
                     elapsed_s=time.monotonic() - started,
                     active_alpha=bank.active,

@@ -73,6 +73,45 @@ def build_model(optimizer, data, budget):
             for v, t in zip(times, solution):
                 v.value = t
 
+    elif data.family == "jobshop":
+        from .scheduling import earliest_starts
+
+        horizon = sum(data.durations)
+        intervals = [m.interval(0, horizon) for _ in data.durations]
+        for interval, duration in zip(intervals, data.durations):
+            m.constraint(m.length(interval) == duration)
+        starts = [m.start(interval) for interval in intervals]
+        orders = []
+        groups = [[i for i in range(data.n) if data.resource[i] == resource] for resource in range(data.m)]
+        for tasks in groups:
+            budget.check()
+            sequence = m.list(len(tasks))
+            orders.append(sequence)
+            m.constraint(m.count(sequence) == len(tasks))
+            if len(tasks) > 1:
+                first = m.array([starts[i] for i in tasks])
+                last = m.array([starts[i] + data.durations[i] for i in tasks])
+                edge = m.lambda_function(lambda k: last[sequence[k]] <= first[sequence[k + 1]])
+                m.constraint(m.and_(m.range(0, len(tasks) - 1), edge))
+        for a, b in data.precedence:
+            m.constraint(starts[b] >= starts[a] + data.durations[a])
+        objective = m.max([starts[i] + data.durations[i] for i in range(data.n)])
+        m.minimize(objective)
+
+        def decode():
+            return [[tasks[int(v)] for v in order.value] for tasks, order in zip(groups, orders)]
+
+        def warm(solution):
+            times = earliest_starts(data, solution)
+            import hexaly.optimizer as hx
+
+            for v, t, duration in zip(intervals, times, data.durations):
+                v.value = hx.HxInterval(t, t + duration)
+            for tasks, order, values in zip(groups, orders, solution):
+                order.value.clear()
+                positions = {task: i for i, task in enumerate(tasks)}
+                for task in values:
+                    order.value.add(positions[task])
     else:
         # Ordered batch indices per fixed resource. Equal indices imply the same
         # simultaneous batch; distinct indices impose resource non-overlap.
@@ -164,6 +203,12 @@ def _solve_hexaly(data, budget, common, trace, seed):
             ):
                 trace.record(decode(), "hexaly_observation")
                 observed[0] = now
+                if hasattr(trace, "bounds"):
+                    bound = float(optimizer.solution.get_objective_bound(0))
+                    if math.isfinite(bound):
+                        trace.bounds.append(
+                            {"seconds": now - trace.started, "bound": bound, "scope": "global"}
+                        )
 
         opt.add_callback(hx.HxCallbackType.TIME_TICKED, tick)
         opt.add_callback(hx.HxCallbackType.ITERATION_TICKED, tick)
