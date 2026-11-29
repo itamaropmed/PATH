@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import random
 import threading
 import time
@@ -11,7 +12,7 @@ from .budget import Budget
 from .errors import BudgetExpired, CheckpointError, ConfigurationError, ValidationError
 from .evaluation import better, evaluate, validate_candidate, validate_capabilities, validate_selection
 from .isolation import isolated_call
-from .models import ProblemSpec, ProgressEvent, SolutionProposal, SolveConfig, SolveResult, Status
+from .models import ProblemSpec, ProgressEvent, SolutionProposal, SolveConfig, SolveResult, Status, canonical
 from .persistence import load_checkpoint, save_checkpoint, tuples
 from .protocols import SearchContext
 from .registry import default_registry
@@ -313,6 +314,14 @@ class Optimizer:
             except Exception as e:
                 errors.append(f"reconstruction failed: {type(e).__name__}: {e}")
                 status, stop_reason, proof = Status.ERROR, "error", "none"
+        diagnostics = {}
+        for i, generator in enumerate(generators):
+            try:
+                details = getattr(generator, "diagnostics", None)
+                if isinstance(details, dict) and details:
+                    diagnostics[str(i)] = json.loads(canonical(details))
+            except Exception as exc:
+                diagnostics[str(i)] = {"diagnostic_error": type(exc).__name__ + ": " + str(exc)}
         # Only publish an incumbent which completed independent validation while time remained.
         return SolveResult(
             status=status,
@@ -328,6 +337,7 @@ class Optimizer:
             bound=bound,
             stop_reason=stop_reason,
             fingerprint=identity,
+            diagnostics=diagnostics,
         )
 
 

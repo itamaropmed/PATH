@@ -70,3 +70,18 @@ generator, custom-generator examples and current-bank interval selection. The co
 167 passing tests, with four licensed tests requiring explicit opt-in. Five reproducibly sampled RG300 cases
 are running on Energy1 with frozen source/data manifests (60 seconds, eight workers, three seeds, all three
 methods). No across-catalog superiority is established. See [project modeling](project-model.md).
+
+
+## Explicit algebraic model facade (2026-11-29)
+
+Added `Model`: bounded integer/Boolean decisions, fixed-duration intervals, rational weighted expressions,
+hard comparisons, explicit soft violation terms, cumulative/no-overlap/all-different rules, user-defined
+path blocks and selectable/custom generation methods. The original rules remain in an exact restricted-bank
+master. Compilation is budgeted and numeric objective encodings are independently verified. Checkpoint,
+cancellation, input-isolation and spawned-function cases are tested. See [the scoped modeling API](modeling.md).
+The API is not a complete Hexaly language implementation or a general nonlinear compiler.
+
+
+Deadline diagnostics distinguish a completed search slice from an algorithm exception. High-level model/project
+searches retain valid incumbents and expose per-generator timeout counts; direct parallel configurations remain
+strict by default. The frozen Energy1 experiment retains its original strict policy and error records.

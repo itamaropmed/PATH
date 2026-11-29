@@ -24,3 +24,7 @@ class BudgetExpired(PathOptError):
 
 class ValidationError(PathOptError):
     pass
+
+
+class WorkerTimeout(RuntimeError):
+    """An isolated search slice ended without a completed result; the worker was stopped."""

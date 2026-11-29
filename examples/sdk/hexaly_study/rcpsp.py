@@ -89,6 +89,7 @@ def trial(path, method, seconds, workers, seed):
     errors = []
     status = "UNKNOWN"
     counts = {}
+    diagnostics = {}
     try:
         common = serial_schedule(project, budget=budget)
         trace.record(common, "common_seed")
@@ -138,6 +139,7 @@ def trial(path, method, seconds, workers, seed):
             )
             errors = list(result.errors)
             counts = result.bank_counts
+            diagnostics = result.diagnostics
             status = str(result.status)
             proof = result.proof_scope
             if result.selected:
@@ -169,6 +171,7 @@ def trial(path, method, seconds, workers, seed):
         "errors": errors,
         "solution": trace.solution,
         "bank_counts": counts,
+        "diagnostics": diagnostics,
         "load_average": os.getloadavg(),
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
     }

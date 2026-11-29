@@ -166,6 +166,7 @@ class ProjectModel(Spec):
                         parameters={
                             "strategies": [{"name": "project_sgs"}, {"name": "project_lns"}],
                             "worker_weights": [1, 7],
+                            "timeout_policy": "continue",
                         },
                     ),
                 )

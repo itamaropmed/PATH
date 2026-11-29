@@ -80,7 +80,9 @@ an inconclusive plateau remains inconclusive. Stateful user generators implement
 `restore_state`; only genuinely stateless functions should declare `stateless=True`. Parallel child RNG and
 optimizer state are checkpointed. Parallel completion order and timing are not bitwise reproducible.
 
-Worker failures are reported after any successful sibling outputs. Previously validated incumbents survive
+Worker failures are reported after any successful sibling outputs. Default project generation records
+expired search slices in `result.diagnostics` and continues with the last validated incumbent. Directly
+configured parallel generators retain a strict error policy unless explicitly configured otherwise. Previously validated incumbents survive
 later failures. Separate processes isolate Python state and enforce worker deadlines; this is not a security
 sandbox for untrusted code. Small leftover wave budgets are skipped rather than used for another spawn.
 Default serial SGS currently caps dense resource-profile allocation at 20 million entries; use an explicitly

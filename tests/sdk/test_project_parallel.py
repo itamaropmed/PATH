@@ -203,12 +203,13 @@ class FailingGenerator:
         yield
 
 
-def test_parallel_worker_failure_is_reported_without_discarding_successful_siblings():
+@pytest.mark.parametrize("policy", ["error", "continue"])
+def test_parallel_worker_failure_is_reported_without_discarding_successful_siblings(policy):
     ctx = context()
     ctx.registry.register("generator", "failing_test", FailingGenerator)
-    stream = ParallelGenerator([{"name": "budget_report"}, {"name": "failing_test"}]).generate(
-        ctx, Budget.seconds(5, 2)
-    )
+    stream = ParallelGenerator(
+        [{"name": "budget_report"}, {"name": "failing_test"}], timeout_policy=policy
+    ).generate(ctx, Budget.seconds(5, 2))
     successes = []
     with pytest.raises(RuntimeError, match="intentional worker failure"):
         successes.extend(stream)
@@ -277,3 +278,57 @@ def test_restoring_parallel_children_does_not_advance_the_master_rng():
 def test_project_rejects_resource_arithmetic_that_would_overflow_native_backends():
     with pytest.raises(ValueError, match="integer range"):
         ProjectModel(activities=(Activity(id="a", duration=2),), capacities={"r": 2**63})
+
+
+class ExpiringGenerator:
+    stateless = True
+
+    def generate(self, ctx, budget):
+        from pathopt.errors import BudgetExpired
+
+        raise BudgetExpired("allocated slice finished")
+        yield
+
+
+class CatalogueGenerator:
+    stateless = True
+
+    def generate(self, ctx, budget):
+        yield from ctx.adapter.catalog(ctx.problem)
+
+
+def test_parallel_deadline_can_continue_with_visible_diagnostics_and_a_valid_incumbent(knapsack, registry):
+    from pathopt import Optimizer, PluginSpec, SolveConfig, Status
+
+    registry.register("generator", "catalogue_test", CatalogueGenerator)
+    registry.register("generator", "expiry_test", ExpiringGenerator)
+    result = Optimizer(registry).solve(
+        knapsack,
+        SolveConfig(
+            time_limit_s=4,
+            checkpoint_interval_s=3,
+            alpha=6,
+            workers=2,
+            generators=(
+                PluginSpec(
+                    name="parallel",
+                    parameters={
+                        "strategies": [{"name": "catalogue_test"}, {"name": "expiry_test"}],
+                        "timeout_policy": "continue",
+                    },
+                ),
+            ),
+        ),
+    )
+    assert result.status == Status.FEASIBLE and result.selected and not result.errors
+    assert result.diagnostics["0"]["worker_timeouts"] >= 1
+    assert result.objective.raw["value"] == 9
+
+
+def test_parallel_strict_deadline_policy_reports_a_failure():
+    ctx = context()
+    ctx.registry.register("generator", "expiry_test", ExpiringGenerator)
+    generator = ParallelGenerator([{"name": "expiry_test"}])
+    with pytest.raises(RuntimeError, match="slice"):
+        list(generator.generate(ctx, Budget.seconds(3, 1)))
+    assert generator.diagnostics["worker_timeouts"] == 1

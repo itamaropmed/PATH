@@ -87,3 +87,7 @@ from .project import Activity, ProjectModel
 from .parallel import ParallelGenerator
 
 __all__ += ["Activity", "ProjectModel", "ParallelGenerator"]
+
+from .modeling import Model, ModelResult, Expression, Interval
+
+__all__ += ["Model", "ModelResult", "Expression", "Interval"]

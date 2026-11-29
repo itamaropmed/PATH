@@ -7,7 +7,7 @@ import multiprocessing as mp
 import cloudpickle
 
 from .budget import Budget
-from .errors import BudgetExpired, ConfigurationError
+from .errors import BudgetExpired, ConfigurationError, WorkerTimeout
 
 
 def _worker(connection, payload, deadline, workers, kind):
@@ -23,6 +23,8 @@ def _worker(connection, payload, deadline, workers, kind):
         else:
             output = plugin.solve(context, bank, budget, warm)
         connection.send_bytes(cloudpickle.dumps((True, plugin, context.rng.getstate(), output)))
+    except BudgetExpired:
+        connection.send_bytes(cloudpickle.dumps(("deadline", "optimizer worker exhausted its search slice")))
     except BaseException as e:
         connection.send_bytes(cloudpickle.dumps((False, type(e).__name__ + ": " + str(e))))
     finally:
@@ -51,6 +53,8 @@ def isolated_call(plugin, context, budget, kind, bank=(), warm=()):
                     result = cloudpickle.loads(parent.recv_bytes())
                 except EOFError as e:
                     raise RuntimeError("optimizer worker exited without a result") from e
+                if result[0] == "deadline":
+                    raise WorkerTimeout(result[1])
                 if not result[0]:
                     raise RuntimeError("optimizer worker failed: " + result[1])
                 _, updated, state, output = result
@@ -60,7 +64,7 @@ def isolated_call(plugin, context, budget, kind, bank=(), warm=()):
                 raise RuntimeError(f"optimizer worker exited with code {process.exitcode}")
         if budget.cancelled.is_set():
             raise BudgetExpired("cancelled")
-        raise RuntimeError("optimizer worker exceeded its allocated deadline (including startup)")
+        raise WorkerTimeout("optimizer worker exceeded its allocated deadline (including startup)")
     finally:
         parent.close()
         if process.is_alive():

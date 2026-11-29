@@ -7,7 +7,7 @@ import random
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import replace
 
-from .errors import CheckpointError, ConfigurationError
+from .errors import CheckpointError, ConfigurationError, WorkerTimeout
 from .isolation import isolated_call
 from .models import PluginSpec
 from .persistence import tuples
@@ -24,7 +24,9 @@ class ParallelGenerator:
 
     cooperative = True
 
-    def __init__(self, strategies, max_parallel=None, min_wave_s=1.0, worker_weights=None):
+    def __init__(
+        self, strategies, max_parallel=None, min_wave_s=1.0, worker_weights=None, timeout_policy="error"
+    ):
         self.specs = tuple(PluginSpec.model_validate(s) for s in strategies)
         if not self.specs or any(s.name in {"parallel", "portfolio"} for s in self.specs):
             raise ConfigurationError("parallel strategies must be nonempty leaf generators")
@@ -37,6 +39,10 @@ class ParallelGenerator:
             raise ConfigurationError("worker_weights need one positive integer per strategy")
         self.weights = weights
         self.min_wave_s = min_wave_s
+        if timeout_policy not in {"error", "continue"}:
+            raise ConfigurationError("timeout_policy must be error or continue")
+        self.timeout_policy = timeout_policy
+        self.timeouts = [0] * len(self.specs)
         self.max_parallel = max_parallel or len(self.specs)
         self.children = None
         self.random = []
@@ -50,7 +56,12 @@ class ParallelGenerator:
             if dump is None and not getattr(child, "stateless", False):
                 raise CheckpointError("parallel child requires checkpoint state or stateless declaration")
             states.append(dump() if dump else None)
-        return {"states": states, "random": [r.getstate() for r in self.random], "cursor": self.cursor}
+        return {
+            "states": states,
+            "random": [r.getstate() for r in self.random],
+            "cursor": self.cursor,
+            "timeouts": self.timeouts,
+        }
 
     def restore_state(self, state):
         if state["states"] and len(state["states"]) != len(self.specs):
@@ -59,6 +70,9 @@ class ParallelGenerator:
             raise CheckpointError("parallel random-state count mismatch")
         self.pending = state
         self.cursor = state["cursor"]
+        self.timeouts = list(state.get("timeouts", [0] * len(self.specs)))
+        if len(self.timeouts) != len(self.specs):
+            raise CheckpointError("parallel timeout-state count mismatch")
 
     def _initialize(self, ctx):
         if self.children is not None:
@@ -118,6 +132,11 @@ class ParallelGenerator:
                 index = futures[future]
                 try:
                     self.children[index], batch = future.result()
+                except WorkerTimeout as exc:
+                    self.timeouts[index] += 1
+                    if self.timeout_policy == "error":
+                        failures.append(f"{self.specs[index].name}: {exc}")
+                    continue
                 except (RuntimeError, ConfigurationError) as exc:
                     failures.append(f"{self.specs[index].name}: {exc}")
                     continue
@@ -127,6 +146,16 @@ class ParallelGenerator:
                     yield item
         if failures and not budget.expired:
             raise RuntimeError("parallel generation failed: " + "; ".join(failures))
+
+    @property
+    def diagnostics(self):
+        return {
+            "worker_timeouts": sum(self.timeouts),
+            "timeout_policy": self.timeout_policy,
+            "strategies": [
+                {"name": spec.name, "timeouts": count} for spec, count in zip(self.specs, self.timeouts)
+            ],
+        }
 
     @property
     def exhausted(self):

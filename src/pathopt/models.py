@@ -282,3 +282,4 @@ class SolveResult(Spec):
     errors: tuple[str, ...] = ()
     stop_reason: str = "deadline"
     fingerprint: str = ""
+    diagnostics: dict[str, Any] = Field(default_factory=dict)

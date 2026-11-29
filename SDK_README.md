@@ -8,6 +8,7 @@ The original BL, Reuth and benchmark implementations/results are preserved.
 ```bash
 cd ~/PycharmProjects/PATH
 uv sync --extra dev
+uv run python examples/sdk/algebraic_model.py
 uv run python examples/sdk/scheduling.py
 uv run python examples/sdk/custom_optimizer.py
 uv run python examples/sdk/blackbox.py
@@ -29,6 +30,12 @@ problem = build("knapsack", {
 result = solve(problem, SolveConfig(time_limit_s=2, alpha=20))
 print(result.status, result.objective.raw, result.solution)
 ```
+
+## Explicit solver-style modeling
+
+Use `Model` to declare integer decisions, hard/soft constraints, weighted objective expressions, path blocks,
+and generation/selection methods. See [the modeling API](docs/sdk/modeling.md) and the runnable
+[algebraic scheduling example](examples/sdk/algebraic_model.py). `ProjectModel` remains a scheduling shortcut.
 
 ## Implemented
 
