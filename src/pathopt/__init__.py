@@ -82,3 +82,8 @@ __all__ += [
     "run_for",
     "suggest_generators",
 ]
+
+from .project import Activity, ProjectModel
+from .parallel import ParallelGenerator
+
+__all__ += ["Activity", "ProjectModel", "ParallelGenerator"]

@@ -73,6 +73,39 @@ def build_model(optimizer, data, budget):
             for v, t in zip(times, solution):
                 v.value = t
 
+    elif data.family == "rcpsp":
+        project = data.project
+        tasks = project.activities
+        intervals = [m.interval(0, project.horizon) for _ in tasks]
+        starts = [m.start(interval) for interval in intervals]
+        for interval, task in zip(intervals, tasks):
+            budget.check()
+            m.constraint(m.length(interval) == task.duration)
+        ids = {task.id: i for i, task in enumerate(tasks)}
+        for a, b in project.precedence:
+            m.constraint(starts[ids[b]] >= m.end(intervals[ids[a]]))
+        objective = m.max([m.end(interval) for interval in intervals])
+        for resource, capacity in project.capacities.items():
+            active = [i for i, task in enumerate(tasks) if task.duration and task.demands.get(resource, 0)]
+            if active:
+                respected = m.lambda_function(
+                    lambda t: (
+                        m.sum([tasks[i].demands[resource] * m.contains(intervals[i], t) for i in active])
+                        <= capacity
+                    )
+                )
+                m.constraint(m.and_(m.range(objective), respected))
+        m.minimize(objective)
+
+        def decode():
+            return [int(start.value) for start in starts]
+
+        def warm(solution):
+            import hexaly.optimizer as hx
+
+            for interval, start, task in zip(intervals, solution, tasks):
+                interval.value = hx.HxInterval(start, start + task.duration)
+
     elif data.family == "jobshop":
         from .scheduling import earliest_starts
 

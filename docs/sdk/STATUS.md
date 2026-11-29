@@ -61,3 +61,12 @@ executable, and a separately named adaptive search variant. The SDK regression s
 147 passing cases, with four licensed tests requiring explicit opt-in. Matched Energy1
 experiments are in progress; no across-family superiority claim is established.
 See [scheduling search and comparison protocol](scheduling-search.md).
+
+
+## Declarative interval projects and parallel generation (2026-11-29)
+
+Added a public single-mode renewable-resource `ProjectModel`, strict Patterson ingestion, a bounded parallel
+generator, custom-generator examples and current-bank interval selection. The complete regression suite has
+167 passing tests, with four licensed tests requiring explicit opt-in. Five reproducibly sampled RG300 cases
+are running on Energy1 with frozen source/data manifests (60 seconds, eight workers, three seeds, all three
+methods). No across-catalog superiority is established. See [project modeling](project-model.md).

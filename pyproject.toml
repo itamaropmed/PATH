@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Extensible pathway-bank optimization with explicit objectives and validation"
 readme = "SDK_README.md"
 requires-python = ">=3.14,<3.15"
-dependencies = ["pydantic>=2.12,<3", "ortools==9.15.6755", "PyYAML>=6,<7", "cloudpickle>=3,<4"]
+dependencies = ["pydantic>=2.12,<3", "ortools==9.15.6755", "PyYAML>=6,<7", "cloudpickle>=3,<4", "numpy>=2,<3"]
 
 [project.optional-dependencies]
 dev = ["pytest>=9,<10", "ruff>=0.14"]

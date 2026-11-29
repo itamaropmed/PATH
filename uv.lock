@@ -168,6 +168,7 @@ version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "cloudpickle" },
+    { name = "numpy" },
     { name = "ortools" },
     { name = "pydantic" },
     { name = "pyyaml" },
@@ -186,6 +187,7 @@ hexaly = [
 requires-dist = [
     { name = "cloudpickle", specifier = ">=3,<4" },
     { name = "hexaly", marker = "extra == 'hexaly'", specifier = "==15.0.20261109" },
+    { name = "numpy", specifier = ">=2,<3" },
     { name = "ortools", specifier = "==9.15.6755" },
     { name = "pydantic", specifier = ">=2.12,<3" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9,<10" },

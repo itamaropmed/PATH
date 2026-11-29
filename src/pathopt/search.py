@@ -7,7 +7,7 @@ import time
 from collections import Counter, defaultdict, deque
 
 from .errors import CheckpointError, ConfigurationError, UnsupportedFeature
-from .models import PathCandidate, PluginSpec
+from .models import PathCandidate, PluginSpec, SolutionProposal
 
 
 def require_operators(adapter, *names):
@@ -198,11 +198,13 @@ class PortfolioGenerator:
             if budget.expired:
                 break
             attempts += 1
-            if ctx.valid(path):
-                if path.id not in seen:
-                    novel += 1
-                    seen.add(path.id)
-                    self.recent.append(path.id)
+            paths = path.paths if isinstance(path, SolutionProposal) else (path,)
+            if all(ctx.valid(candidate) for candidate in paths):
+                for candidate in paths:
+                    if candidate.id not in seen:
+                        novel += 1 / len(paths)
+                        seen.add(candidate.id)
+                        self.recent.append(candidate.id)
                 yield path
         self.trials[index] += 1
         self.rewards[index] += novel / max(1, attempts)

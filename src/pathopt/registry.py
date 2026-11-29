@@ -49,6 +49,7 @@ def default_registry():
     from .search import PortfolioGenerator, RandomRestartGenerator, TabuGenerator
     from .milp import MILPSelector
     from .native import RustSelector
+    from .parallel import ParallelGenerator
 
     registry = Registry()
     registry.register("adapter", "finite", FiniteAdapter())
@@ -61,6 +62,7 @@ def default_registry():
         ("random_restart", RandomRestartGenerator),
         ("tabu", TabuGenerator),
         ("portfolio", PortfolioGenerator),
+        ("parallel", ParallelGenerator),
     ]:
         registry.register("generator", name, cls)
     registry.register("selector", "cpsat", CPSATSelector)

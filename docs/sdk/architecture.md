@@ -43,7 +43,7 @@ registry.register("generator", "my_aco", MyAntColonyGenerator)
 registry.register("selector", "my_solver", MyBankSelector)
 ```
 
-Generators implement `generate(context, budget)`, yielding `PathCandidate` objects. Context contains the input,
+Generators implement `generate(context, budget)`, yielding `PathCandidate` objects or complete `SolutionProposal` objects. Context contains the input,
 adapter, bank snapshot, incumbent, seeded RNG and independent feasibility/ranking helpers. Domain adapters supply
 random initialization, mutation, crossover and repair. This is intentionally not a universal chromosome model.
 The CP-SAT generator delegates to a native adapter's `generate_local` or solves its finite-domain local model.
@@ -59,8 +59,9 @@ configure a sufficiently large checkpoint interval. A hung/crashed worker is ter
 result retaining any previously validated incumbent. Plugins explicitly declaring `cooperative=True`, or
 `PluginSpec(execution="inline")`, run inline and must honor budgets themselves. Trusted adapter/KPI/constraint
 callbacks are cooperative and must bound expensive external calls; OS/model-build cleanup can incur small
-termination overhead. Execution is serial across plugin jobs, with CP-SAT using at most the requested workers;
-the SDK does not silently multiply parallelism.
+termination overhead. Top-level generation and selection remain checkpointed. The optional `parallel` generator runs process-isolated
+children concurrently, dividing the declared total worker allowance between them; child plugins must honor
+those allowances. See [declarative projects and parallel search](project-model.md).
 
 Configuration and capability errors raise `ConfigurationError`; runtime worker/validation failures produce an
 `ERROR` result. `CANCELLED` can retain an incumbent. Failure to find a solution or bank infeasibility does not
