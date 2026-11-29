@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = "==3.14.*"
 resolution-markers = [
     "sys_platform == 'win32'",
@@ -41,6 +41,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44", size = 27697, upload-time = "2022-10-25T02:36:22.414Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6", size = 25335, upload-time = "2022-10-25T02:36:20.889Z" },
+]
+
+[[package]]
+name = "hexaly"
+version = "15.0.20261109"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d3/cb/b090ddec867eaf6844149c4ded3216490d3793508c43fb007dda2a68547e/hexaly-15.0.20261109-py3.py38.py39.py310.py311.py312.py313.py314.py315-none-macosx_10_11_x86_64.whl", hash = "sha256:acc5a551eafecb927bcb4403b4cd818255e3ce986e532a336de2f73cdbdbb7e2", size = 15253996, upload-time = "2026-11-10T07:13:43.346Z" },
+    { url = "https://files.pythonhosted.org/packages/25/ee/3bb32b3b14a45ab6a2599a40d03d35a777fd81d91fe18ada7faa48d2c58a/hexaly-15.0.20261109-py3.py38.py39.py310.py311.py312.py313.py314.py315-none-macosx_11_0_arm64.whl", hash = "sha256:3c59985564f80cd840c765d38e20e06095375365dd2dee235483ed5eb20ecedf", size = 13108278, upload-time = "2026-11-10T07:13:47.397Z" },
+    { url = "https://files.pythonhosted.org/packages/de/68/753df3f04cb18506095f70631ac1880d75dc9969e5e18a7033198117e221/hexaly-15.0.20261109-py3.py38.py39.py310.py311.py312.py313.py314.py315-none-manylinux_2_28_aarch64.whl", hash = "sha256:20c444854e8292f49b17e10875d1bfb3f8fc71347eb9cfd445d17e4ae40fd6f9", size = 17706137, upload-time = "2026-11-10T07:13:52.078Z" },
+    { url = "https://files.pythonhosted.org/packages/da/45/344fcb735a0183dfd13803550ea1b6323ed697bb53e4edeeefea25b3a60a/hexaly-15.0.20261109-py3.py38.py39.py310.py311.py312.py313.py314.py315-none-manylinux_2_28_x86_64.whl", hash = "sha256:45ffada0b23300a8cee63b8751fda443ff74b1ac698549c421ddd8f32289067a", size = 19946145, upload-time = "2026-11-10T07:13:56.996Z" },
+    { url = "https://files.pythonhosted.org/packages/18/11/733bca7e8fd2c96a46fba49c3397a7ca1e665a48191bc7d46573ef2dbfbf/hexaly-15.0.20261109-py3.py38.py39.py310.py311.py312.py313.py314.py315-none-win_amd64.whl", hash = "sha256:9f438d3baf4e8fb0f80fe62a6c97e61fdb9a9855719bb6d619457d7483d1afda", size = 12332164, upload-time = "2026-11-10T07:14:01.019Z" },
 ]
 
 [[package]]
@@ -166,17 +178,21 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+hexaly = [
+    { name = "hexaly" },
+]
 
 [package.metadata]
 requires-dist = [
     { name = "cloudpickle", specifier = ">=3,<4" },
+    { name = "hexaly", marker = "extra == 'hexaly'", specifier = "==15.0.20261109" },
     { name = "ortools", specifier = "==9.15.6755" },
     { name = "pydantic", specifier = ">=2.12,<3" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9,<10" },
     { name = "pyyaml", specifier = ">=6,<7" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.14" },
 ]
-provides-extras = ["dev"]
+provides-extras = ["dev", "hexaly"]
 
 [[package]]
 name = "pluggy"

@@ -1,0 +1,232 @@
+"""Original Hexaly models for the same independently validated public instances.
+
+The optional proprietary solver is imported only when explicitly selected.
+License contents are never read by this module or written to results.
+"""
+
+from __future__ import annotations
+
+import math
+import os
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path
+from collections import defaultdict
+
+import time
+
+
+def build_model(optimizer, data, budget):
+    m = optimizer.model
+    if data.family == "advertising":
+        assigned = [m.set(data.n) for _ in range(data.m)]
+        m.constraint(m.partition(assigned))
+        profits = []
+        for a in range(data.m):
+            budget.check()
+            survival = m.array([1 - data.probability[s][a] for s in range(data.n)])
+            factor = m.lambda_function(lambda index: survival[index])
+            profits.append(data.values[a] * (1 - m.prod(assigned[a], factor)))
+        objective = m.sum(profits)
+        m.maximize(objective)
+
+        def decode():
+            result = [None] * data.n
+            for a, collection in enumerate(assigned):
+                for slot in collection.value:
+                    result[int(slot)] = a
+            return result
+
+        def warm(solution):
+            for collection in assigned:
+                collection.value.clear()
+            for slot, ad in enumerate(solution):
+                assigned[ad].value.add(slot)
+
+    elif data.family == "aircraft":
+        times = [m.int(a, b) for a, b in zip(data.earliest, data.latest)]
+        for i in range(data.n):
+            budget.check()
+            for j in range(i):
+                m.constraint(
+                    m.or_(
+                        times[i] >= times[j] + data.separation[j][i],
+                        times[j] >= times[i] + data.separation[i][j],
+                    )
+                )
+        objective = (
+            m.sum(
+                [
+                    data.early[i] * m.max(0, data.target[i] - times[i])
+                    + data.late[i] * m.max(0, times[i] - data.target[i])
+                    for i in range(data.n)
+                ]
+            )
+            / data.scale
+        )
+        m.minimize(objective)
+
+        def decode():
+            return [int(v.value) for v in times]
+
+        def warm(solution):
+            for v, t in zip(times, solution):
+                v.value = t
+
+    else:
+        # Ordered batch indices per fixed resource. Equal indices imply the same
+        # simultaneous batch; distinct indices impose resource non-overlap.
+        horizon = sum(data.duration)
+        starts = [m.int(0, horizon - d) for d in data.duration]
+        batches = [None] * data.n
+        by_resource = [[i for i in range(data.n) if data.resource[i] == r] for r in range(data.m)]
+        for r, tasks in enumerate(by_resource):
+            budget.check()
+            for i in tasks:
+                batches[i] = m.int(0, len(tasks) - 1)
+            for slot in range(len(tasks)):
+                m.constraint(m.sum([m.iif(batches[i] == slot, 1, 0) for i in tasks]) <= data.capacities[r])
+            for pos, i in enumerate(tasks):
+                for j in tasks[:pos]:
+                    compatible = (data.types[i], data.duration[i]) == (data.types[j], data.duration[j])
+                    if compatible:
+                        m.constraint(m.or_(batches[i] != batches[j], starts[i] == starts[j]))
+                    else:
+                        m.constraint(batches[i] != batches[j])
+                    m.constraint(m.or_(batches[i] >= batches[j], starts[i] + data.duration[i] <= starts[j]))
+                    m.constraint(m.or_(batches[j] >= batches[i], starts[j] + data.duration[j] <= starts[i]))
+        for i, successors in enumerate(data.successors):
+            for j in successors:
+                m.constraint(starts[i] + data.duration[i] <= starts[j])
+        objective = m.max([starts[i] + data.duration[i] for i in range(data.n)])
+        m.minimize(objective)
+
+        def decode():
+            paths = []
+            for tasks in by_resource:
+                groups = defaultdict(list)
+                for i in tasks:
+                    groups[int(batches[i].value)].append(i)
+                paths.append([groups[k] for k in sorted(groups)])
+            return paths
+
+        def warm(solution):
+            # Reconstruct earliest starts independently from the ordered groups.
+            groups = [g for path in solution for g in path]
+            task_group = {i: g for g, members in enumerate(groups) for i in members}
+            edges = set()
+            for path in solution:
+                for a, b in zip(path, path[1:]):
+                    edges.add((task_group[a[0]], task_group[b[0]]))
+            for i, successors in enumerate(data.successors):
+                for j in successors:
+                    edges.add((task_group[i], task_group[j]))
+            start = [0] * len(groups)
+            for _ in groups:
+                for a, b in edges:
+                    start[b] = max(start[b], start[a] + data.duration[groups[a][0]])
+            for path in solution:
+                for b, members in enumerate(path):
+                    for i in members:
+                        batches[i].value = b
+                        starts[i].value = start[task_group[i]]
+
+    return objective, decode, warm
+
+
+def _solve_hexaly(data, budget, common, trace, seed):
+    import hexaly.optimizer as hx
+
+    with hx.HexalyOptimizer() as opt:
+        objective, decode, warm = build_model(opt, data, budget)
+        budget.check()
+        opt.model.close()
+        if common is not None:
+            warm(common)
+        opt.param.seed = seed
+        opt.param.nb_threads = budget.workers
+        opt.param.verbosity = 0
+        # Millisecond precision is not supported by this API's integer limit.
+        # Use a frequent deadline tick; the external runner also records overrun.
+        opt.param.time_limit = max(1, math.ceil(budget.remaining))
+        opt.param.time_between_ticks = 1
+        opt.param.iteration_between_ticks = 100
+        observed = [0.0]
+
+        def tick(optimizer, _):
+            if budget.expired:
+                optimizer.stop()
+                return
+            now = time.monotonic()
+            if now - observed[0] >= 0.05 and optimizer.solution.status in (
+                hx.HxSolutionStatus.FEASIBLE,
+                hx.HxSolutionStatus.OPTIMAL,
+            ):
+                trace.record(decode(), "hexaly_observation")
+                observed[0] = now
+
+        opt.add_callback(hx.HxCallbackType.TIME_TICKED, tick)
+        opt.add_callback(hx.HxCallbackType.ITERATION_TICKED, tick)
+        opt.add_callback(hx.HxCallbackType.PHASE_ENDED, tick)
+        budget.check()
+        trace.model_ready_s = time.monotonic() - trace.started
+        opt.solve()
+        status = opt.solution.status
+        if status in (hx.HxSolutionStatus.FEASIBLE, hx.HxSolutionStatus.OPTIMAL):
+            solution = decode()
+            actual = data.evaluate(solution)
+            trace.record(solution, "hexaly_final")
+            if status == hx.HxSolutionStatus.OPTIMAL and not math.isclose(
+                actual, objective.value, abs_tol=1e-6, rel_tol=1e-9
+            ):
+                raise ValueError("Hexaly objective disagrees with independent validation")
+        return status.name, "global" if status == hx.HxSolutionStatus.OPTIMAL else "none"
+
+
+@contextmanager
+def license_token(budget):
+    """Serialize this user's licensed jobs, without reading or copying license data."""
+    name = "pathopt-hexaly-" + str(getattr(os, "getuid", lambda: "user")()) + ".lock"
+    path = Path(tempfile.gettempdir()) / name
+    fd = os.open(path, os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0), 0o600)
+    acquired = False
+    try:
+        if os.name == "nt":
+            import msvcrt
+
+            if os.fstat(fd).st_size == 0:
+                os.write(fd, b"0")
+            os.lseek(fd, 0, 0)
+
+            def lock():
+                msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+
+            def unlock():
+                os.lseek(fd, 0, 0)
+                msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+
+            def lock():
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+            def unlock():
+                fcntl.flock(fd, fcntl.LOCK_UN)
+
+        while not acquired:
+            budget.check()
+            try:
+                lock()
+                acquired = True
+            except BlockingIOError, PermissionError:
+                budget.cancelled.wait(min(0.01, budget.remaining))
+        yield
+    finally:
+        if acquired:
+            unlock()
+        os.close(fd)
+
+
+def solve_hexaly(data, budget, common, trace, seed):
+    with license_token(budget):
+        return _solve_hexaly(data, budget, common, trace, seed)

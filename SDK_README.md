@@ -81,3 +81,7 @@ A restricted-bank proof is never presented as global optimality of the original 
 New in 0.2.0: explicit input/decomposition contracts, function-based adapter/generator helpers, coverage-first
 search scheduling, tabu and adaptive portfolios, `run_for`/`explore`, and a SCIP-backed MILP selector with independent
 objective checks. These reduce client integration work without inferring business rules or claiming universal solvers.
+
+## Optional native backend and licensed comparison
+
+The first Rust selection kernel is opt-in; Python modeling remains supported. See [native backend](docs/sdk/native-backend.md) for exact scope and build instructions, and [licensed Hexaly comparison](examples/sdk/hexaly_study/LICENSED_COMPARISON.md) for local license handling and current benchmark limits.

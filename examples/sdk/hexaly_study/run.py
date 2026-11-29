@@ -9,6 +9,7 @@ import json
 import os
 import platform
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from pathopt import Optimizer, PluginSpec, SolveConfig, default_registry
@@ -80,6 +81,12 @@ def run_one(data, path, method, seconds, seed):
                     if abs(data.evaluate(solution) - model.Objective().Value() / scale) > 1e-5:
                         raise ValueError("independent objective disagrees with SCIP")
                     proof = "global"
+        elif method == "Hexaly":
+            from .hexaly_backend import solve_hexaly
+
+            model_built = time.monotonic() - started
+            status, proof = solve_hexaly(data, budget, common, trace, seed)
+            model_built = trace.model_ready_s
         elif method == "Local search":
             model_built = time.monotonic() - started
             iterations = local_search(data, budget, common, trace, seed)
@@ -131,6 +138,7 @@ def run_one(data, path, method, seconds, seed):
         "seed": seed,
         "budget_s": seconds,
         "elapsed_s": elapsed,
+        "budget_overrun_s": max(0, elapsed - seconds),
         "seed_elapsed_s": seed_done,
         "model_ready_s": model_built,
         "status": status,
@@ -158,13 +166,33 @@ def main():
     parser.add_argument("--seconds", type=float, default=5)
     parser.add_argument("--seeds", type=int, default=3)
     parser.add_argument("--only", default="")
+    parser.add_argument(
+        "--methods",
+        nargs="+",
+        choices=["PATH", "CP-SAT", "Hexaly", "SCIP", "Local search"],
+        default=["CP-SAT", "SCIP", "Local search", "PATH"],
+    )
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     paths = discover(args.data_dir)
     if args.only:
         paths = [p for p in paths if args.only in p.name]
     metadata = {
+        "created_utc": datetime.now(timezone.utc).isoformat(),
         "platform": platform.platform(),
+        "load_average_at_start": os.getloadavg() if hasattr(os, "getloadavg") else None,
+        "path_backend": "Python SDK orchestration with CP-SAT restricted-bank selector; experimental Rust backend not used",
+        "time_limit_policy": "cooperative; record elapsed time and censor post-budget target observations",
+        "source_hashes": {
+            str(p.relative_to(Path(__file__).resolve().parents[3])): hashlib.sha256(
+                p.read_bytes()
+            ).hexdigest()
+            for folder in [
+                Path(__file__).resolve().parent,
+                Path(__file__).resolve().parents[3] / "src/pathopt",
+            ]
+            for p in sorted(folder.rglob("*.py"))
+        },
         "machine": platform.machine(),
         "python": platform.python_version(),
         "ortools": importlib.metadata.version("ortools"),
@@ -174,7 +202,9 @@ def main():
         "budget_s": args.seconds,
         "seeds": args.seeds,
         "timing": "sequential wall-clock from method setup, including common greedy seed, model construction, PATH admission/selection and validation; excludes file parse and process import",
-        "scope": "public linked instance pilot; no Hexaly solver comparison; no test-directed tuning; alpha cap max(100,8*partitions) uncalibrated",
+        "scope": "public linked instance pilot; explicit solver methods; no test-directed tuning; alpha cap max(100,8*partitions) uncalibrated",
+        "methods": args.methods,
+        "hexaly": importlib.metadata.version("hexaly") if "Hexaly" in args.methods else None,
         "instances": [{"file": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths],
     }
     environment_file = (
@@ -184,8 +214,9 @@ def main():
     for path in paths:
         data = load(path)
         for seed in range(args.seeds):
-            methods = ["CP-SAT", "SCIP", "Local search", "PATH"]
-            methods = methods[seed % 4 :] + methods[: seed % 4]
+            methods = list(args.methods)
+            offset = seed % len(methods)
+            methods = methods[offset:] + methods[:offset]
             for method in methods:
                 target = args.output / f"{path.stem}__{method}__seed{seed}.json"
                 if target.exists():

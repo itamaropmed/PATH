@@ -16,7 +16,7 @@ Template status is explicit: 16 built-in builder ids currently cover bounded exa
 76 versioned coverage blueprints index the requested catalogue. `planned` entries do not solve that problem yet.
 Complex variants (routing breaks, stochastic scheduling, nonlinear blending, specialized simulation, etc.) need
 their own exact adapters/operators and acceptance tests. A generic plugin interface does not establish their
-correctness or performance. Rust acceleration and additional built-in metaheuristics remain deferred.
+correctness or performance. The first optional Rust bank selector is now implemented; full native orchestration/domain generation and additional metaheuristics remain pending.
 
 ## 0.1.1 hardening
 
@@ -47,3 +47,7 @@ encodings and independent numerical checks. See `client-onboarding.md` for examp
 
 GNN, ant-colony, MCTS and general nonlinear backends remain custom integrations, not tested built-ins. No private
 BL/Reuth data was committed or live production scheduling run performed in this development batch.
+
+## Native/Hexaly development milestone (2026-11-29)
+
+An opt-in Rust exact restricted-bank selector and independently validated optional licensed Hexaly comparison models are implemented. This is not a full Rust rewrite or all-template certification. See [native scope and build instructions](native-backend.md) and the [licensed comparison protocol](../../examples/sdk/hexaly_study/LICENSED_COMPARISON.md). The template coverage inventory explicitly marks outstanding gates.

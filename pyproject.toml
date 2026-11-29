@@ -12,6 +12,7 @@ dependencies = ["pydantic>=2.12,<3", "ortools==9.15.6755", "PyYAML>=6,<7", "clou
 
 [project.optional-dependencies]
 dev = ["pytest>=9,<10", "ruff>=0.14"]
+hexaly = ["hexaly==15.0.20261109"]
 
 [project.scripts]
 pathopt = "pathopt.cli:main"
@@ -28,4 +29,4 @@ target-version = "py314"
 line-length = 110
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/docs/sdk", "/examples/sdk", "/tests/sdk", "/templates", "/schemas/sdk", "/pyproject.toml", "/SDK_README.md", "/uv.lock"]
+include = ["/src", "/docs/sdk", "/examples/sdk", "/tests/sdk", "/templates", "/schemas/sdk", "/native", "/pyproject.toml", "/SDK_README.md", "/uv.lock"]

@@ -48,6 +48,7 @@ def default_registry():
     from .selectors import CPSATSelector, EnumeratingSelector
     from .search import PortfolioGenerator, RandomRestartGenerator, TabuGenerator
     from .milp import MILPSelector
+    from .native import RustSelector
 
     registry = Registry()
     registry.register("adapter", "finite", FiniteAdapter())
@@ -65,6 +66,7 @@ def default_registry():
     registry.register("selector", "cpsat", CPSATSelector)
     registry.register("selector", "enumerate", EnumeratingSelector)
     registry.register("selector", "milp", MILPSelector)
+    registry.register("selector", "rust", RustSelector)
     register_constraints(registry)
     register_metrics(registry)
     return registry
