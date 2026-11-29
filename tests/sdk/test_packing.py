@@ -112,3 +112,29 @@ def test_packing_initializer_deadline_and_iterable_validator():
     result = data.solve(1e-9)
     assert result.status == "NO_FEASIBLE_SOLUTION"
     assert result.stop_reason == "initialization_deadline" and not result.errors
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        PackingModel(sizes=((6,), (4,), (5,), (5,)), capacities=(10,)),
+        PackingModel(sizes=((6, 2), (4, 8), (5, 6), (5, 4)), capacities=(10, 10)),
+        PackingModel(sizes=((3,), (3,), (3,), (1,)), capacities=(10,), conflicts=((0, 1), (1, 2), (0, 2))),
+        PackingModel(sizes=((0, 0), (0, 0)), capacities=(1, 1)),
+    ],
+)
+def test_boolean_assignment_baseline_matches_exhaustive_oracle(data):
+    from pathopt.packing import packing_assignment_model
+    from pathopt.errors import UnsupportedFeature
+
+    initial = data.first_fit()
+    model, rows, total = packing_assignment_model(data, len(initial), Budget.seconds(2), initial)
+    solver = cp_model.CpSolver()
+    solver.parameters.num_search_workers = 1
+    assert solver.solve(model) == cp_model.OPTIMAL
+    bins = [[] for _ in initial]
+    for i, row in enumerate(rows):
+        bins[next(b for b, x in enumerate(row) if solver.value(x))].append(i)
+    assert data.evaluate(bins) == solver.value(total) == oracle(data)
+    with pytest.raises(UnsupportedFeature):
+        packing_assignment_model(data, len(initial), Budget.seconds(2), initial, max_variables=1)

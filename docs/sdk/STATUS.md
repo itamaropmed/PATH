@@ -108,3 +108,14 @@ status. Bounded reference templates are not scalable benchmark adapters. Several
 Neither generic modeling nor a plugin extension point certifies those families. There is no all-benchmark
 superiority claim: the completed five-case RG300 comparison favors Hexaly overall; one original strict-policy
 PATH run failed and is retained. A separate lifecycle verification does not replace that failed observation.
+
+
+## Native structured-search milestone (2026-11-29)
+
+Added opt-in Rust ejection-chain packing and renewable-project schedule generation, independent full response
+validation, warm-start reuse, process deadlines/cancellation, parallel working-memory guards and generator
+search diagnostics. Kernels feed the existing explicit bank/master architecture. Random synthetic validation
+covers vector/conflict packing and project DAGs; rollback, zero-duration behavior, invalid native responses and
+running timeouts are tested. See [competitive research](competitive-research.md). Initial matched development
+comparisons show a speed improvement on one vector case, with losses retained on other cases; no all-family
+superiority or private-production parity is claimed. Held-out screening is separate from development data.

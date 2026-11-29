@@ -33,3 +33,28 @@ licensed artifacts remain outside Git. See `examples/sdk/hexaly_study/packing.py
 and matched PATH/CP-SAT/Hexaly experiments. Tiny exhaustive tests cover scalar, vector, zero-sized and conflict
 cases, including the independent exact native model and complete pattern-bank master. Licensed tests require
 explicit opt-in.
+
+## Optional Rust search
+
+After building `native/pathopt-core`, set `PATHOPT_PACKING_BIN` to `pathopt-packing`, or pass its absolute path:
+
+```python
+result = problem.solve(
+    seconds=20, workers=8, native=True,
+    native_executable="/absolute/path/to/pathopt-packing",
+    initial=previous_valid_packing,  # optional; copied and independently validated
+)
+```
+
+This opts into the native ejection-chain generator plus the normal hypergraph master. Incremental integer
+loads and rollback avoid full CP-model reconstruction for each move. Search can stop when its independently
+computed elementary lower bound is reached and bank optimization completes; it does not declare global
+optimality from an arbitrary plateau. Existing CP/LNS and diversified generators remain available through
+`native=False` and the open registry/portfolio interfaces.
+
+
+The comparison harness includes two exact CP-SAT encodings: unit-interval/cumulative bin labels and an
+item/bin Boolean assignment model with explicit activation and valid large-item clique symmetry. The latter
+is size-gated to avoid allocating an unbounded matrix; unsupported sizes are recorded explicitly. Tiny scalar,
+vector, conflict and zero-sized instances match independent exhaustive optima in both encodings. These are
+independently tested alternatives, not a claim that all possible CP-SAT formulations have been exhausted.

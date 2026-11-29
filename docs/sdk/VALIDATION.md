@@ -64,3 +64,12 @@ Benchmark summaries now use only observations within the specified wall-clock bu
 late proof remains in raw artifacts but cannot improve at-budget comparisons. Target misses, missing initial
 solutions and failed trials are retained separately. These reporting boundaries have dedicated regression tests.
 Shared-host development runs remain screening evidence, not universal solver superiority or production parity.
+
+
+## Native structured-search evidence (2026-11-29)
+
+The full local suite passes 227 Python tests (seven licensed checks opt-in), plus 13 Rust tests. Rust format,
+Clippy with warnings denied, release builds, dependency locking and Python wheel/source builds pass. Native
+outputs are checked by independent packing/event-sweep schedule validators. Tests cover malformed coverage,
+running process deadlines, rollback, numeric/memory limits, zero-duration activities, exact global precedence
+fallback and both CP-SAT packing encodings. See competitive-research.md for source/measurement scope.

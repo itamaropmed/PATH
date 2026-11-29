@@ -1,4 +1,6 @@
 //! Versioned, bounded, exact-integer bank selection. No original-problem proof.
+pub mod packing;
+pub mod project;
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use std::time::{Duration, Instant};

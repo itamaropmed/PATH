@@ -153,7 +153,16 @@ class ParallelGenerator:
             "worker_timeouts": sum(self.timeouts),
             "timeout_policy": self.timeout_policy,
             "strategies": [
-                {"name": spec.name, "timeouts": count} for spec, count in zip(self.specs, self.timeouts)
+                {
+                    "name": spec.name,
+                    "timeouts": count,
+                    **(
+                        {"search": getattr(self.children[index], "diagnostics", {})}
+                        if self.children is not None
+                        else {}
+                    ),
+                }
+                for index, (spec, count) in enumerate(zip(self.specs, self.timeouts))
             ],
         }
 

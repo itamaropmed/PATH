@@ -34,8 +34,8 @@ OS CPU quota on arbitrary user code. Process startup, IPC, model construction an
 A candidate records an activity's start/end decision. At checkpoints the master selects one candidate per
 activity, enforcing precedence and cumulative resource constraints exactly. Capacities greater than one are
 not replaced by pairwise conflicts: three jointly incompatible paths can remain pairwise compatible. The
-master uses compact cumulative constraints rather than enumerating all conflicting subsets. Selection is
-checkpointed; this release does not continuously run a separate master alongside every generation worker.
+master uses compact cumulative constraints rather than enumerating all conflicting subsets. Selection defaults to checkpointed. Set `continuous=True` for concurrent isolated bank optimization; see
+[hypergraph and worker contracts](hypergraph.md).
 
 ## Bring your own generator
 
@@ -99,3 +99,14 @@ sampling seed precede all solver outcomes. It is distinct from tuning on the dev
 The existing catalog contains 76 blueprints: 14 bounded references and 62 planned entries, with 16 builder
 IDs across the reference families. This new project API is additional support; neither the catalog nor a
 five-instance screening establishes correctness, speed or solution quality on every Hexaly benchmark.
+
+
+## Optional Rust schedule generation
+
+Build `native/pathopt-core`, set `PATHOPT_PROJECT_BIN`, then use `model.solve(native=True, workers=8)`.
+`native_executable="/absolute/path/to/pathopt-project"` selects an explicit binary; `initial=` supplies a
+validated warm schedule. Native serial scheduling, incremental resource profiles, bidirectional justification
+and diversified priority search produce complete proposals for the same independently validated hypergraph
+master. Existing non-native generators remain the default. Explicit pair materialization is capped, while
+original precedence and cumulative rules remain encoded exactly. See [native scope](native-backend.md) and
+[research sources and comparison rules](competitive-research.md).

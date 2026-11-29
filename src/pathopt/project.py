@@ -123,6 +123,9 @@ class ProjectModel(Spec):
         registry.register("constraint", "project_rules", ProjectRules(adapter))
         registry.register("generator", "project_sgs", ProjectSGSGenerator)
         registry.register("generator", "project_lns", ProjectLNSGenerator)
+        from .project_native import ProjectNativeGenerator
+
+        registry.register("generator", "project_native", ProjectNativeGenerator)
         registry.register("selector", "project_master", ProjectSelector)
         problem = ProblemSpec(
             id=self.id,
@@ -157,6 +160,9 @@ class ProjectModel(Spec):
         continuous=False,
         master_workers=None,
         capture_hypergraph=False,
+        native=False,
+        native_executable=None,
+        initial=None,
     ):
         """Default domain portfolio, or any registered generator specs supplied by the client.
 
@@ -168,6 +174,21 @@ class ProjectModel(Spec):
 
         registry = default_registry()
         problem, _ = self.problem(registry)
+        if native and generators is not None:
+            raise ConfigurationError("choose native=True or explicit generators, not both")
+        if initial is not None and not native:
+            raise ConfigurationError("initial is currently supported by the native project generator")
+        if native:
+            from .project_native import executable_path
+
+            if initial is not None:
+                self.evaluate(initial)
+            generators = (
+                PluginSpec(
+                    name="project_native",
+                    parameters={"executable": executable_path(native_executable), "initial": initial},
+                ),
+            )
         if generators is None:
             if seconds < 8:
                 # Short budgets use inline cooperative operators rather than pay spawn costs.
@@ -196,7 +217,7 @@ class ProjectModel(Spec):
             master_workers=master_workers,
             capture_hypergraph=capture_hypergraph,
         )
-        return Optimizer(registry).solve(problem, config, full_budget=True, on_incumbent=on_incumbent)
+        return Optimizer(registry).solve(problem, config, full_budget=not native, on_incumbent=on_incumbent)
 
 
 def serial_schedule(project, priorities=None, budget=None):
@@ -379,8 +400,11 @@ class ProjectRules:
 class ProjectSelector:
     cooperative = True
 
-    def __init__(self):
+    def __init__(self, max_pair_checks=10_000):
+        if type(max_pair_checks) is not int or max_pair_checks < 0:
+            raise ConfigurationError("max_pair_checks must be a nonnegative integer")
         self.hypergraph = CandidateHypergraph()
+        self.max_pair_checks = max_pair_checks
 
     @property
     def diagnostics(self):
@@ -409,7 +433,9 @@ class ProjectSelector:
     def solve(self, ctx, bank, budget, warm_start=()):
         project = ctx.adapter.project
         warm = ctx.adapter.reconstruct(ctx.problem, warm_start) if warm_start else None
-        project_hypergraph(self.hypergraph, ctx.problem, bank, project, budget=budget)
+        project_hypergraph(
+            self.hypergraph, ctx.problem, bank, project, budget=budget, max_pair_checks=self.max_pair_checks
+        )
         model, starts, _ = project_cp_model(project, budget, warm)
         choices = {p.id: model.new_bool_var("path_" + str(i)) for i, p in enumerate(bank)}
         self.hypergraph.encode_edges(model, choices, budget)

@@ -123,6 +123,9 @@ class PackingModel(Spec):
         registry.register("constraint", "packing_rules", PackingRules(adapter))
         registry.register("generator", "packing_patterns", PackingGenerator)
         registry.register("generator", "packing_lns", PackingCPGenerator)
+        from .packing_native import PackingNativeGenerator
+
+        registry.register("generator", "packing_native", PackingNativeGenerator)
         problem = ProblemSpec(
             id=self.id,
             family="pattern_packing",
@@ -134,7 +137,18 @@ class PackingModel(Spec):
         )
         return problem, adapter
 
-    def solve(self, seconds=60, *, workers=8, seed=0, continuous=False, on_incumbent=None):
+    def solve(
+        self,
+        seconds=60,
+        *,
+        workers=8,
+        seed=0,
+        continuous=False,
+        on_incumbent=None,
+        native=False,
+        native_executable=None,
+        initial=None,
+    ):
         from .engine import Optimizer
         from .registry import default_registry
 
@@ -147,7 +161,12 @@ class PackingModel(Spec):
         )
         budget = Budget.seconds(seconds, workers)
         try:
-            initial = self.first_fit(budget=budget)
+            if initial is None:
+                initial = self.first_fit(budget=budget)
+            else:
+                initial = [list(items) for items in initial]
+                initial = self.canonical(initial, self.evaluate(initial))
+                budget.check()
         except BudgetExpired:
             return SolveResult(
                 status=Status.NO_FEASIBLE_SOLUTION,
@@ -156,6 +175,28 @@ class PackingModel(Spec):
             )
         registry = default_registry()
         problem, _ = self.problem(registry, initial)
+        strategies = [{"name": "packing_patterns"}, {"name": "packing_lns"}]
+        weights = [1, 7]
+        if native:
+            from .packing_native import executable_path
+
+            native_executable = executable_path(native_executable)
+            strategies = [{"name": "packing_native", "parameters": {"executable": native_executable}}]
+            weights = [1]
+        generator_specs = (
+            (PluginSpec(name="packing_native", parameters={"executable": native_executable}),)
+            if native
+            else (
+                PluginSpec(
+                    name="parallel",
+                    parameters={
+                        "strategies": strategies,
+                        "worker_weights": weights,
+                        "timeout_policy": "continue",
+                    },
+                ),
+            )
+        )
         config = SolveConfig(
             time_limit_s=max(1e-9, budget.remaining),
             workers=workers,
@@ -165,18 +206,9 @@ class PackingModel(Spec):
             selection_fraction=0.2,
             scheduler="asynchronous" if continuous else "checkpointed",
             selector=PluginSpec(name="hypergraph"),
-            generators=(
-                PluginSpec(
-                    name="parallel",
-                    parameters={
-                        "strategies": [{"name": "packing_patterns"}, {"name": "packing_lns"}],
-                        "worker_weights": [1, 7],
-                        "timeout_policy": "continue",
-                    },
-                ),
-            ),
+            generators=generator_specs,
         )
-        result = Optimizer(registry).solve(problem, config, full_budget=True, on_incumbent=on_incumbent)
+        result = Optimizer(registry).solve(problem, config, full_budget=not native, on_incumbent=on_incumbent)
         return result.model_copy(update={"elapsed_s": time.monotonic() - started})
 
 
@@ -460,3 +492,66 @@ def repack_neighbourhood(data, warm, rng, budget, *, full_refresh=False):
     if data.evaluate(merged) != count - len(free) + solver.value(used):
         raise ValidationError("repacked objective disagrees with full packing validator")
     return data.canonical(merged, len(warm))
+
+
+def packing_assignment_model(data, upper, budget, warm=None, *, max_variables=250_000):
+    """Alternative exact Boolean formulation with bin activation and clique symmetry.
+
+    Explicitly size-gated: a compact interval formulation remains available for
+    cases where an item-by-bin matrix cannot be built within a sensible budget.
+    """
+    from .errors import UnsupportedFeature
+
+    n = len(data.sizes)
+    if n * upper > max_variables or len(data.conflicts) * upper > 2_000_000:
+        raise UnsupportedFeature("packing assignment matrix exceeds configured size limit")
+    model = cp_model.CpModel()
+    variables = []
+    for i in range(n):
+        budget.check()
+        row = [model.new_bool_var(f"item_{i}_bin_{b}") for b in range(upper)]
+        model.add_exactly_one(row)
+        variables.append(row)
+    used = [model.new_bool_var("used_" + str(b)) for b in range(upper)]
+    for b in range(upper):
+        budget.check()
+        count = sum(row[b] for row in variables)
+        model.add(count >= used[b])
+        model.add(count <= n * used[b])
+        for d, capacity in enumerate(data.capacities):
+            model.add(sum(data.sizes[i][d] * variables[i][b] for i in range(n)) <= capacity * used[b])
+        if b:
+            model.add(used[b - 1] >= used[b])
+        for a, c in data.conflicts:
+            model.add(variables[a][b] + variables[c][b] <= 1)
+    # A set of items exceeding half capacity in one dimension is a proven clique.
+    cliques = [
+        [i for i, row in enumerate(data.sizes) if 2 * row[d] > cap] for d, cap in enumerate(data.capacities)
+    ]
+    anchors = max(cliques, key=len)
+    if not anchors:
+        anchors = [0]
+    if len(anchors) > upper:
+        raise ConfigurationError("upper bound is smaller than a proven incompatibility clique")
+    for b, i in enumerate(anchors):
+        model.add(variables[i][b] == 1)
+    total = sum(used)
+    model.add(total >= data.lower_bound())
+    model.minimize(total)
+    if warm is not None:
+        data.evaluate(warm)
+        owner = {i: b for b, items in enumerate(warm) for i in items}
+        renumber = {owner[item]: b for b, item in enumerate(anchors)}
+        if len(renumber) != len(anchors):
+            raise ValidationError("warm start violates the anchor clique")
+        for b, items in enumerate(warm):
+            if items and b not in renumber:
+                renumber[b] = len(renumber)
+        for i, row in enumerate(variables):
+            budget.check()
+            for b, variable in enumerate(row):
+                model.add_hint(variable, int(renumber[owner[i]] == b))
+        warm_count = data.evaluate(warm)
+        for b, variable in enumerate(used):
+            model.add_hint(variable, int(b < warm_count))
+    return model, variables, total

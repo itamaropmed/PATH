@@ -34,5 +34,6 @@ jobs:
       - run: python examples/sdk/algebraic_model.py
       - run: python examples/sdk/algebraic_model.py --parallel --seconds 8
       - run: python examples/sdk/hypergraph_model.py
+      - run: python examples/sdk/native_search.py
       - run: python -m pip wheel --no-deps . -w dist
       - run: pathopt templates --implemented

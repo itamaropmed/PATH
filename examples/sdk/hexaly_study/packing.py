@@ -16,8 +16,8 @@ from ortools.sat.python import cp_model
 
 from pathopt import PackingModel
 from pathopt.budget import Budget
-from pathopt.errors import BudgetExpired
-from pathopt.packing import packing_cp_model
+from pathopt.errors import BudgetExpired, UnsupportedFeature
+from pathopt.packing import packing_cp_model, packing_assignment_model
 
 from .hexaly_backend import solve_hexaly
 from .models import Trace
@@ -71,8 +71,10 @@ def trial(path, family, method, seconds, workers, seed):
         trace.record(common, "common_seed")
         if method == "Hexaly":
             status, proof = solve_hexaly(trace.data, budget, common, trace, seed)
-        elif method == "CP-SAT":
-            model, assignments, used = packing_cp_model(packing, len(common), budget, common)
+        elif method in {"CP-SAT", "CP-SAT assignment"}:
+            matrix = method == "CP-SAT assignment"
+            builder = packing_assignment_model if matrix else packing_cp_model
+            model, assignments, used = builder(packing, len(common), budget, common)
             solver = cp_model.CpSolver()
             solver.parameters.num_search_workers = workers
             solver.parameters.random_seed = seed
@@ -81,7 +83,10 @@ def trial(path, family, method, seconds, workers, seed):
             def decode(s):
                 bins = [[] for _ in common]
                 for i, variable in enumerate(assignments):
-                    bins[s.value(variable)].append(i)
+                    chosen = (
+                        next(b for b, x in enumerate(variable) if s.value(x)) if matrix else s.value(variable)
+                    )
+                    bins[chosen].append(i)
                 if packing.evaluate(bins) != s.value(used):
                     raise ValueError("CP objective disagrees with independent validation")
                 return bins
@@ -99,7 +104,7 @@ def trial(path, family, method, seconds, workers, seed):
             bound = solver.best_objective_bound
             if code == cp_model.OPTIMAL:
                 proof = "global"
-        elif method in {"PATH", "PATH async"}:
+        elif method in {"PATH", "PATH async", "PATH native", "PATH native async"}:
 
             def capture(elapsed, selected, report):
                 bins = [p.payload["items"] for p in selected]
@@ -109,7 +114,9 @@ def trial(path, family, method, seconds, workers, seed):
                 budget.remaining,
                 workers=workers,
                 seed=seed,
-                continuous=method == "PATH async",
+                continuous=method in {"PATH async", "PATH native async"},
+                native=method in {"PATH native", "PATH native async"},
+                initial=common,
                 on_incumbent=capture,
             )
             status, proof = str(result.status), result.proof_scope
@@ -122,6 +129,9 @@ def trial(path, family, method, seconds, workers, seed):
             proof = "global_analytic_bound"
         if proof in {"global", "global_analytic_bound"}:
             proof_time = time.monotonic() - started
+    except UnsupportedFeature as exc:
+        status = "UNSUPPORTED"
+        errors.append(type(exc).__name__ + ": " + str(exc))
     except BudgetExpired:
         status = "TIME_LIMIT"
     except Exception as exc:
@@ -135,6 +145,9 @@ def trial(path, family, method, seconds, workers, seed):
         overrun_s=max(0, time.monotonic() - started - seconds),
         instance=path.name,
         family=family,
+        formulation=("boolean_assignment" if method == "CP-SAT assignment" else "interval_cumulative")
+        if method.startswith("CP-SAT")
+        else None,
         method=method,
         seed=seed,
         budget_s=seconds,
@@ -168,7 +181,8 @@ def main():
         args.seconds <= 0
         or args.workers < 1
         or args.seeds < 1
-        or not set(args.methods) <= {"PATH", "PATH async", "CP-SAT", "Hexaly"}
+        or not set(args.methods)
+        <= {"PATH", "PATH async", "PATH native", "PATH native async", "CP-SAT", "CP-SAT assignment", "Hexaly"}
     ):
         parser.error("invalid solver or budget")
     manifest = json.loads(args.manifest.read_text())

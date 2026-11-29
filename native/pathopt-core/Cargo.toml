@@ -2,7 +2,7 @@
 name = "pathopt-core"
 version = "0.1.0"
 edition = "2024"
-description = "Exact integer restricted-bank selection kernel for PATH"
+description = "Native bank selection and structured-search kernels for PATH"
 publish = false
 
 [dependencies]

@@ -82,3 +82,24 @@ tiny oracle, independent feasibility/objective validator, boundary/infeasible te
 and representative multi-seed comparisons. An algorithm/plugin interface alone
 does not meet that gate. Coverage is recorded explicitly in
 `examples/sdk/hexaly_study/coverage.json`.
+
+## Native candidate generators
+
+The same Cargo project also builds `pathopt-packing` and `pathopt-project`. These are heuristic generators,
+separate from the existing exact restricted-bank selector. Their versioned JSON requests include the warm
+solution, integer problem data, worker allowance, seed and time limit. Independently validated improving
+solutions feed the ordinary PATH bank and hypergraph master.
+
+Set `PATHOPT_PACKING_BIN` / `PATHOPT_PROJECT_BIN` to the absolute executable paths, or supply
+`native_executable=...`. Call `PackingModel.solve(native=True)` or `ProjectModel.solve(native=True)`.
+Both accept `initial=` for a validated warm start. Native support is opt-in; installation does not silently
+replace the established methods. A missing executable or unsupported dimensions fails clearly.
+
+Native packing permits up to 100,000 items and 128 dimensions with bounded aggregate integer arithmetic and
+parallel working memory. The project kernel permits up to 10,000 activities, 128 renewable resources and a
+10-million-unit dense horizon, with a total profile budget of 40 million resource/time/worker cells. These are
+implementation limits, not claims of benchmark scalability at every limit. Sparse/calendar/multimode models
+need another explicit generator. Native search state is restarted from the retained best solution and parent
+RNG stream at each slice; native thread internals are not checkpointed or replayed bit for bit.
+
+See [competitive research](competitive-research.md) for sources, implementation boundaries and comparison rules.
