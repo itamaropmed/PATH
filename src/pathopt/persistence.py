@@ -54,6 +54,8 @@ def save_checkpoint(path, problem, config, bank, incumbent, generators, rng, cod
             "semantics": problem.semantics,
             "search": [s.model_dump(mode="json") for s in config.generators],
             "selector": config.selector.model_dump(mode="json"),
+            "scheduler": config.scheduler,
+            "master_workers": config.master_workers,
             "candidates": [p.model_dump(mode="json") for p in bank.candidates],
             "incumbent": [p.model_dump(mode="json") for p in incumbent],
             "rng": rng.getstate(),

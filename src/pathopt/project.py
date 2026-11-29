@@ -14,6 +14,7 @@ from ortools.sat.python import cp_model
 from pydantic import Field, StrictInt, model_validator
 
 from .errors import BudgetExpired, ConfigurationError, UnsupportedFeature
+from .hypergraph import CandidateHypergraph, project_hypergraph
 from .models import (
     ConstraintSpec,
     KPISpec,
@@ -144,7 +145,19 @@ class ProjectModel(Spec):
         )
         return problem, adapter
 
-    def solve(self, seconds=60, *, workers=1, seed=0, alpha=None, generators=None, on_incumbent=None):
+    def solve(
+        self,
+        seconds=60,
+        *,
+        workers=1,
+        seed=0,
+        alpha=None,
+        generators=None,
+        on_incumbent=None,
+        continuous=False,
+        master_workers=None,
+        capture_hypergraph=False,
+    ):
         """Default domain portfolio, or any registered generator specs supplied by the client.
 
         For application-owned plugins call problem(registry) and Optimizer(registry)
@@ -179,6 +192,9 @@ class ProjectModel(Spec):
             selection_fraction=0.15,
             generators=tuple(generators),
             selector=PluginSpec(name="project_master"),
+            scheduler="asynchronous" if continuous else "checkpointed",
+            master_workers=master_workers,
+            capture_hypergraph=capture_hypergraph,
         )
         return Optimizer(registry).solve(problem, config, full_budget=True, on_incumbent=on_incumbent)
 
@@ -363,6 +379,13 @@ class ProjectRules:
 class ProjectSelector:
     cooperative = True
 
+    def __init__(self):
+        self.hypergraph = CandidateHypergraph()
+
+    @property
+    def diagnostics(self):
+        return {"hypergraph": self.hypergraph.stats()}
+
     def validate_capabilities(self, problem, registry):
         expected = ObjectiveSpec(
             kpis=(
@@ -385,21 +408,26 @@ class ProjectSelector:
 
     def solve(self, ctx, bank, budget, warm_start=()):
         project = ctx.adapter.project
-        allowed = defaultdict(list)
-        lookup = {}
-        for p in bank:
-            allowed[p.partition].append(p.payload["start"])
-            lookup[(p.partition, p.payload["start"])] = p
         warm = ctx.adapter.reconstruct(ctx.problem, warm_start) if warm_start else None
-        model, starts, _ = project_cp_model(project, budget, warm, allowed)
+        project_hypergraph(self.hypergraph, ctx.problem, bank, project, budget=budget)
+        model, starts, _ = project_cp_model(project, budget, warm)
+        choices = {p.id: model.new_bool_var("path_" + str(i)) for i, p in enumerate(bank)}
+        self.hypergraph.encode_edges(model, choices, budget)
+        positions = {a.id: i for i, a in enumerate(project.activities)}
+        warm_ids = {q.id for q in warm_start}
+        for p in bank:
+            budget.check()
+            model.add(starts[positions[p.partition]] == p.payload["start"]).only_enforce_if(choices[p.id])
+            model.add_hint(choices[p.id], int(p.id in warm_ids))
         solver = cp_model.CpSolver()
         solver.parameters.max_time_in_seconds = budget.remaining
         solver.parameters.num_search_workers = budget.workers
         solver.parameters.random_seed = ctx.rng.randrange(2**30)
         status = solver.solve(model)
+        self.hypergraph.solved_revision = self.hypergraph.revision
         selected = ()
         if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-            selected = tuple(lookup[(a.id, solver.value(t))] for a, t in zip(project.activities, starts))
+            selected = tuple(p for p in bank if solver.value(choices[p.id]))
         return SelectionResult(
             selected=selected,
             status=solver.status_name(status),

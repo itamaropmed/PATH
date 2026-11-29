@@ -40,16 +40,16 @@ class Registry:
 
 
 def default_registry():
-    from .adapters.finite import FiniteAdapter
     from .adapters.blackbox import BlackBoxAdapter
+    from .adapters.finite import FiniteAdapter
     from .constraints import register_constraints
     from .generators import CPSATLNSGenerator, GeneticGenerator, MILPGenerator, SimulatedAnnealingGenerator
     from .metrics import register_metrics
-    from .selectors import CPSATSelector, EnumeratingSelector
-    from .search import PortfolioGenerator, RandomRestartGenerator, TabuGenerator
     from .milp import MILPSelector
     from .native import RustSelector
     from .parallel import ParallelGenerator
+    from .search import PortfolioGenerator, RandomRestartGenerator, TabuGenerator
+    from .selectors import CPSATSelector, EnumeratingSelector
 
     registry = Registry()
     registry.register("adapter", "finite", FiniteAdapter())
@@ -66,6 +66,7 @@ def default_registry():
     ]:
         registry.register("generator", name, cls)
     registry.register("selector", "cpsat", CPSATSelector)
+    registry.register("selector", "hypergraph", CPSATSelector)
     registry.register("selector", "enumerate", EnumeratingSelector)
     registry.register("selector", "milp", MILPSelector)
     registry.register("selector", "rust", RustSelector)

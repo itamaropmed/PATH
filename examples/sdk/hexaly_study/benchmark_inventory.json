@@ -1,0 +1,276 @@
+{
+  "retrieved": "2026-11-29",
+  "source": "https://www.hexaly.com/benchmarks",
+  "index_sha256": "76436691f8bf86a39e1271200f86c1faa54daf1106b515b9c248b2f7b83ec5d7",
+  "article_count": 21,
+  "articles": [
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-concorde-vs-gurobi-on-the-traveling-salesman-problem-tsp-optimality-gap",
+      "title": "Hexaly vs Concorde vs Gurobi on the Traveling Salesman Problem (TSP) &#8211; Optimality Gap",
+      "page_sha256": "34e89260a05f2376a1b154434acc0569760c9db85534cfd33e40db25a5085c31",
+      "dataset_and_reference_links": [
+        "http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-vs-cpo-simple-assembly-line-balancing-problem-salbp"
+      ],
+      "family": "tsp",
+      "path_status": "bounded reference only"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+      "title": "Hexaly, Gurobi, OR-Tools on the Capacitated Vehicle Routing Problem (CVRP)",
+      "page_sha256": "f34b2118dde146c97ca65de14f11f7ebb960176c8f9f88998bd663506e9b3f66",
+      "dataset_and_reference_links": [
+        "http://vrp.atd-lab.inf.puc-rio.br/index.php/en/",
+        "http://vrp.galgos.inf.puc-rio.br/index.php/en/",
+        "https://www.hexaly.com/templates/capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-vs-cpo-simple-assembly-line-balancing-problem-salbp"
+      ],
+      "family": "cvrp",
+      "path_status": "bounded reference only"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw",
+      "title": "Hexaly, Gurobi, OR-Tools on the Capacitated Vehicle Routing Problem with Time Windows (CVRPTW)",
+      "page_sha256": "79f14397ba8d1e194d663d318c617c7a809b81977a62a3e9720e4bd3bfe67937",
+      "dataset_and_reference_links": [
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.sintef.no/projectweb/top/vrptw/homberger-benchmark/",
+        "http://vrp.galgos.inf.puc-rio.br/index.php/en",
+        "https://www.hexaly.com/templates/vehicle-routing-problem-with-time-windows-cvrptw",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-vs-cpo-simple-assembly-line-balancing-problem-salbp"
+      ],
+      "family": "cvrptw",
+      "path_status": "bounded reference only"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-or-tools-on-the-resource-constrained-project-scheduling-problem-rcpsp",
+      "title": "Hexaly, Gurobi, OR-Tools on the Resource-Constrained Project Scheduling Problem (RCPSP)",
+      "page_sha256": "48dd003f9ec6fcdedc700a2799380d62744676398f236637e0f4e07a0035b3dc",
+      "dataset_and_reference_links": [
+        "https://github.com/google/or-tools/blob/stable/examples/python/rcpsp_sat.py",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-vs-cpo-simple-assembly-line-balancing-problem-salbp"
+      ],
+      "family": "rcpsp",
+      "path_status": "scalable adapter; matched pilot completed"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-flexible-job-shop-scheduling-problem-fjsp",
+      "title": "Hexaly vs Gurobi on the Flexible Job Shop Scheduling Problem (FJSP)",
+      "page_sha256": "d6f8b9f0387b218defb51c1fd04989a7c50a34ae1a615f4753b8a5c4f76d8433",
+      "dataset_and_reference_links": [
+        "https://www.hexaly.com/wp-content/uploads/2022/10/fjssp-instances.zip",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-vs-cpo-simple-assembly-line-balancing-problem-salbp",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "fjsp",
+      "path_status": "not implemented"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-vs-cpo-simple-assembly-line-balancing-problem-salbp",
+      "title": "Hexaly, Gurobi, CP Optimizer on the Simple Assembly Line Balancing Problem (SALBP)",
+      "page_sha256": "4d9e84bcc06615ccdf37a9fa0e0e86146e2626d2ad64dcb5aaed5e2d9d1502f1",
+      "dataset_and_reference_links": [
+        "https://assembly-line-balancing.de/salbp/benchmark-data-sets-2013",
+        "https://www.linkedin.com/pulse/solving-simple-assembly-line-balancing-problem-cp-philippe-laborie/",
+        "https://www.hexaly.com/templates/simple-assembly-line-balancing-problem-salbp",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "salbp",
+      "path_status": "not implemented"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-on-the-aircraft-landing-problem",
+      "title": "Hexaly on the Aircraft Landing Problem",
+      "page_sha256": "23046d0ac8371120918979454b15e31a573961fcaecf2607e562de902be171a4",
+      "dataset_and_reference_links": [
+        "http://people.brunel.ac.uk/~mastjjb/jeb/orlib/airlandinfo.html",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-vs-cpo-simple-assembly-line-balancing-problem-salbp",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "aircraft",
+      "path_status": "experimental benchmark adapter; matched pilot completed"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-google-or-tools-pickup-and-delivery-problem-with-time-windows-pdptw",
+      "title": "Hexaly vs Google OR-Tools on the Pickup and Delivery Problem with Time Windows (PDPTW)",
+      "page_sha256": "ccffdab975fb7cf8b0950e672f66dbdfc0a210b090b32b2d9049b87f3469bcf9",
+      "dataset_and_reference_links": [
+        "https://github.com/google/or-tools/blob/stable/examples/cpp/pdptw.cc",
+        "https://www.hexaly.com/templates/vehicle-routing-problem-with-time-windows-cvrptw",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "pdptw",
+      "path_status": "not implemented"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-traveling-salesman-problem-tsp",
+      "title": "Hexaly vs Gurobi on the Traveling Salesman Problem (TSP)",
+      "page_sha256": "a2f16c37e977fa28967e034246e8db9259e945a8cb2c023d32c1dfaa38f52931",
+      "dataset_and_reference_links": [
+        "http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "tsp",
+      "path_status": "bounded reference only"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-team-orienteering-problem-top",
+      "title": "Hexaly, Gurobi, OR-Tools on the Team Orienteering Problem (TOP)",
+      "page_sha256": "904ca4004f38dbece777d16745dccfa53b342120fae046ccf6b177198730fe2b",
+      "dataset_and_reference_links": [
+        "https://www.hexaly.com/benchmarks/large-scale-instances-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "top",
+      "path_status": "not implemented"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/large-scale-instances-capacitated-vehicle-routing-problem-cvrp",
+      "title": "Hexaly on very large-scale instances of the Capacitated Vehicle Routing Problem (CVRP)",
+      "page_sha256": "24c04c83cbba20bcf77ed5cbe528a9f9387af8b7e8114902ea2d1063e445125b",
+      "dataset_and_reference_links": [
+        "http://dimacs.rutgers.edu/programs/challenge/vrp/",
+        "https://www.hexaly.com/docs/last/exampletour/vrp.html",
+        "http://vrp.galgos.inf.puc-rio.br/index.php/en/",
+        "https://www.hexaly.com/benchmark/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "cvrp",
+      "path_status": "bounded reference only"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-cp-optimizer-vs-or-tools-on-the-job-shop-scheduling-problem-jssp",
+      "title": "Hexaly, CP Optimizer, OR-Tools, Gurobi, Cplex on very large-scale instances of the Job Shop Scheduling Problem (JSSP)",
+      "page_sha256": "9d1fc52b173fc85d8caea587b5c324006b4aa08bcb0cfb0976aa6b9744da0bc6",
+      "dataset_and_reference_links": [
+        "https://www.hexaly.com/benchmarks/large-scale-instances-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "jssp",
+      "path_status": "experimental benchmark adapter; matched pilot completed"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-on-the-vector-bin-packing-problem-vbp",
+      "title": "Hexaly, Gurobi, OR-Tools on the Vector Bin Packing Problem (VBP)",
+      "page_sha256": "305712f1787a21c0215c89fea24892673c0486f753404156ae5e7c540aefaa52",
+      "dataset_and_reference_links": [
+        "https://roadef.org/challenge/2012/files/problem_definition_v1.pdf",
+        "https://www.hexaly.com/wp-content/uploads/2025/04/VBP_modified_instances.zip",
+        "https://github.com/google/or-tools/blob/stable/ortools/sat/samples/binpacking_problem_sat.py",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "vbp",
+      "path_status": "new scalable pattern adapter; matched pilot running"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-bin-packing-problem-with-conflicts-bppc",
+      "title": "Hexaly, Gurobi, OR-Tools on the Bin Packing Problem with Conflicts (BPPC)",
+      "page_sha256": "346f30288b58e4daeb5663ca44836dabef9f16e685683af5e0e356238f1bcb2d",
+      "dataset_and_reference_links": [
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "bppc",
+      "path_status": "new pattern adapter; synthetic exhaustive validation only"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-establishes-new-records-for-the-inventory-routing-problem-irp",
+      "title": "Hexaly holds new records for the Inventory Routing Problem (IRP)",
+      "page_sha256": "c0d7eb19789a08d7fbfe6b342f54257eb149e8214c4fe227f369958722dc5ec9",
+      "dataset_and_reference_links": [
+        "https://www.roadef.org/challenge/2016/en/instances.php",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "irp",
+      "path_status": "not implemented"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-bin-packing-problem",
+      "title": "Hexaly vs Gurobi on the Bin Packing Problem (BPP)",
+      "page_sha256": "e66a91ad7c592a3d3ba03e85010faacc43cbe79d75c430dbbb53b50b2bfaa902",
+      "dataset_and_reference_links": [
+        "http://or.dei.unibo.it/library/bpplib",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "bpp",
+      "path_status": "new scalable pattern adapter; matched pilot running"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-k-means-clustering-mssc",
+      "title": "Hexaly vs Gurobi on the K-Means Clustering Problem (MSSC)",
+      "page_sha256": "7a489a0a6becf48e9e1c2a9dd77947e3e1e13b03ddb267307fda1ab2d8ddff66",
+      "dataset_and_reference_links": [
+        "http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "mssc",
+      "path_status": "not implemented"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-breaks-records-for-the-resource-constrained-project-scheduling-problem-rcpsp",
+      "title": "Hexaly breaks records for the Resource-Constrained Project Scheduling Problem (RCPSP)",
+      "page_sha256": "fca1fac27dc4bc28c2df7aab31aa4f66ab2b82a86efdfda9cec531974da8e38f",
+      "dataset_and_reference_links": [
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "rcpsp",
+      "path_status": "scalable adapter; matched pilot completed"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-quadratic-assignment-problem",
+      "title": "Hexaly vs Gurobi on the Quadratic Assignment Problem (QAP)",
+      "page_sha256": "a779f4d77ca1d4ec4726f8fff77c77cec5b73c5dea88416b1850211303307e3b",
+      "dataset_and_reference_links": [
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "qap",
+      "path_status": "not implemented"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-on-the-car-sequencing-problem-with-paint-shop-batching-constraints",
+      "title": "Hexaly vs Gurobi on the Car Sequencing Problem with Paint-Shop Batching Constraints",
+      "page_sha256": "3ea03dbca1a36aa8eaeb9b02883d262f9c9b7b36c90f5c22a37fa164ef612eba",
+      "dataset_and_reference_links": [
+        "https://www.roadef.org/challenge/2005/en/sujet.php",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "car_sequencing",
+      "path_status": "not implemented"
+    },
+    {
+      "url": "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-maintenance-scheduling-problem",
+      "title": "Hexaly vs Gurobi on a Maintenance Scheduling Problem",
+      "page_sha256": "b2a32c01fe3974fa87b0a3835e64e3de7d3cff01a218b7d440a51f03950f1511",
+      "dataset_and_reference_links": [
+        "https://www.roadef.org/challenge/2020/en/instances.php",
+        "https://www.roadef.org/challenge/2020/en/sujet.php",
+        "https://www.hexaly.com/benchmarks/hexaly-vs-gurobi-capacitated-vehicle-routing-problem-cvrp",
+        "https://www.hexaly.com/benchmarks/hexaly-gurobi-or-tools-capacitated-vehicle-routing-problem-with-time-windows-cvrptw"
+      ],
+      "family": "maintenance",
+      "path_status": "not implemented"
+    }
+  ],
+  "scope": "Source inventory and explicit implementation gates; not an all-benchmark result or superiority claim",
+  "unique_family_count": 18
+}

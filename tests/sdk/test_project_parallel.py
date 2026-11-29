@@ -332,3 +332,47 @@ def test_parallel_strict_deadline_policy_reports_a_failure():
     with pytest.raises(RuntimeError, match="slice"):
         list(generator.generate(ctx, Budget.seconds(3, 1)))
     assert generator.diagnostics["worker_timeouts"] == 1
+
+
+def test_report_excludes_late_scores_and_keeps_errors_and_missing_observations():
+    from examples.sdk.hexaly_study.report_rcpsp import summarize
+
+    rows = [
+        dict(
+            instance="x",
+            method="PATH",
+            objective=1,
+            errors=[],
+            budget_s=5,
+            elapsed_s=6,
+            trace=[dict(seconds=1, objective=10), dict(seconds=6, objective=1)],
+            proof_scope="global",
+            proof_time_s=6,
+        ),
+        dict(
+            instance="x",
+            method="CP-SAT",
+            objective=3,
+            errors=[],
+            budget_s=5,
+            elapsed_s=7,
+            trace=[dict(seconds=7, objective=3)],
+            proof_scope="none",
+        ),
+        dict(
+            instance="x",
+            method="Hexaly",
+            objective=2,
+            errors=["failure"],
+            budget_s=5,
+            trace=[dict(seconds=1, objective=2)],
+            proof_scope="none",
+        ),
+    ]
+    result = {r["method"]: r for r in summarize(rows)}
+    assert result["PATH"]["median_objective"] == 10
+    assert result["PATH"]["best_observed_target"] == 10
+    assert result["PATH"]["global_proofs"] == 0
+    assert result["PATH"]["max_overrun_s"] == 1
+    assert result["CP-SAT"]["missing_at_budget"] == 1
+    assert result["Hexaly"]["errors"] == 1 and result["Hexaly"]["target_hits"] == 0

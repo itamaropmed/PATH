@@ -86,6 +86,8 @@ def search_fingerprint(config):
             "generators": [x.model_dump(mode="json") for x in config.generators],
             "selector": config.selector.model_dump(mode="json"),
             "workers": config.workers,
+            "scheduler": config.scheduler,
+            "master_workers": config.master_workers,
             "per_partition_limit": config.per_partition_limit,
         }
     )

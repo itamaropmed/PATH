@@ -226,11 +226,20 @@ class SolveConfig(Spec):
     seed: int = 0
     checkpoint_path: str | None = None
     max_trace_events: int = Field(default=10000, ge=1)
+    capture_hypergraph: bool = False
+    scheduler: Literal["checkpointed", "asynchronous"] = "checkpointed"
+    master_workers: int | None = Field(default=None, ge=1)
 
     @model_validator(mode="after")
     def usable(self):
         if not self.generators:
             raise ValueError("at least one generator is required")
+        if self.scheduler == "asynchronous" and (
+            self.workers < 3 or self.master_workers is not None and self.master_workers > self.workers - 2
+        ):
+            raise ValueError(
+                "asynchronous scheduling reserves workers for generation, master and orchestration"
+            )
         return self
 
 
@@ -283,3 +292,4 @@ class SolveResult(Spec):
     stop_reason: str = "deadline"
     fingerprint: str = ""
     diagnostics: dict[str, Any] = Field(default_factory=dict)
+    hypergraph: dict[str, Any] | None = None

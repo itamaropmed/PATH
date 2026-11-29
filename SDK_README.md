@@ -92,3 +92,9 @@ objective checks. These reduce client integration work without inferring busines
 ## Optional native backend and licensed comparison
 
 The first Rust selection kernel is opt-in; Python modeling remains supported. See [native backend](docs/sdk/native-backend.md) for exact scope and build instructions, and [licensed Hexaly comparison](examples/sdk/hexaly_study/LICENSED_COMPARISON.md) for local license handling and current benchmark limits.
+
+
+Explicit [candidate hypergraphs and concurrent master search](docs/sdk/hypergraph.md) are available through
+`Model.solve(continuous=True, capture_hypergraph=True)` and the `SolveConfig` asynchronous scheduler.
+[Pattern-based scalar/vector/conflict packing](docs/sdk/packing.md) adds a lazy domain adapter; benchmark
+coverage remains [explicitly inventoried](examples/sdk/hexaly_study/benchmark_inventory.json), including gaps.

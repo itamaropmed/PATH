@@ -29,7 +29,8 @@ if __name__ == "__main__":
             PluginSpec(name="ga", parameters={"population_size": 16}),
             PluginSpec(name="sa", parameters={"temperature": 2.0}),
         ],
-        selection="cpsat", parallel=True,
+        selection="hypergraph", parallel=True, continuous=True,
+        capture_hypergraph=True,
         checkpoint_interval_s=6, selection_fraction=0.2,
     )
     if result.values:
@@ -84,9 +85,11 @@ evaluation before accepting CP generator or master solutions.
 
 `path_block(name, variables)` declares which decision assignments must stay together inside each candidate.
 Blocks are disjoint. Any ungrouped variable receives its own block. A candidate contains a tuple of values for
-one block. The master uses an allowed-assignment table per block; it cannot create a fictitious path by mixing
-values from different candidates inside that block. All original hard rules and the complete objective remain
-in the current-bank model. Cumulative constraints preserve conflicts involving more than two candidates.
+one block. The master creates one Boolean node per candidate and exactly-one hyperedges per block. Each selected node
+channels its complete decision tuple; selection cannot mix values from different candidates inside a block.
+Pairwise exclusions, exact coverage, and weighted capacity hyperedges have distinct meanings. N-ary/global
+rules and non-additive objectives retain their exact original CP encodings in a generalized selection model.
+Cumulative constraints preserve conflicts involving more than two candidates.
 
 Generation can return partial block candidates or a complete `SolutionProposal`. The engine validates complete
 solutions and admits coordinated improvements transactionally. Local GA/SA/tabu scores use a lower-bound-filled
@@ -99,8 +102,14 @@ scope is `bank`. Even a generator's successful full-model solve is not exposed a
 optimality claim through this facade yet.
 
 `parallel=True` uses isolated generator processes with CPU allowances summing to the requested worker budget.
-Generators must honor their allowances; arbitrary user code is not constrained by an OS CPU quota. Generation
-and bank selection are checkpointed. This is not a continuously concurrent master/generator implementation.
+Generators must honor their allowances; arbitrary user code is not constrained by an OS CPU quota.
+By default generation and selection remain checkpointed. Set `continuous=True` to run the isolated master
+concurrently with generation. With eight workers the default allocation is five generation workers, two master
+workers and one orchestration worker. `master_workers` can override this split; asynchronous mode requires
+at least three workers. The master receives an owned bank snapshot. A late improvement is checked against
+that snapshot, independently validated, and its candidates atomically re-admitted if eviction occurred.
+Checkpoint resume restarts pending master work from the saved bank; it does not resume a native solver tree.
+See [explicit hypergraphs and concurrency](hypergraph.md) for proof scope and diagnostics.
 Compilation, construction, process startup, validation and search are charged to the solve budget. Leftover
 budgets too small for process startup are skipped. High-level searches use `timeout_policy="continue"`:
 expired isolated slices are counted in `result.raw.diagnostics`, while the last validated incumbent remains

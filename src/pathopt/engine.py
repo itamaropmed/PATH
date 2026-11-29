@@ -5,11 +5,14 @@ import random
 import threading
 import time
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+
+import cloudpickle
 
 from .bank import PathBank
 from .budget import Budget
-from .errors import BudgetExpired, CheckpointError, ConfigurationError, ValidationError
+from .errors import BudgetExpired, CheckpointError, ConfigurationError, ValidationError, WorkerTimeout
 from .evaluation import better, evaluate, validate_candidate, validate_capabilities, validate_selection
 from .isolation import isolated_call
 from .models import ProblemSpec, ProgressEvent, SolutionProposal, SolveConfig, SolveResult, Status, canonical
@@ -101,15 +104,124 @@ class Optimizer:
             budget.check()
             return value
 
+        asynchronous = config.scheduler == "asynchronous"
+        master_workers = (config.master_workers or max(1, config.workers // 3)) if asynchronous else 0
+        generation_workers = config.workers - master_workers - 1 if asynchronous else config.workers
+        if asynchronous:
+            try:
+                cloudpickle.dumps((selector, context))
+            except Exception as exc:
+                raise ConfigurationError(
+                    "asynchronous master needs serializable adapter/plugin state"
+                ) from exc
+        master_executor = ThreadPoolExecutor(max_workers=1) if asynchronous else None
+        pending_master = None
+        master_cancel = None
+        submitted_bank = ()
+        submitted_paths = {}
+        async_stats = {
+            "mode": config.scheduler,
+            "generation_workers": generation_workers,
+            "master_workers": master_workers,
+            "orchestration_workers": 1 if asynchronous else 0,
+            "submitted": 0,
+            "completed": 0,
+            "timeouts": 0,
+            "reinserted_solutions": 0,
+            "cancelled_on_shutdown": 0,
+        }
+
+        def take_master():
+            nonlocal pending_master, selector, last, last_bank, incumbent, report
+            if pending_master is None or not pending_master.done():
+                return
+            future = pending_master
+            pending_master = None
+            try:
+                selector, result = future.result()
+            except WorkerTimeout, BudgetExpired:
+                async_stats["timeouts"] += 1
+                return
+            async_stats["completed"] += 1
+            last, last_bank = result, submitted_bank
+            if result.selected:
+                selected = snapshot(result.selected)
+                if any(
+                    submitted_paths.get(p.id) != p.model_dump(exclude={"source", "revision"})
+                    for p in selected
+                ):
+                    raise ValidationError("asynchronous selector returned paths outside its submitted bank")
+                value = validated_report(selected)
+                live_ids = {p.id for p in bank.candidates}
+                if better(value, report) and bank.admit_solution(selected, valid, score):
+                    if any(p.id not in live_ids for p in selected):
+                        async_stats["reinserted_solutions"] += 1
+                    incumbent, report = snapshot(selected), value
+                    if on_incumbent:
+                        on_incumbent(
+                            time.monotonic() - started, snapshot(incumbent), report.model_copy(deep=True)
+                        )
+
+        def submit_master():
+            nonlocal pending_master, submitted_bank, submitted_paths, master_cancel
+            if not asynchronous or pending_master is not None or search_budget.remaining < 1.5:
+                return
+            candidates = bank.candidates
+            if {p.partition for p in candidates} != set(problem.partitions):
+                return
+            if (
+                last is not None
+                and tuple(p.id for p in candidates) == last_bank
+                and (last.proof_scope == "bank" or last.status == "INFEASIBLE_RESTRICTED_BANK")
+            ):
+                return
+            if binder:
+                binder(budget)
+            master_context = replace(
+                context,
+                incumbent=snapshot(incumbent),
+                bank=candidates,
+                rng=random.Random(rng.getrandbits(64)),
+            )
+            try:
+                owned_selector, owned_context = cloudpickle.loads(
+                    cloudpickle.dumps((selector, master_context))
+                )
+            except Exception as exc:
+                raise ConfigurationError(
+                    "asynchronous master needs serializable adapter/plugin state"
+                ) from exc
+            master_cancel = threading.Event()
+            master_budget = Budget(
+                min(search_budget.deadline, time.monotonic() + max(1.5, config.checkpoint_interval_s)),
+                master_workers,
+                master_cancel,
+            )
+            submitted_bank = tuple(p.id for p in candidates)
+            submitted_paths = {p.id: p.model_dump(exclude={"source", "revision"}) for p in candidates}
+            pending_master = master_executor.submit(
+                isolated_call,
+                owned_selector,
+                owned_context,
+                master_budget,
+                "selector",
+                candidates,
+                snapshot(incumbent),
+            )
+            async_stats["submitted"] += 1
+
         if resume_from:
             saved = load_checkpoint(resume_from, codec)
             same = saved["problem_fingerprint"] == identity
             if not same and not replan:
                 raise CheckpointError("problem changed; use replan=True to revalidate cached paths")
             if same and not replan:
-                if saved["search"] != [s.model_dump(mode="json") for s in config.generators] or saved[
-                    "selector"
-                ] != config.selector.model_dump(mode="json"):
+                if (
+                    saved["search"] != [s.model_dump(mode="json") for s in config.generators]
+                    or saved["selector"] != config.selector.model_dump(mode="json")
+                    or saved.get("scheduler", "checkpointed") != config.scheduler
+                    or saved.get("master_workers") != config.master_workers
+                ):
                     raise CheckpointError(
                         "search configuration changed; replan from validated candidates instead"
                     )
@@ -143,6 +255,9 @@ class Optimizer:
                     bank.admit(p, valid, score)
         try:
             while not search_budget.expired:
+                if asynchronous:
+                    take_master()
+                    submit_master()
                 if problem.fingerprint != identity:
                     raise ValidationError("plugin mutated the running problem")
                 tick = search_budget.child(config.checkpoint_interval_s)
@@ -151,7 +266,16 @@ class Optimizer:
                     if tick.expired:
                         break
                     child = tick.child(generation_seconds / len(generators))
-                    context = replace(context, incumbent=snapshot(incumbent), bank=bank.candidates)
+                    child.workers = generation_workers
+                    state = dict(context.state)
+                    graph = getattr(selector, "hypergraph", None)
+                    if graph is not None:
+                        state["hypergraph_summary"] = graph.stats()
+                        if config.capture_hypergraph:
+                            state["hypergraph"] = graph.snapshot()
+                    context = replace(
+                        context, incumbent=snapshot(incumbent), bank=bank.candidates, state=state
+                    )
                     if binder:
                         binder(child)
                     spec = config.generators[gi]
@@ -188,12 +312,18 @@ class Optimizer:
                                     bank.admit(candidate, valid, score)
                         else:
                             bank.admit(path, valid, score)
+                        if asynchronous:
+                            take_master()
+                            submit_master()
                 if problem.fingerprint != identity:
                     raise ValidationError("plugin mutated the running problem")
                 if binder:
                     binder(budget)
                 context = replace(context, incumbent=snapshot(incumbent), bank=bank.candidates)
-                if bank.active:
+                if asynchronous:
+                    take_master()
+                    submit_master()
+                if bank.active and not asynchronous:
                     selection_budget = search_budget.child(
                         max(0.001, config.checkpoint_interval_s * config.selection_fraction)
                     )
@@ -261,10 +391,17 @@ class Optimizer:
                     not full_budget
                     and all(getattr(g, "exhausted", False) for g in generators)
                     and last
+                    and (
+                        not asynchronous
+                        or pending_master is None
+                        and last_bank == tuple(p.id for p in bank.candidates)
+                    )
                     and (last.proof_scope == "bank" or last.status == "INFEASIBLE_RESTRICTED_BANK")
                 ):
                     stop_reason = "generator_exhausted"
                     break
+            if asynchronous:
+                take_master()
         except BudgetExpired:
             pass
         except ConfigurationError:
@@ -272,6 +409,13 @@ class Optimizer:
         except Exception as e:
             errors.append(f"{type(e).__name__}: {e}")
             stop_reason = "error"
+        finally:
+            if master_executor is not None:
+                if pending_master is not None and not pending_master.done():
+                    async_stats["cancelled_on_shutdown"] += 1
+                if master_cancel is not None:
+                    master_cancel.set()
+                master_executor.shutdown(wait=True, cancel_futures=True)
         if on_snapshot and trace:
             final_event = ProgressEvent(
                 elapsed_s=time.monotonic() - started,
@@ -314,7 +458,7 @@ class Optimizer:
             except Exception as e:
                 errors.append(f"reconstruction failed: {type(e).__name__}: {e}")
                 status, stop_reason, proof = Status.ERROR, "error", "none"
-        diagnostics = {}
+        diagnostics = {"scheduler": async_stats}
         for i, generator in enumerate(generators):
             try:
                 details = getattr(generator, "diagnostics", None)
@@ -322,6 +466,15 @@ class Optimizer:
                     diagnostics[str(i)] = json.loads(canonical(details))
             except Exception as exc:
                 diagnostics[str(i)] = {"diagnostic_error": type(exc).__name__ + ": " + str(exc)}
+        graph = getattr(selector, "hypergraph", None)
+        graph_snapshot = None
+        if graph is not None:
+            diagnostics["selector"] = {"hypergraph": graph.stats()}
+            if config.capture_hypergraph:
+                graph_snapshot = graph.snapshot()
+                graph_snapshot["scope"] = "latest_master_graph"
+                graph_snapshot["solve_completed_for_revision"] = graph.solved_revision == graph.revision
+                graph_snapshot["matches_final_bank"] = set(graph.nodes) == {p.id for p in bank.candidates}
         # Only publish an incumbent which completed independent validation while time remained.
         return SolveResult(
             status=status,
@@ -338,6 +491,7 @@ class Optimizer:
             stop_reason=stop_reason,
             fingerprint=identity,
             diagnostics=diagnostics,
+            hypergraph=graph_snapshot,
         )
 
 

@@ -18,7 +18,33 @@ import time
 
 def build_model(optimizer, data, budget):
     m = optimizer.model
-    if data.family == "advertising":
+    if data.family == "packing":
+        packing = data.packing
+        assigned = [m.set(len(packing.sizes)) for _ in range(data.upper)]
+        m.constraint(m.partition(assigned))
+        for d, capacity in enumerate(packing.capacities):
+            weights = m.array([row[d] for row in packing.sizes])
+            load = m.lambda_function(lambda index: weights[index])
+            for collection in assigned:
+                budget.check()
+                m.constraint(m.sum(collection, load) <= capacity)
+        for a, b in packing.conflicts:
+            for collection in assigned:
+                m.constraint(m.or_(m.not_(m.contains(collection, a)), m.not_(m.contains(collection, b))))
+        objective = m.sum([m.count(collection) > 0 for collection in assigned])
+        m.constraint(objective >= packing.lower_bound())
+        m.minimize(objective)
+
+        def decode():
+            return [sorted(int(item) for item in collection.value) for collection in assigned]
+
+        def warm(solution):
+            for collection, items in zip(assigned, packing.canonical(solution, data.upper)):
+                collection.value.clear()
+                for item in items:
+                    collection.value.add(item)
+
+    elif data.family == "advertising":
         assigned = [m.set(data.n) for _ in range(data.m)]
         m.constraint(m.partition(assigned))
         profits = []

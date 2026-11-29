@@ -91,3 +91,11 @@ __all__ += ["Activity", "ProjectModel", "ParallelGenerator"]
 from .modeling import Model, ModelResult, Expression, Interval
 
 __all__ += ["Model", "ModelResult", "Expression", "Interval"]
+
+from .hypergraph import CandidateHypergraph, Hyperedge, SymbolicRelation, GraphDelta
+
+__all__ += ["CandidateHypergraph", "Hyperedge", "SymbolicRelation", "GraphDelta"]
+
+from .packing import PackingModel
+
+__all__ += ["PackingModel"]

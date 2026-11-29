@@ -48,3 +48,19 @@ and source archive. `uv lock --check --offline` validates the unchanged dependen
 
 No fast-convergence claim on real BL/Reuth data, native HiGHS validation, learned GNN baseline or production
 parity is established by these synthetic tests. Timed callback hooks remain cooperative as documented.
+
+
+## Explicit hypergraph and asynchronous selection evidence (2026-11-29)
+
+Tiny weighted/capacity hypergraphs match independent exhaustive subset enumeration. Tests distinguish
+multiway capacity from pairwise exclusion, preserve non-additive objectives, reject unresolved symbolic
+terms, and verify transactional graph revisions and owned snapshots. Asynchronous tests demonstrate real
+master/generator overlap, bounded worker allocation, stale-bank solution reinsertion and forged-node rejection.
+Packing tests independently enumerate tiny scalar/vector/conflict cases and verify the native full-space
+formulation and complete pattern-bank master. Deadline/initializer and iterator-validation cases are covered.
+The three optional packing Hexaly tests were separately executed on Energy1 and passed.
+
+Benchmark summaries now use only observations within the specified wall-clock budget. A late final score or
+late proof remains in raw artifacts but cannot improve at-budget comparisons. Target misses, missing initial
+solutions and failed trials are retained separately. These reporting boundaries have dedicated regression tests.
+Shared-host development runs remain screening evidence, not universal solver superiority or production parity.

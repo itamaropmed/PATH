@@ -123,11 +123,13 @@ def trial(path, method, seconds, workers, seed):
                 proof_time = time.monotonic() - started
             if trace.bounds:
                 bound = trace.bounds[-1]["bound"]
-        elif method in {"PATH", "PATH sequential"}:
+        elif method in {"PATH", "PATH async", "PATH sequential"}:
             # The same independently checked seed is available to every method.
             # The internal model reconstructs this deterministic seed within its budget.
             generators = (
-                None if method == "PATH" else (PluginSpec(name="project_sgs"), PluginSpec(name="project_lns"))
+                None
+                if method != "PATH sequential"
+                else (PluginSpec(name="project_sgs"), PluginSpec(name="project_lns"))
             )
 
             def capture(elapsed, paths, report):
@@ -135,7 +137,12 @@ def trial(path, method, seconds, workers, seed):
                 trace.record([selected[a.id] for a in project.activities], "path_validated_incumbent")
 
             result = project.solve(
-                budget.remaining, workers=workers, seed=seed, generators=generators, on_incumbent=capture
+                budget.remaining,
+                workers=workers,
+                seed=seed,
+                generators=generators,
+                on_incumbent=capture,
+                continuous=method == "PATH async",
             )
             errors = list(result.errors)
             counts = result.bank_counts
@@ -190,7 +197,7 @@ def main():
         a.seconds <= 0
         or a.workers < 1
         or a.seeds < 1
-        or not set(a.methods) <= {"PATH", "PATH sequential", "CP-SAT", "Hexaly"}
+        or not set(a.methods) <= {"PATH", "PATH async", "PATH sequential", "CP-SAT", "Hexaly"}
     ):
         p.error("invalid budgets, seed count or methods")
     a.output.mkdir(parents=True, exist_ok=True)

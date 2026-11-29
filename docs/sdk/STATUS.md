@@ -85,3 +85,26 @@ The API is not a complete Hexaly language implementation or a general nonlinear 
 Deadline diagnostics distinguish a completed search slice from an algorithm exception. High-level model/project
 searches retain valid incumbents and expose per-generator timeout counts; direct parallel configurations remain
 strict by default. The frozen Energy1 experiment retains its original strict policy and error records.
+
+
+## Explicit hypergraph / asynchronous master milestone (2026-11-29)
+
+Candidate nodes now have explicit partition, coverage, incompatibility and weighted-capacity hyperedges.
+Unresolved global constraints and non-additive objectives retain exact symbolic/native encodings; standalone
+MWIS refuses them. Graph updates have stable IDs, revisions and owned snapshots. `continuous=True` enables
+concurrent isolated bank selection while generators continue, with a shared worker allowance. Late solutions
+are checked against the submitted snapshot, fully validated and re-admitted atomically after eviction.
+Tests include exhaustive tiny weighted selection, multiway capacity, transactional updates, genuine execution
+overlap, stale snapshots and forged-node rejection. Native CP models are rebuilt per selection; incremental
+solver-tree reuse is not implemented. See [hypergraph contracts](hypergraph.md).
+
+A scalable pattern-packing API covers scalar/vector sizes and pairwise conflicts, with exact item coverage,
+diversified first-fit and bounded destroy/repair subproblems. Tiny CP and complete-bank models match independent
+exhaustive oracles; the three optional licensed packing checks passed on Energy1. See [packing](packing.md).
+
+The current Hexaly benchmark index contains 21 articles / 18 distinct families in our source inventory.
+`examples/sdk/hexaly_study/benchmark_inventory.json` records URLs, source hashes and actual implementation
+status. Bounded reference templates are not scalable benchmark adapters. Several families remain unimplemented.
+Neither generic modeling nor a plugin extension point certifies those families. There is no all-benchmark
+superiority claim: the completed five-case RG300 comparison favors Hexaly overall; one original strict-policy
+PATH run failed and is retained. A separate lifecycle verification does not replace that failed observation.

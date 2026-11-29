@@ -140,6 +140,33 @@
       "minimum": 1,
       "title": "Max Trace Events",
       "type": "integer"
+    },
+    "capture_hypergraph": {
+      "default": false,
+      "title": "Capture Hypergraph",
+      "type": "boolean"
+    },
+    "scheduler": {
+      "default": "checkpointed",
+      "enum": [
+        "checkpointed",
+        "asynchronous"
+      ],
+      "title": "Scheduler",
+      "type": "string"
+    },
+    "master_workers": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Master Workers"
     }
   },
   "title": "SolveConfig",

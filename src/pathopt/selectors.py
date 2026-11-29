@@ -9,6 +9,7 @@ from ortools.sat.python import cp_model
 
 from .errors import BudgetExpired, ConfigurationError, UnsupportedFeature
 from .evaluation import better, evaluate, validate_capabilities, validate_selection
+from .hypergraph import CandidateHypergraph, problem_hypergraph
 from .models import SelectionResult
 
 
@@ -70,6 +71,11 @@ class CPSATSelector:
 
     def __init__(self, max_coefficient_scale=1_000_000):
         self.max_coefficient_scale = max_coefficient_scale
+        self.hypergraph = CandidateHypergraph()
+
+    @property
+    def diagnostics(self):
+        return {"hypergraph": self.hypergraph.stats()}
 
     def validate_capabilities(self, problem, registry):
         validate_capabilities(problem, registry)
@@ -77,7 +83,11 @@ class CPSATSelector:
         for s in problem.constraints:
             if s.kind == "soft" and s.metric not in priced:
                 continue
-            if not callable(getattr(registry.get("constraint", s.plugin), "encode", None)):
+            plugin = registry.get("constraint", s.plugin)
+            graph_encoded = s.kind == "hard" and (
+                s.scope == "path" or callable(getattr(plugin, "hypergraph_edges", None))
+            )
+            if not graph_encoded and not callable(getattr(plugin, "encode", None)):
                 raise UnsupportedFeature(f"constraint {s.id} has no CP-SAT encoding")
         soft = {s.metric for s in problem.constraints if s.kind == "soft"}
         for k in problem.objective.kpis:
@@ -88,7 +98,30 @@ class CPSATSelector:
     def solve(self, context, bank, budget, warm_start=()):
         problem, registry = context.problem, context.registry
         self.validate_capabilities(problem, registry)
+        problem_hypergraph(self.hypergraph, problem, bank, registry, budget=budget)
+        if self.hypergraph.additive and not self.hypergraph.relations:
+            result = self.hypergraph.solve_mwis(
+                budget,
+                seed=context.rng.randrange(2**30),
+                warm_start=[p.id for p in warm_start],
+                max_coefficient_scale=self.max_coefficient_scale,
+            )
+            selected = tuple(self.hypergraph.nodes[key].model_copy(deep=True) for key in result["selected"])
+            if selected and not math.isclose(
+                evaluate(problem, selected, registry).value, result["objective"], rel_tol=1e-8, abs_tol=1e-7
+            ):
+                from .errors import ValidationError
+
+                raise ValidationError("hypergraph weights disagree with original objective")
+            return SelectionResult(
+                selected=selected,
+                status="INFEASIBLE_RESTRICTED_BANK" if result["status"] == "INFEASIBLE" else result["status"],
+                phase_optimal=(result["proof_scope"] == "bank",),
+                proof_scope=result["proof_scope"],
+                bound=result["bound"],
+            )
         c = Compilation(problem, bank)
+        self.hypergraph.encode_edges(c.model, {p.id: v for p, v in zip(bank, c.choices)}, budget)
         for partition in problem.partitions:
             choices = [v for p, v in zip(c.paths, c.choices) if p.partition == partition]
             if not choices:
@@ -96,8 +129,11 @@ class CPSATSelector:
             c.model.add_exactly_one(choices)
         metrics = {}
         priced = {k for stage in problem.objective.stages for k, v in stage.weights.items() if v}
+        residual_ids = {r.id for r in self.hypergraph.relations if r.kind == "plugin_constraint"}
         for s in problem.constraints:
             budget.check()
+            if s.kind == "hard" and s.id not in residual_ids:
+                continue
             if s.kind == "soft" and s.metric not in priced:
                 continue
             plugin = registry.get("constraint", s.plugin)
@@ -173,6 +209,7 @@ class CPSATSelector:
             selected_ids = {p.id for p in selected}
             for p, v in zip(bank, c.choices):
                 c.model.add_hint(v, int(p.id in selected_ids))
+        self.hypergraph.solved_revision = self.hypergraph.revision
         complete = len(optimal) == len(stages) and all(optimal)
         return SelectionResult(
             selected=selected,

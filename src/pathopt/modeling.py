@@ -17,6 +17,7 @@ from ortools.sat.python import cp_model
 
 from .budget import Budget
 from .errors import BudgetExpired, ConfigurationError, UnsupportedFeature, ValidationError
+from .hypergraph import CandidateHypergraph, model_hypergraph
 from .models import (
     ConstraintSpec,
     KPISpec,
@@ -168,6 +169,10 @@ class ModelResult:
     objective: float | None
     _owner: object
     _point: tuple[int, ...]
+
+    @property
+    def hypergraph(self):
+        return self.raw.hypergraph
 
     @property
     def status(self):
@@ -399,8 +404,11 @@ class Model:
         seed=0,
         alpha=None,
         generators=None,
-        selection="cpsat",
+        selection="hypergraph",
         parallel=False,
+        capture_hypergraph=False,
+        continuous=False,
+        master_workers=None,
         registry=None,
         checkpoint_interval_s=None,
         selection_fraction=0.2,
@@ -475,7 +483,7 @@ class Model:
         selected = (
             PluginSpec(name=selection) if isinstance(selection, str) else PluginSpec.model_validate(selection)
         )
-        if selected.name == "cpsat":
+        if selected.name in {"cpsat", "hypergraph"}:
             selected = selected.model_copy(update={"name": "algebraic_master"})
         config = SolveConfig(
             time_limit_s=max(1e-9, budget.remaining),
@@ -489,6 +497,9 @@ class Model:
             ),
             selection_fraction=selection_fraction,
             checkpoint_path=checkpoint_path,
+            capture_hypergraph=capture_hypergraph,
+            scheduler="asynchronous" if continuous else "checkpointed",
+            master_workers=master_workers,
             generators=tuple(specs),
             selector=selected,
         )
@@ -846,6 +857,13 @@ class ModelMetric:
 class ModelSelector:
     cooperative = True
 
+    def __init__(self):
+        self.hypergraph = CandidateHypergraph()
+
+    @property
+    def diagnostics(self):
+        return {"hypergraph": self.hypergraph.stats()}
+
     def validate_capabilities(self, problem, registry):
         expected = ObjectiveSpec(kpis=(KPISpec(id="utility", scope="global", plugin="algebraic_utility"),))
         if (
@@ -861,13 +879,36 @@ class ModelSelector:
         data = adapter.data
         warm = adapter.reconstruct(ctx.problem, warm_start) if warm_start else None
         budget.check()
-        compiler = compile_model(data, bank, warm, budget)
+        model_hypergraph(self.hypergraph, ctx.problem, bank, budget=budget)
+        if self.hypergraph.additive and not self.hypergraph.relations:
+            result = self.hypergraph.solve_mwis(
+                budget, seed=ctx.rng.randrange(2**30), warm_start=[p.id for p in warm_start]
+            )
+            selected = tuple(self.hypergraph.nodes[key].model_copy(deep=True) for key in result["selected"])
+            if selected:
+                point = adapter.reconstruct(ctx.problem, selected)
+                if not check_schedule(data, point):
+                    raise ValidationError("hypergraph result violates the original model")
+            return SelectionResult(
+                selected=selected,
+                status=result["status"],
+                phase_optimal=(result["proof_scope"] == "bank",),
+                proof_scope=result["proof_scope"],
+            )
+        compiler = compile_model(data, warm=warm, budget=budget)
+        choices = {p.id: compiler.model.new_bool_var("path_" + str(i)) for i, p in enumerate(bank)}
+        self.hypergraph.encode_edges(compiler.model, choices, budget)
+        for p in bank:
+            for index, value in zip(adapter.blocks[p.partition], p.payload["values"]):
+                compiler.model.add(compiler.variables[index] == value).only_enforce_if(choices[p.id])
+            compiler.model.add_hint(choices[p.id], int(p.id in {q.id for q in warm_start}))
         budget.check()
         solver = cp_model.CpSolver()
         solver.parameters.max_time_in_seconds = budget.remaining
         solver.parameters.num_search_workers = budget.workers
         solver.parameters.random_seed = ctx.rng.randrange(2**30)
         status = solver.solve(compiler.model)
+        self.hypergraph.solved_revision = self.hypergraph.revision
         selected = ()
         if status in (cp_model.FEASIBLE, cp_model.OPTIMAL):
             values = [solver.value(v) for v in compiler.variables]
@@ -876,10 +917,7 @@ class ModelSelector:
                 data["objective"], values
             ):
                 raise ValidationError("encoded objective disagrees with independent evaluation")
-            lookup = {(p.partition, tuple(p.payload["values"])): p for p in bank}
-            selected = tuple(
-                lookup[(b["name"], tuple(values[i] for i in b["indices"]))] for b in data["blocks"]
-            )
+            selected = tuple(p for p in bank if solver.value(choices[p.id]))
         return SelectionResult(
             selected=selected,
             status=solver.status_name(status),
