@@ -131,6 +131,9 @@ class Optimizer:
             "cancelled_on_shutdown": 0,
         }
 
+        selection_timeouts = 0
+        selection_timeout_streak = 0
+
         def take_master():
             nonlocal pending_master, selector, last, last_bank, incumbent, report
             if pending_master is None or not pending_master.done():
@@ -324,50 +327,61 @@ class Optimizer:
                     take_master()
                     submit_master()
                 if bank.active and not asynchronous:
-                    selection_budget = search_budget.child(
-                        max(0.001, config.checkpoint_interval_s * config.selection_fraction)
-                    )
-                    if not selection_budget.expired:
-                        spec = config.selector
-                        isolated = spec.execution == "process" or (
-                            spec.execution == "auto" and not getattr(selector, "cooperative", False)
+                    try:
+                        selection_budget = search_budget.child(
+                            max(0.001, config.checkpoint_interval_s * config.selection_fraction)
+                            * (2 ** min(3, selection_timeout_streak))
                         )
-                        if isolated:
-                            selector, last = isolated_call(
-                                selector,
-                                context,
-                                selection_budget,
-                                "selector",
-                                bank.candidates,
-                                snapshot(incumbent),
+                        if not selection_budget.expired:
+                            spec = config.selector
+                            isolated = spec.execution == "process" or (
+                                spec.execution == "auto" and not getattr(selector, "cooperative", False)
                             )
-                        else:
-                            last = selector.solve(
-                                context, bank.candidates, selection_budget, snapshot(incumbent)
-                            )
-                        last_bank = tuple(p.id for p in bank.candidates)
-                        if problem.fingerprint != identity:
-                            raise ValidationError("selector mutated the running problem")
-                        if last.selected:
-                            selected = snapshot(last.selected)
-                            current = {
-                                p.id: p.model_dump(exclude={"source", "revision"}) for p in bank.candidates
-                            }
-                            if any(
-                                current.get(p.id) != p.model_dump(exclude={"source", "revision"})
-                                for p in selected
-                            ):
-                                raise ValidationError("selector returned paths outside the current bank")
-                            value = validated_report(selected)
-                            if better(value, report):
-                                incumbent, report = snapshot(selected), value
-                                bank.protect(incumbent)
-                                if on_incumbent:
-                                    on_incumbent(
-                                        time.monotonic() - started,
-                                        snapshot(incumbent),
-                                        report.model_copy(deep=True),
-                                    )
+                            if isolated:
+                                selector, last = isolated_call(
+                                    selector,
+                                    context,
+                                    selection_budget,
+                                    "selector",
+                                    bank.candidates,
+                                    snapshot(incumbent),
+                                )
+                            else:
+                                last = selector.solve(
+                                    context, bank.candidates, selection_budget, snapshot(incumbent)
+                                )
+                            last_bank = tuple(p.id for p in bank.candidates)
+                            if problem.fingerprint != identity:
+                                raise ValidationError("selector mutated the running problem")
+                            if last.selected:
+                                selected = snapshot(last.selected)
+                                current = {
+                                    p.id: p.model_dump(exclude={"source", "revision"})
+                                    for p in bank.candidates
+                                }
+                                if any(
+                                    current.get(p.id) != p.model_dump(exclude={"source", "revision"})
+                                    for p in selected
+                                ):
+                                    raise ValidationError("selector returned paths outside the current bank")
+                                value = validated_report(selected)
+                                if better(value, report):
+                                    incumbent, report = snapshot(selected), value
+                                    bank.protect(incumbent)
+                                    if on_incumbent:
+                                        on_incumbent(
+                                            time.monotonic() - started,
+                                            snapshot(incumbent),
+                                            report.model_copy(deep=True),
+                                        )
+                        selection_timeout_streak = 0
+                    except BudgetExpired, WorkerTimeout:
+                        if search_budget.expired:
+                            raise BudgetExpired("overall search budget exhausted")
+                        selection_timeouts += 1
+                        selection_timeout_streak += 1
+                        # An unfinished slice cannot retain an older proof claim.
+                        last, last_bank = None, ()
                 event = ProgressEvent(
                     elapsed_s=time.monotonic() - started,
                     active_alpha=bank.active,
@@ -458,7 +472,7 @@ class Optimizer:
             except Exception as e:
                 errors.append(f"reconstruction failed: {type(e).__name__}: {e}")
                 status, stop_reason, proof = Status.ERROR, "error", "none"
-        diagnostics = {"scheduler": async_stats}
+        diagnostics = {"scheduler": async_stats, "selection_slice_timeouts": selection_timeouts}
         for i, generator in enumerate(generators):
             try:
                 details = getattr(generator, "diagnostics", None)

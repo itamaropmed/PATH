@@ -48,3 +48,10 @@ scheduler/worker split requires explicit replan. Calibration compatibility inclu
 Memberships are updated across bank revisions; native CP models are currently rebuilt for each selection.
 This implementation does not claim incremental CP-SAT tree reuse or universal speedups. The asynchronous mode
 must be measured against checkpointed execution on each data family.
+
+
+A checkpointed selector exhausting its local slice does not terminate the full solve. The engine counts
+`selection_slice_timeouts`, preserves the incumbent, discards unfinished proof claims and doubles the next
+selection allowance up to eight times the base slice, bounded by the remaining overall budget. This helps
+banks whose construction cost exceeds the initial selection allowance. Algorithm/validation errors remain
+errors; the retry rule applies to deadline exhaustion, not arbitrary failures.

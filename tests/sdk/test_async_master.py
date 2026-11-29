@@ -219,3 +219,51 @@ def test_async_rejects_selector_nodes_outside_submitted_bank_and_retains_incumbe
     assert result.objective.value == 0
     assert result.proof_scope == "none"
     assert any("outside its submitted bank" in e for e in result.errors)
+
+
+class SeedAndCandidates:
+    cooperative = True
+    stateless = True
+    exhausted = True
+
+    def generate(self, ctx, budget):
+        paths = list(ctx.adapter.catalog(ctx.problem))
+        yield SolutionProposal(paths=(paths[0],))
+        yield from paths[1:]
+
+
+class OnceExpiredSelector(EnumeratingSelector):
+    def __init__(self):
+        super().__init__()
+        self.calls = 0
+        self.allowances = []
+
+    def solve(self, ctx, bank, budget, warm_start=()):
+        from pathopt.errors import BudgetExpired
+
+        self.calls += 1
+        self.allowances.append(budget.remaining)
+        if self.calls == 1:
+            raise BudgetExpired("selection slice ended, not the overall solve")
+        return super().solve(ctx, bank, budget, warm_start)
+
+
+def test_checkpointed_selection_slice_expiry_retries_with_more_budget_and_retains_incumbent():
+    p, _ = problem()
+    registry = default_registry()
+    registry.register("generator", "seed_candidates", SeedAndCandidates)
+    selector = OnceExpiredSelector()
+    registry.register("selector", "once_expired", lambda: selector)
+    result = Optimizer(registry).solve(
+        p,
+        SolveConfig(
+            time_limit_s=1,
+            checkpoint_interval_s=0.1,
+            generators=(PluginSpec(name="seed_candidates"),),
+            selector=PluginSpec(name="once_expired"),
+        ),
+    )
+    assert result.objective.value == 6 and not result.errors, result.errors
+    assert result.diagnostics["selection_slice_timeouts"] == 1
+    assert selector.calls >= 2 and selector.allowances[1] > 1.5 * selector.allowances[0]
+    assert result.proof_scope == "bank" and result.stop_reason == "generator_exhausted"

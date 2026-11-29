@@ -119,3 +119,9 @@ covers vector/conflict packing and project DAGs; rollback, zero-duration behavio
 running timeouts are tested. See [competitive research](competitive-research.md). Initial matched development
 comparisons show a speed improvement on one vector case, with losses retained on other cases; no all-family
 superiority or private-production parity is claimed. Held-out screening is separate from development data.
+
+
+Checkpointed master slices now distinguish their own timeout from exhaustion of the overall search budget.
+An expired master slice preserves the validated incumbent, clears unfinished proof claims and retries with
+bounded budget backoff. A regression verifies continued optimization and an increased retry allowance.
+Original frozen benchmark campaigns remain unchanged; corrected-runtime confirmation is recorded separately.
