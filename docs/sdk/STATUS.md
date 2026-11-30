@@ -144,3 +144,15 @@ Uncopyable adapters require an explicit factory or clone hook. BL/Reuth adapters
 and bind their metric and selector to that same run runtime; calibration confirmation uses fresh bindings.
 Explicit adapters and callback closures remain application-owned and must not be shared unsafely.
 See [solver-product scope](solver-product.md) for acceptance gates and current service limitations.
+
+## 0.2.2 validated-incumbent portfolio feedback
+
+Immutable feedback connects fully validated global improvements to generator allocation, including asynchronous
+master improvements. `reward_mode="incumbent"` is opt-in; novelty remains the default pending representative
+paired ablations. Attribution is bounded/checkpointable, lexicographic phases stay intact, and observer failures
+retain the validated incumbent. The synthetic equal-turn example is a mechanism check, not a benchmark win.
+See [the three-stage search plan](three-stage-search.md) for algorithmic targets and remaining acceptance gates.
+
+Checkpointed master search also reuses a completed proof on an unchanged bank and resolves again on any
+bank change; unproven results are retried. Bank ID checks avoid copying full payloads. Public licensed
+Hexaly probes record official post-solve iteration statistics with raw traces, not inferred hidden moves.

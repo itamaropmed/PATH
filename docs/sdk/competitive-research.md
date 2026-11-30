@@ -103,3 +103,25 @@ operator success rates and independent recomputation checks. The current flow ke
 and diversifies neighborhoods across workers; it does not yet implement the thesis's general automatic move
 synthesis or a complete adaptive incremental-expression engine. Differential tests compare accelerated
 insertion and common-order validation against separate brute/pairwise oracles, including zero-duration ties.
+
+## Global improvement feedback and further behavior probes (2026-11-30)
+
+The new opt-in portfolio connects validated assembled-solution improvements to bounded candidate-origin
+credit. Novel candidates alone do not earn improvement credit. The existing novelty policy remains the
+default pending matched, held-out evidence. See [three-stage search](three-stage-search.md).
+
+The supplied Scholar profile returned HTTP 429 during this follow-up. Gardi's [author page](https://fredgardi.com/)
+and [author-hosted synthesis](https://fredgardi.com/downloads/HDR_Gardi.pdf) were accessible. They motivate
+multiple structured neighborhoods, incremental evaluation with commit/rollback and occasional larger moves
+when cheaper search stalls. These are historical public research inputs, not recovered current Hexaly code.
+
+The comparison runner now accepts explicit `PATH novelty` and `PATH feedback` methods with the same domain
+model and generator list. It records the selected reward policy, attribution diagnostics, observed best-so-far
+changes and independent feasibility. A separate licensed replay retains a failed license-configuration attempt
+rather than counting its common seed as a Hexaly result.
+
+After the licensed solve stops, the runner records `HxStatistics.nb_iterations` and `running_time`, following
+[the official API contract](https://www.hexaly.com/docs/last/pythonapi/optimizer/hxstatistics.html). These
+statistics do not expose rejected moves or establish equivalent units of work across solvers. The current
+callback recorder retains improving incumbent samples, not every candidate/current solution visited internally.
+Public API measurements can test hypotheses but cannot identify a proprietary implementation uniquely.

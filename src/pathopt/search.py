@@ -103,11 +103,11 @@ class TabuGenerator:
 
 
 class PortfolioGenerator:
-    """UCB allocation across generator plugins; reward is valid candidate novelty, not business KPI tuning."""
+    """UCB allocation using candidate novelty or validated-incumbent credit; weights stay fixed."""
 
     cooperative = True
 
-    def __init__(self, strategies=None, exploration=1.0, recent_limit=4096):
+    def __init__(self, strategies=None, exploration=1.0, recent_limit=4096, reward_mode="novelty"):
         if (
             not math.isfinite(exploration)
             or exploration < 0
@@ -115,6 +115,12 @@ class PortfolioGenerator:
             or recent_limit < 1
         ):
             raise ConfigurationError("invalid portfolio configuration")
+        if reward_mode not in ("novelty", "incumbent"):
+            raise ConfigurationError("reward_mode must be novelty or incumbent")
+        self.reward_mode = reward_mode
+        self.owners = {}
+        self.feedback_events = 0
+        self.credited_events = 0
         self.specs = tuple(
             PluginSpec.model_validate(s)
             for s in (
@@ -141,18 +147,31 @@ class PortfolioGenerator:
                 raise CheckpointError("portfolio child needs checkpoint state or stateless declaration")
             states.append(dump() if dump else None)
         return {
-            "trials": self.trials,
-            "rewards": self.rewards,
-            "elapsed": self.elapsed,
+            "reward_mode": self.reward_mode,
+            "owners": dict(self.owners),
+            "feedback_events": self.feedback_events,
+            "credited_events": self.credited_events,
+            "trials": list(self.trials),
+            "rewards": list(self.rewards),
+            "elapsed": list(self.elapsed),
             "recent": list(self.recent),
             "children": states,
         }
 
     def restore_state(self, state):
+        if state.get("reward_mode", "novelty") != self.reward_mode:
+            raise CheckpointError("portfolio reward policy changed")
         if len(state["trials"]) != len(self.specs):
             raise CheckpointError("portfolio strategy count changed")
         self.trials, self.rewards = list(state["trials"]), list(state["rewards"])
         self.elapsed, self.recent = list(state["elapsed"]), deque(state["recent"], maxlen=self.recent_limit)
+        self.owners = dict(state.get("owners", {}))
+        if any(type(i) is not int or not 0 <= i < len(self.specs) for i in self.owners.values()):
+            raise CheckpointError("invalid portfolio attribution state")
+        if set(self.owners) - set(self.recent):
+            raise CheckpointError("portfolio attribution exceeds bounded history")
+        self.feedback_events = state.get("feedback_events", 0)
+        self.credited_events = state.get("credited_events", 0)
         self._pending = state["children"]
 
     def generate(self, ctx, budget):
@@ -204,11 +223,53 @@ class PortfolioGenerator:
                     if candidate.id not in seen:
                         novel += 1 / len(paths)
                         seen.add(candidate.id)
+                        if len(self.recent) == self.recent_limit:
+                            self.owners.pop(self.recent[0], None)
                         self.recent.append(candidate.id)
+                        if self.reward_mode == "incumbent":
+                            self.owners[candidate.id] = index
                 yield path
         self.trials[index] += 1
-        self.rewards[index] += novel / max(1, attempts)
+        if self.reward_mode == "novelty":
+            self.rewards[index] += novel / max(1, attempts)
         self.elapsed[index] += time.monotonic() - started
+
+    def observe_incumbent(self, feedback):
+        """Split unit credit across origins of newly selected candidates, without changing KPIs."""
+        self.feedback_events += 1
+        if self.reward_mode == "incumbent":
+            if feedback.previous_phase_values:
+                # Match evaluation.better: tiny numerical differences do not change phase priority.
+                for new, old in zip(feedback.phase_values, feedback.previous_phase_values):
+                    if abs(new - old) > 1e-8:
+                        if new < old:
+                            return
+                        break
+                else:
+                    return
+            new_ids = set(feedback.selected_ids) - set(feedback.previous_ids)
+            contributors = {self.owners[key] for key in new_ids if key in self.owners}
+            if contributors:
+                self.credited_events += 1
+                for index in contributors:
+                    self.rewards[index] += 1.0 / len(contributors)
+        for child in self.children or ():
+            observe = getattr(child, "observe_incumbent", None)
+            if callable(observe):
+                observe(feedback)
+
+    @property
+    def diagnostics(self):
+        return {
+            "reward_mode": self.reward_mode,
+            "trials": list(self.trials),
+            "rewards": list(self.rewards),
+            "elapsed_s": list(self.elapsed),
+            "feedback_events": self.feedback_events,
+            "credited_events": self.credited_events,
+            "attribution_entries": len(self.owners),
+            "strategies": [spec.name for spec in self.specs],
+        }
 
     @property
     def exhausted(self):

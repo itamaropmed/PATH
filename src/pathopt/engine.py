@@ -17,7 +17,7 @@ from .evaluation import better, evaluate, validate_candidate, validate_capabilit
 from .isolation import isolated_call
 from .models import ProblemSpec, ProgressEvent, SolutionProposal, SolveConfig, SolveResult, Status, canonical
 from .persistence import load_checkpoint, save_checkpoint, tuples
-from .protocols import SearchContext
+from .protocols import IncumbentFeedback, SearchContext
 from .registry import default_registry
 
 
@@ -109,6 +109,26 @@ class Optimizer:
             budget.check()
             return value
 
+        def accept_incumbent(selected, value):
+            nonlocal incumbent, report
+            previous_ids = tuple(p.id for p in incumbent)
+            previous_values = report.phase_values if report else ()
+            incumbent, report = snapshot(selected), value
+            bank.protect(incumbent)
+            feedback = IncumbentFeedback(
+                elapsed_s=time.monotonic() - started,
+                selected_ids=tuple(p.id for p in incumbent),
+                previous_ids=previous_ids,
+                phase_values=tuple(report.phase_values),
+                previous_phase_values=tuple(previous_values),
+            )
+            for generator in generators:
+                observe = getattr(generator, "observe_incumbent", None)
+                if callable(observe):
+                    observe(feedback)
+            if on_incumbent:
+                on_incumbent(feedback.elapsed_s, snapshot(incumbent), report.model_copy(deep=True))
+
         asynchronous = config.scheduler == "asynchronous"
         master_workers = (config.master_workers or max(1, config.workers // 3)) if asynchronous else 0
         generation_workers = config.workers - master_workers - 1 if asynchronous else config.workers
@@ -137,6 +157,7 @@ class Optimizer:
         }
 
         selection_timeouts = 0
+        unchanged_bank_skips = 0
         selection_timeout_streak = 0
         attempted_generators = set()
 
@@ -165,11 +186,7 @@ class Optimizer:
                 if better(value, report) and bank.admit_solution(selected, valid, score):
                     if any(p.id not in live_ids for p in selected):
                         async_stats["reinserted_solutions"] += 1
-                    incumbent, report = snapshot(selected), value
-                    if on_incumbent:
-                        on_incumbent(
-                            time.monotonic() - started, snapshot(incumbent), report.model_copy(deep=True)
-                        )
+                    accept_incumbent(selected, value)
 
         def submit_master():
             nonlocal pending_master, submitted_bank, submitted_paths, master_cancel
@@ -316,13 +333,7 @@ class Optimizer:
                                 continue
                             if better(value, report):
                                 if bank.admit_solution(proposed, valid, score):
-                                    incumbent, report = snapshot(proposed), value
-                                    if on_incumbent:
-                                        on_incumbent(
-                                            time.monotonic() - started,
-                                            snapshot(incumbent),
-                                            report.model_copy(deep=True),
-                                        )
+                                    accept_incumbent(proposed, value)
                             else:
                                 for candidate in proposed:
                                     if child.expired:
@@ -335,13 +346,24 @@ class Optimizer:
                             submit_master()
                 if problem.fingerprint != identity:
                     raise ValidationError("plugin mutated the running problem")
+                state_check = getattr(adapter, "validate_search_state", None)
+                if callable(state_check):
+                    state_check(problem)
                 if binder:
                     binder(budget)
                 context = replace(context, incumbent=snapshot(incumbent), bank=bank.candidates)
                 if asynchronous:
                     take_master()
                     submit_master()
-                if bank.active and not asynchronous:
+                current_bank_ids = bank.candidate_ids if not asynchronous else ()
+                cached_selection = (
+                    last is not None
+                    and last_bank == current_bank_ids
+                    and (last.proof_scope == "bank" or last.status == "INFEASIBLE_RESTRICTED_BANK")
+                )
+                if bank.active and not asynchronous and cached_selection:
+                    unchanged_bank_skips += 1
+                if bank.active and not asynchronous and not cached_selection:
                     try:
                         selection_budget = search_budget.child(
                             max(0.001, config.checkpoint_interval_s * config.selection_fraction)
@@ -365,7 +387,7 @@ class Optimizer:
                                 last = selector.solve(
                                     context, bank.candidates, selection_budget, snapshot(incumbent)
                                 )
-                            last_bank = tuple(p.id for p in bank.candidates)
+                            last_bank = bank.candidate_ids
                             if problem.fingerprint != identity:
                                 raise ValidationError("selector mutated the running problem")
                             if last.selected:
@@ -381,14 +403,7 @@ class Optimizer:
                                     raise ValidationError("selector returned paths outside the current bank")
                                 value = validated_report(selected)
                                 if better(value, report):
-                                    incumbent, report = snapshot(selected), value
-                                    bank.protect(incumbent)
-                                    if on_incumbent:
-                                        on_incumbent(
-                                            time.monotonic() - started,
-                                            snapshot(incumbent),
-                                            report.model_copy(deep=True),
-                                        )
+                                    accept_incumbent(selected, value)
                         selection_timeout_streak = 0
                     except BudgetExpired, WorkerTimeout:
                         if search_budget.expired:
@@ -420,11 +435,7 @@ class Optimizer:
                     not full_budget
                     and all(getattr(g, "exhausted", False) for g in generators)
                     and last
-                    and (
-                        not asynchronous
-                        or pending_master is None
-                        and last_bank == tuple(p.id for p in bank.candidates)
-                    )
+                    and (not asynchronous or pending_master is None and last_bank == bank.candidate_ids)
                     and (last.proof_scope == "bank" or last.status == "INFEASIBLE_RESTRICTED_BANK")
                 ):
                     stop_reason = "generator_exhausted"
@@ -476,7 +487,7 @@ class Optimizer:
             last
             and last.selected
             and {p.id for p in last.selected} == {p.id for p in incumbent}
-            and last_bank == tuple(p.id for p in bank.candidates)
+            and last_bank == bank.candidate_ids
             and not errors
         ):
             proof, phase_optimal, bound = last.proof_scope, last.phase_optimal, last.bound
@@ -487,7 +498,11 @@ class Optimizer:
             except Exception as e:
                 errors.append(f"reconstruction failed: {type(e).__name__}: {e}")
                 status, stop_reason, proof = Status.ERROR, "error", "none"
-        diagnostics = {"scheduler": async_stats, "selection_slice_timeouts": selection_timeouts}
+        diagnostics = {
+            "scheduler": async_stats,
+            "selection_slice_timeouts": selection_timeouts,
+            "unchanged_bank_selection_skips": unchanged_bank_skips,
+        }
         for i, generator in enumerate(generators):
             try:
                 details = getattr(generator, "diagnostics", None)

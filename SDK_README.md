@@ -70,7 +70,7 @@ model or solution code was copied. `status=planned` entries are **not implemente
 
 ## Important status
 
-This is SDK 0.2.0, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
+This is PATH solver 0.2.2, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
 parity against engine `991e9d2` with `models==8.1.0` must be run inside that private environment before production
 rollout. See [production bridge](docs/sdk/production-bridge.md) and [release gates](docs/sdk/STATUS.md).
 A restricted-bank proof is never presented as global optimality of the original problem.
@@ -112,3 +112,9 @@ BL/Reuth adapter, KPI and selector bindings use a coherent fresh runtime. See th
 [solver-product architecture and release gates](docs/sdk/solver-product.md) and
 [concurrent custom-generator example](examples/sdk/service_isolation.py). Older checkpoint/profile
 runtime fingerprints require a fresh run or explicit replan/recalibration after this version change.
+
+## Feedback-driven search (0.2.2)
+
+An opt-in portfolio policy uses independently validated global incumbent improvements instead of rewarding
+candidate novelty alone. The former policy remains the default. See the [three-stage search development
+plan and measured scope](docs/sdk/three-stage-search.md) and [controlled allocation example](examples/sdk/portfolio_feedback.py).

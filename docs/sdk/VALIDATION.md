@@ -87,3 +87,21 @@ fallback and both CP-SAT packing encodings. See competitive-research.md for sour
   directly in isolated Python mode and solving the synthetic knapsack gives objective 9.
 - No native Rust implementation or benchmark scores changed in this increment. No new server campaign,
   production deployment or patient-data run was started.
+
+## 2026-11-30 — 0.2.2 global improvement feedback
+
+The opt-in incumbent-credit policy has regressions for novelty versus useful contributions, ties and
+worsening results, lexicographic priorities and numerical tolerance, split credit, bounded attribution,
+checkpoint restore/policy mismatch, real engine feedback, non-additive objectives, asynchronous selection
+and preservation of validated incumbents when an observer fails. The novelty default remains unchanged.
+
+The controlled 30-turn example obtains objective 15 with 75 candidates under novelty and objective 26 with
+42 candidates under incumbent credit. Generator allocations are 15/15 versus 4/26. This is a synthetic
+mechanism check with equal generator turns, not equal CPU work or a Hexaly/CP-SAT performance claim.
+No real benchmark score has been replaced by this example.
+
+Restricted-bank solve reuse has regressions for unchanged proven banks (one selection solve), growing banks
+(reoptimization on every new bank) and unproven results (no proof caching). Candidate-ID checks avoid copying
+payloads. The bounded server probe completed 16 exploratory trials plus four corrected licensed Hexaly replay
+trials; the original four license-configuration errors are retained outside Git. These loaded-host, two-seed
+observations are not promoted into the main benchmark scorecard or a certified speedup claim.

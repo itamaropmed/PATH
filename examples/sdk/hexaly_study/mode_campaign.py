@@ -11,6 +11,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+from pathopt import PluginSpec
 from pathopt.budget import Budget
 from pathopt.errors import BudgetExpired
 from pathopt.flow_search import flow_structure
@@ -35,6 +36,7 @@ class CampaignTrace(Trace):
     def __init__(self, data, started):
         super().__init__(data, started)
         self.bounds = []
+        self.solver_statistics = {}
         self.observed_incumbents = []
         self._previous = None
         self._structure = flow_structure(data.model)
@@ -93,12 +95,28 @@ def trial(template, path, method, seconds, workers, seed):
         elif method == "Hexaly":
             status, proof = solve_hexaly(data, budget, common, trace, seed)
             returned_feasible = status in ("FEASIBLE", "OPTIMAL")
-        elif method in ("PATH", "PATH native"):
+        elif method in ("PATH", "PATH native", "PATH novelty", "PATH feedback"):
             adapter = ModeAdapter(data.model)
 
             def capture(elapsed, selected, report):
                 trace.record(adapter.reconstruct(None, selected), "path_validated_incumbent")
 
+            options = {}
+            if method in ("PATH novelty", "PATH feedback"):
+                strategies = (
+                    [{"name": "mode_schedule_flow_native"}, {"name": "mode_schedule_cp"}]
+                    if flow_structure(data.model) is not None
+                    else [{"name": "mode_schedule_construct"}, {"name": "mode_schedule_cp"}]
+                )
+                options["generators"] = (
+                    PluginSpec(
+                        name="portfolio",
+                        parameters={
+                            "reward_mode": "incumbent" if method == "PATH feedback" else "novelty",
+                            "strategies": strategies,
+                        },
+                    ),
+                )
             result = data.model.solve(
                 budget.remaining,
                 workers=workers,
@@ -107,6 +125,7 @@ def trial(template, path, method, seconds, workers, seed):
                 initial=common,
                 on_incumbent=capture,
                 native_flow=method == "PATH native",
+                **options,
             )
             status, proof = str(result.status), result.proof_scope
             errors, counts = list(result.errors), result.bank_counts
@@ -136,6 +155,7 @@ def trial(template, path, method, seconds, workers, seed):
         "errors": errors,
         "trace": trace.events,
         "observed_incumbents": trace.observed_incumbents,
+        "solver_statistics": trace.solver_statistics,
         "bank_counts": counts,
         "solver_returned_feasible": returned_feasible,
         "diagnostics": diagnostics,
@@ -162,7 +182,7 @@ def main():
     if (
         not methods
         or len(set(methods)) != len(methods)
-        or not set(methods) <= {"PATH", "PATH native", "CP-SAT", "Hexaly"}
+        or not set(methods) <= {"PATH", "PATH native", "PATH novelty", "PATH feedback", "CP-SAT", "Hexaly"}
     ):
         raise ValueError("invalid comparison methods")
     for case in config["cases"]:

@@ -1,6 +1,6 @@
 # PATH SDK development roadmap
 
-The current artifact is 0.2.1, a standalone release candidate. Each step below has an acceptance gate; broad
+The current artifact is 0.2.2, a standalone release candidate. Each step below has an acceptance gate; broad
 problem coverage will come from independently verified adapters, not a claim that one decomposition fits all.
 
 ## 1. Execution isolation and checkpoint compatibility
@@ -64,3 +64,11 @@ Registered adapters are run-owned through factories, clone hooks or defensive co
 registrations. Native production-bridge components retain one coherent runtime per solve, and calibration
 replay binds a fresh runtime budget. Concurrency and shared-state regressions accompany this increment.
 The broader execution, parity and representative-scale release gates above remain in force.
+
+## Delivered in 0.2.2
+
+Opt-in generator allocation based on independently validated global incumbent improvements now closes a
+feedback loop from bank optimization to generation. Novelty allocation remains the default. Attribution,
+checkpoint compatibility, non-additive objectives, numerical phase tolerance and asynchronous master events
+have regression coverage. See [the three-stage search plan](three-stage-search.md) for the remaining
+algorithmic experiments and the representative paired-ablation gate.

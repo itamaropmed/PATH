@@ -281,6 +281,13 @@ def _solve_hexaly(data, budget, common, trace, seed):
         budget.check()
         trace.model_ready_s = time.monotonic() - trace.started
         opt.solve()
+        # Public API statistics are available after solve() stops, not from a running callback.
+        trace.solver_statistics = {
+            "iterations": int(opt.statistics.nb_iterations),
+            "solver_running_time_s": int(opt.statistics.running_time),
+            "model_ready_s": trace.model_ready_s,
+            "scope": "Hexaly API iterations; not comparable to another solver's move count",
+        }
         status = opt.solution.status
         if status in (hx.HxSolutionStatus.FEASIBLE, hx.HxSolutionStatus.OPTIMAL):
             solution = decode()

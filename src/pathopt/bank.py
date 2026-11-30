@@ -28,6 +28,11 @@ class PathBank:
         return tuple(p.model_copy(deep=True) for p in self._paths.values())
 
     @property
+    def candidate_ids(self) -> tuple[str, ...]:
+        """Stable admission-order IDs without copying candidate payloads."""
+        return tuple(self._paths)
+
+    @property
     def active(self) -> int:
         return len(self._paths)
 

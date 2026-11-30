@@ -9,6 +9,21 @@ from .budget import Budget
 from .models import PathCandidate, ProblemSpec, SelectionResult, SolutionProposal
 
 
+@dataclass(frozen=True)
+class IncumbentFeedback:
+    """Owned, immutable metadata emitted only after full-solution validation/admission.
+
+    Phase values use the SDK's maximization-oriented lexicographic convention.
+    Attribution from selected candidate IDs is a search heuristic, not causal proof.
+    """
+
+    elapsed_s: float
+    selected_ids: tuple[str, ...]
+    previous_ids: tuple[str, ...]
+    phase_values: tuple[float, ...]
+    previous_phase_values: tuple[float, ...]
+
+
 @dataclass
 class SearchContext:
     problem: ProblemSpec

@@ -779,10 +779,13 @@ class ModelAdapter:
         except KeyError, TypeError:
             return ["invalid algebraic path"]
 
-    def validate_solution(self, problem, selected, budget):
-        budget.check()
+    def validate_search_state(self, problem):
         if self.data != problem.data:
             raise ValidationError("generator mutated the original algebraic model")
+
+    def validate_solution(self, problem, selected, budget):
+        budget.check()
+        self.validate_search_state(problem)
         return (
             []
             if check_schedule(self.data, self.reconstruct(problem, selected))
