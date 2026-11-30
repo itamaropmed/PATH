@@ -98,6 +98,9 @@ def test_native_bridge_preserves_full_model_and_global_cost(site, partitions):
     assert result.objective.raw["production_cost"] == independent == 20
     assert sessions["a-0"]["present"] == sessions["b-0"]["present"]
     assert result.proof_scope in ("none", "bank")
+    # The registered prototype must not receive this run's model, budget or candidate cache.
+    assert runtime._built is None and runtime._problem is None
+    assert runtime.budget.expired and not runtime.pool
 
 
 def test_private_runtime_is_optional():

@@ -41,6 +41,8 @@ class Optimizer:
         profile=None,
         full_budget=False,
     ):
+        # Freeze registrations for this run; later registrations affect only later solves.
+        registry = self.registry.fork()
         config = config or SolveConfig()
         config = SolveConfig.model_validate(config.model_dump(mode="json"))
         if profile is not None:
@@ -52,18 +54,21 @@ class Optimizer:
         problem = ProblemSpec.model_validate(problem.model_dump(mode="json"))
         identity = problem.fingerprint
         original_problem = problem.model_copy(deep=True)
-        adapter = adapter or self.registry.get("adapter", problem.adapter)
+        adapter = adapter if adapter is not None else registry.adapter_for_run(problem.adapter)
+        configure = getattr(adapter, "configure_run", None)
+        if callable(configure):
+            configure(registry)
         binder = getattr(adapter, "bind_budget", None)
         if binder:
             binder(budget)
         adapter.validate_problem(problem)
-        validate_capabilities(problem, self.registry)
-        selector = self.registry.create("selector", config.selector)
-        selector.validate_capabilities(problem, self.registry)
-        generators = [self.registry.create("generator", s) for s in config.generators]
+        validate_capabilities(problem, registry)
+        selector = registry.create("selector", config.selector)
+        selector.validate_capabilities(problem, registry)
+        generators = [registry.create("generator", s) for s in config.generators]
         bank = PathBank(problem.partitions, config.alpha, config.per_partition_limit)
         rng = random.Random(config.seed)
-        context = SearchContext(problem, adapter, self.registry, rng)
+        context = SearchContext(problem, adapter, registry, rng)
         incumbent, report, trace, errors = (), None, deque(maxlen=config.max_trace_events), []
         last_snapshot_s = -float("inf")
         last = None
@@ -76,7 +81,7 @@ class Optimizer:
 
         def valid(p):
             before = p.model_dump(mode="json")
-            violations = validate_candidate(problem, p, adapter, self.registry)
+            violations = validate_candidate(problem, p, adapter, registry)
             if p.model_dump(mode="json") != before:
                 raise ValidationError("validator mutated a candidate")
             return not violations
@@ -85,18 +90,18 @@ class Optimizer:
             scorer = getattr(adapter, "candidate_score", None)
             if scorer:
                 return scorer(problem, p)
-            return evaluate(problem, (p,), self.registry).phase_values
+            return evaluate(problem, (p,), registry).phase_values
 
         def validated_report(paths, *, allow_infeasible=False):
             before = tuple(p.model_dump(mode="json") for p in paths)
-            violations = validate_selection(problem, paths, adapter, self.registry, budget)
+            violations = validate_selection(problem, paths, adapter, registry, budget)
             if tuple(p.model_dump(mode="json") for p in paths) != before:
                 raise ValidationError("solution validation mutated candidates")
             if violations:
                 if allow_infeasible:
                     return None
                 raise ValidationError("selector returned a solution violating the original problem")
-            value = evaluate(problem, paths, self.registry)
+            value = evaluate(problem, paths, registry)
             if tuple(p.model_dump(mode="json") for p in paths) != before:
                 raise ValidationError("solution validation or evaluation mutated candidates")
             if problem.fingerprint != identity:

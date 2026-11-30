@@ -44,6 +44,21 @@ class RehabAdapter:
         self.runtime, self.site = runtime, site
         self.scope = "patient-week" if site == "bl" else "patient-day"
 
+    def clone_for_run(self):
+        clone = getattr(self.runtime, "clone_for_run", None)
+        if not callable(clone):
+            raise ConfigurationError("production runtime must implement clone_for_run")
+        runtime = clone()
+        if runtime is self.runtime:
+            raise ConfigurationError("production runtime clone must be independent")
+        return RehabAdapter(runtime, self.site)
+
+    def configure_run(self, registry):
+        # KPI evaluation, generation and bank selection must use the SAME run-owned full model.
+        name = "rehab_" + self.site
+        registry.replace("metric", name + "_cost", NativeCost(self.runtime))
+        registry.replace("selector", name + "_cpsat", lambda: NativeSelector(self.runtime))
+
     def bind_budget(self, budget):
         self.runtime.bind_budget(budget)
 
@@ -197,6 +212,12 @@ class GreatmixRuntime:
         self._ready = False
         self._costs = {}
         self._valid_paths = set()
+
+    def clone_for_run(self):
+        """Rebuild model/cache state; subclasses with constructor settings must override this hook."""
+        if type(self) is GreatmixRuntime:
+            return GreatmixRuntime(engine_revision=ENGINE_REVISION)
+        return type(self)()
 
     def bind_budget(self, budget):
         self.budget = budget

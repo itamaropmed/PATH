@@ -214,22 +214,30 @@ def calibrate(
                 observation["confirmed"] = False
                 observations.append(observation)
                 continue
-        adapter = optimizer.registry.get("adapter", problem.adapter)
-        context = SearchContext(problem, adapter, optimizer.registry, random.Random(solve_config.seed))
+        replay_registry = optimizer.registry.fork()
+        adapter = replay_registry.adapter_for_run(problem.adapter)
+        configure = getattr(adapter, "configure_run", None)
+        if callable(configure):
+            configure(replay_registry)
+        binder = getattr(adapter, "bind_budget", None)
+        if callable(binder):
+            binder(instance_budget)
+        adapter.validate_problem(problem)
+        context = SearchContext(problem, adapter, replay_registry, random.Random(solve_config.seed))
         reports = []
         replay_seconds = instance_budget.remaining / 2
         for bank in [candidate_bank, final_bank]:
             if total.expired or instance_budget.expired:
                 break
-            selector = optimizer.registry.create("selector", solve_config.selector)
+            selector = replay_registry.create("selector", solve_config.selector)
             context.rng = random.Random(solve_config.seed)
             try:
                 # Neither replay is hinted with solutions discovered after its bank was recorded.
                 result = selector.solve(context, bank, instance_budget.child(replay_seconds * 0.9))
                 if result.selected and not validate_selection(
-                    problem, result.selected, adapter, optimizer.registry, instance_budget
+                    problem, result.selected, adapter, replay_registry, instance_budget
                 ):
-                    reports.append(evaluate(problem, result.selected, optimizer.registry))
+                    reports.append(evaluate(problem, result.selected, replay_registry))
             except BudgetExpired:
                 break
         confirmed = False

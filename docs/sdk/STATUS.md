@@ -136,3 +136,11 @@ solution from a common baseline seed and records bounded observed incumbent traj
 exact master proofs retain separate scopes. Tests cover original-model validation, invalid native responses,
 variant refusal and graph visibility when asynchronous master optimization times out. There is no claim of
 all-template support or universal superiority. See [competitive research](competitive-research.md).
+
+## 0.2.1 run isolation and solver-product direction
+
+Per-run registration snapshots and adapter factories/clone contracts isolate registered adapter state.
+Uncopyable adapters require an explicit factory or clone hook. BL/Reuth adapters rebuild runtime state
+and bind their metric and selector to that same run runtime; calibration confirmation uses fresh bindings.
+Explicit adapters and callback closures remain application-owned and must not be shared unsafely.
+See [solver-product scope](solver-product.md) for acceptance gates and current service limitations.

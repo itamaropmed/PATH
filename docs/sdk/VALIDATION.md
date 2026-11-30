@@ -73,3 +73,17 @@ Clippy with warnings denied, release builds, dependency locking and Python wheel
 outputs are checked by independent packing/event-sweep schedule validators. Tests cover malformed coverage,
 running process deadlines, rollback, numeric/memory limits, zero-duration activities, exact global precedence
 fallback and both CP-SAT packing encodings. See competitive-research.md for source/measurement scope.
+
+## 2026-11-30 — 0.2.1 execution isolation
+
+- Full local Python suite: **283 passed, 16 skipped** (licensed tests require explicit opt-in).
+- Seven new regression tests cover concurrent solves, independent budgets, legacy adapter copying,
+  uncopyable state diagnostics, clone contracts, registration snapshots and factory validation.
+- Existing synthetic BL/Reuth parity tests additionally verify the registered runtime prototype retains
+  no run model, candidate cache or active budget. This is not live private-environment parity evidence.
+- CI-configured Ruff undefined-name checks and formatting pass across source, tests and examples.
+- The concurrent built-in/custom-generator example passes and is included in CI.
+- The declared isolated Hatchling build produces `pathopt_sdk-0.2.1-py3-none-any.whl`; importing that wheel
+  directly in isolated Python mode and solving the synthetic knapsack gives objective 9.
+- No native Rust implementation or benchmark scores changed in this increment. No new server campaign,
+  production deployment or patient-data run was started.

@@ -1,8 +1,15 @@
 from __future__ import annotations
 
+from copy import deepcopy
+from dataclasses import dataclass
 from typing import Any
 
 from .errors import ConfigurationError
+
+
+@dataclass(frozen=True)
+class _AdapterFactory:
+    build: Any
 
 
 class Registry:
@@ -19,6 +26,40 @@ class Registry:
         self._versions[(kind, name)] = version
         return self
 
+    def replace(self, kind: str, name: str, plugin: Any):
+        """Replace an existing binding, retaining its declared version (e.g. on a run snapshot)."""
+        if name not in self._plugins.get(kind, {}):
+            raise ConfigurationError(f"unknown {kind} plugin {name!r}")
+        self._plugins[kind][name] = plugin
+        return self
+
+    def register_adapter_factory(self, name: str, factory, *, version: str = "1"):
+        """Register a zero-argument factory returning a fresh adapter for every solve.
+
+        Use this for adapters owning locks, solver handles, caches or budget bindings.
+        Factories must not return a shared singleton.
+        """
+        if not callable(factory):
+            raise ConfigurationError("adapter factory must be callable")
+        return self.register("adapter", name, _AdapterFactory(factory), version=version)
+
+    def adapter_for_run(self, name: str):
+        """Create run-owned adapter state without copying the application's registry."""
+        registered = self._plugins.get("adapter", {}).get(name)
+        if isinstance(registered, _AdapterFactory):
+            return self.get("adapter", name)
+        adapter = self.get("adapter", name)
+        clone = getattr(adapter, "clone_for_run", None)
+        try:
+            owned = clone() if callable(clone) else deepcopy(adapter)
+        except Exception as exc:
+            raise ConfigurationError(
+                f"adapter {name!r} cannot be isolated; register_adapter_factory or clone_for_run is required"
+            ) from exc
+        if owned is adapter:
+            raise ConfigurationError(f"adapter {name!r} clone must return a distinct instance")
+        return owned
+
     def fork(self) -> Registry:
         """Copy registrations for a run; registered factories/objects retain their identities."""
         result = Registry()
@@ -28,9 +69,17 @@ class Registry:
 
     def get(self, kind: str, name: str):
         try:
-            return self._plugins[kind][name]
+            plugin = self._plugins[kind][name]
         except KeyError as e:
             raise ConfigurationError(f"unknown {kind} plugin {name!r}") from e
+
+        if isinstance(plugin, _AdapterFactory):
+            adapter = plugin.build()
+            required = ("validate_problem", "validate_candidate", "validate_solution", "reconstruct")
+            if not all(callable(getattr(adapter, method, None)) for method in required):
+                raise ConfigurationError(f"adapter factory {name!r} returned an invalid adapter")
+            return adapter
+        return plugin
 
     def names(self, kind: str) -> tuple[str, ...]:
         return tuple(sorted(self._plugins.get(kind, {})))

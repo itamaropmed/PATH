@@ -1,6 +1,6 @@
 # PATH SDK development roadmap
 
-The current artifact is 0.2.0, a standalone release candidate. Each step below has an acceptance gate; broad
+The current artifact is 0.2.1, a standalone release candidate. Each step below has an acceptance gate; broad
 problem coverage will come from independently verified adapters, not a claim that one decomposition fits all.
 
 ## 1. Execution isolation and checkpoint compatibility
@@ -57,3 +57,10 @@ portfolios, explicit timed solving and alpha exploration, and a tested SCIP MILP
 reusable onboarding/search layer. Next, measure convergence on approved synthetic BL/Reuth variants and improve
 portfolio feedback using measured global incumbent improvements. Native HiGHS wrappers, constructive ACO,
 MCTS and GNN policies need separate backend/domain implementations and acceptance evidence.
+
+## Delivered in 0.2.1
+
+Registered adapters are run-owned through factories, clone hooks or defensive copies; solves snapshot
+registrations. Native production-bridge components retain one coherent runtime per solve, and calibration
+replay binds a fresh runtime budget. Concurrency and shared-state regressions accompany this increment.
+The broader execution, parity and representative-scale release gates above remain in force.

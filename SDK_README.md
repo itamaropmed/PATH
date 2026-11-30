@@ -1,6 +1,6 @@
-# PATH optimization SDK
+# PATH optimization solver
 
-`pathopt-sdk` is the standalone Python 3.14 SDK in this private repository. Import it as `pathopt`.
+`pathopt-sdk` is the Python 3.14 programming interface for the PATH optimization solver in this private repository. Import it as `pathopt`.
 The original BL, Reuth and benchmark implementations/results are preserved.
 
 ## Start in your PyCharm project
@@ -104,3 +104,11 @@ coverage remains [explicitly inventoried](examples/sdk/hexaly_study/benchmark_in
 The [76-template ledger](examples/sdk/hexaly_study/all_template_coverage.json) records page/archive discovery separately from parsing, correctness and representative performance. The 2026-11-30 audit inspected all 76 packages; 69 contain candidate data files and seven contain self-contained definitions. This is not a claim that all 76 are supported or won.
 
 [Mode-aware scheduling](docs/sdk/mode-scheduling.md) adds strict readers for job shop, flexible job shop, permutation flow shop, open shop, identical parallel machines, Patterson RCPSP and multi-mode RCPSP, with 151 supplied files parsed. Run `.venv/bin/python examples/sdk/mode_schedule.py` for a small end-to-end example.
+
+## Solver-product execution hardening (0.2.1)
+
+Registered adapters now have run-owned state, plugin registrations are snapshotted per solve, and
+BL/Reuth adapter, KPI and selector bindings use a coherent fresh runtime. See the
+[solver-product architecture and release gates](docs/sdk/solver-product.md) and
+[concurrent custom-generator example](examples/sdk/service_isolation.py). Older checkpoint/profile
+runtime fingerprints require a fresh run or explicit replan/recalibration after this version change.

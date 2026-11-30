@@ -27,6 +27,7 @@ jobs:
       - run: python -m pytest tests/sdk
       - run: python examples/sdk/scheduling.py
       - run: python examples/sdk/custom_optimizer.py
+      - run: python examples/sdk/service_isolation.py
       - run: python examples/sdk/blackbox.py
       - run: python examples/sdk/client_onboarding.py
       - run: python examples/sdk/mode_schedule.py
