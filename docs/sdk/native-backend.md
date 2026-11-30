@@ -103,3 +103,10 @@ need another explicit generator. Native search state is restarted from the retai
 RNG stream at each slice; native thread internals are not checkpointed or replayed bit for bit.
 
 See [competitive research](competitive-research.md) for sources, implementation boundaries and comparison rules.
+
+## Native permutation flow search
+
+`pathopt-flow` adds bounded parallel flow-shop candidate generation; see
+[mode-aware scheduling](mode-scheduling.md#optional-native-permutation-flow-generation).
+It is a heuristic generator, not the exact restricted-bank selector. The Python modeling API, typed constraints,
+independent original-schedule validator, bank admission and dynamic master remain in use.

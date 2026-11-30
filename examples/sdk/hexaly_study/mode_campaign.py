@@ -13,6 +13,7 @@ from pathlib import Path
 
 from pathopt.budget import Budget
 from pathopt.errors import BudgetExpired
+from pathopt.flow_search import flow_structure
 from pathopt.mode_schedule import ModeAdapter, mode_cp_model
 from pathopt.schedule_templates import READERS, parallel_cp_model, parallel_structure
 
@@ -34,6 +35,34 @@ class CampaignTrace(Trace):
     def __init__(self, data, started):
         super().__init__(data, started)
         self.bounds = []
+        self.observed_incumbents = []
+        self._previous = None
+        self._structure = flow_structure(data.model)
+
+    def record(self, solution, source):
+        count = len(self.events)
+        super().record(solution, source)
+        if len(self.events) == count:
+            return
+        previous = self._previous
+        points = tuple(tuple(point) for point in solution)
+        sample = dict(self.events[-1])
+        sample["mode_changes"] = sum(a[0] != b[0] for a, b in zip(previous, points)) if previous else None
+        sample["start_changes"] = sum(a[1] != b[1] for a, b in zip(previous, points)) if previous else None
+        if self._structure is not None and all(row[0] > 0 for row in self._structure[1]):
+            indices = self._structure[0]
+            order = sorted(range(len(indices)), key=lambda j: points[indices[j][0]][1])
+            sample["order"] = order
+            if self.observed_incumbents:
+                from .trajectory import kendall_distance
+
+                distance = kendall_distance(self.observed_incumbents[-1]["order"], order)
+                sample["order_distance"] = distance
+                sample["normalized_order_distance"] = distance / max(1, len(order) * (len(order) - 1) / 2)
+        self.observed_incumbents.append(sample)
+        if len(self.observed_incumbents) > 64:
+            self.observed_incumbents.pop(1)
+        self._previous = points
 
 
 def trial(template, path, method, seconds, workers, seed):
@@ -42,6 +71,7 @@ def trial(template, path, method, seconds, workers, seed):
     budget = Budget.seconds(seconds, workers)
     trace = CampaignTrace(data, started)
     status, proof, errors, counts = "UNKNOWN", "none", [], {}
+    returned_feasible, diagnostics = False, {}
     try:
         common = data.model.construct(budget)
         if common is not None:
@@ -55,13 +85,15 @@ def trial(template, path, method, seconds, workers, seed):
                 def decode(solver):
                     return [(solver.value(k), solver.value(t)) for k, t in zip(modes, starts)]
 
-            solver, code, _ = solve_model(model, decode, budget, seed, trace)
+            solver, code, solution = solve_model(model, decode, budget, seed, trace)
+            returned_feasible = solution is not None
             status = solver.status_name(code)
             if status == "OPTIMAL":
                 proof = "global"
         elif method == "Hexaly":
             status, proof = solve_hexaly(data, budget, common, trace, seed)
-        elif method == "PATH":
+            returned_feasible = status in ("FEASIBLE", "OPTIMAL")
+        elif method in ("PATH", "PATH native"):
             adapter = ModeAdapter(data.model)
 
             def capture(elapsed, selected, report):
@@ -74,9 +106,11 @@ def trial(template, path, method, seconds, workers, seed):
                 continuous=True,
                 initial=common,
                 on_incumbent=capture,
+                native_flow=method == "PATH native",
             )
             status, proof = str(result.status), result.proof_scope
             errors, counts = list(result.errors), result.bank_counts
+            returned_feasible, diagnostics = result.solution is not None, result.diagnostics
             if result.selected:
                 trace.record(adapter.reconstruct(None, result.selected), "path_final")
         else:
@@ -101,7 +135,11 @@ def trial(template, path, method, seconds, workers, seed):
         "proof_scope": proof,
         "errors": errors,
         "trace": trace.events,
+        "observed_incumbents": trace.observed_incumbents,
         "bank_counts": counts,
+        "solver_returned_feasible": returned_feasible,
+        "diagnostics": diagnostics,
+        "incumbent_source_at_budget": within[-1]["source"] if within else None,
         "solution": trace.solution,
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
     }
@@ -120,10 +158,16 @@ def main():
         "trials": [],
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    methods = ["PATH", "CP-SAT", "Hexaly"]
+    methods = config.get("methods", ["PATH", "CP-SAT", "Hexaly"])
+    if (
+        not methods
+        or len(set(methods)) != len(methods)
+        or not set(methods) <= {"PATH", "PATH native", "CP-SAT", "Hexaly"}
+    ):
+        raise ValueError("invalid comparison methods")
     for case in config["cases"]:
         for seed in config["seeds"]:
-            for method in methods[seed % 3 :] + methods[: seed % 3]:
+            for method in methods[seed % len(methods) :] + methods[: seed % len(methods)]:
                 row = trial(
                     case["template"], Path(case["path"]), method, config["seconds"], config["workers"], seed
                 )

@@ -16,7 +16,7 @@ Template status is explicit: 16 built-in builder ids currently cover bounded exa
 76 versioned coverage blueprints index the requested catalogue. `planned` entries do not solve that problem yet.
 Complex variants (routing breaks, stochastic scheduling, nonlinear blending, specialized simulation, etc.) need
 their own exact adapters/operators and acceptance tests. A generic plugin interface does not establish their
-correctness or performance. The first optional Rust bank selector is now implemented; full native orchestration/domain generation and additional metaheuristics remain pending.
+correctness or performance. Rust bank selection and optional packing, renewable-project and permutation-flow generators are implemented; full native orchestration and the remaining domain generators are pending.
 
 ## 0.1.1 hardening
 
@@ -125,3 +125,14 @@ Checkpointed master slices now distinguish their own timeout from exhaustion of 
 An expired master slice preserves the validated incumbent, clears unfinished proof claims and retries with
 bounded budget backoff. A regression verifies continued optimization and an increased retry allowance.
 Original frozen benchmark campaigns remain unchanged; corrected-runtime confirmation is recorded separately.
+
+
+## Structured flow search and observed trajectories (2026-11-30)
+
+Seven strict scheduling formats parse 151 supplied public files; all 76 templates have separate discovery and
+acceptance records. Optional Rust flow generation adds accelerated insertion, partial-sequence improvement,
+parallel neighborhoods and shared incumbents. The comparison runner distinguishes an SDK/solver-returned
+solution from a common baseline seed and records bounded observed incumbent trajectories. Native search and
+exact master proofs retain separate scopes. Tests cover original-model validation, invalid native responses,
+variant refusal and graph visibility when asynchronous master optimization times out. There is no claim of
+all-template support or universal superiority. See [competitive research](competitive-research.md).

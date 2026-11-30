@@ -222,3 +222,43 @@ def test_initial_feasibility_and_cancellation_are_enforced():
     result = data.solve(seconds=1, workers=1, cancel=cancel)
     assert result.status == "CANCELLED"
     assert not result.selected
+
+
+def test_fast_common_order_validation_matches_pairwise_semantics_with_zero_ties():
+    import random
+    from pathopt import ExecutionMode, ModeTask, ModeScheduleModel
+
+    rng = random.Random(307)
+    for _ in range(80):
+        jobs, stages = rng.randrange(1, 7), rng.randrange(1, 5)
+        durations = [[rng.randrange(0, 6) for _ in range(jobs)] for _ in range(stages)]
+        names = tuple(tuple(f"m{m}j{j}" for j in range(jobs)) for m in range(stages))
+        model = ModeScheduleModel(
+            tasks=tuple(
+                ModeTask(id=names[m][j], modes=(ExecutionMode(duration=durations[m][j]),))
+                for m in range(stages)
+                for j in range(jobs)
+            ),
+            permutation_groups=names,
+            horizon_limit=100,
+        )
+        points = [(0, rng.randrange(0, 25)) for _ in model.tasks]
+        if rng.random() < 0.5:
+            order = rng.sample(range(jobs), jobs)
+            for m in range(stages):
+                end = 0
+                for j in order:
+                    points[m * jobs + j] = (0, end)
+                    end += durations[m][j]
+        ends = [start + task.modes[0].duration for task, (_, start) in zip(model.tasks, points)]
+        expected = all(
+            all(ends[m * jobs + j] <= points[m * jobs + k][1] for m in range(stages))
+            or all(ends[m * jobs + k] <= points[m * jobs + j][1] for m in range(stages))
+            for j in range(jobs)
+            for k in range(j + 1, jobs)
+        )
+        if expected:
+            assert model.evaluate(points) == max(ends)
+        else:
+            with pytest.raises(ValueError, match="permutation"):
+                model.evaluate(points)

@@ -133,6 +133,7 @@ class Optimizer:
 
         selection_timeouts = 0
         selection_timeout_streak = 0
+        attempted_generators = set()
 
         def take_master():
             nonlocal pending_master, selector, last, last_bank, incumbent, report
@@ -186,6 +187,9 @@ class Optimizer:
                 bank=candidates,
                 rng=random.Random(rng.getrandbits(64)),
             )
+            prepare_graph = getattr(selector, "prepare_hypergraph", None)
+            if prepare_graph:
+                prepare_graph(master_context, candidates, search_budget)
             try:
                 owned_selector, owned_context = cloudpickle.loads(
                     cloudpickle.dumps((selector, master_context))
@@ -265,11 +269,17 @@ class Optimizer:
                     raise ValidationError("plugin mutated the running problem")
                 tick = search_budget.child(config.checkpoint_interval_s)
                 generation_seconds = tick.remaining * (1 - config.selection_fraction)
-                for gi, generator in enumerate(generators):
+                active_generators = [
+                    (gi, generator)
+                    for gi, generator in enumerate(generators)
+                    if gi not in attempted_generators or getattr(generator, "exhausted", False) is not True
+                ]
+                for gi, generator in active_generators:
                     if tick.expired:
                         break
-                    child = tick.child(generation_seconds / len(generators))
+                    child = tick.child(generation_seconds / len(active_generators))
                     child.workers = generation_workers
+                    attempted_generators.add(gi)
                     state = dict(context.state)
                     graph = getattr(selector, "hypergraph", None)
                     if graph is not None:

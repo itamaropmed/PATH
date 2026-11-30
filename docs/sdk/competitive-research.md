@@ -53,3 +53,53 @@ The 18-family inventory remains explicit. These kernels improve packing and sing
 they do not establish scalable support for every routing, clustering, assignment, stochastic or continuous
 benchmark. Extending structured representations and validated operators across those families is remaining
 work. The production BL/Reuth bridge still requires its independent private-runtime parity gate.
+
+## LocalSolver papers and observed search behavior (2026-11-30)
+
+The supplied [Scholar profile](https://scholar.google.com/citations?user=JcNUF0kAAAAJ) is linked from
+[Fred Gardi's own publication page](https://fredgardi.com/). Scholar itself rate-limited access during this
+review; the author-hosted original [LocalSolver 1.x paper](https://www.fredgardi.com/downloads/LocalSolver_4OR_2010.pdf)
+was available. Its useful engineering principles are feasibility-preserving structured moves and incremental
+updates of affected expressions, with commit/rollback for trial moves. Its constrained-sum paths and cycles
+suggest richer neighborhoods than isolated variable flips. This historical paper does not specify current
+Hexaly internals.
+
+The [2017 flow-shop study](https://doi.org/10.1016/j.cor.2016.12.021) motivates improving partial sequences during
+iterated-greedy destruction/reconstruction. PATH's independent flow kernel combines this direction with
+prefix/suffix insertion labels, randomized insertion descent, multiple destruction sizes and parallel search.
+The [2025 invariant-propagation study](https://www.hexaly.com/wp-content/uploads/2026/01/2025-Invariant-Graph-Propagation-in-Constraint-Based-Local-Search.pdf),
+by Knutar Lewander, Flener and Pearson, separately motivates measuring evaluation throughput rather than
+attributing every performance difference to a search heuristic.
+
+Implemented here: optional `pathopt-flow`, unchanged original-schedule validation, native process deadlines,
+working-memory bounds and per-generator iteration diagnostics. The search retains validated warm solutions.
+An integration test forces master timeouts and verifies that the SDK retains both its incumbent and an
+explicitly unsolved hypergraph snapshot. Preserving a graph is not claiming that its optimization completed.
+
+The comparison runner now records solver-returned feasibility separately from a wrapper's common seed.
+`observed_incumbents` contains at most 64 best-so-far observations, including permutation changes and a
+normalized Kendall distance. `trajectory.describe` reports improvements, observed stalls and target-hit times.
+A target is the best observed comparison value unless independently proven; it is never silently called an
+optimum. Callbacks have different sampling cadences across backends: these data describe observed incumbents,
+not rejected moves, all visited states, hidden temperatures or Hexaly's full internal diversity.
+
+Next generalization targets are reusable structure-aware operators and incremental evaluators for more exact
+model classes, followed by their independent validation and held-out measurements. A catalogue entry or
+extension interface alone remains insufficient to mark a template supported or competitive.
+
+The invariant/evaluation DAG discussed in the papers is distinct from PATH's selection hypergraph: one updates
+values after a move, while the other represents candidate compatibility and global selection. The current
+native kernel is a specialized evaluator, not a general incremental-DAG compiler for every user expression.
+
+The native bridge reserves response-validation time using the measured cost of validating its warm schedule.
+It avoids redundant validation and repeated warm proposals; completed seed generators stop consuming future
+search allowances. Diagnostics separate requests attempted, responses validated, budget timeouts and recorded
+iterations. A zero recorded iteration count after validation timeouts is not evidence that no CPU search occurred.
+These lifecycle changes are tested independently of any benchmark win.
+
+Gardi's author-hosted [2013 habilitation thesis](https://fredgardi.com/downloads/HDR_Gardi.pdf), especially its
+methodology and core-algorithm sections, also stresses neutral moves, diverse structured neighborhoods,
+operator success rates and independent recomputation checks. The current flow kernel accepts neutral moves
+and diversifies neighborhoods across workers; it does not yet implement the thesis's general automatic move
+synthesis or a complete adaptive incremental-expression engine. Differential tests compare accelerated
+insertion and common-order validation against separate brute/pairwise oracles, including zero-duration ties.

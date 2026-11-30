@@ -78,3 +78,31 @@ result = problem.solve(
 Pass `initial=[(mode_index, start), ...]` in task order to reuse a feasible schedule. The SDK owns a copy, validates it and admits it through the normal bank. It is not silently repaired. An explicit empty generator tuple together with `initial` runs selection over that seed only and can establish at most bank optimality. Supply `cancel=threading.Event()` for cancellation; `master_workers` can set the asynchronous master allowance within the total worker budget.
 
 Insertion search uses prefix/suffix completion labels to evaluate every insertion position in linear work in jobs times machines, replacing a quadratic sweep. Scores are checked against independent schedule reconstruction, including zero processing times. This improves the search kernel; end-to-end speed and quality must still be measured separately.
+
+## Optional native permutation flow generation
+
+```sh
+cargo build --release --locked --manifest-path native/pathopt-core/Cargo.toml
+export PATHOPT_FLOW_BIN="$PWD/native/pathopt-core/target/release/pathopt-flow"
+```
+
+```python
+result = problem.solve(seconds=20, workers=8, continuous=True, native_flow=True)
+```
+
+This opt-in replaces the default generation portfolio with native flow search, while retaining CP-SAT bank
+selection, original feasibility checks and independently validated complete-solution proposals. To combine it
+with application generators, register/select `mode_schedule_flow_native` explicitly instead of setting the flag.
+`native_executable` can supply the binary path. A missing binary or an incompatible variant fails clearly.
+The default Python installation and default Python generation remain available without a Rust compiler.
+
+The versioned native request contains integer processing times, a feasible warm permutation, seed, worker
+allowance and deadline. Up to 5,000 jobs and 128 machines are allowed, subject to a four-million job/machine/worker
+cell envelope and bounded aggregate durations. These limits are validation envelopes, not scalability guarantees.
+Workers share improvements but use different neighborhood sizes and acceptance settings. Search reports no
+original-problem proof; any bank proof remains scoped to the bank. Native observations are published only after
+Python objective checks and original-schedule validation.
+
+For asynchronous scheduling, an optional selector preparation hook builds the current graph before isolated
+master optimization. Graph output can therefore remain populated when that optimization times out;
+`solve_completed_for_revision` and `matches_final_bank` distinguish completed, stale and unsolved snapshots.

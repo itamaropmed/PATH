@@ -164,16 +164,24 @@ class ModeScheduleModel(Spec):
                     raise ValueError("renewable capacity violation")
         if any(consumed[r] > cap for r, cap in self.budgets.items()):
             raise ValueError("nonrenewable budget violation")
-        for j in range(len(self.permutation_groups[0]) if self.permutation_groups else 0):
-            for k in range(j + 1, len(self.permutation_groups[0])):
-                forward = all(
-                    ends[positions[g[j]]] <= solution[positions[g[k]]][1] for g in self.permutation_groups
-                )
-                backward = all(
-                    ends[positions[g[k]]] <= solution[positions[g[j]]][1] for g in self.permutation_groups
-                )
-                if not (forward or backward):
+        groups = self.permutation_groups
+        if groups and all(ends[positions[t]] > solution[positions[t]][1] for t in groups[0]):
+            # Positive first-stage intervals imply a unique order. Adjacent checks
+            # on every stage imply every pairwise order by transitivity.
+            order = sorted(range(len(groups[0])), key=lambda j: solution[positions[groups[0][j]]][1])
+            for group in groups:
+                if any(
+                    ends[positions[group[j]]] > solution[positions[group[k]]][1]
+                    for j, k in itertools.pairwise(order)
+                ):
                     raise ValueError("inconsistent common permutation order")
+        else:
+            for j in range(len(groups[0]) if groups else 0):
+                for k in range(j + 1, len(groups[0])):
+                    forward = all(ends[positions[g[j]]] <= solution[positions[g[k]]][1] for g in groups)
+                    backward = all(ends[positions[g[k]]] <= solution[positions[g[j]]][1] for g in groups)
+                    if not (forward or backward):
+                        raise ValueError("inconsistent common permutation order")
         return max(ends, default=0)
 
     def construct(self, budget, rng=None):
@@ -284,6 +292,9 @@ class ModeScheduleModel(Spec):
         from .flow_search import FlowInsertionGenerator
 
         registry.register("generator", "mode_schedule_flow", FlowInsertionGenerator)
+        from .flow_native import FlowNativeGenerator
+
+        registry.register("generator", "mode_schedule_flow_native", FlowNativeGenerator)
         problem = ProblemSpec(
             id=self.id,
             family="mode_schedule",
@@ -327,6 +338,8 @@ class ModeScheduleModel(Spec):
         initial=None,
         cancel=None,
         master_workers=None,
+        native_flow=False,
+        native_executable=None,
     ):
         """Solve with the default portfolio or application-registered generation/selection plugins.
 
@@ -348,10 +361,23 @@ class ModeScheduleModel(Spec):
         problem, _ = self.problem(registry)
         from .flow_search import flow_structure
 
+        if native_flow:
+            if generators is not None:
+                raise ConfigurationError("choose native_flow or explicit generators, not both")
+            if flow_structure(self) is None:
+                raise UnsupportedFeature("native_flow requires an exact permutation flow shop")
+            from .flow_native import executable_path
+
+            native_executable = executable_path(native_executable)
         if generators is None:
-            generation = [PluginSpec(name="mode_schedule_construct"), PluginSpec(name="mode_schedule_cp")]
-            if flow_structure(self) is not None:
-                generation.insert(0, PluginSpec(name="mode_schedule_flow"))
+            if native_flow:
+                generation = [
+                    PluginSpec(name="mode_schedule_flow_native", parameters={"executable": native_executable})
+                ]
+            else:
+                generation = [PluginSpec(name="mode_schedule_construct"), PluginSpec(name="mode_schedule_cp")]
+                if flow_structure(self) is not None:
+                    generation.insert(0, PluginSpec(name="mode_schedule_flow"))
         else:
             generation = list(generators)
         if initial is not None:
@@ -636,15 +662,22 @@ class ModeSelector:
         if problem.objective != expected:
             raise UnsupportedFeature("mode master implements declared makespan only")
 
-    def solve(self, ctx, bank, budget, warm_start=()):
-        self.validate_capabilities(ctx.problem, ctx.registry)
-        data = ctx.adapter.data
+    def prepare_hypergraph(self, ctx, bank, budget):
+        budget.check()
         nodes = tuple(p.id for p in bank)
         relations = [
-            SymbolicRelation("rules", "exact_mode_schedule", nodes, {"model": data.model_dump(mode="json")}),
+            SymbolicRelation(
+                "rules", "exact_mode_schedule", nodes, {"model": ctx.adapter.data.model_dump(mode="json")}
+            ),
             SymbolicRelation("objective", "global_maximum_end", nodes),
         ]
         self.hypergraph.update(bank, partition_edges(ctx.problem, bank), relations)
+        budget.check()
+
+    def solve(self, ctx, bank, budget, warm_start=()):
+        self.validate_capabilities(ctx.problem, ctx.registry)
+        data = ctx.adapter.data
+        self.prepare_hypergraph(ctx, bank, budget)
         warm = ctx.adapter.reconstruct(ctx.problem, warm_start) if warm_start else None
         model, starts, modes, _ = mode_cp_model(data, budget, warm)
         choices = {p.id: model.new_bool_var("path_" + str(i)) for i, p in enumerate(bank)}
@@ -679,6 +712,10 @@ class ModeSeedGenerator:
     def __init__(self, initial):
         self.initial = tuple(tuple(point) for point in initial)
         self.emitted = False
+
+    @property
+    def exhausted(self):
+        return self.emitted
 
     def checkpoint_state(self):
         return {"emitted": self.emitted}
