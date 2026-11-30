@@ -98,3 +98,9 @@ Explicit [candidate hypergraphs and concurrent master search](docs/sdk/hypergrap
 `Model.solve(continuous=True, capture_hypergraph=True)` and the `SolveConfig` asynchronous scheduler.
 [Pattern-based scalar/vector/conflict packing](docs/sdk/packing.md) adds a lazy domain adapter; benchmark
 coverage remains [explicitly inventoried](examples/sdk/hexaly_study/benchmark_inventory.json), including gaps.
+
+## Full-template expansion
+
+The [76-template ledger](examples/sdk/hexaly_study/all_template_coverage.json) records page/archive discovery separately from parsing, correctness and representative performance. The 2026-11-30 audit inspected all 76 packages; 69 contain candidate data files and seven contain self-contained definitions. This is not a claim that all 76 are supported or won.
+
+[Mode-aware scheduling](docs/sdk/mode-scheduling.md) adds strict readers for job shop, flexible job shop, permutation flow shop, open shop, identical parallel machines, Patterson RCPSP and multi-mode RCPSP, with 151 supplied files parsed. Run `.venv/bin/python examples/sdk/mode_schedule.py` for a small end-to-end example.

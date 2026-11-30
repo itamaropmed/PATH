@@ -20,29 +20,30 @@ from .models import (
 from .registry import Registry, default_registry
 
 __all__ = [
-    "Optimizer",
-    "solve",
-    "ProblemSpec",
-    "ObjectiveSpec",
-    "ObjectivePhase",
-    "KPISpec",
     "ConstraintSpec",
-    "PathCandidate",
+    "KPISpec",
+    "ObjectivePhase",
+    "ObjectiveSpec",
+    "Optimizer",
     "PathBank",
-    "SolveConfig",
-    "SolveResult",
+    "PathCandidate",
     "PluginSpec",
+    "ProblemSpec",
+    "Registry",
     "SelectionResult",
     "SolutionProposal",
+    "SolveConfig",
+    "SolveResult",
     "Status",
-    "Registry",
     "default_registry",
+    "solve",
 ]
 
 from .calibration import CalibrationConfig, CalibrationProfile, CalibrationResult, calibrate
 
 __all__ += ["CalibrationConfig", "CalibrationProfile", "CalibrationResult", "calibrate"]
 
+from .migrations import Migrations
 from .protocols import (
     BankSelector,
     CheckpointCodec,
@@ -52,17 +53,16 @@ from .protocols import (
     ProblemAdapter,
     SearchContext,
 )
-from .migrations import Migrations
 
 __all__ += [
-    "ProblemAdapter",
-    "PathGenerator",
     "BankSelector",
-    "KPIPlugin",
-    "ConstraintPlugin",
     "CheckpointCodec",
-    "SearchContext",
+    "ConstraintPlugin",
+    "KPIPlugin",
     "Migrations",
+    "PathGenerator",
+    "ProblemAdapter",
+    "SearchContext",
 ]
 
 from .extensions import AdapterFunctions, register_generator_function
@@ -71,7 +71,6 @@ from .workflows import explore, run_for, suggest_generators
 
 __all__ += [
     "AdapterFunctions",
-    "register_generator_function",
     "DataContract",
     "DecompositionSpec",
     "FieldMap",
@@ -79,23 +78,32 @@ __all__ += [
     "Reference",
     "TableMap",
     "explore",
+    "register_generator_function",
     "run_for",
     "suggest_generators",
 ]
 
-from .project import Activity, ProjectModel
 from .parallel import ParallelGenerator
+from .project import Activity, ProjectModel
 
-__all__ += ["Activity", "ProjectModel", "ParallelGenerator"]
+__all__ += ["Activity", "ParallelGenerator", "ProjectModel"]
 
-from .modeling import Model, ModelResult, Expression, Interval
+from .modeling import Expression, Interval, Model, ModelResult
 
-__all__ += ["Model", "ModelResult", "Expression", "Interval"]
+__all__ += ["Expression", "Interval", "Model", "ModelResult"]
 
-from .hypergraph import CandidateHypergraph, Hyperedge, SymbolicRelation, GraphDelta
+from .hypergraph import CandidateHypergraph, GraphDelta, Hyperedge, SymbolicRelation
 
-__all__ += ["CandidateHypergraph", "Hyperedge", "SymbolicRelation", "GraphDelta"]
+__all__ += ["CandidateHypergraph", "GraphDelta", "Hyperedge", "SymbolicRelation"]
 
 from .packing import PackingModel
 
 __all__ += ["PackingModel"]
+
+from .mode_schedule import ExecutionMode, ModeScheduleModel, ModeTask
+
+__all__ += ["ExecutionMode", "ModeScheduleModel", "ModeTask"]
+
+from .schedule_templates import load_schedule
+
+__all__ += ["load_schedule"]

@@ -1,0 +1,80 @@
+# Mode-aware scheduling
+
+`ModeScheduleModel` represents integer-time, nonpreemptive activities with alternative execution modes, renewable capacities, nonrenewable budgets, precedence, release dates and latest completion times. It minimizes makespan. Explicit blocks keep related activities together as bank candidates. Permutation groups impose a common order on corresponding jobs across stages.
+
+```python
+from pathopt import ExecutionMode, ModeTask, ModeScheduleModel
+
+problem = ModeScheduleModel(
+    tasks=(
+        ModeTask(id="prepare", modes=(
+            ExecutionMode(duration=3, demands={"machine": 1}, consumption={"material": 2}),
+            ExecutionMode(duration=5, demands={"machine": 1}, consumption={"material": 1}),
+        )),
+        ModeTask(id="finish", modes=(ExecutionMode(duration=2, demands={"machine": 1}),)),
+    ),
+    capacities={"machine": 1},
+    budgets={"material": 2},
+    precedence=(("prepare", "finish"),),
+)
+result = problem.solve(seconds=10, workers=4, continuous=True, capture_hypergraph=True)
+print(result.status, result.objective)
+```
+
+The SDK alternates construction and bounded CP-SAT/LNS generation with exact selection over retained paths. Exact permutation flow shops also use a processing-time insertion initializer and iterated remove/reinsert search. This specialization requires matching machine resources, job chains and permutation groups; additional horizon restrictions disable it. Its candidates pass the same original validator, bank admission and master selection as other generators. The dynamic candidate hypergraph records partition hyperedges and explicit symbolic scheduling relations. Those relations are encoded in the master: general capacities and precedence cannot be reduced to pairwise conflicts without losing meaning. Bank optimality is not original-problem optimality.
+
+The independent validator checks the reconstructed original schedule, including simultaneous starts/ends and zero-duration activities. A zero-duration activity consumes no renewable capacity; its nonrenewable consumption still counts. All optional modes are preserved. An infeasible greedy seed does not prove the original problem infeasible.
+
+## Seven public format readers
+
+`pathopt.schedule_templates.READERS` exposes strict readers for:
+
+- Taillard job shop (`read_job_shop`): ordered operations on fixed machines.
+- Patterson RCPSP (`read_patterson`): single-mode renewable-resource project precedence.
+- Brandimarte flexible job shop (`read_fjsp`): alternative machines and job precedence.
+- Identical parallel machines (`read_parallel`): compact assignment/load formulation when exact structure permits it.
+- Taillard permutation flow shop (`read_flow_shop`): common job order across machines.
+- Taillard open shop (`read_open_shop`): exclusivity on both machines and jobs.
+- Single-project PSPLIB multi-mode RCPSP (`read_psplib_mm`): renewable, nonrenewable and doubly constrained resources.
+
+In the 2026-11-30 archive snapshot these readers parsed all 151 supplied files across those seven templates. Parsing is distinct from solving all files, and tiny correctness tests do not establish competitive performance.
+
+Calendars, sequence-dependent setups, state transitions, preemption, arbitrary nonlinear objectives and stochastic recourse require separate model features. The readers do not approximate them or infer them from unrelated fields. PSPLIB due-date metadata and open-shop reference-value trailers are not silently treated as makespan constraints or proven optima.
+
+## Reproducible comparison
+
+Run `python -m examples.sdk.hexaly_study.mode_campaign manifest.json results.json` in an environment with the optional licensed Hexaly package. A manifest lists explicit file paths, template identifiers, seeds, seconds and workers. Every method is independently validated. Parsing/imports are excluded; seed construction, model construction and validation are charged. PATH receives the same validated seed through the public `initial` API; its extra admission and validation costs remain charged. Methods rotate by seed; failures and late incumbents remain in the output. Use `objective_at_budget` for comparisons, not an improvement returned after the deadline.
+
+The first campaign is a development integration study on small examples, not a held-out superiority test. Representative, disjoint instances and repeated seeds remain required before publishing family-wide performance claims.
+
+## Client-defined search and initial solutions
+
+```python
+from pathopt import PluginSpec, SolutionProposal, load_schedule
+from pathopt.registry import default_registry
+
+class MyGenerator:
+    cooperative = True
+    stateless = True
+
+    def generate(self, ctx, budget):
+        # Replace this constructor with a domain-specific tabu, ACO, external-solver,
+        # learned or other search. Check the deadline/cancellation during your work.
+        points = ctx.adapter.data.construct(budget, ctx.rng)
+        if points is not None:
+            yield SolutionProposal(paths=ctx.adapter.split(points))
+
+registry = default_registry()
+registry.register("generator", "my_search", MyGenerator)
+problem = load_schedule("flexible-job-shop-problem-fjsp", "Mk01.fjs")
+result = problem.solve(
+    seconds=30, workers=8, continuous=True, registry=registry,
+    generators=(PluginSpec(name="my_search"), PluginSpec(name="mode_schedule_cp")),
+)
+```
+
+`registry` registrations are forked per solve, so the same client registry can be reused for new problems. Registered factory/object identities remain shared; register factories when instances need independent mutable state. A custom selector can be supplied with `selector=PluginSpec(...)`; its returned solutions still pass original-model validation.
+
+Pass `initial=[(mode_index, start), ...]` in task order to reuse a feasible schedule. The SDK owns a copy, validates it and admits it through the normal bank. It is not silently repaired. An explicit empty generator tuple together with `initial` runs selection over that seed only and can establish at most bank optimality. Supply `cancel=threading.Event()` for cancellation; `master_workers` can set the asynchronous master allowance within the total worker budget.
+
+Insertion search uses prefix/suffix completion labels to evaluate every insertion position in linear work in jobs times machines, replacing a quadratic sweep. Scores are checked against independent schedule reconstruction, including zero processing times. This improves the search kernel; end-to-end speed and quality must still be measured separately.

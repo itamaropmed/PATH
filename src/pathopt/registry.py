@@ -19,6 +19,13 @@ class Registry:
         self._versions[(kind, name)] = version
         return self
 
+    def fork(self) -> Registry:
+        """Copy registrations for a run; registered factories/objects retain their identities."""
+        result = Registry()
+        result._plugins = {kind: plugins.copy() for kind, plugins in self._plugins.items()}
+        result._versions = self._versions.copy()
+        return result
+
     def get(self, kind: str, name: str):
         try:
             return self._plugins[kind][name]

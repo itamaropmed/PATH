@@ -18,6 +18,10 @@ import time
 
 def build_model(optimizer, data, budget):
     m = optimizer.model
+    if data.family == "mode_schedule":
+        from .mode_backend import build
+
+        return build(optimizer, data, budget)
     if data.family == "packing":
         packing = data.packing
         assigned = [m.set(len(packing.sizes)) for _ in range(data.upper)]
@@ -244,6 +248,8 @@ def _solve_hexaly(data, budget, common, trace, seed):
         opt.param.seed = seed
         opt.param.nb_threads = budget.workers
         opt.param.verbosity = 0
+        # Default relative-gap stopping can label distinct integer scores OPTIMAL.
+        opt.param.set_gap_limit(0.0)
         # Millisecond precision is not supported by this API's integer limit.
         # Use a frequent deadline tick; the external runner also records overrun.
         opt.param.time_limit = max(1, math.ceil(budget.remaining))
@@ -284,7 +290,13 @@ def _solve_hexaly(data, budget, common, trace, seed):
                 actual, objective.value, abs_tol=1e-6, rel_tol=1e-9
             ):
                 raise ValueError("Hexaly objective disagrees with independent validation")
-        return status.name, "global" if status == hx.HxSolutionStatus.OPTIMAL else "none"
+        proof = "none"
+        if status == hx.HxSolutionStatus.OPTIMAL:
+            bound = float(opt.solution.get_objective_bound(0))
+            # Preserve raw status but require a closed absolute gap for a proof claim.
+            if math.isfinite(bound) and math.isclose(actual, bound, abs_tol=1e-6, rel_tol=0):
+                proof = "global"
+        return status.name, proof
 
 
 @contextmanager
