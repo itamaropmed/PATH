@@ -52,3 +52,60 @@ def describe(row, reference=None):
         "max_observed_normalized_order_change": max(distances, default=None),
         "scope": "best-so-far callbacks only; rejected moves and total explored diversity are unobserved",
     }
+
+
+def anytime_metrics(row, target, *, maximize=False):
+    """Integrate observed best-so-far gap; target is external and need not be a proven optimum.
+
+    Until the first validated observation, gap is one. Thereafter it is normalized by
+    the initial observation's distance to target. No interpolation invents improvements.
+    """
+    import math
+
+    seconds = row["budget_s"]
+    if not math.isfinite(seconds) or seconds <= 0 or not math.isfinite(target):
+        raise ValueError("finite positive budget and finite target required")
+    events = sorted(
+        (
+            e
+            for e in row.get("trace", [])
+            if math.isfinite(e["seconds"]) and 0 <= e["seconds"] <= seconds and math.isfinite(e["objective"])
+        ),
+        key=lambda e: e["seconds"],
+    )
+    if not events:
+        return {
+            "normalized_gap_integral": 1.0,
+            "time_to_target_s": None,
+            "first_improvement_s": None,
+            "score_at_budget": None,
+            "improvements": 0,
+        }
+    sign = -1 if maximize else 1
+    initial = sign * events[0]["objective"]
+    reference = sign * target
+    scale = max(abs(initial - reference), 1e-12)
+    best, previous, gap, area = float("inf"), 0.0, 1.0, 0.0
+    first = hit = None
+    improvements = 0
+    for event in events:
+        now, value = event["seconds"], sign * event["objective"]
+        area += (now - previous) * gap
+        previous = now
+        if value < best:
+            if best != float("inf"):
+                improvements += 1
+                if first is None:
+                    first = now
+            best = value
+        gap = max(0.0, (best - reference) / scale)
+        if hit is None and best <= reference + 1e-9:
+            hit = now
+    area += (seconds - previous) * gap
+    return {
+        "normalized_gap_integral": area / seconds,
+        "time_to_target_s": hit,
+        "first_improvement_s": first,
+        "score_at_budget": sign * best,
+        "improvements": improvements,
+    }

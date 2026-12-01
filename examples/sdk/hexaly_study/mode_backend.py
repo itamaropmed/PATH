@@ -42,6 +42,8 @@ def permutation_order(data, points):
 
 
 def build(optimizer, wrapper, budget):
+    if getattr(wrapper, "structured_disjunctive", False):
+        return build_structured_disjunctive(optimizer, wrapper, budget)
     data = wrapper.model
     m = optimizer.model
     n = len(data.tasks)
@@ -216,5 +218,77 @@ def build(optimizer, wrapper, budget):
             permutation.value.clear()
             for j in permutation_order(data, points):
                 permutation.value.add(j)
+
+    return objective, decode, warm
+
+
+def disjunctive_options(data):
+    """Detect exact single-machine alternatives; reject variants rather than dropping rules."""
+    if data.budgets or data.permutation_groups or any(c != 1 for c in data.capacities.values()):
+        raise ValueError("structured disjunctive model requires unary renewable resources only")
+    resources = list(data.capacities)
+    choices = []
+    for task in data.tasks:
+        row = {}
+        for mode, option in enumerate(task.modes):
+            active = [(r, d) for r, d in option.demands.items() if d]
+            if option.duration <= 0 or len(active) != 1 or active[0][1] != 1 or option.consumption:
+                raise ValueError("each mode must use one unary machine for positive duration")
+            machine = resources.index(active[0][0])
+            if machine in row:
+                raise ValueError("multiple modes on the same machine require another encoding")
+            row[machine] = mode
+        choices.append(row)
+    return resources, choices
+
+
+def build_structured_disjunctive(optimizer, wrapper, budget):
+    """Original collection-derived assignment model, independently decoded and validated."""
+    data, m = wrapper.model, optimizer.model
+    resources, choices = disjunctive_options(data)
+    n = len(data.tasks)
+    sequences = [m.list(n) for _ in resources]
+    collections = m.array(sequences)
+    m.constraint(m.partition(sequences))
+    assigned = [m.find(collections, i) for i in range(n)]
+    intervals = [m.interval(0, data.horizon) for _ in range(n)]
+    values = m.array(intervals)
+    for i, task in enumerate(data.tasks):
+        budget.check()
+        m.constraint(m.or_([assigned[i] == j for j in choices[i]]))
+        durations = m.array(
+            [task.modes[choices[i][j]].duration if j in choices[i] else 0 for j in range(len(resources))]
+        )
+        m.constraint(m.length(intervals[i]) == durations[assigned[i]])
+        m.constraint(m.start(intervals[i]) >= task.release)
+        if task.latest_end is not None:
+            m.constraint(m.end(intervals[i]) <= task.latest_end)
+    positions = {t.id: i for i, t in enumerate(data.tasks)}
+    for a, b in data.precedence:
+        m.constraint(m.end(intervals[positions[a]]) <= m.start(intervals[positions[b]]))
+    for sequence in sequences:
+
+        def edge_for(seq):
+            return m.lambda_function(lambda k: m.end(values[seq[k]]) <= m.start(values[seq[k + 1]]))
+
+        m.constraint(m.and_(m.range(0, m.max(0, m.count(sequence) - 1)), edge_for(sequence)))
+    starts = [m.start(v) for v in intervals]
+    objective = m.max([m.end(v) for v in intervals])
+    m.minimize(objective)
+
+    def decode():
+        return [(choices[i][int(assigned[i].value)], int(starts[i].value)) for i in range(n)]
+
+    def warm(points):
+        import hexaly.optimizer as hx
+
+        for sequence in sequences:
+            sequence.value.clear()
+        ordered = sorted(range(n), key=lambda i: (points[i][1], i))
+        for i in ordered:
+            mode, start = points[i]
+            machine = next(j for j, k in choices[i].items() if k == mode)
+            sequences[machine].value.add(i)
+            intervals[i].value = hx.HxInterval(start, start + data.tasks[i].modes[mode].duration)
 
     return objective, decode, warm

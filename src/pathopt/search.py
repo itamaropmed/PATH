@@ -47,9 +47,14 @@ class RandomRestartGenerator:
 class TabuGenerator:
     cooperative = True
 
-    def __init__(self, tenure=12, neighbors=8, batch_size=32):
+    def __init__(self, tenure=12, neighbors=8, batch_size=32, restart_after=0):
         if any(type(n) is not int or n < 1 for n in (tenure, neighbors, batch_size)):
             raise ConfigurationError("tabu settings must be positive integers")
+        if type(restart_after) is not int or restart_after < 0:
+            raise ConfigurationError("restart_after must be a nonnegative integer")
+        self.restart_after = restart_after
+        self.stalls = {}
+        self.restart_attempts = self.restarts = 0
         self.tenure, self.neighbors, self.batch_size = tenure, neighbors, batch_size
         self.current, self.best = {}, {}
         self.tabu = defaultdict(lambda: deque(maxlen=self.tenure))
@@ -59,9 +64,21 @@ class TabuGenerator:
             "current": {k: p.model_dump(mode="json") for k, p in self.current.items()},
             "best": {k: p.model_dump(mode="json") for k, p in self.best.items()},
             "tabu": {k: list(v) for k, v in self.tabu.items()},
+            "restart_after": self.restart_after,
+            "stalls": dict(self.stalls),
+            "restart_attempts": self.restart_attempts,
+            "restarts": self.restarts,
         }
 
     def restore_state(self, state):
+        if state.get("restart_after", 0) != self.restart_after:
+            raise CheckpointError("tabu restart policy changed")
+        stalls = state.get("stalls", {})
+        counters = [*stalls.values(), state.get("restart_attempts", 0), state.get("restarts", 0)]
+        if any(type(v) is not int or v < 0 for v in counters):
+            raise CheckpointError("invalid tabu restart state")
+        self.stalls = dict(stalls)
+        self.restart_attempts, self.restarts = counters[-2:]
         self.current = {k: PathCandidate.model_validate(p) for k, p in state["current"].items()}
         self.best = {k: PathCandidate.model_validate(p) for k, p in state["best"].items()}
         self.tabu = defaultdict(
@@ -77,13 +94,24 @@ class TabuGenerator:
                 break
             key = partitions[i % len(partitions)]
             old = self.current.get(key)
+            if old is not None and self.restart_after and self.stalls.get(key, 0) >= self.restart_after:
+                self.restart_attempts += 1
+                restarted = ctx.adapter.repair(
+                    ctx.problem, ctx.adapter.random_candidate(ctx.problem, key, ctx.rng), ctx.rng
+                )
+                if restarted is not None and restarted.partition == key and ctx.valid(restarted):
+                    self.restarts += int(restarted.id != old.id)
+                    old = restarted
+                    self.tabu[key].clear()
+                    self.stalls[key] = 0
+                    yield restarted
             if old is None:
                 old = ctx.adapter.repair(
                     ctx.problem, ctx.adapter.random_candidate(ctx.problem, key, ctx.rng), ctx.rng
                 )
             if old is None or not ctx.valid(old):
                 continue
-            best = self.best.get(key, old)
+            best = max((self.best.get(key, old), old), key=ctx.rank)
             choices = []
             for _ in range(self.neighbors):
                 if budget.expired:
@@ -99,7 +127,17 @@ class TabuGenerator:
             self.current[key] = path.model_copy(deep=True)
             self.tabu[key].append(path.id)
             self.best[key] = max((best, path), key=ctx.rank).model_copy(deep=True)
+            self.stalls[key] = 0 if ctx.rank(path) > ctx.rank(best) else self.stalls.get(key, 0) + 1
             yield path
+
+    @property
+    def diagnostics(self):
+        return {
+            "restart_after": self.restart_after,
+            "restart_attempts": self.restart_attempts,
+            "restarts": self.restarts,
+            "stalled_partitions": sum(v > 0 for v in self.stalls.values()),
+        }
 
 
 class PortfolioGenerator:

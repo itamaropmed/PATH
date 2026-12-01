@@ -135,3 +135,19 @@ observations are not promoted into the main benchmark scorecard or a certified s
   using identical frozen configurations. Timing comparisons use only validated trace observations by the cutoff,
   retain initial-seed-only outcomes, and record overhead/host load. See [screening protocol](cross-family-screen.md).
 - No all-template certification, universal superiority or live private-data parity is established.
+
+## 2026-12-01 — 0.2.5 stagnation recovery
+
+- Full Python suite before the joint-time regression: **324 passed, 17 skipped** (licensed opt-in tests). Rust unchanged at native 0.1.2.
+- A disconnected-neighborhood test demonstrates that feasible tabu restart can find an otherwise unreachable
+  improvement and retains the prior best across later worsening restarts.
+- Scheduling tests cover increasing neighborhood size, full release, shrinking after improvement, exact
+  checkpoint continuation, policy mismatch and independently validated improvement from a feasible schedule.
+- Invalid restart/patience settings fail clearly. Convergence metrics test step integration, maximization,
+  negative scores, worsening/late observations, unavailable targets and initial target attainment.
+- Full campaign evidence and observed regressions remain separate from correctness tests. No universal
+  convergence guarantee or recovered proprietary implementation is claimed.
+
+The additional joint-time repair regression passes independently, including checkpoint mismatch detection
+for changed time-fixing policy. The structured licensed comparison's capability guards pass locally and its
+tiny independently known optimum passes in the authorized licensed Energy1 runtime.

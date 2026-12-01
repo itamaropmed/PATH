@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.4 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.5 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -175,3 +175,11 @@ correctness, not scalable routing support or production BL/Reuth parity. Unsuppo
 
 A 12-family public-data screening campaign uses frozen configurations, licensed Hexaly and CP-SAT comparisons,
 equal declared per-case resources, rotated execution order and original traces. See [the observations and limits](cross-family-screen.md).
+
+## 0.2.5 optional search diversification
+
+Stall-aware CP scheduling repair and feasible tabu restarts are opt-in. Checkpoints preserve the policy and
+stagnation counters; policy mismatch fails explicitly. The ordinary engine validates all proposed solutions
+and retains its best incumbent. Direction-aware convergence metrics integrate observed step functions and
+exclude late/worsening observations. A predeclared matched comparison is retained independently of release
+correctness gates; performance regressions are not hidden. See [research and implementation boundaries](founders-research.md).

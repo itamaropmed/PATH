@@ -70,7 +70,7 @@ model or solution code was copied. `status=planned` entries are **not implemente
 
 ## Important status
 
-This is PATH solver 0.2.4, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
+This is PATH solver 0.2.5, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
 parity against engine `991e9d2` with `models==8.1.0` must be run inside that private environment before production
 rollout. See [production bridge](docs/sdk/production-bridge.md) and [release gates](docs/sdk/STATUS.md).
 A restricted-bank proof is never presented as global optimality of the original problem.
@@ -133,3 +133,9 @@ capacity or coverage bounds. Exact integer bounds have explicit memory limits; a
 original feasibility checks. Native search diagnostics are available in `result.diagnostics["selector"]["backend"]`.
 Tiny exhaustive comparisons cover seven domain builders. This does not add arbitrary global objective encodings
 or certify all 76 catalogue entries. See [cross-family screening](docs/sdk/cross-family-screen.md).
+
+## Optional stagnation recovery (0.2.5)
+
+Use `PluginSpec(name="mode_schedule_cp", parameters={"adaptive": True, "fix_starts": False})` for stall-aware scheduling repairs,
+or `PluginSpec(name="tabu", parameters={"restart_after": 12})` for feasible per-partition restarts.
+Both retain the existing defaults and preserve validated incumbents. See [founders' research and exact scope](docs/sdk/founders-research.md).

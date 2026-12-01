@@ -27,6 +27,7 @@ class Data:
     model: object
     template_id: str
     family: str = "mode_schedule"
+    structured_disjunctive: bool = False
 
     def evaluate(self, point):
         return self.model.evaluate(point)
@@ -92,16 +93,32 @@ def trial(template, path, method, seconds, workers, seed):
             status = solver.status_name(code)
             if status == "OPTIMAL":
                 proof = "global"
-        elif method == "Hexaly":
+        elif method in ("Hexaly", "Hexaly structured"):
+            data.structured_disjunctive = method == "Hexaly structured"
             status, proof = solve_hexaly(data, budget, common, trace, seed)
             returned_feasible = status in ("FEASIBLE", "OPTIMAL")
-        elif method in ("PATH", "PATH native", "PATH novelty", "PATH feedback"):
+        elif method in (
+            "PATH",
+            "PATH native",
+            "PATH novelty",
+            "PATH feedback",
+            "PATH adaptive",
+            "PATH movable times",
+        ):
             adapter = ModeAdapter(data.model)
 
             def capture(elapsed, selected, report):
                 trace.record(adapter.reconstruct(None, selected), "path_validated_incumbent")
 
             options = {}
+            if method in ("PATH adaptive", "PATH movable times"):
+                options["generators"] = (
+                    PluginSpec(name="mode_schedule_construct"),
+                    PluginSpec(
+                        name="mode_schedule_cp",
+                        parameters={"adaptive": True, "fix_starts": method != "PATH movable times"},
+                    ),
+                )
             if method in ("PATH novelty", "PATH feedback"):
                 strategies = (
                     [{"name": "mode_schedule_flow_native"}, {"name": "mode_schedule_cp"}]
@@ -182,7 +199,18 @@ def main():
     if (
         not methods
         or len(set(methods)) != len(methods)
-        or not set(methods) <= {"PATH", "PATH native", "PATH novelty", "PATH feedback", "CP-SAT", "Hexaly"}
+        or not set(methods)
+        <= {
+            "PATH",
+            "PATH native",
+            "PATH novelty",
+            "PATH feedback",
+            "PATH adaptive",
+            "PATH movable times",
+            "CP-SAT",
+            "Hexaly",
+            "Hexaly structured",
+        }
     ):
         raise ValueError("invalid comparison methods")
     for case in config["cases"]:

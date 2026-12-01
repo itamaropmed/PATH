@@ -14,7 +14,7 @@ from time import monotonic
 from ortools.sat.python import cp_model
 from pydantic import Field, StrictInt, model_validator
 
-from .errors import BudgetExpired, ConfigurationError, UnsupportedFeature, ValidationError
+from .errors import BudgetExpired, CheckpointError, ConfigurationError, UnsupportedFeature, ValidationError
 from .hypergraph import CandidateHypergraph, SymbolicRelation, partition_edges
 from .models import (
     ConstraintSpec,
@@ -749,14 +749,81 @@ class ModeConstructGenerator:
 class ModeCPGenerator:
     cooperative = True
 
-    def __init__(self):
-        self.round = 0
+    def __init__(self, adaptive=False, patience=2, fix_starts=True):
+        if (
+            type(adaptive) is not bool
+            or type(fix_starts) is not bool
+            or type(patience) is not int
+            or patience < 1
+        ):
+            raise ConfigurationError("adaptive must be boolean and patience a positive integer")
+        self.adaptive, self.patience, self.fix_starts = adaptive, patience, fix_starts
+        self.round = self.stalls = self.full_relaxations = 0
+        self.best = None
 
     def checkpoint_state(self):
-        return {"round": self.round}
+        return {
+            "round": self.round,
+            "adaptive": self.adaptive,
+            "patience": self.patience,
+            "fix_starts": self.fix_starts,
+            "stalls": self.stalls,
+            "best": self.best,
+            "full_relaxations": self.full_relaxations,
+        }
 
     def restore_state(self, state):
-        self.round = state["round"]
+        if (
+            state.get("adaptive", False) != self.adaptive
+            or state.get("patience", 2) != self.patience
+            or state.get("fix_starts", True) != self.fix_starts
+        ):
+            raise CheckpointError("mode neighborhood policy changed")
+        values = [state["round"], state.get("stalls", 0), state.get("full_relaxations", 0)]
+        best = state.get("best")
+        if (
+            any(type(v) is not int or v < 0 for v in values)
+            or best is not None
+            and (type(best) is not int or best < 0)
+        ):
+            raise CheckpointError("invalid mode neighborhood state")
+        self.round, self.stalls, self.full_relaxations = values
+        self.best = best
+
+    @property
+    def diagnostics(self):
+        return {
+            "adaptive": self.adaptive,
+            "fix_starts": self.fix_starts,
+            "rounds": self.round,
+            "stalled_rounds": self.stalls,
+            "full_relaxations": self.full_relaxations,
+            "best_observed_makespan": self.best,
+        }
+
+    def relaxed_blocks(self, adapter, warm, rng):
+        """Expand on observed global stalls; periodically remove every incumbent fixing."""
+        value = adapter.data.evaluate(warm)
+        if self.best is None or value < self.best:
+            self.best, self.stalls = value, 0
+        else:
+            self.stalls += 1
+        blocks = list(adapter.blocks)
+        fraction = (0.2, 0.4, 0.7, 1.0)[min(3, self.stalls // self.patience)]
+        count = len(blocks) if self.round % 4 == 0 else max(1, math.ceil(len(blocks) * fraction))
+        if count == len(blocks):
+            self.full_relaxations += 1
+            return set(blocks)
+        # Always include a terminal block; random peers explore coupled mode/resource changes.
+        anchor = max(
+            blocks,
+            key=lambda b: max(
+                warm[adapter.positions[t]][1]
+                + adapter.data.tasks[adapter.positions[t]].modes[warm[adapter.positions[t]][0]].duration
+                for t in adapter.blocks[b]
+            ),
+        )
+        return {anchor, *rng.sample([b for b in blocks if b != anchor], count - 1)}
 
     def generate(self, ctx, budget):
         self.round += 1
@@ -776,16 +843,23 @@ class ModeCPGenerator:
                         raise ValidationError("parallel objective mismatch")
                     yield SolutionProposal(paths=adapter.split(points))
                 return
-            model, starts, modes, _ = mode_cp_model(data, work, warm)
-            if warm is not None and self.round % 4:
+            model, starts, modes, makespan = mode_cp_model(data, work, warm)
+            if warm is not None and (self.adaptive or self.round % 4):
                 blocks = list(adapter.blocks)
-                relaxed = set(ctx.rng.sample(blocks, max(1, len(blocks) // 2)))
+                relaxed = (
+                    self.relaxed_blocks(adapter, warm, ctx.rng)
+                    if self.adaptive
+                    else set(ctx.rng.sample(blocks, max(1, len(blocks) // 2)))
+                )
+                if self.adaptive:
+                    model.add(makespan < data.evaluate(warm))
                 for block, ids in adapter.blocks.items():
                     if block not in relaxed:
                         for task in ids:
                             i = adapter.positions[task]
                             model.add(modes[i] == warm[i][0])
-                            model.add(starts[i] == warm[i][1])
+                            if self.fix_starts:
+                                model.add(starts[i] == warm[i][1])
             solver, status = solve_cp(model, work, ctx.rng.randrange(2**30))
             if status in (cp_model.FEASIBLE, cp_model.OPTIMAL):
                 points = [(solver.value(m), solver.value(s)) for m, s in zip(modes, starts)]
