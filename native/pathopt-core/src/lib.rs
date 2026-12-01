@@ -3,6 +3,7 @@ pub mod flow;
 pub mod maxcut;
 pub mod packing;
 pub mod project;
+pub mod routing;
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use std::time::{Duration, Instant};

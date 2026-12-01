@@ -1,0 +1,392 @@
+"""Vehicle routing (TSP / CVRP / CVRPTW) with a native route generator and an exact route-bank master.
+
+PATH loop for routing:
+
+1. ``pathopt-routing`` (Rust) runs parallel ruin-and-recreate search from the current incumbent and
+   returns its best solution plus a bounded pool of distinct feasible routes.
+2. Every route is independently revalidated here and admitted to the route bank (one entry per customer
+   set, keeping the cheapest validated order).
+3. An exact set-partitioning master (CP-SAT) recombines bank routes from different workers and rounds;
+   its optimum is a proof only for the restricted bank (``proof_scope="bank"``), never for the instance.
+4. The better of the generator and master solutions becomes the next round's starting point.
+
+Distances are integers. Readers follow the published conventions: TSPLIB nearest-integer Euclidean
+distances for CVRP/TSP and DIMACS one-decimal truncation (scaled by 10) for VRPTW.
+"""
+
+from __future__ import annotations
+
+import math
+import os
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+from ortools.sat.python import cp_model
+
+from .budget import Budget
+from .errors import BudgetExpired, ConfigurationError, ValidationError
+from .native_process import json_request
+
+
+@dataclass(frozen=True)
+class RoutingModel:
+    name: str
+    dist: np.ndarray  # (n, n) int64, node 0 is the depot
+    demand: np.ndarray  # (n,) int64
+    capacity: int
+    max_vehicles: int
+    ready: np.ndarray | None = None
+    due: np.ndarray | None = None
+    service: np.ndarray | None = None
+    scale: int = 1  # reported objective = distance / scale
+    kind: str = "CVRP"
+
+    def __post_init__(self):
+        n = self.dist.shape[0]
+        if self.dist.shape != (n, n) or n < 2 or self.demand.shape != (n,):
+            raise ValueError("inconsistent routing dimensions")
+        if (self.dist < 0).any() or (self.demand < 0).any() or self.capacity <= 0 or self.max_vehicles < 1:
+            raise ValueError("negative distance/demand or invalid capacity/fleet")
+        if (self.demand > self.capacity).any():
+            raise ValueError("a customer demand exceeds vehicle capacity")
+        tw = [self.ready, self.due, self.service]
+        if any(v is not None for v in tw) and any(v is None or v.shape != (n,) for v in tw):
+            raise ValueError("time windows need ready, due and service for every node")
+
+    @property
+    def n(self):
+        return self.dist.shape[0]
+
+    @property
+    def has_time_windows(self):
+        return self.ready is not None
+
+    def route_distance(self, route):
+        d = self.dist
+        prev, total = 0, 0
+        for v in route:
+            total += int(d[prev, v])
+            prev = v
+        return total + int(d[prev, 0])
+
+    def route_errors(self, route):
+        if not route:
+            return "empty route"
+        if any(type(v) is not int or not 0 < v < self.n for v in route) or len(set(route)) != len(route):
+            return "invalid or repeated customer"
+        if sum(int(self.demand[v]) for v in route) > self.capacity:
+            return "capacity exceeded"
+        if self.has_time_windows:
+            prev, t = 0, int(self.ready[0])
+            for v in route:
+                t = max(t + int(self.service[prev]) + int(self.dist[prev, v]), int(self.ready[v]))
+                if t > int(self.due[v]):
+                    return f"time window of customer {v} violated"
+                prev = v
+            if t + int(self.service[prev]) + int(self.dist[prev, 0]) > int(self.due[0]):
+                return "depot closes before return"
+        return None
+
+    def evaluate(self, routes):
+        """Independent full validation; returns the total integer distance or raises."""
+        routes = [list(map(int, r)) for r in routes if len(r)]
+        seen = [v for r in routes for v in r]
+        if sorted(seen) != list(range(1, self.n)):
+            raise ValidationError("every customer must be visited exactly once")
+        if len(routes) > self.max_vehicles:
+            raise ValidationError("fleet limit exceeded")
+        for r in routes:
+            error = self.route_errors(r)
+            if error:
+                raise ValidationError(error)
+        return sum(self.route_distance(r) for r in routes)
+
+    def request(self):
+        payload = {
+            "schema_version": 1,
+            "n": self.n,
+            "dist": self.dist.reshape(-1).tolist(),
+            "demand": self.demand.tolist(),
+            "capacity": int(self.capacity),
+            "max_vehicles": int(self.max_vehicles),
+        }
+        if self.has_time_windows:
+            payload |= {
+                "ready": self.ready.tolist(),
+                "due": self.due.tolist(),
+                "service": self.service.tolist(),
+            }
+        return payload
+
+
+# ----------------------------------------------------------------------------- readers
+
+
+def _sections(path):
+    header, sections, current = {}, {}, None
+    for raw in Path(path).read_text().splitlines():
+        line = raw.strip()
+        if not line or line == "EOF":
+            continue
+        if ":" in line and not line[0].isdigit() and not line.endswith("SECTION"):
+            key, value = line.split(":", 1)
+            header[key.strip().upper()] = value.strip().strip('"')
+            current = None
+        elif line.upper().endswith("SECTION"):
+            current = line.split()[0].upper()
+            sections[current] = []
+        elif current:
+            sections[current].append(line.split())
+    return header, sections
+
+
+def read_vrplib(path, *, kind=None):
+    """Read a VRPLIB CVRP, VRPTW or TSP instance (EUC_2D / EXPLICIT FULL_MATRIX)."""
+    header, sec = _sections(path)
+    kind = (kind or header.get("TYPE", "CVRP")).upper()
+    n = int(header["DIMENSION"])
+    vrptw = "TIME_WINDOW_SECTION" in sec
+    if header.get("EDGE_WEIGHT_TYPE", "EUC_2D") == "EUC_2D":
+        xy = np.array([[float(r[1]), float(r[2])] for r in sec["NODE_COORD_SECTION"]], dtype=float)
+        if xy.shape != (n, 2):
+            raise ValueError("coordinate count differs from DIMENSION")
+        raw = np.sqrt(((xy[:, None, :] - xy[None, :, :]) ** 2).sum(-1))
+        dist = np.floor(raw * 10 + 1e-9).astype(np.int64) if vrptw else np.floor(raw + 0.5).astype(np.int64)
+    elif header.get("EDGE_WEIGHT_FORMAT") == "FULL_MATRIX":
+        values = [int(float(v)) for row in sec["EDGE_WEIGHT_SECTION"] for v in row]
+        dist = np.array(values, dtype=np.int64).reshape(n, n)
+    else:
+        raise ValueError("unsupported edge weight specification")
+    scale = 10 if vrptw else 1
+    demand = (
+        np.array([int(r[1]) for r in sec["DEMAND_SECTION"]], dtype=np.int64)
+        if "DEMAND_SECTION" in sec
+        else np.zeros(n, dtype=np.int64)
+    )
+    capacity = int(header.get("CAPACITY", max(1, int(demand.sum()))))
+    if kind == "TSP":
+        vehicles = 1
+        capacity = max(1, int(demand.sum()))
+    else:
+        vehicles = int(header.get("VEHICLES", n - 1))
+    ready = due = service = None
+    if vrptw:
+        tw = np.array([[int(r[1]), int(r[2])] for r in sec["TIME_WINDOW_SECTION"]], dtype=np.int64)
+        ready, due = tw[:, 0] * 10, tw[:, 1] * 10
+        if "SERVICE_TIME_SECTION" in sec:
+            service = np.array([int(r[1]) for r in sec["SERVICE_TIME_SECTION"]], dtype=np.int64) * 10
+        else:
+            service = np.full(n, int(header.get("SERVICE_TIME", 0)) * 10, dtype=np.int64)
+            service[0] = 0
+    depot = int(sec.get("DEPOT_SECTION", [["1"]])[0][0])
+    if depot != 1:
+        raise ValueError("only node 1 as depot is supported")
+    return RoutingModel(
+        name=header.get("NAME", Path(path).stem),
+        dist=dist,
+        demand=demand,
+        capacity=capacity,
+        max_vehicles=vehicles,
+        ready=ready,
+        due=due,
+        service=service,
+        scale=scale,
+        kind=kind,
+    )
+
+
+def read_solution(path):
+    routes, cost = [], None
+    for line in Path(path).read_text().splitlines():
+        if line.lower().startswith("route"):
+            routes.append([int(v) for v in line.split(":", 1)[1].split()])
+        elif line.lower().startswith("cost"):
+            cost = float(line.split()[1])
+    return routes, cost
+
+
+# ----------------------------------------------------------------------------- route bank master
+
+
+class RouteBank:
+    def __init__(self, model, limit=30_000):
+        self.model, self.limit = model, limit
+        self.routes = {}  # frozenset -> (cost, tuple(route))
+        self.rejected = 0
+
+    def add(self, route, cost=None):
+        route = tuple(int(v) for v in route)
+        error = self.model.route_errors(list(route))
+        true_cost = self.model.route_distance(route) if error is None else None
+        if error is not None or (cost is not None and cost != true_cost):
+            self.rejected += 1
+            return False
+        key = frozenset(route)
+        old = self.routes.get(key)
+        if old is None or true_cost < old[0]:
+            self.routes[key] = (true_cost, route)
+            return True
+        return False
+
+    def trim(self, protected):
+        if len(self.routes) <= self.limit:
+            return
+        keep = {frozenset(r) for r in protected}
+        # drop routes with the worst cost per customer, never the incumbent's routes
+        ranked = sorted(self.routes.items(), key=lambda kv: kv[1][0] / len(kv[0]))
+        survivors = dict(ranked[: self.limit])
+        for k in keep:
+            if k in self.routes:
+                survivors[k] = self.routes[k]
+        self.routes = survivors
+
+    def master(self, incumbent, seconds, workers, seed):
+        """Exact set partitioning over the bank; returns (routes, cost, proven_for_bank)."""
+        items = list(self.routes.values())
+        m = cp_model.CpModel()
+        x = [m.new_bool_var(f"r{i}") for i in range(len(items))]
+        cover = [[] for _ in range(self.model.n)]
+        for i, (_, route) in enumerate(items):
+            for v in route:
+                cover[v].append(x[i])
+        for v in range(1, self.model.n):
+            m.add_exactly_one(cover[v])
+        m.add(sum(x) <= self.model.max_vehicles)
+        m.minimize(sum(c * xi for (c, _), xi in zip(items, x)))
+        chosen = {frozenset(r) for r in incumbent}
+        for (_, route), xi in zip(items, x):
+            m.add_hint(xi, int(frozenset(route) in chosen))
+        solver = cp_model.CpSolver()
+        solver.parameters.max_time_in_seconds = max(0.05, seconds)
+        solver.parameters.num_search_workers = max(1, workers)
+        solver.parameters.random_seed = seed % (2**31)
+        status = solver.solve(m)
+        if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            return None, None, False
+        routes = [list(route) for (_, route), xi in zip(items, x) if solver.value(xi)]
+        return routes, self.model.evaluate(routes), status == cp_model.OPTIMAL
+
+
+# ----------------------------------------------------------------------------- solve
+
+
+@dataclass
+class RoutingResult:
+    routes: list
+    distance: int
+    objective: float
+    proof_scope: str
+    elapsed_s: float
+    trace: list = field(default_factory=list)
+    diagnostics: dict = field(default_factory=dict)
+
+
+def executable_path(executable=None):
+    executable = executable or os.environ.get("PATHOPT_ROUTING_BIN")
+    if not executable or not Path(executable).is_file():
+        raise ConfigurationError("build pathopt-routing and set PATHOPT_ROUTING_BIN or executable")
+    return executable
+
+
+def solve(
+    model,
+    seconds=60.0,
+    *,
+    workers=8,
+    seed=0,
+    initial=None,
+    executable=None,
+    on_incumbent=None,
+    master=True,
+    rounds=8,
+    pool_limit=4000,
+    bank_limit=30_000,
+    temperature=(100.0, 1.0),
+):
+    """PATH routing: native generator rounds + exact route-bank master, all results revalidated."""
+    started = time.monotonic()
+    if not (isinstance(seconds, (int, float)) and math.isfinite(seconds) and seconds > 0):
+        raise ConfigurationError("seconds must be finite and positive")
+    executable = executable_path(executable)
+    budget = Budget.seconds(seconds, workers)
+    rng = np.random.default_rng(seed)
+    base = model.request()
+    bank = RouteBank(model, bank_limit)
+    trace, diag = [], {"rounds": 0, "iterations": 0, "master_calls": 0, "master_improvements": 0}
+    best_routes, best_cost, proof = None, None, "none"
+
+    def improve(routes, cost, source):
+        nonlocal best_routes, best_cost
+        if best_cost is None or cost < best_cost:
+            best_routes, best_cost = [list(r) for r in routes], cost
+            trace.append({"seconds": time.monotonic() - started, "distance": cost, "source": source})
+            if on_incumbent:
+                on_incumbent(time.monotonic() - started, best_routes, cost)
+            return True
+        return False
+
+    if initial is not None:
+        improve(initial, model.evaluate(initial), "initial")
+    # Annealing schedule of the published string-removal method: 100 -> 1 in reported distance units.
+    t_start = temperature[0] * model.scale
+    t_end = temperature[1] * model.scale
+    slice_s = max(0.25, seconds / rounds)
+    first = True
+    while budget.remaining > 0.05:
+        frac0 = (time.monotonic() - started) / seconds
+        share = min(slice_s, budget.remaining) if not first else min(budget.remaining, max(0.2, seconds / 20))
+        native_s = share * (0.75 if master and not first else 1.0)
+        frac1 = min(1.0, frac0 + native_s / seconds)
+        request = base | {
+            "routes": best_routes or [],
+            "seed": int(rng.integers(2**63)),
+            "workers": workers,
+            "time_limit_ms": max(1, int(native_s * 1000)),
+            "temperature_start": t_start * (t_end / t_start) ** frac0,
+            "temperature_end": t_start * (t_end / t_start) ** frac1,
+            "pool_limit": pool_limit,
+        }
+        try:
+            response = json_request(executable, request, budget)
+        except (BudgetExpired, ValidationError) as exc:  # deadline or native failure: keep the incumbent
+            diag.setdefault("errors", []).append(type(exc).__name__ + ": " + str(exc)[:300])
+            break
+        if response.get("schema_version") != 1 or response.get("workers") != workers:
+            raise ValidationError("unexpected native routing response")
+        diag["rounds"] += 1
+        diag["iterations"] += int(response["iterations"])
+        if response["excess_vehicles"] == 0:
+            routes = response["routes"]
+            cost = model.evaluate(routes)
+            if cost != response["distance"]:
+                raise ValidationError("native routing distance disagrees with independent evaluator")
+            improve(routes, cost, "native")
+            for r in routes:
+                bank.add(r)
+        for route, cost in response["pool"]:
+            bank.add(route, cost)
+        first = False
+        if master and best_routes is not None and budget.remaining > 0.05:
+            bank.trim(best_routes)
+            diag["master_calls"] += 1
+            routes, cost, proven = bank.master(
+                best_routes, min(budget.remaining, share * 0.25), workers, int(rng.integers(2**31))
+            )
+            if routes is not None and improve(routes, cost, "master"):
+                diag["master_improvements"] += 1
+                proof = "bank" if proven else "none"
+    diag["bank_size"] = len(bank.routes)
+    diag["bank_rejected"] = bank.rejected
+    if best_routes is None:
+        raise ValidationError("no fleet-feasible routing solution found within the budget")
+    return RoutingResult(
+        routes=best_routes,
+        distance=best_cost,
+        objective=best_cost / model.scale,
+        proof_scope=proof,
+        elapsed_s=time.monotonic() - started,
+        trace=trace,
+        diagnostics=diag,
+    )
