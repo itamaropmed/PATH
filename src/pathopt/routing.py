@@ -148,12 +148,18 @@ def read_vrplib(path, *, kind=None):
     kind = (kind or header.get("TYPE", "CVRP")).upper()
     n = int(header["DIMENSION"])
     vrptw = "TIME_WINDOW_SECTION" in sec
-    if header.get("EDGE_WEIGHT_TYPE", "EUC_2D") == "EUC_2D":
+    weight_type = header.get("EDGE_WEIGHT_TYPE", "EUC_2D").upper()
+    if weight_type in ("EUC_2D", "CEIL_2D"):
         xy = np.array([[float(r[1]), float(r[2])] for r in sec["NODE_COORD_SECTION"]], dtype=float)
         if xy.shape != (n, 2):
             raise ValueError("coordinate count differs from DIMENSION")
         raw = np.sqrt(((xy[:, None, :] - xy[None, :, :]) ** 2).sum(-1))
-        dist = np.floor(raw * 10 + 1e-9).astype(np.int64) if vrptw else np.floor(raw + 0.5).astype(np.int64)
+        if vrptw:
+            dist = np.floor(raw * 10 + 1e-9).astype(np.int64)
+        elif weight_type == "CEIL_2D":
+            dist = np.ceil(raw - 1e-9).astype(np.int64)
+        else:
+            dist = np.floor(raw + 0.5).astype(np.int64)
     elif header.get("EDGE_WEIGHT_FORMAT") == "FULL_MATRIX":
         values = [int(float(v)) for row in sec["EDGE_WEIGHT_SECTION"] for v in row]
         dist = np.array(values, dtype=np.int64).reshape(n, n)

@@ -86,6 +86,10 @@ def test_reader_follows_dimacs_and_tsplib_distance_conventions(tmp_path):
     )
     c = read_vrplib(q)
     assert not c.has_time_windows and int(c.dist[0, 1]) == 1 and int(c.dist[1, 2]) == 4
+    t = tmp_path / "c.vrp"
+    t.write_text(q.read_text().replace("EUC_2D", "CEIL_2D"))
+    d = read_vrplib(t)
+    assert int(d.dist[0, 1]) == 2 and int(d.dist[0, 2]) == 5  # ceil(sqrt 2), exact 5 stays 5
 
 
 def test_native_routing_reaches_tiny_exhaustive_optima(routing_binary):
