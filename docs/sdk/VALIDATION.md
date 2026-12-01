@@ -138,7 +138,7 @@ observations are not promoted into the main benchmark scorecard or a certified s
 
 ## 2026-12-01 — 0.2.5 stagnation recovery
 
-- Full Python suite before the joint-time regression: **324 passed, 17 skipped** (licensed opt-in tests). Rust unchanged at native 0.1.2.
+- Full Python suite in GitHub CI: **325 passed, 17 skipped** (licensed opt-in tests). Rust unchanged at native 0.1.2.
 - A disconnected-neighborhood test demonstrates that feasible tabu restart can find an otherwise unreachable
   improvement and retains the prior best across later worsening restarts.
 - Scheduling tests cover increasing neighborhood size, full release, shrinking after improvement, exact
@@ -151,3 +151,7 @@ observations are not promoted into the main benchmark scorecard or a certified s
 The additional joint-time repair regression passes independently, including checkpoint mismatch detection
 for changed time-fixing policy. The structured licensed comparison's capability guards pass locally and its
 tiny independently known optimum passes in the authorized licensed Energy1 runtime.
+
+The final 0.2.5 commit passed both GitHub CI runs, including native checks, installation, all Python tests,
+end-to-end examples and wheel build. [Convergence evidence](convergence-study.md) retains experimental
+regressions, original versus structured Hexaly encodings and serial replay provenance.

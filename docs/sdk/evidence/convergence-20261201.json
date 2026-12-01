@@ -1,0 +1,1450 @@
+{
+  "scope": "Exploratory shared-host 12-second, 8-worker, 3-seed study; second PATH policy and structured baseline are separately executed extensions. Original/replay records retained.",
+  "rows": [
+    {
+      "instance": "Mk02.fjs",
+      "target": 26,
+      "target_kind": "validated comparator global proof",
+      "methods": {
+        "PATH": {
+          "values": [
+            27,
+            27,
+            26
+          ],
+          "median_objective": 27,
+          "median_normalized_gap_integral": 0.7237901002065175,
+          "target_hits": 1,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.476072418969125,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.7237901002065175,
+              "time_to_target_s": null,
+              "first_improvement_s": 7.028221803717315,
+              "score_at_budget": 27,
+              "improvements": 1
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.472682544961572,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.8770739381822447,
+              "time_to_target_s": null,
+              "first_improvement_s": 9.787330887280405,
+              "score_at_budget": 27,
+              "improvements": 1
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.407008307054639,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.2878486187611189,
+              "time_to_target_s": 6.487978633027524,
+              "first_improvement_s": 1.18656695028767,
+              "score_at_budget": 26,
+              "improvements": 3
+            }
+          ]
+        },
+        "PATH adaptive": {
+          "values": [
+            28,
+            27,
+            28
+          ],
+          "median_objective": 28,
+          "median_normalized_gap_integral": 0.7889543158881779,
+          "target_hits": 0,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.947714087087661,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.9116195627203624,
+              "time_to_target_s": null,
+              "first_improvement_s": 8.81830425793305,
+              "score_at_budget": 28,
+              "improvements": 1
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.449843734037131,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.44607861777250135,
+              "time_to_target_s": null,
+              "first_improvement_s": 2.0294151199050248,
+              "score_at_budget": 27,
+              "improvements": 1
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.40813473938033,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.7889543158881779,
+              "time_to_target_s": null,
+              "first_improvement_s": 4.402355371974409,
+              "score_at_budget": 28,
+              "improvements": 1
+            }
+          ]
+        },
+        "PATH movable times": {
+          "values": [
+            28,
+            26,
+            28
+          ],
+          "median_objective": 28,
+          "median_normalized_gap_integral": 0.7186511247548171,
+          "target_hits": 1,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.404903986025602,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.7186511247548171,
+              "time_to_target_s": null,
+              "first_improvement_s": 1.8714404911734164,
+              "score_at_budget": 28,
+              "improvements": 1
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.842357771936804,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.12016480885601293,
+              "time_to_target_s": 2.1207134379073977,
+              "first_improvement_s": 0.08450624300166965,
+              "score_at_budget": 26,
+              "improvements": 2
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.524025531951338,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.7235096562007027,
+              "time_to_target_s": null,
+              "first_improvement_s": 2.0463476232253015,
+              "score_at_budget": 28,
+              "improvements": 1
+            }
+          ]
+        },
+        "CP-SAT": {
+          "values": [
+            27,
+            26,
+            26
+          ],
+          "median_objective": 26,
+          "median_normalized_gap_integral": 0.27128167992406005,
+          "target_hits": 2,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.050740960985422,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.6085381045057955,
+              "time_to_target_s": null,
+              "first_improvement_s": 1.7923807059414685,
+              "score_at_budget": 27,
+              "improvements": 2
+            },
+            {
+              "seed": 1,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 6.271512794774026,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.23203790756977263,
+              "time_to_target_s": 4.8842932768166065,
+              "first_improvement_s": 1.7345356978476048,
+              "score_at_budget": 26,
+              "improvements": 2
+            },
+            {
+              "seed": 2,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 9.372036940883845,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.27128167992406005,
+              "time_to_target_s": 9.278704297728837,
+              "first_improvement_s": 0.13878519088029861,
+              "score_at_budget": 26,
+              "improvements": 3
+            }
+          ]
+        },
+        "Hexaly": {
+          "values": [
+            29,
+            29,
+            29
+          ],
+          "median_objective": 29,
+          "median_normalized_gap_integral": 1.0,
+          "target_hits": 0,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.134946584235877,
+              "solver_statistics": {
+                "iterations": 91100,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.7382470830343664,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 1.0,
+              "time_to_target_s": null,
+              "first_improvement_s": null,
+              "score_at_budget": 29,
+              "improvements": 0
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.015591540373862,
+              "solver_statistics": {
+                "iterations": 308100,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.7426517750136554,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 1.0,
+              "time_to_target_s": null,
+              "first_improvement_s": null,
+              "score_at_budget": 29,
+              "improvements": 0
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.017675440758467,
+              "solver_statistics": {
+                "iterations": 318500,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.3975780778564513,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 1.0,
+              "time_to_target_s": null,
+              "first_improvement_s": null,
+              "score_at_budget": 29,
+              "improvements": 0
+            }
+          ]
+        },
+        "Hexaly structured": {
+          "values": [
+            29,
+            29,
+            29
+          ],
+          "median_objective": 29,
+          "median_normalized_gap_integral": 1.0,
+          "target_hits": 0,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.01798257092014,
+              "solver_statistics": {
+                "iterations": 287000,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.6008054241538048,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 1.0,
+              "time_to_target_s": null,
+              "first_improvement_s": null,
+              "score_at_budget": 29,
+              "improvements": 0
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.104922099970281,
+              "solver_statistics": {
+                "iterations": 76800,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.06503794807940722,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 1.0,
+              "time_to_target_s": null,
+              "first_improvement_s": null,
+              "score_at_budget": 29,
+              "improvements": 0
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.100407443009317,
+              "solver_statistics": {
+                "iterations": 179500,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.7362459599971771,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 1.0,
+              "time_to_target_s": null,
+              "first_improvement_s": null,
+              "score_at_budget": 29,
+              "improvements": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instance": "Mk03.fjs",
+      "target": 204,
+      "target_kind": "validated comparator global proof",
+      "methods": {
+        "PATH": {
+          "values": [
+            204,
+            204,
+            204
+          ],
+          "median_objective": 204,
+          "median_normalized_gap_integral": 0.09179649145031969,
+          "target_hits": 3,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.525844351854175,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.10808299148144822,
+              "time_to_target_s": 1.2969958977773786,
+              "first_improvement_s": 1.2969958977773786,
+              "score_at_budget": 204,
+              "improvements": 1
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.41481877444312,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.06130489594673876,
+              "time_to_target_s": 1.3401684029959142,
+              "first_improvement_s": 0.10665040602907538,
+              "score_at_budget": 204,
+              "improvements": 3
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.407757775858045,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.09179649145031969,
+              "time_to_target_s": 1.3873195750638843,
+              "first_improvement_s": 0.5300345420837402,
+              "score_at_budget": 204,
+              "improvements": 2
+            }
+          ]
+        },
+        "PATH adaptive": {
+          "values": [
+            204,
+            204,
+            204
+          ],
+          "median_objective": 204,
+          "median_normalized_gap_integral": 0.12292230140236725,
+          "target_hits": 3,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.42686508409679,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.32169218540743544,
+              "time_to_target_s": 6.576122939120978,
+              "first_improvement_s": 1.849891602061689,
+              "score_at_budget": 204,
+              "improvements": 3
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.414160198997706,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.037939504086453885,
+              "time_to_target_s": 0.7348567307926714,
+              "first_improvement_s": 0.1057956968434155,
+              "score_at_budget": 204,
+              "improvements": 2
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.643295089714229,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.12292230140236725,
+              "time_to_target_s": 2.1368508958257735,
+              "first_improvement_s": 0.17457749787718058,
+              "score_at_budget": 204,
+              "improvements": 4
+            }
+          ]
+        },
+        "PATH movable times": {
+          "values": [
+            204,
+            204,
+            219
+          ],
+          "median_objective": 204,
+          "median_normalized_gap_integral": 0.4396848818179461,
+          "target_hits": 2,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.492920176126063,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.4396848818179461,
+              "time_to_target_s": 8.529619426000863,
+              "first_improvement_s": 2.9976949370466173,
+              "score_at_budget": 204,
+              "improvements": 4
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.527463393751532,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.05262591717419801,
+              "time_to_target_s": 1.2908147587440908,
+              "first_improvement_s": 0.10790598671883345,
+              "score_at_budget": 204,
+              "improvements": 3
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.560128171928227,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.8689313643198048,
+              "time_to_target_s": null,
+              "first_improvement_s": 2.563058231025934,
+              "score_at_budget": 219,
+              "improvements": 1
+            }
+          ]
+        },
+        "CP-SAT": {
+          "values": [
+            204,
+            204,
+            204
+          ],
+          "median_objective": 204,
+          "median_normalized_gap_integral": 0.028707056500328083,
+          "target_hits": 3,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 1.0686330371536314,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.0788304854628492,
+              "time_to_target_s": 1.057505326345563,
+              "first_improvement_s": 0.92162582045421,
+              "score_at_budget": 204,
+              "improvements": 4
+            },
+            {
+              "seed": 1,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 0.36931389989331365,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.028707056500328083,
+              "time_to_target_s": 0.35947469202801585,
+              "first_improvement_s": 0.32949466397985816,
+              "score_at_budget": 204,
+              "improvements": 2
+            },
+            {
+              "seed": 2,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 0.35615406185388565,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.02836956035914934,
+              "time_to_target_s": 0.34636588115245104,
+              "first_improvement_s": 0.33874010806903243,
+              "score_at_budget": 204,
+              "improvements": 2
+            }
+          ]
+        },
+        "Hexaly": {
+          "values": [
+            222,
+            222,
+            222
+          ],
+          "median_objective": 222,
+          "median_normalized_gap_integral": 1.0,
+          "target_hits": 0,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.022559072822332,
+              "solver_statistics": {
+                "iterations": 332300,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.18708379659801722,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 1.0,
+              "time_to_target_s": null,
+              "first_improvement_s": null,
+              "score_at_budget": 222,
+              "improvements": 0
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.022994115017354,
+              "solver_statistics": {
+                "iterations": 255300,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.14950090507045388,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 1.0,
+              "time_to_target_s": null,
+              "first_improvement_s": null,
+              "score_at_budget": 222,
+              "improvements": 0
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.030026401393116,
+              "solver_statistics": {
+                "iterations": 167900,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.16414342634379864,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 1.0,
+              "time_to_target_s": null,
+              "first_improvement_s": null,
+              "score_at_budget": 222,
+              "improvements": 0
+            }
+          ]
+        },
+        "Hexaly structured": {
+          "values": [
+            213,
+            213,
+            213
+          ],
+          "median_objective": 213,
+          "median_normalized_gap_integral": 0.8466503974265868,
+          "target_hits": 0,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.13345397869125,
+              "solver_statistics": {
+                "iterations": 25000,
+                "solver_running_time_s": 10,
+                "model_ready_s": 1.5415178858675063,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.8466503974265868,
+              "time_to_target_s": null,
+              "first_improvement_s": 8.220737311057746,
+              "score_at_budget": 213,
+              "improvements": 2
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.018617325928062,
+              "solver_statistics": {
+                "iterations": 80300,
+                "solver_running_time_s": 10,
+                "model_ready_s": 1.648291161749512,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.6693398822487021,
+              "time_to_target_s": null,
+              "first_improvement_s": 3.820021186955273,
+              "score_at_budget": 213,
+              "improvements": 4
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.015963692218065,
+              "solver_statistics": {
+                "iterations": 68200,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.14120614109560847,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.9393832567083235,
+              "time_to_target_s": null,
+              "first_improvement_s": 10.303268156014383,
+              "score_at_budget": 213,
+              "improvements": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instance": "ft10.txt",
+      "target": 930,
+      "target_kind": "validated comparator global proof",
+      "methods": {
+        "PATH": {
+          "values": [
+            930,
+            930,
+            930
+          ],
+          "median_objective": 930,
+          "median_normalized_gap_integral": 0.24953145355390627,
+          "target_hits": 3,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.937694753985852,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.24953145355390627,
+              "time_to_target_s": 4.128038992639631,
+              "first_improvement_s": 0.43193255504593253,
+              "score_at_budget": 930,
+              "improvements": 3
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.414786558132619,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.2182367921526508,
+              "time_to_target_s": 8.724142298102379,
+              "first_improvement_s": 0.3339839777909219,
+              "score_at_budget": 930,
+              "improvements": 7
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.412623402196914,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.4326369796739676,
+              "time_to_target_s": 9.871804640162736,
+              "first_improvement_s": 2.796101375017315,
+              "score_at_budget": 930,
+              "improvements": 4
+            }
+          ]
+        },
+        "PATH adaptive": {
+          "values": [
+            940,
+            930,
+            939
+          ],
+          "median_objective": 939,
+          "median_normalized_gap_integral": 0.13657316901735025,
+          "target_hits": 1,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.657668221276253,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.1580903306760532,
+              "time_to_target_s": null,
+              "first_improvement_s": 0.6208557239733636,
+              "score_at_budget": 940,
+              "improvements": 2
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.412383801769465,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.0853612114490851,
+              "time_to_target_s": 1.0532034588977695,
+              "first_improvement_s": 0.12619031267240644,
+              "score_at_budget": 930,
+              "improvements": 2
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.471597116906196,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.13657316901735025,
+              "time_to_target_s": null,
+              "first_improvement_s": 0.1820975188165903,
+              "score_at_budget": 939,
+              "improvements": 3
+            }
+          ]
+        },
+        "PATH movable times": {
+          "values": [
+            949,
+            942,
+            930
+          ],
+          "median_objective": 942,
+          "median_normalized_gap_integral": 0.1078646558020296,
+          "target_hits": 1,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 15.301430043298751,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.15538055477679988,
+              "time_to_target_s": null,
+              "first_improvement_s": 0.5985448192805052,
+              "score_at_budget": 949,
+              "improvements": 2
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.58499624626711,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.10077221600839388,
+              "time_to_target_s": null,
+              "first_improvement_s": 0.6445071971975267,
+              "score_at_budget": 942,
+              "improvements": 4
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.420085339806974,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.1078646558020296,
+              "time_to_target_s": 4.486572973895818,
+              "first_improvement_s": 0.8401501947082579,
+              "score_at_budget": 930,
+              "improvements": 2
+            }
+          ]
+        },
+        "CP-SAT": {
+          "values": [
+            930,
+            930,
+            930
+          ],
+          "median_objective": 930,
+          "median_normalized_gap_integral": 0.01958912321808936,
+          "target_hits": 3,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.063012011814862,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.1778341512122721,
+              "time_to_target_s": 8.705360805150121,
+              "first_improvement_s": 0.36070066085085273,
+              "score_at_budget": 930,
+              "improvements": 66
+            },
+            {
+              "seed": 1,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 4.241738274693489,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.019573669169246372,
+              "time_to_target_s": 1.4009482627734542,
+              "first_improvement_s": 0.051154573913663626,
+              "score_at_budget": 930,
+              "improvements": 81
+            },
+            {
+              "seed": 2,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 4.042757588904351,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.01958912321808936,
+              "time_to_target_s": 2.4836490829475224,
+              "first_improvement_s": 0.031858923844993114,
+              "score_at_budget": 930,
+              "improvements": 63
+            }
+          ]
+        },
+        "Hexaly": {
+          "values": [
+            940,
+            971,
+            940
+          ],
+          "median_objective": 940,
+          "median_normalized_gap_integral": 0.375138888414976,
+          "target_hits": 0,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.315068528056145,
+              "solver_statistics": {
+                "iterations": 117300,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.44069631304591894,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.11659090427656023,
+              "time_to_target_s": null,
+              "first_improvement_s": 0.621270767878741,
+              "score_at_budget": 940,
+              "improvements": 13
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.32919267937541,
+              "solver_statistics": {
+                "iterations": 21100,
+                "solver_running_time_s": 7,
+                "model_ready_s": 4.530184259172529,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.5229636905928364,
+              "time_to_target_s": null,
+              "first_improvement_s": 4.861796080134809,
+              "score_at_budget": 971,
+              "improvements": 9
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.34340694732964,
+              "solver_statistics": {
+                "iterations": 121300,
+                "solver_running_time_s": 8,
+                "model_ready_s": 3.6337925102561712,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.375138888414976,
+              "time_to_target_s": null,
+              "first_improvement_s": 4.046570674050599,
+              "score_at_budget": 940,
+              "improvements": 8
+            }
+          ]
+        },
+        "Hexaly structured": {
+          "values": [
+            940,
+            956,
+            940
+          ],
+          "median_objective": 940,
+          "median_normalized_gap_integral": 0.08113678735683562,
+          "target_hits": 0,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.222164454869926,
+              "solver_statistics": {
+                "iterations": 114900,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.38131613191217184,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.07699573024164245,
+              "time_to_target_s": null,
+              "first_improvement_s": 0.459622026886791,
+              "score_at_budget": 940,
+              "improvements": 8
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.030696099158376,
+              "solver_statistics": {
+                "iterations": 84600,
+                "solver_running_time_s": 7,
+                "model_ready_s": 3.9718288970179856,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.46210818372977264,
+              "time_to_target_s": null,
+              "first_improvement_s": 4.358052400872111,
+              "score_at_budget": 956,
+              "improvements": 10
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.30823683179915,
+              "solver_statistics": {
+                "iterations": 51500,
+                "solver_running_time_s": 11,
+                "model_ready_s": 0.4284228328615427,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.08113678735683562,
+              "time_to_target_s": null,
+              "first_improvement_s": 0.5073576509021223,
+              "score_at_budget": 940,
+              "improvements": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instance": "la02.txt",
+      "target": 655,
+      "target_kind": "validated comparator global proof",
+      "methods": {
+        "PATH": {
+          "values": [
+            655,
+            655,
+            655
+          ],
+          "median_objective": 655,
+          "median_normalized_gap_integral": 0.11456707966360581,
+          "target_hits": 3,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.66592131042853,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.11456707966360581,
+              "time_to_target_s": 1.9566851980052888,
+              "first_improvement_s": 0.40079254005104303,
+              "score_at_budget": 655,
+              "improvements": 3
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.410138553008437,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.12824079552896003,
+              "time_to_target_s": 2.099635933060199,
+              "first_improvement_s": 0.6536242580041289,
+              "score_at_budget": 655,
+              "improvements": 3
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.511089770123363,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.07540406816585396,
+              "time_to_target_s": 1.430665688123554,
+              "first_improvement_s": 0.3118470669724047,
+              "score_at_budget": 655,
+              "improvements": 3
+            }
+          ]
+        },
+        "PATH adaptive": {
+          "values": [
+            655,
+            655,
+            655
+          ],
+          "median_objective": 655,
+          "median_normalized_gap_integral": 0.09111455435178291,
+          "target_hits": 3,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.542023885063827,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.09111455435178291,
+              "time_to_target_s": 1.2682461920194328,
+              "first_improvement_s": 0.3714526742696762,
+              "score_at_budget": 655,
+              "improvements": 4
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.637385382782668,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.024514601521326135,
+              "time_to_target_s": 0.31560195283964276,
+              "first_improvement_s": 0.21859728172421455,
+              "score_at_budget": 655,
+              "improvements": 2
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.46499592391774,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.13593713513299963,
+              "time_to_target_s": 4.140651205088943,
+              "first_improvement_s": 0.6442171041853726,
+              "score_at_budget": 655,
+              "improvements": 4
+            }
+          ]
+        },
+        "PATH movable times": {
+          "values": [
+            655,
+            655,
+            655
+          ],
+          "median_objective": 655,
+          "median_normalized_gap_integral": 0.0983549196055219,
+          "target_hits": 3,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.476344113703817,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.0829795596600913,
+              "time_to_target_s": 1.860224069096148,
+              "first_improvement_s": 0.3083158587105572,
+              "score_at_budget": 655,
+              "improvements": 3
+            },
+            {
+              "seed": 1,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.461635657120496,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.11800307236998958,
+              "time_to_target_s": 3.0660651018843055,
+              "first_improvement_s": 1.200667608063668,
+              "score_at_budget": 655,
+              "improvements": 3
+            },
+            {
+              "seed": 2,
+              "status": "FEASIBLE",
+              "proof_scope": "none",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 11.503894525580108,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.0983549196055219,
+              "time_to_target_s": 2.396402155980468,
+              "first_improvement_s": 0.6271018539555371,
+              "score_at_budget": 655,
+              "improvements": 3
+            }
+          ]
+        },
+        "CP-SAT": {
+          "values": [
+            655,
+            655,
+            655
+          ],
+          "median_objective": 655,
+          "median_normalized_gap_integral": 0.03446380872687094,
+          "target_hits": 3,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 0.9905379950068891,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.040928996387972594,
+              "time_to_target_s": 0.9181918306276202,
+              "first_improvement_s": 0.2504706559702754,
+              "score_at_budget": 655,
+              "improvements": 31
+            },
+            {
+              "seed": 1,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 0.05598699813708663,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.0020711236643334388,
+              "time_to_target_s": 0.05129833286628127,
+              "first_improvement_s": 0.01700746500864625,
+              "score_at_budget": 655,
+              "improvements": 16
+            },
+            {
+              "seed": 2,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 1.3332168287597597,
+              "solver_statistics": {},
+              "normalized_gap_integral": 0.03446380872687094,
+              "time_to_target_s": 1.2900231098756194,
+              "first_improvement_s": 0.16429054597392678,
+              "score_at_budget": 655,
+              "improvements": 35
+            }
+          ]
+        },
+        "Hexaly": {
+          "values": [
+            655,
+            655,
+            655
+          ],
+          "median_objective": 655,
+          "median_normalized_gap_integral": 0.11378628621984353,
+          "target_hits": 3,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 1.8886195188388228,
+              "solver_statistics": {
+                "iterations": 5200,
+                "solver_running_time_s": 0,
+                "model_ready_s": 0.9826907608658075,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.11378628621984353,
+              "time_to_target_s": 1.8629434537142515,
+              "first_improvement_s": 1.3222398897632957,
+              "score_at_budget": 655,
+              "improvements": 6
+            },
+            {
+              "seed": 1,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 0.30282364739105105,
+              "solver_statistics": {
+                "iterations": 12364,
+                "solver_running_time_s": 0,
+                "model_ready_s": 0.10910192131996155,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.015734695827736803,
+              "time_to_target_s": 0.2972261472605169,
+              "first_improvement_s": 0.18380581308156252,
+              "score_at_budget": 655,
+              "improvements": 2
+            },
+            {
+              "seed": 2,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 12.032798069063574,
+              "solver_statistics": {
+                "iterations": 40900,
+                "solver_running_time_s": 10,
+                "model_ready_s": 0.9170790547505021,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.1475074831132965,
+              "time_to_target_s": 11.986370102968067,
+              "first_improvement_s": 1.2918029269203544,
+              "score_at_budget": 655,
+              "improvements": 8
+            }
+          ]
+        },
+        "Hexaly structured": {
+          "values": [
+            655,
+            655,
+            655
+          ],
+          "median_objective": 655,
+          "median_normalized_gap_integral": 0.11442938112869479,
+          "target_hits": 3,
+          "trials": [
+            {
+              "seed": 0,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 1.6531510283239186,
+              "solver_statistics": {
+                "iterations": 2600,
+                "solver_running_time_s": 0,
+                "model_ready_s": 0.766473735217005,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.09387099181493268,
+              "time_to_target_s": 1.5785240172408521,
+              "first_improvement_s": 1.0845722341910005,
+              "score_at_budget": 655,
+              "improvements": 6
+            },
+            {
+              "seed": 1,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 5.239902131259441,
+              "solver_statistics": {
+                "iterations": 12600,
+                "solver_running_time_s": 3,
+                "model_ready_s": 1.2342692040838301,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.15083552344432263,
+              "time_to_target_s": 5.214461891911924,
+              "first_improvement_s": 1.6364146992564201,
+              "score_at_budget": 655,
+              "improvements": 8
+            },
+            {
+              "seed": 2,
+              "status": "OPTIMAL",
+              "proof_scope": "global",
+              "errors": [],
+              "solver_returned_feasible": true,
+              "elapsed_s": 7.491854581981897,
+              "solver_statistics": {
+                "iterations": 22200,
+                "solver_running_time_s": 6,
+                "model_ready_s": 0.7902024919167161,
+                "scope": "Hexaly API iterations; not comparable to another solver's move count"
+              },
+              "normalized_gap_integral": 0.11442938112869479,
+              "time_to_target_s": 7.466152646113187,
+              "first_improvement_s": 1.0983383608981967,
+              "score_at_budget": 655,
+              "improvements": 7
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "raw_sha256": "9edcf8def16ea0cef072382fc65ee10c3a6a3e2a14e4042e105df340d390ff52"
+}

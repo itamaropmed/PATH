@@ -183,3 +183,5 @@ stagnation counters; policy mismatch fails explicitly. The ordinary engine valid
 and retains its best incumbent. Direction-aware convergence metrics integrate observed step functions and
 exclude late/worsening observations. A predeclared matched comparison is retained independently of release
 correctness gates; performance regressions are not hidden. See [research and implementation boundaries](founders-research.md).
+
+The completed [convergence study](convergence-study.md) does not justify changing the default search policy.
