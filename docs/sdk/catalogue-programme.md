@@ -105,3 +105,5 @@ Validation includes exhaustive binary-state checks of every incremental gain and
 ## Work order
 
 Complete model and validator support for additional non-scheduling families using the archived public inputs: knapsack/assignment/location, cutting/packing variants and routing. Extend scheduling variants only with their extra semantics explicitly encoded. Continuous/nonlinear and simulation templates need appropriate competitors and exactness disclosures; CP-SAT is not silently substituted for a continuous model. Each family requires boundary/infeasible tests, tiny oracles where available, independent full validation and representative held-out convergence comparisons before competitive acceptance.
+
+The first [Max-Cut comparison](maxcut-study.md) completed all 27 trials. Input preflight exposed filename-based advertising/aircraft dispatch; explicit family selection fixes the renamed-file case and preserves legacy default detection.

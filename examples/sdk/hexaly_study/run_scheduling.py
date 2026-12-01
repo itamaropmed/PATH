@@ -43,8 +43,8 @@ class Recorder(Trace):
         self.bounds = []
 
 
-def trial(path, method, seconds, workers, seed):
-    d = load_jobshop(path) if path.suffix == ".json" else load(path)
+def trial(path, method, seconds, workers, seed, *, data_family=None):
+    d = load_jobshop(path) if path.suffix == ".json" else load(path, family=data_family)
     started = time.monotonic()
     budget = Budget.seconds(seconds, workers)
     trace = Recorder(d, started)

@@ -81,7 +81,14 @@ def execute(row, method, seconds, workers, seed):
         chosen = (
             "PATH adaptive" if method == "PATH" else "CP-SAT strengthened" if method == "CP-SAT" else method
         )
-        return trial(path, chosen, seconds, workers, seed)
+        return trial(
+            path,
+            chosen,
+            seconds,
+            workers,
+            seed,
+            data_family="aircraft" if name == "aircraft-landing-problem-2" else "batch",
+        )
     if runner == "project":
         from .rcpsp import trial
 
@@ -97,7 +104,7 @@ def execute(row, method, seconds, workers, seed):
 
         if workers != 1:
             raise ValueError("advertising comparison runner currently requires one worker")
-        return run_one(load(path), path, method, seconds, seed)
+        return run_one(load(path, family="advertising"), path, method, seconds, seed)
     raise ValueError("no executable runner for " + name)
 
 

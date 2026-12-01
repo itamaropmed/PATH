@@ -79,3 +79,17 @@ def test_bad_input_does_not_stop_remaining_catalogue_cases(tmp_path, monkeypatch
     rows = json.loads(output.read_text())["trials"]
     assert len(rows) == 6 and sum(r["status"] == "ERROR" for r in rows) == 3
     assert all(r["objective_at_budget"] == 5 for r in rows if r["catalogue_id"] == "good")
+
+
+def test_explicit_family_preserves_semantics_after_public_files_are_renamed(tmp_path):
+    import pytest
+    from examples.sdk.hexaly_study.data import load
+
+    p = tmp_path / "0-renamed.txt"
+    p.write_text("1 1\n5\n0 0 0.5\n")
+    assert load(p, family="advertising").family == "advertising"
+    p.write_text("1 0\n0 0 1 3 1.00 1.00 0\n")
+    aircraft = load(p, family="aircraft")
+    assert aircraft.family == "aircraft" and aircraft.target == [1]
+    with pytest.raises(ValueError, match="unknown explicit"):
+        load(p, family="unknown")

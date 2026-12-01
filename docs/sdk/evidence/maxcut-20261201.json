@@ -1,0 +1,341 @@
+{
+  "scope": "27 trials on three public weighted Max-Cut instances, three seeds, ten seconds, eight workers; higher cut weight is better. Development screen, not global certification. Native search proposals are independently validated and fed into the PATH bank/global selector.",
+  "rows": [
+    {
+      "status": "screened",
+      "target": 536,
+      "median_time_to_target_s": {
+        "PATH": 1.8433958967216313,
+        "CP-SAT": null,
+        "Hexaly": 0.6085337651893497
+      },
+      "medians": {
+        "PATH": 536,
+        "CP-SAT": 526,
+        "Hexaly": 536
+      },
+      "path_vs": {
+        "CP-SAT": "win",
+        "Hexaly": "tie"
+      },
+      "certified_win": false,
+      "remaining_gate": "separate representative instances, validation review and convergence evidence",
+      "instance": "g05_60.0",
+      "values": {
+        "PATH": [
+          536,
+          536,
+          536
+        ],
+        "CP-SAT": [
+          522,
+          535,
+          526
+        ],
+        "Hexaly": [
+          536,
+          536,
+          536
+        ]
+      },
+      "status_by_seed": [
+        {
+          "method": "PATH",
+          "seed": 0,
+          "status": "FEASIBLE",
+          "proof_scope": "bank",
+          "errors": [],
+          "elapsed_s": 9.51151073211804
+        },
+        {
+          "method": "CP-SAT",
+          "seed": 0,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 11.563777612056583
+        },
+        {
+          "method": "Hexaly",
+          "seed": 0,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.113094143103808
+        },
+        {
+          "method": "CP-SAT",
+          "seed": 1,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.022000595927238
+        },
+        {
+          "method": "Hexaly",
+          "seed": 1,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.186378553044051
+        },
+        {
+          "method": "PATH",
+          "seed": 1,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 9.573733299970627
+        },
+        {
+          "method": "Hexaly",
+          "seed": 2,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.318589539267123
+        },
+        {
+          "method": "PATH",
+          "seed": 2,
+          "status": "FEASIBLE",
+          "proof_scope": "bank",
+          "errors": [],
+          "elapsed_s": 9.534219163004309
+        },
+        {
+          "method": "CP-SAT",
+          "seed": 2,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.231607457157224
+        }
+      ]
+    },
+    {
+      "status": "screened",
+      "target": 1430,
+      "median_time_to_target_s": {
+        "PATH": 2.1406917758286,
+        "CP-SAT": null,
+        "Hexaly": null
+      },
+      "medians": {
+        "PATH": 1430,
+        "CP-SAT": 1386,
+        "Hexaly": 1428
+      },
+      "path_vs": {
+        "CP-SAT": "win",
+        "Hexaly": "win"
+      },
+      "certified_win": false,
+      "remaining_gate": "separate representative instances, validation review and convergence evidence",
+      "instance": "g05_100.0",
+      "values": {
+        "PATH": [
+          1430,
+          1430,
+          1430
+        ],
+        "CP-SAT": [
+          1388,
+          1386,
+          1379
+        ],
+        "Hexaly": [
+          1430,
+          1428,
+          1423
+        ]
+      },
+      "status_by_seed": [
+        {
+          "method": "PATH",
+          "seed": 0,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.344098565168679
+        },
+        {
+          "method": "CP-SAT",
+          "seed": 0,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.033936042804271
+        },
+        {
+          "method": "Hexaly",
+          "seed": 0,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.07479322515428
+        },
+        {
+          "method": "CP-SAT",
+          "seed": 1,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 12.743618299718946
+        },
+        {
+          "method": "Hexaly",
+          "seed": 1,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.225239575374871
+        },
+        {
+          "method": "PATH",
+          "seed": 1,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 9.619936984032393
+        },
+        {
+          "method": "Hexaly",
+          "seed": 2,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.814038888085634
+        },
+        {
+          "method": "PATH",
+          "seed": 2,
+          "status": "FEASIBLE",
+          "proof_scope": "bank",
+          "errors": [],
+          "elapsed_s": 9.614150483161211
+        },
+        {
+          "method": "CP-SAT",
+          "seed": 2,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.321062768343836
+        }
+      ]
+    },
+    {
+      "status": "screened",
+      "target": 11552046,
+      "median_time_to_target_s": {
+        "PATH": 2.1632234728895128,
+        "CP-SAT": null,
+        "Hexaly": null
+      },
+      "medians": {
+        "PATH": 11552046,
+        "CP-SAT": 11363709,
+        "Hexaly": 11543850
+      },
+      "path_vs": {
+        "CP-SAT": "win",
+        "Hexaly": "win"
+      },
+      "certified_win": false,
+      "remaining_gate": "separate representative instances, validation review and convergence evidence",
+      "instance": "t3g5_7777",
+      "values": {
+        "PATH": [
+          11552046,
+          11552046,
+          11552046
+        ],
+        "CP-SAT": [
+          11363709,
+          11363709,
+          11475517
+        ],
+        "Hexaly": [
+          11543850,
+          11351095,
+          11552046
+        ]
+      },
+      "status_by_seed": [
+        {
+          "method": "PATH",
+          "seed": 0,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 9.614539853762835
+        },
+        {
+          "method": "CP-SAT",
+          "seed": 0,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.258838323876262
+        },
+        {
+          "method": "Hexaly",
+          "seed": 0,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.012299042660743
+        },
+        {
+          "method": "CP-SAT",
+          "seed": 1,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.806023437064141
+        },
+        {
+          "method": "Hexaly",
+          "seed": 1,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.076584902126342
+        },
+        {
+          "method": "PATH",
+          "seed": 1,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 9.623515154235065
+        },
+        {
+          "method": "Hexaly",
+          "seed": 2,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.029545394703746
+        },
+        {
+          "method": "PATH",
+          "seed": 2,
+          "status": "FEASIBLE",
+          "proof_scope": "bank",
+          "errors": [],
+          "elapsed_s": 9.5152115537785
+        },
+        {
+          "method": "CP-SAT",
+          "seed": 2,
+          "status": "FEASIBLE",
+          "proof_scope": "none",
+          "errors": [],
+          "elapsed_s": 10.048653411213309
+        }
+      ]
+    }
+  ]
+}

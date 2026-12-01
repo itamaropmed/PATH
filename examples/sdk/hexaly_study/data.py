@@ -117,10 +117,12 @@ class Batch:
         return max((starts[i] + self.duration[g[0]] for i, g in enumerate(groups)), default=0)
 
 
-def load(path):
+def load(path, *, family=None):
     path = Path(path)
+    if family not in (None, "advertising", "aircraft", "batch"):
+        raise ValueError("unknown explicit dataset family")
     tokens = path.read_text().split()
-    if path.name.startswith("ad_campaign"):
+    if family == "advertising" or family is None and path.name.startswith("ad_campaign"):
         n, m = map(int, tokens[:2])
         values = list(map(int, tokens[2 : 2 + m]))
         p = [[None] * m for _ in range(n)]
@@ -136,7 +138,7 @@ def load(path):
         if any(q is None for row in p for q in row):
             raise ValueError("probability matrix incomplete")
         return Advertising(n, m, values, p)
-    if path.name.startswith("airland"):
+    if family == "aircraft" or family is None and path.name.startswith("airland"):
         n = int(tokens[0])
         off = 2
         earliest = []
