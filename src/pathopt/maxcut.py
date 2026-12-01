@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import math
 from pathlib import Path
+from time import monotonic
 
 from pydantic import Field, StrictInt, model_validator
 
@@ -57,6 +58,14 @@ class MaxCutModel(Spec):
         from .engine import Optimizer
         from .registry import default_registry
 
+        started = monotonic()
+        if (
+            isinstance(seconds, bool)
+            or not isinstance(seconds, (int, float))
+            or not math.isfinite(seconds)
+            or seconds <= 0
+        ):
+            raise ConfigurationError("seconds must be finite and positive")
         initial = tuple(initial) if initial is not None else (0,) * self.vertices
         self.evaluate(initial)
         registry = default_registry()
@@ -65,10 +74,14 @@ class MaxCutModel(Spec):
             "maxcut_native",
             lambda warmup_seconds=None: NativeCutGenerator(self, initial, executable, warmup_seconds),
         )
+        problem = self.problem()
+        remaining = seconds - (monotonic() - started)
+        if remaining <= 0:
+            raise BudgetExpired("graph setup exhausted the solve budget")
         return Optimizer(registry).solve(
-            self.problem(),
+            problem,
             SolveConfig(
-                time_limit_s=seconds,
+                time_limit_s=remaining,
                 workers=workers,
                 seed=seed,
                 alpha=2 * self.vertices,

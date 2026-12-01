@@ -85,3 +85,18 @@ def test_warmup_is_opt_in_checkpointed_and_keeps_native_validation(cut_binary):
             NativeCutGenerator(graph, (0, 0), cut_binary, value)
     result = graph.solve(seconds=1, workers=2, executable=cut_binary, warmup_seconds=0.02)
     assert not result.errors and result.objective.raw["cut"] == 4
+
+
+def test_graph_setup_is_charged_to_the_solve_deadline(monkeypatch, cut_binary):
+    import pathopt.maxcut as module
+    from pathopt.errors import BudgetExpired, ConfigurationError
+
+    graph = MaxCutModel(vertices=2, edges=((0, 1, 1),))
+    clock = iter([0.0, 2.0])
+    monkeypatch.setattr(module, "monotonic", lambda: next(clock))
+    with pytest.raises(BudgetExpired, match="setup exhausted"):
+        graph.solve(seconds=1, executable=cut_binary)
+    monkeypatch.setattr(module, "monotonic", lambda: 0.0)
+    for value in [True, 0, float("inf")]:
+        with pytest.raises(ConfigurationError):
+            graph.solve(seconds=value, executable=cut_binary)
