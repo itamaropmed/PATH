@@ -22,10 +22,35 @@ def main(argv=None):
     run.add_argument("--output")
     run.add_argument("--resume")
     run.add_argument("--replan", action="store_true")
+    service = sub.add_parser("serve", help="run the HTTP/JSON optimization job service")
+    service.add_argument("--host", default="127.0.0.1")
+    service.add_argument("--port", type=int, default=8765)
+    service.add_argument("--max-workers", type=int)
+    service.add_argument("--max-seconds", type=float, default=3600.0)
     templates = sub.add_parser("templates")
     templates.add_argument("id", nargs="?")
     templates.add_argument("--implemented", action="store_true")
     args = parser.parse_args(argv)
+    if args.command == "serve":
+        from .service import serve
+
+        server, manager = serve(args.host, args.port, args.max_workers, args.max_seconds)
+        print(
+            json.dumps(
+                {
+                    "listening": f"http://{args.host}:{server.server_port}/v1",
+                    "max_workers": manager.max_workers,
+                }
+            )
+        )
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            server.shutdown()
+            manager.close()
+        return 0
     if args.command == "templates":
         if args.id:
             result = template_info(args.id)

@@ -1,0 +1,462 @@
+"""PATH optimization service: a job API over the solver families, in the style of hosted solver services.
+
+``pathopt serve`` starts a small HTTP/JSON server. Clients submit a model (a family name plus instance
+text in that family's public format), a time limit, a worker count and a seed; they then poll the job for
+its validated incumbent trace, fetch the final solution, or cancel it.
+
+Design rules:
+
+* Every job runs in its own spawned process, so a cancel or deadline overrun is a hard stop and no solver
+  state is shared between jobs. The parent only stores what the child reports.
+* Every reported incumbent has already passed the family's independent evaluator inside the child.
+* Admission control: the sum of running jobs' workers never exceeds ``max_workers``; others wait FIFO.
+* Optional bearer-token authentication (constant-time comparison); binds to localhost by default.
+
+This module uses only the standard library on top of the SDK, so it runs wherever the SDK runs.
+"""
+
+from __future__ import annotations
+
+import hmac
+import json
+import multiprocessing as mp
+import os
+import queue
+import threading
+import time
+import traceback
+import uuid
+from dataclasses import dataclass, field
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+API_VERSION = "v1"
+MAX_BODY = 64 * 1024 * 1024
+
+
+# ----------------------------------------------------------------------------- families
+
+
+def _routing(text, params, seconds, workers, seed, report):
+    from .routing import read_vrplib, solve
+
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / "instance.vrp"
+        path.write_text(text)
+        model = read_vrplib(path, kind=params.get("kind"))
+
+    def on_incumbent(elapsed, routes, distance):
+        report(distance / model.scale, routes)
+
+    result = solve(
+        model,
+        seconds,
+        workers=workers,
+        seed=seed,
+        executable=params.get("executable"),
+        master=bool(params.get("master", True)),
+        on_incumbent=on_incumbent,
+    )
+    return {
+        "objective": result.objective,
+        "solution": {"routes": result.routes},
+        "proof_scope": result.proof_scope,
+        "diagnostics": result.diagnostics,
+    }
+
+
+def _maxcut(text, params, seconds, workers, seed, report):
+    from .maxcut import read_maxcut
+
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / "graph.txt"
+        path.write_text(text)
+        graph = read_maxcut(path)
+
+    def observe(elapsed, paths, _report):
+        sides = [p.payload["side"] for p in sorted(paths, key=lambda p: int(p.partition))]
+        report(graph.evaluate(sides), sides)
+
+    result = graph.solve(seconds, workers=workers, seed=seed, on_incumbent=observe)
+    sides = [p.payload["side"] for p in sorted(result.selected, key=lambda p: int(p.partition))]
+    return {
+        "objective": graph.evaluate(sides),
+        "solution": {"sides": sides},
+        "proof_scope": result.proof_scope,
+        "diagnostics": result.diagnostics,
+    }
+
+
+@dataclass(frozen=True)
+class Family:
+    name: str
+    sense: str
+    formats: tuple[str, ...]
+    run: object
+    description: str
+
+
+FAMILIES = {
+    "routing": Family(
+        "routing",
+        "minimize",
+        ("vrplib",),
+        _routing,
+        "TSP / CVRP / CVRPTW: native route search + exact route-bank master; distance objective",
+    ),
+    "maxcut": Family(
+        "maxcut",
+        "maximize",
+        ("biqmac",),
+        _maxcut,
+        "Weighted Max-Cut with signed and parallel edges; incremental native flips + bank selection",
+    ),
+}
+
+
+# ----------------------------------------------------------------------------- job processes
+
+
+def _child(family, text, params, seconds, workers, seed, events):
+    """Run one job in a fresh process; every event is a plain JSON-compatible dict."""
+    started = time.monotonic()
+
+    def report(objective, solution):
+        events.put({"type": "incumbent", "seconds": time.monotonic() - started, "objective": objective})
+
+    try:
+        result = FAMILIES[family].run(text, params, seconds, workers, seed, report)
+        events.put({"type": "done", "seconds": time.monotonic() - started, **result})
+    except BaseException as exc:  # noqa: BLE001 - reported to the job owner, the process then exits
+        events.put(
+            {
+                "type": "error",
+                "seconds": time.monotonic() - started,
+                "error": type(exc).__name__ + ": " + str(exc)[:2000],
+                "traceback": traceback.format_exc()[-4000:],
+            }
+        )
+
+
+@dataclass
+class Job:
+    id: str
+    family: str
+    text: str
+    params: dict
+    seconds: float
+    workers: int
+    seed: int
+    submitted: float = field(default_factory=time.time)
+    status: str = "queued"  # queued, running, completed, failed, cancelled
+    started: float | None = None
+    finished: float | None = None
+    trace: list = field(default_factory=list)
+    result: dict | None = None
+    error: str | None = None
+    process: object = None
+    events: object = None
+
+    def view(self, *, solution=False):
+        best = (
+            self.result["objective"] if self.result else (self.trace[-1]["objective"] if self.trace else None)
+        )
+        out = {
+            "id": self.id,
+            "family": self.family,
+            "status": self.status,
+            "seconds": self.seconds,
+            "workers": self.workers,
+            "seed": self.seed,
+            "submitted": self.submitted,
+            "started": self.started,
+            "finished": self.finished,
+            "best_objective": best,
+            "trace": self.trace,
+            "error": self.error,
+        }
+        if self.result:
+            out["proof_scope"] = self.result.get("proof_scope", "none")
+            out["diagnostics"] = self.result.get("diagnostics", {})
+            if solution:
+                out["solution"] = self.result.get("solution")
+        return out
+
+
+class JobManager:
+    def __init__(self, max_workers=None, max_seconds=3600.0, grace_seconds=5.0):
+        self.max_workers = max_workers or os.cpu_count() or 1
+        self.max_seconds = max_seconds
+        self.grace = grace_seconds
+        self.jobs: dict[str, Job] = {}
+        self.pending: list[str] = []
+        self.lock = threading.Lock()
+        self.ctx = mp.get_context("spawn")
+        self.stopped = threading.Event()
+        self.thread = threading.Thread(target=self._loop, daemon=True)
+        self.thread.start()
+
+    # -- API
+    def submit(self, body):
+        family = body.get("family")
+        if family not in FAMILIES:
+            raise ValueError(f"unknown family {family!r}; available: {sorted(FAMILIES)}")
+        text = body.get("instance")
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError("instance text is required")
+        seconds = body.get("seconds", 10)
+        workers = body.get("workers", 1)
+        seed = body.get("seed", 0)
+        params = body.get("parameters", {}) or {}
+        if (
+            not isinstance(seconds, (int, float))
+            or isinstance(seconds, bool)
+            or not 0 < seconds <= self.max_seconds
+        ):
+            raise ValueError(f"seconds must be in (0, {self.max_seconds}]")
+        if type(workers) is not int or not 1 <= workers <= self.max_workers:
+            raise ValueError(f"workers must be an integer in [1, {self.max_workers}]")
+        if type(seed) is not int or not 0 <= seed < 2**31:
+            raise ValueError("seed must be a nonnegative 31-bit integer")
+        if not isinstance(params, dict) or "executable" in params:
+            raise ValueError("parameters must be an object; executables are configured by the server")
+        job = Job(uuid.uuid4().hex, family, text, params, float(seconds), workers, seed)
+        with self.lock:
+            self.jobs[job.id] = job
+            self.pending.append(job.id)
+        return job
+
+    def get(self, job_id):
+        with self.lock:
+            return self.jobs.get(job_id)
+
+    def cancel(self, job_id):
+        with self.lock:
+            job = self.jobs.get(job_id)
+            if job is None:
+                return None
+            if job.status == "queued":
+                self.pending.remove(job_id)
+                job.status, job.finished = "cancelled", time.time()
+            elif job.status == "running":
+                job.process.terminate()
+                job.status, job.finished = "cancelled", time.time()
+            return job
+
+    def close(self):
+        self.stopped.set()
+        with self.lock:
+            for job in self.jobs.values():
+                if job.status == "running":
+                    job.process.terminate()
+                    job.status = "cancelled"
+        self.thread.join(timeout=2)
+
+    # -- scheduler
+    def _running_workers(self):
+        return sum(j.workers for j in self.jobs.values() if j.status == "running")
+
+    def _loop(self):
+        while not self.stopped.is_set():
+            with self.lock:
+                while self.pending:
+                    job = self.jobs[self.pending[0]]
+                    if self._running_workers() + job.workers > self.max_workers:
+                        break
+                    self.pending.pop(0)
+                    self._start(job)
+                running = [
+                    j for j in self.jobs.values() if j.status in ("running", "cancelled") and j.process
+                ]
+            for job in running:
+                self._drain(job)
+            time.sleep(0.02)
+
+    def _start(self, job):
+        job.events = self.ctx.Queue()
+        params = dict(job.params)
+        if job.family == "routing":
+            params["executable"] = os.environ.get("PATHOPT_ROUTING_BIN")
+        job.process = self.ctx.Process(
+            target=_child,
+            args=(job.family, job.text, params, job.seconds, job.workers, job.seed, job.events),
+            daemon=True,
+        )
+        job.status, job.started = "running", time.time()
+        job.process.start()
+
+    def _drain(self, job):
+        while True:
+            try:
+                event = job.events.get_nowait()
+            except queue.Empty, OSError, ValueError:
+                break
+            with self.lock:
+                if job.status != "running":
+                    continue
+                if event["type"] == "incumbent":
+                    job.trace.append({"seconds": event["seconds"], "objective": event["objective"]})
+                elif event["type"] == "done":
+                    job.result = {k: v for k, v in event.items() if k not in ("type",)}
+                    job.status, job.finished = "completed", time.time()
+                elif event["type"] == "error":
+                    job.error = event["error"]
+                    job.status, job.finished = "failed", time.time()
+        with self.lock:
+            overdue = job.status == "running" and time.time() - job.started > job.seconds + self.grace
+            if overdue:
+                job.process.terminate()
+                job.error = "job exceeded its time limit plus grace period and was stopped"
+                job.status, job.finished = "failed", time.time()
+            if job.status != "running" and not job.process.is_alive():
+                job.process.join(timeout=0)
+                job.process = None
+                job.text = ""  # release instance memory; results stay available
+
+
+# ----------------------------------------------------------------------------- HTTP
+
+
+def make_handler(manager, token=None):
+    class Handler(BaseHTTPRequestHandler):
+        server_version = "pathopt-service/" + API_VERSION
+
+        def log_message(self, *args):  # keep request logs out of stderr by default
+            pass
+
+        def _send(self, code, payload):
+            body = json.dumps(payload, allow_nan=False).encode()
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _authorized(self):
+            if not token:
+                return True
+            supplied = self.headers.get("Authorization", "")
+            ok = hmac.compare_digest(supplied.encode(), ("Bearer " + token).encode())
+            if not ok:
+                self._send(401, {"error": "unauthorized"})
+            return ok
+
+        def _parts(self):
+            parts = [p for p in self.path.split("?")[0].split("/") if p]
+            if not parts or parts[0] != API_VERSION:
+                return None
+            return parts[1:]
+
+        def do_GET(self):
+            if not self._authorized():
+                return
+            parts = self._parts()
+            if parts == ["health"]:
+                return self._send(200, {"status": "ok", "max_workers": manager.max_workers})
+            if parts == ["families"]:
+                return self._send(
+                    200,
+                    {
+                        name: {"sense": f.sense, "formats": f.formats, "description": f.description}
+                        for name, f in FAMILIES.items()
+                    },
+                )
+            if parts == ["jobs"]:
+                with manager.lock:
+                    return self._send(200, [j.view() for j in manager.jobs.values()])
+            if parts and len(parts) in (2, 3) and parts[0] == "jobs":
+                job = manager.get(parts[1])
+                if job is None:
+                    return self._send(404, {"error": "no such job"})
+                with manager.lock:
+                    return self._send(200, job.view(solution=len(parts) == 3 and parts[2] == "solution"))
+            return self._send(404, {"error": "not found"})
+
+        def do_POST(self):
+            if not self._authorized():
+                return
+            if self._parts() != ["jobs"]:
+                return self._send(404, {"error": "not found"})
+            length = int(self.headers.get("Content-Length") or 0)
+            if length <= 0 or length > MAX_BODY:
+                return self._send(413, {"error": "request body missing or too large"})
+            try:
+                body = json.loads(self.rfile.read(length))
+                job = manager.submit(body if isinstance(body, dict) else {})
+            except ValueError as exc:
+                return self._send(400, {"error": str(exc)})
+            return self._send(202, {"id": job.id, "status": job.status})
+
+        def do_DELETE(self):
+            if not self._authorized():
+                return
+            parts = self._parts()
+            if not parts or len(parts) != 2 or parts[0] != "jobs":
+                return self._send(404, {"error": "not found"})
+            job = manager.cancel(parts[1])
+            if job is None:
+                return self._send(404, {"error": "no such job"})
+            return self._send(200, {"id": job.id, "status": job.status})
+
+    return Handler
+
+
+def serve(host="127.0.0.1", port=8765, max_workers=None, max_seconds=3600.0, token=None):
+    manager = JobManager(max_workers=max_workers, max_seconds=max_seconds)
+    server = ThreadingHTTPServer(
+        (host, port), make_handler(manager, token or os.environ.get("PATHOPT_SERVICE_TOKEN"))
+    )
+    return server, manager
+
+
+# ----------------------------------------------------------------------------- client
+
+
+class Client:
+    """Minimal synchronous client for the job API."""
+
+    def __init__(self, url, token=None, timeout=30):
+        self.url = url.rstrip("/") + "/" + API_VERSION
+        self.token = token
+        self.timeout = timeout
+
+    def _call(self, method, path, payload=None):
+        import urllib.error
+        import urllib.request
+
+        data = json.dumps(payload).encode() if payload is not None else None
+        request = urllib.request.Request(self.url + path, data=data, method=method)
+        request.add_header("Content-Type", "application/json")
+        if self.token:
+            request.add_header("Authorization", "Bearer " + self.token)
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                return json.loads(response.read())
+        except urllib.error.HTTPError as exc:
+            raise RuntimeError(f"{exc.code}: {exc.read().decode()[:500]}") from None
+
+    def families(self):
+        return self._call("GET", "/families")
+
+    def submit(self, family, instance, seconds=10, workers=1, seed=0, **parameters):
+        body = {"family": family, "instance": instance, "seconds": seconds, "workers": workers, "seed": seed}
+        if parameters:
+            body["parameters"] = parameters
+        return self._call("POST", "/jobs", body)["id"]
+
+    def job(self, job_id, solution=False):
+        return self._call("GET", f"/jobs/{job_id}" + ("/solution" if solution else ""))
+
+    def cancel(self, job_id):
+        return self._call("DELETE", f"/jobs/{job_id}")
+
+    def wait(self, job_id, poll=0.2, timeout=None):
+        deadline = None if timeout is None else time.monotonic() + timeout
+        while True:
+            view = self.job(job_id)
+            if view["status"] not in ("queued", "running"):
+                return self.job(job_id, solution=True)
+            if deadline is not None and time.monotonic() > deadline:
+                raise TimeoutError(job_id)
+            time.sleep(poll)
