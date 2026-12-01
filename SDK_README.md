@@ -156,3 +156,9 @@ Integrated Claude's native route search and priced-bank master, then strengthene
 proof scoping and job cleanup. `read_routing` supports VRPLIB and raw Solomon files, including single-tour ATSP.
 `pathopt serve` provides budgeted jobs with POSIX native-descendant cancellation and retained validated incumbents.
 See [routing](docs/sdk/routing.md), [service](docs/sdk/service.md) and [measured extension scope](docs/sdk/claude-extension.md).
+
+## Product site and guided tutorials
+
+Six [learning chapters](docs/site/README.md) now teach the variables, three scheduling models, five generator
+interfaces and measured alpha exploration. Runnable examples are under `examples/sdk/tutorials`.
+The expanded website and persistent account/license request portal source are in [web/portal](web/portal/PRODUCT_SITE.md).

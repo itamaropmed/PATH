@@ -1,4 +1,5 @@
-<title>PATH Documentation</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PATH Documentation</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -27,7 +28,7 @@
   --ok: #45c48a; --planned: #7f8aa3; color-scheme: dark; }
 
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font: 15px/1.65 var(--f-body); }
+body { background: var(--bg); color: var(--fg); font: 16px/1.65 var(--f-body); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--panel); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -132,10 +133,10 @@ template { display: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
-<header class="top"><div class="top-in">
+</head><body><header class="top"><div class="top-in">
   <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
   <a class="brand" href="#overview"><img src="path-mark.png" alt="PATH hypergraph mark">PATH <small>Docs</small></a>
-  <span class="ver">pathopt 0.2.6 · service preview</span>
+  <span class="ver">pathopt 0.2.7 · tutorials</span>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"></label>
   <button class="theme-btn" id="themeBtn" aria-label="Switch color theme">Theme</button>
@@ -919,6 +920,217 @@ result = model.solve(seconds=300, resume_from="run.ckpt", replan=True)</code></p
 <ul><li>Transactional bank admission, owned callback copies, incumbent protection on plugin failure, explicit replanning.</li></ul>
 </template>
 
+<!-- PATH_LEARNING_EXTENSION -->
+<template id="learn-variables" data-title="From a decision to a PATH model" data-group="Guided tutorials"><p class="lead">Model the decisions you control. Treat durations, capacities and demands as input data. Choose the smallest faithful domain before choosing a search method.</p><table><thead><tr><th>Symbol / API</th><th>Meaning</th><th>What you choose</th></tr></thead><tbody><tr><td><code>x = m.int_var(0, 8, name="start")</code></td><td>An integer decision with inclusive bounds</td><td>Unit and feasible range</td></tr><tr><td><code>b = m.bool_var(name="active")</code></td><td>A zero-or-one decision</td><td>What event one means</td></tr><tr><td><code>m.interval(...)</code></td><td>A start decision and fixed duration</td><td>Duration and horizon</td></tr><tr><td><code>m.constraint(...)</code></td><td>A mandatory relationship</td><td>Rules that cannot be traded away</td></tr><tr><td><code>m.soft_constraint(...)</code></td><td>A nonnegative violation expression</td><td>Its coefficient in the objective</td></tr><tr><td><code>m.path_block(...)</code></td><td>Joint decisions stored in one candidate</td><td>A decomposition that preserves useful structure</td></tr><tr><td><code>alpha</code></td><td>Total unique retained candidates</td><td>Bank cap, not attempts or candidates per block</td></tr><tr><td><code>workers</code></td><td>Total requested worker allowance</td><td>CPU budget shared across the search</td></tr><tr><td><code>seconds</code></td><td>Wall-clock solve budget</td><td>Setup and validation consume it too</td></tr></tbody></table>
+<h2>Gains, penalties and business weights</h2><p>A maximization objective can be Z = Σ λᵢWᵢ − Σ μⱼQⱼ. W and Q are expressions or explicitly modeled global KPIs; λ and μ are fixed business coefficients. A reported KPI is not automatically optimized. State its contribution.</p><pre><code>from pathopt import Model
+m = Model(&quot;weighted_choices&quot;)
+x = m.bool_var(name=&quot;serve_a&quot;)
+y = m.bool_var(name=&quot;serve_b&quot;)
+m.constraint(2*x + 3*y &lt;= 4)
+overtime = m.soft_constraint(3*x + 2*y &lt;= 2, name=&quot;overtime&quot;)
+m.maximize(5*x + 7*y - 2*overtime)
+m.path_block(&quot;a&quot;, [x])
+m.path_block(&quot;b&quot;, [y])
+result = m.solve(seconds=1, alpha=8, workers=1)
+print(result.values, result.objective)</code></pre>
+<p>Here capacity is hard; overtime is soft. Use fixed normalization when KPI units differ. Do not change the weights during a calibration experiment: that changes the problem whose plateau you are measuring.</p>
+<h2>How a path becomes a solution</h2><p>A path is a validated partial assignment for one block, not necessarily a geographic route. The bank stores alternatives. Selection enforces coverage and shared conflicts/capacities over the retained alternatives. Global metrics must be evaluated globally. An arbitrary Python objective needs an appropriate encoding or an evaluator-based backend; CP-SAT cannot automatically optimize arbitrary Python.</p>
+<h2>Read the result honestly</h2><p><code>bank</code> proof means the best solution in the current retained bank. It does not prove the original model globally optimal. A feasible incumbent may remain useful at the time limit. Check errors and independently evaluate the reconstructed solution.</p>
+<h2>Try it</h2><p>Raise the hard capacity to five. Then increase the overtime coefficient. Predict which decisions change before running. Next, put both decisions into one block and inspect how candidate count changes.</p></template>
+<template id="learn-aircraft" data-title="Model a single-runway landing plan" data-group="Guided tutorials"><p class="lead">Choose landing times and order aircraft under asymmetric separation and early/late penalties.</p><aside class="evidence"><b>Observed development result · airland9.txt</b><p>Median objective, lower is better: PATH 6,761.01; CP-SAT 10,281.55; Hexaly 7,270.13. 6 seconds, 3 seeds, 8 workers. This historical shared-host screen used PATH 0.2.4 and independently validated cutoff observations. It is not family-wide superiority or a significance claim.</p><a href="/benchmarks">Inspect the comparison evidence</a></aside><h2>Decisions, parameters and units</h2><table><thead><tr><th>Symbol / API</th><th>Meaning</th><th>What you choose</th></tr></thead><tbody><tr><td>tᵢ / <code>landing_i</code></td><td>Landing minute of aircraft i</td><td>earliestᵢ ≤ tᵢ ≤ latestᵢ</td></tr><tr><td>bᵢⱼ / <code>before_i_j</code></td><td>1 when i lands before j</td><td>Pairwise order, not a Python if</td></tr><tr><td>sᵢⱼ / <code>separation[i][j]</code></td><td>Required time after i before j</td><td>Directional input; may be asymmetric</td></tr><tr><td>Eᵢ, Lᵢ</td><td>max(targetᵢ−tᵢ,0), max(tᵢ−targetᵢ,0)</td><td>Violation magnitudes</td></tr><tr><td>eᵢ, lᵢ</td><td>Penalty per early/late minute</td><td>Fixed business costs</td></tr><tr><td><code>aircraft_i</code> block</td><td>A retained alternative landing time</td><td>Order variables remain governed by the full model</td></tr></tbody></table><h2>Model the real rules</h2><p>The two big-M inequalities encode either i before j or j before i. M must make the inactive inequality redundant over the entire declared time range. This tutorial computes a safe bound from the windows and largest separation, rather than choosing a giant arbitrary constant.</p><p>For every ordered pair, the later landing respects separation from every predecessor, not just the immediately preceding aircraft. The objective is min Σ eᵢEᵢ + lᵢLᵢ. Hard landing windows remain mandatory.</p><h2>Complete runnable example</h2><p>This small synthetic example teaches the semantics. It is not the screened instance and is not asserted to reproduce its score. Run it from a Python environment with PATH 0.2.7 installed.</p><pre><code>&quot;&quot;&quot;Tiny single-runway model. Integer minutes and integer penalty units.&quot;&quot;&quot;
+from pathopt import Model, PluginSpec
+
+
+def run(seconds=1):
+    earliest = [0, 2, 4]
+    target = [3, 5, 8]
+    latest = [8, 10, 13]
+    early_cost = [1, 2, 1]
+    late_cost = [3, 2, 4]
+    separation = [[0, 2, 3], [2, 0, 2], [3, 2, 0]]
+    model = Model(&quot;single_runway&quot;)
+    t = [model.int_var(earliest[i], latest[i], name=f&quot;landing_{i}&quot;) for i in range(3)]
+    # b_ij=1 means i lands before j. M makes the unused inequality redundant.
+    big_m = max(latest) - min(earliest) + max(map(max, separation))
+    for i in range(3):
+        for j in range(i + 1, 3):
+            before = model.bool_var(name=f&quot;before_{i}_{j}&quot;)
+            model.constraint(t[j] &gt;= t[i] + separation[i][j] - big_m * (1 - before))
+            model.constraint(t[i] &gt;= t[j] + separation[j][i] - big_m * before)
+    early = [model.max([target[i] - t[i], 0]) for i in range(3)]
+    late = [model.max([t[i] - target[i], 0]) for i in range(3)]
+    model.minimize(sum(early_cost[i] * early[i] + late_cost[i] * late[i] for i in range(3)))
+    for i in range(3):
+        model.path_block(f&quot;aircraft_{i}&quot;, [t[i]])
+    result = model.solve(seconds=seconds, workers=1, seed=0, alpha=64,
+                         generators=[PluginSpec(name=&quot;cpsat_lns&quot;)], selection=&quot;cpsat&quot;)
+    if result.errors or not result.values:
+        raise RuntimeError(result.errors or &quot;No feasible landing plan&quot;)
+    times = [result.value(v) for v in t]
+    assert all(a &lt;= v &lt;= b for a, v, b in zip(earliest, times, latest))
+    order = sorted(range(3), key=lambda i: (times[i], i))
+    assert all(times[j] &gt;= times[i] + separation[i][j]
+               for k, i in enumerate(order) for j in order[k + 1:])
+    cost = sum(early_cost[i] * max(0, target[i] - times[i])
+               + late_cost[i] * max(0, times[i] - target[i]) for i in range(3))
+    assert abs(cost - result.objective) &lt; 1e-9
+    print(&quot;Landing times:&quot;, times, &quot;penalty:&quot;, cost, &quot;proof:&quot;, result.raw.proof_scope)
+    return result
+
+
+if __name__ == &quot;__main__&quot;:
+    run()</code></pre><p><a href="/downloads/tutorials/aircraft.py" download>Download aircraft.py</a></p><h2>Connect to the screened public instance</h2><pre><code>from pathlib import Path
+from examples.sdk.hexaly_study.run_scheduling import trial
+result = trial(Path(&quot;airland9.txt&quot;), &quot;PATH adaptive&quot;,
+               seconds=6, workers=8, seed=0, data_family=&quot;aircraft&quot;)
+print(result[&quot;objective_at_budget&quot;], result[&quot;proof_scope&quot;])</code></pre>
+<p>Build the optional native kernels for the native variants. Reproducing the historical comparison requires its pinned harness, data and common seeds, not simply rerunning a tutorial on a newer SDK. Full evidence records the exact methods.</p><h2>Check your understanding</h2><p>Change one directional separation, then tighten a latest time. Predict whether the target-time solution remains feasible. For a larger instance, compare an aircraft-column adapter with this readable algebraic model.</p><h2>Next</h2><p><a href="#learn-generators">Choose and write generators</a>, then <a href="#learn-explore-alpha">explore a useful bank size</a>.</p></template>
+<template id="learn-project" data-title="Model a resource-constrained project" data-group="Guided tutorials"><p class="lead">Schedule activities with precedence, renewable resource capacity and a makespan objective.</p><aside class="evidence"><b>Observed development result · RG300_77.rcp</b><p>Median objective, lower is better: PATH 853; CP-SAT 888; Hexaly 857. 6 seconds, 3 seeds, 8 workers. This historical shared-host screen used PATH 0.2.4 and independently validated cutoff observations. It is not family-wide superiority or a significance claim.</p><a href="/benchmarks">Inspect the comparison evidence</a></aside><h2>Decisions, parameters and units</h2><table><thead><tr><th>Symbol / API</th><th>Meaning</th><th>What you choose</th></tr></thead><tbody><tr><td>sᵢ</td><td>Activity i start time</td><td>Nonnegative integer units</td></tr><tr><td>dᵢ</td><td>Fixed activity duration</td><td>Input, not a decision</td></tr><tr><td>qᵢᵣ</td><td>Resource r demanded while i runs</td><td>Input demand per active time unit</td></tr><tr><td>Cᵣ</td><td>Simultaneous resource capacity</td><td>A hard renewable limit</td></tr><tr><td>i → j</td><td>sⱼ ≥ sᵢ + dᵢ</td><td>A directed acyclic precedence graph</td></tr><tr><td>Cmax</td><td>maxᵢ(sᵢ + dᵢ)</td><td>Makespan to minimize</td></tr><tr><td>Path for activity i</td><td>One validated candidate start</td><td>Shared resource conflicts handled at selection</td></tr></tbody></table><h2>Model the real rules</h2><p><code>ProjectModel</code> creates activity-start candidates and a project master with precedence and renewable capacity. The serial schedule generator proposes schedules from priority orders; CP-SAT LNS repairs neighborhoods. The assembled selection is checked by <code>project.evaluate</code>.</p><p>At every time τ, sum the demands of activities active on [sᵢ,sᵢ+dᵢ). That sum must be ≤ Cᵣ. Resource capacity two does not mean two tasks if their demands differ: the assembly task consumes both units.</p><h2>Complete runnable example</h2><p>This small synthetic example teaches the semantics. It is not the screened instance and is not asserted to reproduce its score. Run it from a Python environment with PATH 0.2.7 installed.</p><pre><code>&quot;&quot;&quot;Renewable resources and a precedence DAG, with activity-start paths.&quot;&quot;&quot;
+from pathopt import Activity, ProjectModel, PluginSpec
+
+
+def make_project():
+    return ProjectModel(
+        activities=(
+            Activity(id=&quot;prepare&quot;, duration=2, demands={&quot;crew&quot;: 1}),
+            Activity(id=&quot;inspect&quot;, duration=3, demands={&quot;crew&quot;: 1}),
+            Activity(id=&quot;assemble&quot;, duration=4, demands={&quot;crew&quot;: 2}),
+        ),
+        capacities={&quot;crew&quot;: 2},
+        precedence=((&quot;prepare&quot;, &quot;assemble&quot;), (&quot;inspect&quot;, &quot;assemble&quot;)),
+    )
+
+
+def run(seconds=1):
+    project = make_project()
+    result = project.solve(seconds=seconds, workers=1, seed=0, alpha=48,
+                           generators=(PluginSpec(name=&quot;project_sgs&quot;), PluginSpec(name=&quot;project_lns&quot;)))
+    if result.errors or not result.selected:
+        raise RuntimeError(result.errors or &quot;No feasible schedule&quot;)
+    starts = {p.partition: p.payload[&quot;start&quot;] for p in result.selected}
+    makespan = project.evaluate([starts[a.id] for a in project.activities])
+    assert starts[&quot;assemble&quot;] &gt;= max(starts[&quot;prepare&quot;] + 2, starts[&quot;inspect&quot;] + 3)
+    print(&quot;Start times:&quot;, starts, &quot;validated makespan:&quot;, makespan, &quot;proof:&quot;, result.proof_scope)
+    return result
+
+
+if __name__ == &quot;__main__&quot;:
+    run()</code></pre><p><a href="/downloads/tutorials/project.py" download>Download project.py</a></p><h2>Connect to the screened public instance</h2><pre><code>from examples.sdk.hexaly_study.rcpsp import load_patterson
+project = load_patterson(&quot;RG300_77.rcp&quot;)
+result = project.solve(seconds=6, workers=8, seed=0, native=True)</code></pre>
+<p>Build the optional native kernels for the native variants. Reproducing the historical comparison requires its pinned harness, data and common seeds, not simply rerunning a tutorial on a newer SDK. Full evidence records the exact methods.</p><h2>Check your understanding</h2><p>Increase crew capacity from two to three. Then remove one precedence arc. Explain which change can shorten makespan and why. Keep a separate test for a cyclic precedence graph and an impossible demand.</p><h2>Next</h2><p><a href="#learn-generators">Choose and write generators</a>, then <a href="#learn-explore-alpha">explore a useful bank size</a>.</p></template>
+<template id="learn-flowshop" data-title="Model a permutation flow shop" data-group="Guided tutorials"><p class="lead">Represent jobs crossing machines in the same order and minimize the final completion time.</p><aside class="evidence"><b>Observed development result · tai50_10.txt</b><p>Median objective, lower is better: PATH 3,025; CP-SAT 3,731; Hexaly 3,097. 6 seconds, 3 seeds, 8 workers. This historical shared-host screen used PATH 0.2.4 and independently validated cutoff observations. It is not family-wide superiority or a significance claim.</p><a href="/benchmarks">Inspect the comparison evidence</a></aside><h2>Decisions, parameters and units</h2><table><thead><tr><th>Symbol / API</th><th>Meaning</th><th>What you choose</th></tr></thead><tbody><tr><td>p[j][m]</td><td>Processing time for job j on machine m</td><td>Positive integer input matrix</td></tr><tr><td>sⱼₘ</td><td>Start time of operation (j,m)</td><td>A bounded integer decision</td></tr><tr><td>Machine m</td><td>Unary renewable resource</td><td>At most one operation at once</td></tr><tr><td>Job chain</td><td>Operation m precedes operation m+1</td><td>Fixed machine sequence within each job</td></tr><tr><td>Permutation groups</td><td>The same job order on every machine</td><td>Required for permutation flow-shop semantics</td></tr><tr><td>Job block</td><td>All operation starts for one job</td><td>A coordinated partial schedule</td></tr><tr><td>Cmax</td><td>Latest operation completion</td><td>Objective to minimize</td></tr></tbody></table><h2>Model the real rules</h2><p>A flow shop is not just arbitrary job-shop scheduling. This template adds common-order constraints across machines. The helper converts a job-major processing matrix into tasks, unary machine resources, within-job precedences, joint job blocks and permutation groups.</p><p>PATH can generate orders with insertion search, then use complete-model repairs and bank selection. The optional Rust flow kernel requires an exact permutation structure. Calendars, preemption and setup-dependent transitions need separate semantics; this template does not silently add them.</p><h2>Complete runnable example</h2><p>This small synthetic example teaches the semantics. It is not the screened instance and is not asserted to reproduce its score. Run it from a Python environment with PATH 0.2.7 installed.</p><pre><code>&quot;&quot;&quot;Permutation flow shop: all machines process jobs in a common order.&quot;&quot;&quot;
+from pathopt.schedule_templates import flow_shop
+
+
+def run(seconds=1):
+    # Processing time p[j][m]: job j on machine m, in integer minutes.
+    processing = [[2, 4, 3], [3, 1, 5], [4, 2, 2], [1, 3, 4]]
+    model = flow_shop(processing)
+    result = model.solve(seconds=seconds, workers=1, seed=0, alpha=64,
+                         continuous=False, capture_hypergraph=True)
+    if result.errors or result.solution is None:
+        raise RuntimeError(result.errors or &quot;No feasible flow-shop schedule&quot;)
+    makespan = model.evaluate(result.solution)
+    for task, (mode, start) in zip(model.tasks, result.solution):
+        print(task.id, &quot;start:&quot;, start, &quot;duration:&quot;, task.modes[mode].duration)
+    print(&quot;Validated makespan:&quot;, makespan, &quot;proof:&quot;, result.proof_scope)
+    return result
+
+
+if __name__ == &quot;__main__&quot;:
+    run()</code></pre><p><a href="/downloads/tutorials/flowshop.py" download>Download flowshop.py</a></p><h2>Connect to the screened public instance</h2><pre><code>from pathopt.schedule_templates import read_flow_shop
+model = read_flow_shop(&quot;tai50_10.txt&quot;)
+result = model.solve(seconds=6, workers=8, seed=0, native_flow=True)</code></pre>
+<p>Build the optional native kernels for the native variants. Reproducing the historical comparison requires its pinned harness, data and common seeds, not simply rerunning a tutorial on a newer SDK. Full evidence records the exact methods.</p><h2>Check your understanding</h2><p>Change one long processing time. Inspect which machine becomes the bottleneck. Compare the same model with and without the common-order requirement only after labeling them as different problem definitions.</p><h2>Next</h2><p><a href="#learn-generators">Choose and write generators</a>, then <a href="#learn-explore-alpha">explore a useful bank size</a>.</p></template>
+<template id="learn-generators" data-title="Five ways to generate pathways" data-group="Guided tutorials"><p class="lead">Generation proposes useful alternatives; selection solves their compatibility problem. These are different interfaces. A strong local search can still produce a weak bank if it never adds diverse compatible alternatives.</p><table><thead><tr><th>Symbol / API</th><th>Meaning</th><th>What you choose</th></tr></thead><tbody><tr><td>CP-SAT / LNS</td><td>Solve bounded neighborhoods or finite local domains</td><td>Use for strong constraints; provide a catalog or generate_local hook</td></tr><tr><td>Genetic algorithm</td><td>Population, crossover, mutation and repair</td><td>Adapter must define meaningful domain operators</td></tr><tr><td>Simulated annealing</td><td>Neighborhood moves with temperature-based acceptance</td><td>Tune temperature in objective units; retain best feasible proposals</td></tr><tr><td>Tabu</td><td>Explore moves while avoiding recently visited states</td><td>Choose tenure, neighborhoods and optional restart policy</td></tr><tr><td>Custom Python function</td><td>Yield PathCandidate or coordinated SolutionProposal</td><td>Check budget, validate candidates and preserve domain semantics</td></tr></tbody></table>
+<h2>Run all five on the same small problem</h2><p>The example compares interface usage, not solver strength. It creates a fresh registry for each run so state cannot leak between algorithms.</p><pre><code>&quot;&quot;&quot;Five generator types on the same domain and objective; no performance claim.&quot;&quot;&quot;
+from pathopt import Optimizer, PluginSpec, SolveConfig, default_registry, register_generator_function
+from pathopt.templates import build
+
+
+def my_generator(context, budget):
+    for partition in context.problem.partitions:
+        if budget.expired:
+            return
+        candidate = context.adapter.random_candidate(context.problem, partition, context.rng)
+        if context.valid(candidate):
+            yield candidate
+
+
+def run(seconds=0.2):
+    specs = [PluginSpec(name=&quot;cpsat_lns&quot;),
+             PluginSpec(name=&quot;ga&quot;, parameters={&quot;population_size&quot;: 8, &quot;batch_size&quot;: 16}),
+             PluginSpec(name=&quot;sa&quot;, parameters={&quot;temperature&quot;: 2.0, &quot;cooling&quot;: 0.95, &quot;batch_size&quot;: 16}),
+             PluginSpec(name=&quot;tabu&quot;, parameters={&quot;tenure&quot;: 8, &quot;neighbors&quot;: 4, &quot;batch_size&quot;: 16}),
+             PluginSpec(name=&quot;my_generator&quot;)]
+    outcomes = []
+    for spec in specs:
+        registry = default_registry()
+        register_generator_function(registry, &quot;my_generator&quot;, my_generator, cooperative=True, stateless=True)
+        problem = build(&quot;knapsack&quot;, {&quot;capacity&quot;: 5, &quot;items&quot;: [
+            {&quot;id&quot;: &quot;a&quot;, &quot;weight&quot;: 2, &quot;value&quot;: 4}, {&quot;id&quot;: &quot;b&quot;, &quot;weight&quot;: 3, &quot;value&quot;: 5},
+            {&quot;id&quot;: &quot;c&quot;, &quot;weight&quot;: 4, &quot;value&quot;: 6}]})
+        result = Optimizer(registry).solve(problem, SolveConfig(
+            time_limit_s=seconds, workers=1, seed=0, alpha=12,
+            checkpoint_interval_s=0.05, generators=(spec,), selector=PluginSpec(name=&quot;cpsat&quot;)))
+        if result.errors or result.objective is None:
+            raise RuntimeError(spec.name + &quot;: &quot; + str(result.errors))
+        print(spec.name, result.objective.raw, result.proof_scope)
+        outcomes.append(result)
+    return outcomes
+
+
+if __name__ == &quot;__main__&quot;:
+    run()</code></pre>
+<p><a href="/downloads/tutorials/generators.py" download>Download generators.py</a></p><h2>What the custom function receives</h2><p><code>context.problem</code> is the declared problem; <code>context.adapter</code> owns construction/repair; <code>context.rng</code> is seeded; <code>context.bank</code> exposes current retained candidates; <code>context.valid(candidate)</code> checks admission semantics. <code>budget.expired</code> and <code>budget.check()</code> enforce cooperative deadlines.</p><p>The tiny function is marked cooperative because it checks its budget and performs bounded operations. Untrusted or potentially blocking custom code should retain the default process isolation and receive enough time for startup. Stateful implementations should provide checkpoint/restore methods instead of claiming to be stateless.</p>
+<h2>Capabilities before labels</h2><p>GA requires domain initialization, mutation, crossover and repair. SA and tabu require useful moves and repair. CP-SAT needs an encoding. <code>suggest_generators(adapter)</code> suggests compatible starting points, not a universal ranking. Industrial MILP, ACO, MCTS, GNN or external solvers can implement the same contract; this release does not claim all are built-in, trained or competitive.</p><h2>Combine search methods</h2><p>Use a portfolio to adapt generation effort, or the parallel wrapper with a single total worker allowance. Domain-specific scheduling generators have their own names and interfaces; do not plug generic GA into a domain lacking its required operators. Revalidate every returned proposal and keep incumbent quality separate from path novelty.</p><h2>Exercise</h2><p>Write a bounded greedy constructor, then add a mutation that preserves one hard rule by construction. Measure validated improvements, unique admissions and time spent selecting. Change one search parameter at a time while keeping objective weights fixed.</p></template>
+<template id="learn-explore-alpha" data-title="Explore and confirm the bank size" data-group="Guided tutorials"><p class="lead">Alpha is a cap on unique retained paths across the whole bank. It is not a runtime budget and not the number of attempts. A larger alpha can improve recombination but makes selection more expensive.</p><h2>Run the exploratory workflow</h2><p>This executable small example may correctly return <code>inconclusive</code>: it is easy to saturate a toy bank before enough distinct sizes or later checkpoints exist. Use representative training and separate validation instances for a useful profile.</p><pre><code>&quot;&quot;&quot;Real calibration with an honest inconclusive outcome on tiny instances.&quot;&quot;&quot;
+import argparse
+import json
+from pathopt import CalibrationConfig, PluginSpec, SolveConfig, explore, run_for
+from pathopt.templates import build
+
+
+def make_problem(prefix):
+    return build(&quot;knapsack&quot;, {&quot;capacity&quot;: 9, &quot;items&quot;: [
+        {&quot;id&quot;: prefix + str(i), &quot;weight&quot;: i % 4 + 1, &quot;value&quot;: (i * 7) % 13 + 1}
+        for i in range(10)]})
+
+
+def run(seconds=1, output=None):
+    train = make_problem(&quot;train-&quot;)
+    holdout = make_problem(&quot;holdout-&quot;)
+    config = SolveConfig(alpha=100, workers=1, seed=0, checkpoint_interval_s=0.05,
+                        generators=(PluginSpec(name=&quot;portfolio&quot;),), selector=PluginSpec(name=&quot;cpsat&quot;))
+    calibration = explore(train, config=config, exploration=CalibrationConfig(
+        time_limit_s=seconds, checkpoints=20, confirmation_fraction=0.2,
+        minimum_bank_sizes=6, later_checkpoints=3, tolerance=0.01,
+        objective_scale_floor=1), validation_problems=(holdout,))
+    print(&quot;Calibration:&quot;, calibration.status, calibration.reason)
+    if output:
+        from pathlib import Path
+        Path(output).write_text(calibration.model_dump_json(indent=2))
+    if calibration.profile is not None:
+        calibration.profile.check(train, config)
+        config = config.model_copy(update={&quot;alpha&quot;: calibration.profile.alpha_for(train)})
+        # Save only a real returned profile; never invent an alpha after inconclusive evidence.
+        if output:
+            calibration.profile.save(str(output) + &quot;.profile.json&quot;)
+    result = run_for(train, 0.3, config=config)
+    if result.errors or result.objective is None:
+        raise RuntimeError(result.errors)
+    print(&quot;Timed solve:&quot;, json.dumps(result.objective.raw))
+    return calibration
+
+
+if __name__ == &quot;__main__&quot;:
+    p = argparse.ArgumentParser()
+    p.add_argument(&quot;--seconds&quot;, type=float, default=10)
+    p.add_argument(&quot;--output&quot;)
+    args = p.parse_args()
+    run(args.seconds, args.output)</code></pre>
+<p><a href="/downloads/tutorials/explore_alpha.py" download>Download explore_alpha.py</a></p><h2>What happens during exploration</h2><ol><li>Spend the exploration allocation generating paths and selecting regularly. Observe active bank sizes, objective phases, quality and elapsed time.</li><li>Keep exploring after a possible plateau. Require six distinct sizes and at least three later checkpoints with compatible priority floors and actual improvement.</li><li>Use a tolerance of 1% of observed improvement with an explicit objective-scale floor; this is not 1% of the raw objective offset.</li><li>Reserve 20% of the campaign budget to replay the proposed bank and final bank under comparable selection budgets.</li><li>Validate on separate holdouts. Without successful holdouts, any usable profile remains provisional.</li></ol><h2>Inspect the trace</h2><p>Keep raw observations and generated/rejected/duplicate/admitted/evicted/active counts. Plot incumbent quality against retained alpha and elapsed time, with the proposed plateau and later improvements visible. A bank-cap boundary or a flat no-improvement run is not evidence of saturation.</p><h2>Use the profile safely</h2><p><code>profile.check(problem, config)</code> checks objective/rule/decomposition, generator settings, runtime and observed feature ranges. <code>alpha_for(problem)</code> uses the measured paths-per-partition baseline. Never carry one absolute alpha unchanged across materially different clients. After objective or rule changes, recalibrate; do not automatically tune business weights.</p><h2>Prefer a fixed budget instead?</h2><p><code>run_for(problem, seconds, config=config)</code> generates and optimizes during one budget with your configured alpha. Use that workflow when you want a responsive solve rather than a calibration campaign. Preserve the last independently validated incumbent.</p><h2>Exercise</h2><p>Run 10 and 30-second explorations on a larger representative family. Keep the same objective and seeds. Compare the proposed alpha with equal-budget selection over the final bank. Record an inconclusive result instead of choosing a visually convenient elbow.</p></template>
 <script>
 (function () {
   const pages = [...document.querySelectorAll("template[id]")];
@@ -1038,3 +1250,5 @@ result = model.solve(seconds=300, resume_from="run.ckpt", replan=True)</code></p
   route();
 })();
 </script>
+
+</body></html>

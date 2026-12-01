@@ -1,0 +1,1105 @@
+{
+  "schema_version": "1",
+  "scope": "All pinned catalogue entries, not all executable or certified wins",
+  "templates": [
+    {
+      "id": "advertising-campaign-problem",
+      "title": "Advertising Campaign Problem",
+      "reference_url": "https://www.hexaly.com/templates/advertising-campaign-problem",
+      "runner": "advertising",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "advertising-campaign-problem/0-ad_campaign_100x200.txt",
+        "advertising-campaign-problem/1-ad_campaign_150x300.txt"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "aircraft-landing-problem-2",
+      "title": "Aircraft Landing Problem",
+      "reference_url": "https://www.hexaly.com/templates/aircraft-landing-problem-2",
+      "runner": "scheduling",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "aircraft-landing-problem-2/0-airland1.txt",
+        "aircraft-landing-problem-2/1-airland10.txt"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "batch-scheduling-problem",
+      "title": "Batch Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/batch-scheduling-problem",
+      "runner": "scheduling",
+      "status": "ready_to_attempt",
+      "candidate_files": 1,
+      "selected_paths": [
+        "batch-scheduling-problem/0-5_2-000.nfb"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "bin-packing-problem-bpp",
+      "title": "Bin Packing Problem (BPP)",
+      "reference_url": "https://www.hexaly.com/templates/bin-packing-problem-bpp",
+      "runner": "packing:bpp",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "bin-packing-problem-bpp/0-t120_00.txt",
+        "bin-packing-problem-bpp/1-t120_01.txt"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "bin-packing-problem-with-conflicts-bppc",
+      "title": "Bin Packing Problem with Conflicts (BPPC)",
+      "reference_url": "https://www.hexaly.com/templates/bin-packing-problem-with-conflicts-bppc",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "branin-function",
+      "title": "Branin Function",
+      "reference_url": "https://www.hexaly.com/templates/branin-function",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 0,
+      "selected_paths": [],
+      "gaps": [
+        "public_input_needed_or_analytic_specification",
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "cantilevered-beam-problem",
+      "title": "Cantilevered Beam Problem",
+      "reference_url": "https://www.hexaly.com/templates/cantilevered-beam-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 0,
+      "selected_paths": [],
+      "gaps": [
+        "public_input_needed_or_analytic_specification",
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "capacitated-arc-routing-problem-carp",
+      "title": "Capacitated Arc Routing Problem (CARP)",
+      "reference_url": "https://www.hexaly.com/templates/capacitated-arc-routing-problem-carp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "capacitated-facility-location-problem-cflp",
+      "title": "Capacitated Facility Location Problem (CFLP)",
+      "reference_url": "https://www.hexaly.com/templates/capacitated-facility-location-problem-cflp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-cvrp",
+      "title": "Capacitated Vehicle Routing Problem (CVRP)",
+      "reference_url": "https://www.hexaly.com/templates/capacitated-vehicle-routing-problem-cvrp",
+      "runner": "routing",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "capacitated-vehicle-routing-problem-cvrp/0-A-n32-k5.vrp",
+        "capacitated-vehicle-routing-problem-cvrp/1-A-n33-k5.vrp"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-with-time-windows-and-regular-breaks",
+      "title": "Capacitated Vehicle Routing Problem with Time Windows and Regular Breaks",
+      "reference_url": "https://www.hexaly.com/templates/capacitated-vehicle-routing-problem-with-time-windows-and-regular-breaks",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "car-sequencing",
+      "title": "Car Sequencing Problem",
+      "reference_url": "https://www.hexaly.com/templates/car-sequencing",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "car-sequencing-problem-with-colors",
+      "title": "Car Sequencing Problem with Colors",
+      "reference_url": "https://www.hexaly.com/templates/car-sequencing-problem-with-colors",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "clustered-vehicle-routing-cluvrp",
+      "title": "Clustered Vehicle Routing (cluVRP)",
+      "reference_url": "https://www.hexaly.com/templates/clustered-vehicle-routing-cluvrp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "colored-bin-packing-problem-cbpp",
+      "title": "Colored Bin Packing Problem (CBPP)",
+      "reference_url": "https://www.hexaly.com/templates/colored-bin-packing-problem-cbpp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "constrained-pit-limit-cpit",
+      "title": "Constrained Pit Limit Problem (CPIT)",
+      "reference_url": "https://www.hexaly.com/templates/constrained-pit-limit-cpit",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "curve-fitting-problem",
+      "title": "Curve Fitting Problem",
+      "reference_url": "https://www.hexaly.com/templates/curve-fitting-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 1,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "cutting-stock-problem",
+      "title": "Cutting Stock Problem",
+      "reference_url": "https://www.hexaly.com/templates/cutting-stock-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "dial-a-ride-problem-darp",
+      "title": "Dial-A-Ride Problem (DARP)",
+      "reference_url": "https://www.hexaly.com/templates/dial-a-ride-problem-darp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "title": "Facility Location Problem (FLP)",
+      "reference_url": "https://www.hexaly.com/templates/facility-location-problem-flp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "flexible-job-shop-problem-fjsp",
+      "title": "Flexible Job Shop Problem (FJSP)",
+      "reference_url": "https://www.hexaly.com/templates/flexible-job-shop-problem-fjsp",
+      "runner": "mode",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "flexible-job-shop-problem-fjsp/0-Mk01.fjs",
+        "flexible-job-shop-problem-fjsp/1-Mk02.fjs"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "flexible-job-shop-problem-with-machine-changeover-times",
+      "title": "Flexible Job Shop Problem with Machine Changeover Times",
+      "reference_url": "https://www.hexaly.com/templates/flexible-job-shop-problem-with-machine-changeover-times",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "flexible-job-shop-problem-with-setup-times-fjsp-sdst",
+      "title": "Flexible Job Shop Problem with Setup Times (FJSP-SDST)",
+      "reference_url": "https://www.hexaly.com/templates/flexible-job-shop-problem-with-setup-times-fjsp-sdst",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "flexible-resource-constrained-project-scheduling-problem",
+      "title": "Flexible Resource-Constrained Project Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/flexible-resource-constrained-project-scheduling-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "flexible-resource-constrained-project-scheduling-problem-with-states-frcpsps",
+      "title": "Flexible Resource-Constrained Project Scheduling Problem with States (FRCPSPS)",
+      "reference_url": "https://www.hexaly.com/templates/flexible-resource-constrained-project-scheduling-problem-with-states-frcpsps",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "flow-shop-problem",
+      "title": "Flow Shop Problem",
+      "reference_url": "https://www.hexaly.com/templates/flow-shop-problem",
+      "runner": "mode",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "flow-shop-problem/0-tai100_10.txt",
+        "flow-shop-problem/1-tai100_20.txt"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "group-seat-reservation-knapsack-problem-gsr-kp",
+      "title": "Group Seat Reservation Knapsack Problem (GSR-KP)",
+      "reference_url": "https://www.hexaly.com/templates/group-seat-reservation-knapsack-problem-gsr-kp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "hosaki-function",
+      "title": "Hosaki Function",
+      "reference_url": "https://www.hexaly.com/templates/hosaki-function",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 0,
+      "selected_paths": [],
+      "gaps": [
+        "public_input_needed_or_analytic_specification",
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "inventory-routing-problem-irp",
+      "title": "Inventory Routing Problem (IRP)",
+      "reference_url": "https://www.hexaly.com/templates/inventory-routing-problem-irp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "job-shop-scheduling-problem-jssp",
+      "title": "Job Shop Scheduling Problem (JSSP)",
+      "reference_url": "https://www.hexaly.com/templates/job-shop-scheduling-problem-jssp",
+      "runner": "mode",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "job-shop-scheduling-problem-jssp/0-ft06.txt",
+        "job-shop-scheduling-problem-jssp/1-ft10.txt"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "job-shop-scheduling-problem-with-intensity",
+      "title": "Job Shop Scheduling Problem with Intensity",
+      "reference_url": "https://www.hexaly.com/templates/job-shop-scheduling-problem-with-intensity",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "k-means-clustering-problem-mssc",
+      "title": "K-Means Clustering Problem (MSSC)",
+      "reference_url": "https://www.hexaly.com/templates/k-means-clustering-problem-mssc",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "knapsack-problem",
+      "title": "Knapsack Problem",
+      "reference_url": "https://www.hexaly.com/templates/knapsack-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "location-routing-problem-lrp",
+      "title": "Location Routing Problem (LRP)",
+      "reference_url": "https://www.hexaly.com/templates/location-routing-problem-lrp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "max-cut-problem",
+      "title": "Max-Cut Problem",
+      "reference_url": "https://www.hexaly.com/templates/max-cut-problem",
+      "runner": "maxcut",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "max-cut-problem/0-g05_100.0",
+        "max-cut-problem/1-g05_100.1"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "movie-shoot-scheduling-problem-2",
+      "title": "Movie Shoot Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/movie-shoot-scheduling-problem-2",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "multi-depot-vehicle-routing-problem-mdvrp",
+      "title": "Multi Depot Vehicle Routing Problem (MDVRP)",
+      "reference_url": "https://www.hexaly.com/templates/multi-depot-vehicle-routing-problem-mdvrp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "multi-mode-resource-constrained-project-scheduling-mrcpsp",
+      "title": "Multi-Mode Resource-Constrained Project Scheduling (MRCPSP)",
+      "reference_url": "https://www.hexaly.com/templates/multi-mode-resource-constrained-project-scheduling-mrcpsp",
+      "runner": "mode",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "multi-mode-resource-constrained-project-scheduling-mrcpsp/0-j3010_5.mm",
+        "multi-mode-resource-constrained-project-scheduling-mrcpsp/1-j3011_4.mm"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "multi-trip-capacitated-vehicle-routing-problem-mtcvrp",
+      "title": "Multi-Trip Capacitated Vehicle Routing Problem (MTCVRP)",
+      "reference_url": "https://www.hexaly.com/templates/multi-trip-capacitated-vehicle-routing-problem-mtcvrp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 1,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "open-shop-scheduling-problem-ossp",
+      "title": "Open Shop Scheduling Problem (OSSP)",
+      "reference_url": "https://www.hexaly.com/templates/open-shop-scheduling-problem-ossp",
+      "runner": "mode",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "open-shop-scheduling-problem-ossp/0-tai1010_0.txt",
+        "open-shop-scheduling-problem-ossp/1-tai1010_1.txt"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "optimal-bucket-problem",
+      "title": "Optimal Bucket Problem",
+      "reference_url": "https://www.hexaly.com/templates/optimal-bucket-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 0,
+      "selected_paths": [],
+      "gaps": [
+        "public_input_needed_or_analytic_specification",
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "order-batching-problem",
+      "title": "Order Batching Problem",
+      "reference_url": "https://www.hexaly.com/templates/order-batching-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "order-picking-problem",
+      "title": "Order Picking Problem",
+      "reference_url": "https://www.hexaly.com/templates/order-picking-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "oven-scheduling-problem-osp",
+      "title": "Oven Scheduling Problem (OSP)",
+      "reference_url": "https://www.hexaly.com/templates/oven-scheduling-problem-osp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "parallel-machine-scheduling-problem-pms",
+      "title": "Parallel Machine Scheduling Problem (PMS)",
+      "reference_url": "https://www.hexaly.com/templates/parallel-machine-scheduling-problem-pms",
+      "runner": "mode",
+      "status": "ready_to_attempt",
+      "candidate_files": 1,
+      "selected_paths": [
+        "parallel-machine-scheduling-problem-pms/0-p_cmax-n120-m3.txt"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "pickup-and-delivery-problem-with-time-windows-pdptw",
+      "title": "Pickup and Delivery Problem with Time Windows (PDPTW)",
+      "reference_url": "https://www.hexaly.com/templates/pickup-and-delivery-problem-with-time-windows-pdptw",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "pooling",
+      "title": "Pooling Problem",
+      "reference_url": "https://www.hexaly.com/templates/pooling",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "portfolio-selection-optimization-problem",
+      "title": "Portfolio Selection Optimization Problem",
+      "reference_url": "https://www.hexaly.com/templates/portfolio-selection-optimization-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "preemptive-resource-constrained-project-scheduling-problem-prcpsp",
+      "title": "Preemptive Resource-Constrained Project Scheduling Problem (PRCPSP)",
+      "reference_url": "https://www.hexaly.com/templates/preemptive-resource-constrained-project-scheduling-problem-prcpsp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "prize-collecting-vehicle-routing-problem-pcvrp",
+      "title": "Prize-Collecting Vehicle Routing Problem (PCVRP)",
+      "reference_url": "https://www.hexaly.com/templates/prize-collecting-vehicle-routing-problem-pcvrp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "project-scheduling-with-production-and-consumption-of-resources",
+      "title": "Project Scheduling with Production and Consumption of Resources",
+      "reference_url": "https://www.hexaly.com/templates/project-scheduling-with-production-and-consumption-of-resources",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "title": "Quadratic\u00a0Assignment Problem (QAP)",
+      "reference_url": "https://www.hexaly.com/templates/quadratic-assignment-problem-qap",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "resource-availability-cost-problem-racp",
+      "title": "Resource Availability Cost Problem (RACP)",
+      "reference_url": "https://www.hexaly.com/templates/resource-availability-cost-problem-racp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "resource-constrained-parallel-machine-scheduling",
+      "title": "Resource-Constrained Parallel Machine Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/resource-constrained-parallel-machine-scheduling",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 1,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "resource-constrained-project-scheduling-problem-rcpsp",
+      "title": "Resource-Constrained Project Scheduling Problem (RCPSP)",
+      "reference_url": "https://www.hexaly.com/templates/resource-constrained-project-scheduling-problem-rcpsp",
+      "runner": "project",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "resource-constrained-project-scheduling-problem-rcpsp/0-Pat1.rcp",
+        "resource-constrained-project-scheduling-problem-rcpsp/1-Pat2.rcp"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "revenue-management-problem",
+      "title": "Revenue Management Problem",
+      "reference_url": "https://www.hexaly.com/templates/revenue-management-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 0,
+      "selected_paths": [],
+      "gaps": [
+        "public_input_needed_or_analytic_specification",
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "shelf-packing-problem",
+      "title": "Shelf Packing Problem",
+      "reference_url": "https://www.hexaly.com/templates/shelf-packing-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "title": "Simple Assembly Line Balancing Problem (SALBP)",
+      "reference_url": "https://www.hexaly.com/templates/simple-assembly-line-balancing-problem-salbp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "smallest-circle-problem",
+      "title": "Smallest Circle Problem",
+      "reference_url": "https://www.hexaly.com/templates/smallest-circle-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "social-golfer-problem",
+      "title": "Social Golfer Problem",
+      "reference_url": "https://www.hexaly.com/templates/social-golfer-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "split-delivery-vehicle-routing-sdvrp",
+      "title": "Split Delivery Vehicle Routing Problem (SDVRP)",
+      "reference_url": "https://www.hexaly.com/templates/split-delivery-vehicle-routing-sdvrp",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "title": "Steel Mill Slab Design Problem",
+      "reference_url": "https://www.hexaly.com/templates/steel-mill-slab-design-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "stochastic-job-shop-scheduling-problem",
+      "title": "Stochastic Job Shop Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/stochastic-job-shop-scheduling-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "stochastic-packing-problem",
+      "title": "Stochastic Packing Problem",
+      "reference_url": "https://www.hexaly.com/templates/stochastic-packing-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 0,
+      "selected_paths": [],
+      "gaps": [
+        "public_input_needed_or_analytic_specification",
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "surgery-scheduling-problem",
+      "title": "Surgery Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/surgery-scheduling-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 1,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "time-dependent-routing-problem-with-time-windows-tdcvrptw",
+      "title": "Time-Dependent Routing Problem with Time Windows (TDCVRPTW)",
+      "reference_url": "https://www.hexaly.com/templates/time-dependent-routing-problem-with-time-windows-tdcvrptw",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "toy",
+      "title": "Toy",
+      "reference_url": "https://www.hexaly.com/templates/toy",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 0,
+      "selected_paths": [],
+      "gaps": [
+        "public_input_needed_or_analytic_specification",
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "traveling-salesman-problem-tsp",
+      "title": "Traveling Salesman Problem (TSP)",
+      "reference_url": "https://www.hexaly.com/templates/traveling-salesman-problem-tsp",
+      "runner": "routing",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "traveling-salesman-problem-tsp/0-br17.atsp",
+        "traveling-salesman-problem-tsp/1-ft53.atsp"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "traveling-salesman-problem-with-draft-limits-tspdl",
+      "title": "Traveling Salesman Problem with Draft Limits (TSPDL)",
+      "reference_url": "https://www.hexaly.com/templates/traveling-salesman-problem-with-draft-limits-tspdl",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "truck-loading-problem",
+      "title": "Truck Loading Problem",
+      "reference_url": "https://www.hexaly.com/templates/truck-loading-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "vehicle-routing-with-backhauls-vrpb",
+      "title": "Vehicle Routing Problem with Backhauls (VRPB)",
+      "reference_url": "https://www.hexaly.com/templates/vehicle-routing-with-backhauls-vrpb",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "vehicle-routing-problem-with-time-windows-cvrptw",
+      "title": "Vehicle Routing Problem with Time Windows (CVRPTW)",
+      "reference_url": "https://www.hexaly.com/templates/vehicle-routing-problem-with-time-windows-cvrptw",
+      "runner": "routing",
+      "status": "ready_to_attempt",
+      "candidate_files": 2,
+      "selected_paths": [
+        "vehicle-routing-problem-with-time-windows-cvrptw/0-C101.100.txt",
+        "vehicle-routing-problem-with-time-windows-cvrptw/1-C101.25.txt"
+      ],
+      "gaps": [
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "vehicle-routing-problem-with-transshipment-facilities-vrptf",
+      "title": "Vehicle Routing Problem with Transshipment Facilities (VRPTF)",
+      "reference_url": "https://www.hexaly.com/templates/vehicle-routing-problem-with-transshipment-facilities-vrptf",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "wind-farm-layout-optimization-problem-wflop",
+      "title": "Wind Farm Layout Optimization Problem (WFLOP)",
+      "reference_url": "https://www.hexaly.com/templates/wind-farm-layout-optimization-problem-wflop",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "workforce-scheduling-problem",
+      "title": "Workforce Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/workforce-scheduling-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    },
+    {
+      "id": "workforce-shift-scheduling-problem",
+      "title": "Workforce Shift Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/workforce-shift-scheduling-problem",
+      "runner": null,
+      "status": "implementation_needed",
+      "candidate_files": 2,
+      "selected_paths": [],
+      "gaps": [
+        "exact_reader_model_validator_and_baselines_needed",
+        "representative_comparison_and_competitive_gate_pending"
+      ],
+      "certified_win": false
+    }
+  ]
+}
