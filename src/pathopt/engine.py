@@ -510,10 +510,16 @@ class Optimizer:
                     diagnostics[str(i)] = json.loads(canonical(details))
             except Exception as exc:
                 diagnostics[str(i)] = {"diagnostic_error": type(exc).__name__ + ": " + str(exc)}
+        try:
+            details = getattr(selector, "diagnostics", None)
+            if isinstance(details, dict) and details:
+                diagnostics["selector"] = {"backend": json.loads(canonical(details))}
+        except Exception as exc:
+            diagnostics["selector"] = {"diagnostic_error": type(exc).__name__ + ": " + str(exc)}
         graph = getattr(selector, "hypergraph", None)
         graph_snapshot = None
         if graph is not None:
-            diagnostics["selector"] = {"hypergraph": graph.stats()}
+            diagnostics.setdefault("selector", {})["hypergraph"] = graph.stats()
             if config.capture_hypergraph:
                 graph_snapshot = graph.snapshot()
                 graph_snapshot["scope"] = "latest_master_graph"

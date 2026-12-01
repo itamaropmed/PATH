@@ -133,3 +133,21 @@ alternating executable order) observed median 118 versus 100 iterations after th
 quality tied at 11714. This is native-kernel throughput evidence, not a whole-SDK speedup, improved median
 objective, or superiority over Hexaly. Raw source/binary hashes, traces and new-instance comparisons are stored
 outside Git in the dated `path_rust_workspace_20261201` study artifacts.
+
+## Remaining resource bounds (0.2.4)
+
+For each indexed row, the selector computes the minimum and maximum usage that one candidate from each
+remaining partition could contribute. It prunes when even that optimistic range cannot reach the required
+minimum or stay below capacity. Pair conflicts only reduce the available choices, so these are conservative
+bounds. Aggregates use u128; selected feasibility still uses the original checked integer arithmetic.
+
+Precomputation selects at most 64 rows, prioritizing positive coverage minima, with at most one million cells
+per table (32 MiB combined). Unindexed rows remain enforced. A timed-out partial table is discarded. The
+response adds `resource_bound_prunes` and `bounded_resource_rows`; older binaries remain readable. Python
+exposes these together with `nodes` and `elapsed_ms` in selector backend diagnostics.
+
+A constructed 20-partition coverage case previously exhausts a 100-node limit without a solution; the new
+bound finds and proves the bank optimum in 40 nodes. This is a mechanism check. Seven tiny knapsack,
+assignment, scheduling, bin-packing, set-cover, CVRP and VRPTW cases also match exhaustive enumeration.
+CVRP/VRPTW here use integer distances; this is not public large-instance routing evidence. Non-additive
+objectives and unsupported constraint encodings retain the documented capability errors.

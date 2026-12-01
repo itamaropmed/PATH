@@ -121,3 +121,17 @@ observations are not promoted into the main benchmark scorecard or a certified s
   process tree was stopped and the attempt preserved/excluded. A guarded exact-instance multiprocessing
   smoke test passed before the corrected campaign started. This wrapper error does not count as a solver win.
 - No Greatmix source, production service or patient-data input was modified or benchmarked.
+
+## 2026-12-01 — 0.2.4 cross-domain bounds
+
+- Full Python SDK suite: **308 passed, 16 skipped**. Skips require explicit licensed Hexaly opt-in.
+- Native Rust suite: **22 passed, 1 ignored** (manual timing profile). Formatting, Clippy and release build pass.
+- Seven tiny domain builders match the independent exhaustive selector; public result diagnostics are tested.
+- Resource minimum reachability, unavoidable resource overload and u64 overflow envelopes have native regressions.
+- Existing 50 seeded random banks retain exact agreement with exhaustive enumeration for capacity, coverage,
+  conflicts and lexicographic objectives.
+- A public 12-family screening campaign completed all 36 initial trials. One CP-SAT scalar-packing model is
+  explicitly unsupported at that size; its common seed is not a competing CP-SAT result. Two further seeds completed the full **108-trial** campaign
+  using identical frozen configurations. Timing comparisons use only validated trace observations by the cutoff,
+  retain initial-seed-only outcomes, and record overhead/host load. See [screening protocol](cross-family-screen.md).
+- No all-template certification, universal superiority or live private-data parity is established.

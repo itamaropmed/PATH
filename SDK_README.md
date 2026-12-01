@@ -70,7 +70,7 @@ model or solution code was copied. `status=planned` entries are **not implemente
 
 ## Important status
 
-This is PATH solver 0.2.3, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
+This is PATH solver 0.2.4, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
 parity against engine `991e9d2` with `models==8.1.0` must be run inside that private environment before production
 rollout. See [production bridge](docs/sdk/production-bridge.md) and [release gates](docs/sdk/STATUS.md).
 A restricted-bank proof is never presented as global optimality of the original problem.
@@ -125,3 +125,11 @@ The optional Rust flow kernel reuses worker-local insertion labels and permutati
 polling overhead while retaining independent validation. See [the native backend](docs/sdk/native-backend.md)
 for correctness tests and the limits of the measured throughput improvement. Other domains keep their existing
 backends; no all-template performance claim follows from this change.
+
+## Cross-domain native bounds (0.2.4)
+
+The opt-in Rust bank selector now prunes branches when the remaining partitions cannot satisfy resource
+capacity or coverage bounds. Exact integer bounds have explicit memory limits; all other rows retain their
+original feasibility checks. Native search diagnostics are available in `result.diagnostics["selector"]["backend"]`.
+Tiny exhaustive comparisons cover seven domain builders. This does not add arbitrary global objective encodings
+or certify all 76 catalogue entries. See [cross-family screening](docs/sdk/cross-family-screen.md).

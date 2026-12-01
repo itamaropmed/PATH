@@ -185,3 +185,104 @@ def test_native_selector_registered_end_to_end(binary, monkeypatch, knapsack):
     assert result.status == Status.FEASIBLE, result.errors
     assert result.objective.raw["value"] == 9
     assert result.proof_scope == "bank"
+
+
+@pytest.mark.parametrize(
+    "name,data",
+    [
+        (
+            "knapsack",
+            {
+                "items": [{"id": "a", "weight": 2, "value": 3}, {"id": "b", "weight": 3, "value": 5}],
+                "capacity": 3,
+            },
+        ),
+        (
+            "assignment",
+            {
+                "jobs": [{"id": "a", "costs": {"x": 1, "y": 4}}, {"id": "b", "costs": {"x": 2, "y": 1}}],
+                "agents": [{"id": "x"}, {"id": "y"}],
+            },
+        ),
+        (
+            "scheduling",
+            {
+                "horizon": 2,
+                "resources": [{"id": "r"}],
+                "tasks": [{"id": "a", "duration": 1}, {"id": "b", "duration": 1}],
+            },
+        ),
+        (
+            "bin_packing",
+            {
+                "items": [{"id": "a", "size": 2}, {"id": "b", "size": 2}, {"id": "c", "size": 1}],
+                "bins": 2,
+                "capacity": 3,
+            },
+        ),
+        (
+            "set_cover",
+            {
+                "elements": ["a", "b"],
+                "sets": [
+                    {"id": "x", "elements": ["a"], "cost": 1},
+                    {"id": "y", "elements": ["a", "b"], "cost": 2},
+                ],
+            },
+        ),
+        (
+            "cvrp",
+            {
+                "customers": [
+                    {"id": "a", "position": [1, 0], "demand": 1},
+                    {"id": "b", "position": [2, 0], "demand": 1},
+                    {"id": "c", "position": [3, 0], "demand": 1},
+                ],
+                "vehicles": 2,
+                "capacity": 2,
+            },
+        ),
+        (
+            "vrptw",
+            {
+                "customers": [
+                    {"id": "a", "position": [1, 0], "window": [0, 3], "service": 1},
+                    {"id": "b", "position": [2, 0], "window": [0, 6]},
+                    {"id": "c", "position": [3, 0], "window": [0, 8]},
+                ],
+                "vehicles": 2,
+                "capacity": 2,
+                "horizon": 10,
+            },
+        ),
+    ],
+)
+def test_native_resource_bounds_across_template_domains(name, data, binary, context):
+    from pathopt.templates import build
+
+    p = build(name, data)
+    ctx = context(p)
+    bank = tuple(ctx.adapter.catalog(p))
+    exact = EnumeratingSelector().solve(ctx, bank, Budget.seconds(2))
+    selector = RustSelector(executable=binary)
+    native = selector.solve(ctx, bank, Budget.seconds(2))
+    assert native.selected and native.proof_scope == "bank"
+    assert (
+        evaluate(p, native.selected, ctx.registry).phase_values
+        == evaluate(p, exact.selected, ctx.registry).phase_values
+    )
+    assert selector.diagnostics["bounded_resource_rows"] >= 0
+
+
+def test_native_selection_statistics_reach_result(binary, knapsack, registry):
+    from pathopt import Optimizer, PluginSpec, SolveConfig
+
+    result = Optimizer(registry).solve(
+        knapsack,
+        SolveConfig(
+            time_limit_s=1, alpha=6, selector=PluginSpec(name="rust", parameters={"executable": binary})
+        ),
+    )
+    assert not result.errors and result.objective.raw["value"] == 9
+    assert result.diagnostics["selector"]["backend"]["nodes"] >= 0
+    assert result.diagnostics["selector"]["backend"]["resource_bound_prunes"] >= 0

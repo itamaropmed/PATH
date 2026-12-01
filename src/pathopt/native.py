@@ -44,10 +44,15 @@ class RustSelector:
 
     def __init__(self, executable=None, node_limit=5_000_000, max_coefficient_scale=1_000_000):
         self.executable = executable
+        self._diagnostics = {}
         self.node_limit = node_limit
         self.max_coefficient_scale = max_coefficient_scale
         if type(node_limit) is not int or not 0 < node_limit < 2**64:
             raise ConfigurationError("node_limit must be a positive u64")
+
+    @property
+    def diagnostics(self):
+        return dict(self._diagnostics)
 
     def validate_capabilities(self, problem, registry):
         validate_capabilities(problem, registry)
@@ -72,6 +77,7 @@ class RustSelector:
                 raise UnsupportedFeature(f"constraint {spec.id} has no Rust encoding")
 
     def solve(self, context, bank, budget, warm_start=()):
+        self._diagnostics = {}
         self.validate_capabilities(context.problem, context.registry)
         budget.check()
         executable = self.executable or os.environ.get("PATHOPT_RUST_BIN") or shutil.which("pathopt-core")
@@ -200,6 +206,12 @@ class RustSelector:
         result = json.loads(stdout)
         if result.get("schema_version") != 1:
             raise ValidationError("invalid native protocol version")
+        for key in ("nodes", "elapsed_ms", "resource_bound_prunes", "bounded_resource_rows"):
+            value = result.get(key)
+            if value is not None:
+                if type(value) is not int or value < 0:
+                    raise ValidationError("invalid native selection diagnostics")
+                self._diagnostics[key] = value
         indices = result["selected"]
         if any(type(i) is not int or not 0 <= i < len(paths) for i in indices) or len(set(indices)) != len(
             indices

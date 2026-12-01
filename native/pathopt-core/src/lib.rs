@@ -40,6 +40,8 @@ pub struct Response {
     pub status: &'static str,
     pub proof_scope: &'static str,
     pub nodes: u64,
+    pub resource_bound_prunes: u64,
+    pub bounded_resource_rows: usize,
     pub elapsed_ms: u128,
 }
 
@@ -161,6 +163,51 @@ pub fn solve(r: Request) -> Result<Response, String> {
             }
         }
     }
+    // A domain-independent bound: every remaining partition contributes exactly one candidate.
+    // Keep at most 64 resource rows and 1M u128 cells per table (32 MiB combined).
+    // Unselected rows retain their full original feasibility checks below.
+    let limit = Duration::from_millis(r.time_limit_ms);
+    let mut resource_rows: Vec<usize> = if missing || start.elapsed() >= limit {
+        vec![]
+    } else {
+        r.bounds
+            .iter()
+            .enumerate()
+            .filter(|(_, b)| b.minimum > 0 || b.maximum < u64::MAX)
+            .map(|(i, _)| i)
+            .collect()
+    };
+    resource_rows.sort_by_key(|&i| std::cmp::Reverse(r.bounds[i].minimum > 0));
+    resource_rows.truncate(64.min(1_000_000 / (r.partitions + 1)));
+    let width = resource_rows.len();
+    let mut remaining_min = vec![0u128; (r.partitions + 1) * width];
+    let mut remaining_max = vec![0u128; (r.partitions + 1) * width];
+    let mut bounds_ready = true;
+    'build_bounds: for d in (0..r.partitions).rev() {
+        for (j, &row) in resource_rows.iter().enumerate() {
+            let (mut low, mut high) = (u64::MAX, 0u64);
+            for (visited, &candidate) in groups[d].iter().enumerate() {
+                if visited.is_multiple_of(1024) && start.elapsed() >= limit {
+                    bounds_ready = false;
+                    break 'build_bounds;
+                }
+                let value = r.candidates[candidate].usage[row];
+                low = low.min(value);
+                high = high.max(value);
+            }
+            remaining_min[d * width + j] = remaining_min[(d + 1) * width + j] + low as u128;
+            remaining_max[d * width + j] = remaining_max[(d + 1) * width + j] + high as u128;
+        }
+    }
+    if !bounds_ready {
+        // An unfinished bound is not a proof. Fall back to the unchanged exact search/warm incumbent.
+        resource_rows.clear();
+    }
+    let resource_infeasible = resource_rows.iter().enumerate().any(|(j, &row)| {
+        remaining_min[j] > r.bounds[row].maximum as u128
+            || remaining_max[j] < r.bounds[row].minimum as u128
+    });
+    let mut resource_bound_prunes = u64::from(resource_infeasible);
     let mut next = vec![0_usize; r.partitions];
     let mut choice = vec![0_usize; r.partitions];
     let mut active = vec![false; r.candidates.len()];
@@ -168,9 +215,9 @@ pub fn solve(r: Request) -> Result<Response, String> {
     let mut score = vec![0_i64; phases];
     let mut depth = 0;
     let mut nodes = 0;
-    let mut complete = missing;
+    let mut complete = missing || resource_infeasible;
     loop {
-        if missing {
+        if missing || resource_infeasible {
             break;
         }
         if start.elapsed() >= Duration::from_millis(r.time_limit_ms) || nodes >= r.node_limit {
@@ -217,6 +264,14 @@ pub fn solve(r: Request) -> Result<Response, String> {
         {
             continue;
         }
+        if resource_rows.iter().enumerate().any(|(j, &row)| {
+            let used = usage[row] as u128 + c.usage[row] as u128;
+            used + remaining_min[(depth + 1) * width + j] > r.bounds[row].maximum as u128
+                || used + remaining_max[(depth + 1) * width + j] < r.bounds[row].minimum as u128
+        }) {
+            resource_bound_prunes += 1;
+            continue;
+        }
         let optimistic: Vec<i64> = score
             .iter()
             .zip(&c.scores)
@@ -261,6 +316,8 @@ pub fn solve(r: Request) -> Result<Response, String> {
         selected: best,
         scores: best_score.unwrap_or_default(),
         nodes,
+        resource_bound_prunes,
+        bounded_resource_rows: resource_rows.len(),
         elapsed_ms: start.elapsed().as_millis(),
     })
 }
@@ -306,6 +363,75 @@ mod tests {
         let s = solve(r).unwrap();
         assert_eq!(s.scores, vec![3]);
     }
+    #[test]
+    fn remaining_coverage_prunes_dead_branches_within_small_node_budget() {
+        let n = 20;
+        let mut r = request();
+        r.partitions = n;
+        r.candidates = (0..n)
+            .flat_map(|partition| {
+                [
+                    Candidate {
+                        id: format!("zero:{partition}"),
+                        partition,
+                        scores: vec![2],
+                        usage: vec![0],
+                    },
+                    Candidate {
+                        id: format!("one:{partition}"),
+                        partition,
+                        scores: vec![1],
+                        usage: vec![1],
+                    },
+                ]
+            })
+            .collect();
+        r.bounds = vec![Bound {
+            minimum: n as u64,
+            maximum: n as u64,
+        }];
+        r.node_limit = 100;
+        let result = solve(r).unwrap();
+        assert_eq!(result.status, "OPTIMAL");
+        assert_eq!(result.scores, vec![20]);
+        assert!(result.nodes < 60);
+        assert!(result.resource_bound_prunes >= 20);
+    }
+
+    #[test]
+    fn required_resource_load_can_prove_restricted_bank_infeasible() {
+        let mut r = request();
+        for c in &mut r.candidates {
+            c.usage = vec![1];
+        }
+        r.bounds[0].maximum = 1;
+        let result = solve(r).unwrap();
+        assert_eq!(result.status, "INFEASIBLE_RESTRICTED_BANK");
+        assert_eq!(result.nodes, 0);
+        assert_eq!(result.proof_scope, "none");
+    }
+
+    #[test]
+    fn resource_bound_aggregation_does_not_overflow_u64() {
+        let mut r = request();
+        for c in &mut r.candidates {
+            c.usage = vec![u64::MAX];
+        }
+        r.bounds[0].maximum = u64::MAX;
+        let result = solve(r).unwrap();
+        // u64::MAX row is not indexed, but exact checked-add feasibility must still reject overflow.
+        assert_eq!(result.status, "INFEASIBLE_RESTRICTED_BANK");
+        let mut r = request();
+        for c in &mut r.candidates {
+            c.usage = vec![u64::MAX];
+        }
+        r.bounds[0].minimum = u64::MAX;
+        r.bounds[0].maximum = u64::MAX;
+        let result = solve(r).unwrap();
+        assert_eq!(result.status, "INFEASIBLE_RESTRICTED_BANK");
+        assert_eq!(result.nodes, 0);
+    }
+
     #[test]
     fn unknown_fields_rejected() {
         assert!(serde_json::from_str::<Request>(r#"{"schema_version":1,"secret":3}"#).is_err());

@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.0 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.4 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -163,3 +163,15 @@ The flow kernel reuses insertion labels and permutation buffers and batches dead
 work. Rust correctness tests compare insertion scores and descent moves with naive references. Native protocol
 and Python validation stay unchanged; this does not port every domain or the full solver to Rust. See
 [native scope and measurement](native-backend.md) for the predeclared synthetic throughput experiment.
+
+## 0.2.4 cross-domain restricted-bank pruning
+
+The Rust selector bounds remaining resource usage across partitions with exact u128 arithmetic. It can reject
+impossible capacity/coverage branches before enumerating their completions. Memory is bounded; non-indexed
+rows keep all exact original checks, and interrupted bound construction never provides an infeasibility proof.
+Selector statistics reach the owned public result diagnostics. Seven tiny domain models agree with an independent
+exhaustive selector, in addition to the existing 50 random differential banks. These checks establish reference
+correctness, not scalable routing support or production BL/Reuth parity. Unsupported global terms still fail.
+
+A 12-family public-data screening campaign uses frozen configurations, licensed Hexaly and CP-SAT comparisons,
+equal declared per-case resources, rotated execution order and original traces. See [the observations and limits](cross-family-screen.md).

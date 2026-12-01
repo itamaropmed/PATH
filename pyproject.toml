@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pathopt-sdk"
-version = "0.2.3"
+version = "0.2.4"
 description = "Extensible pathway-bank optimization with explicit objectives and validation"
 readme = "SDK_README.md"
 requires-python = ">=3.14,<3.15"
