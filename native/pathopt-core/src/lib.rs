@@ -1,5 +1,6 @@
 //! Versioned, bounded, exact-integer bank selection. No original-problem proof.
 pub mod flow;
+pub mod maxcut;
 pub mod packing;
 pub mod project;
 use serde::{Deserialize, Serialize};

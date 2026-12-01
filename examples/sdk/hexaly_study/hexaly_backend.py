@@ -18,6 +18,20 @@ import time
 
 def build_model(optimizer, data, budget):
     m = optimizer.model
+    if data.family == "maxcut":
+        sides = [m.bool() for _ in range(data.graph.vertices)]
+        objective = m.sum([w * m.neq(sides[a], sides[b]) for a, b, w in data.graph.edges])
+        m.constraint(sides[0] == 0)
+        m.maximize(objective)
+
+        def decode():
+            return [int(s.value) for s in sides]
+
+        def warm(solution):
+            for variable, side in zip(sides, solution):
+                variable.value = side
+
+        return objective, decode, warm
     if data.family == "mode_schedule":
         from .mode_backend import build
 

@@ -1,6 +1,6 @@
 # PATH SDK development roadmap
 
-The current artifact is 0.2.5, a standalone release candidate. Each step below has an acceptance gate; broad
+The current artifact is 0.2.6, a standalone release candidate. Each step below has an acceptance gate; broad
 problem coverage will come from independently verified adapters, not a claim that one decomposition fits all.
 
 ## 1. Execution isolation and checkpoint compatibility

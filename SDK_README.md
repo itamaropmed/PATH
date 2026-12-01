@@ -70,7 +70,7 @@ model or solution code was copied. `status=planned` entries are **not implemente
 
 ## Important status
 
-This is PATH solver 0.2.5, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
+This is PATH solver 0.2.6, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
 parity against engine `991e9d2` with `models==8.1.0` must be run inside that private environment before production
 rollout. See [production bridge](docs/sdk/production-bridge.md) and [release gates](docs/sdk/STATUS.md).
 A restricted-bank proof is never presented as global optimality of the original problem.
@@ -139,3 +139,9 @@ or certify all 76 catalogue entries. See [cross-family screening](docs/sdk/cross
 Use `PluginSpec(name="mode_schedule_cp", parameters={"adaptive": True, "fix_starts": False})` for stall-aware scheduling repairs,
 or `PluginSpec(name="tabu", parameters={"restart_after": 12})` for feasible per-partition restarts.
 Both retain the existing defaults and preserve validated incumbents. See [founders' research and exact scope](docs/sdk/founders-research.md).
+
+## Full-catalogue programme and native graph search (0.2.6)
+
+See the [76-entry execution queue and implementation gaps](docs/sdk/catalogue-programme.md).
+`MaxCutModel` adds a native incremental graph generator with ordinary validated PATH bank selection.
+Build `pathopt-maxcut` and set `PATHOPT_MAXCUT_BIN` to use it; the core installation remains Python-only.

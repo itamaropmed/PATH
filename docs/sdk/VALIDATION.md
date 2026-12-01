@@ -155,3 +155,13 @@ tiny independently known optimum passes in the authorized licensed Energy1 runti
 The final 0.2.5 commit passed both GitHub CI runs, including native checks, installation, all Python tests,
 end-to-end examples and wheel build. [Convergence evidence](convergence-study.md) retains experimental
 regressions, original versus structured Hexaly encodings and serial replay provenance.
+
+## 2026-12-01 — 0.2.6 catalogue execution and Max-Cut
+
+The full local suite before the campaign-continuation regression reports **330 passed, 17 skipped**;
+the additional continuation regression passes separately. Native tests report **24 passed, 1 ignored**.
+Max-Cut tests validate incremental gains against full recomputation for every state of a signed multigraph,
+check integer envelopes and zero-budget retention, bound tiny heuristic results by exhaustive optima and
+validate the end-to-end SDK result. A three-backend licensed tiny optimum gate passes on Energy1.
+The catalogue planner retains all 76 entries and cannot label incomplete, mismatched or failed comparisons
+as wins. Malformed data is recorded without aborting later campaign cases.

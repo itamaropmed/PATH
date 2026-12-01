@@ -109,3 +109,7 @@ __all__ += ["ExecutionMode", "ModeScheduleModel", "ModeTask"]
 from .schedule_templates import load_schedule
 
 __all__ += ["load_schedule"]
+
+from .maxcut import MaxCutModel, read_maxcut
+
+__all__ += ["MaxCutModel", "read_maxcut"]
