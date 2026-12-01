@@ -72,7 +72,7 @@ impl Inst {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, PartialEq)]
 struct Route {
     c: Vec<usize>,
     load: i64,
@@ -148,13 +148,29 @@ impl Route {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, PartialEq)]
 struct Sol {
     routes: Vec<Route>,
     of: Vec<usize>, // route index of each customer (usize::MAX = unassigned)
 }
 
 impl Sol {
+    fn reuse_from(&mut self, source: &Self) {
+        self.routes.truncate(source.routes.len());
+        for (i, route) in source.routes.iter().enumerate() {
+            if let Some(target) = self.routes.get_mut(i) {
+                target.c.clone_from(&route.c);
+                target.start.clone_from(&route.start);
+                target.latest.clone_from(&route.latest);
+                target.load = route.load;
+                target.dist = route.dist;
+            } else {
+                self.routes.push(route.clone());
+            }
+        }
+        self.of.clone_from(&source.of);
+    }
+
     fn distance(&self) -> i64 {
         self.routes.iter().map(|r| r.dist).sum()
     }
@@ -253,16 +269,16 @@ fn recreate(inst: &Inst, sol: &mut Sol, rng: &mut Rng, removed: &mut Vec<usize>)
                 if rng.unit() < BLINK {
                     continue;
                 }
-                if let Some(delta) = r.insertion(inst, v, k) {
-                    if best.map_or(true, |(b, _, _)| delta < b) {
-                        best = Some((delta, t, k));
-                    }
+                if let Some(delta) = r.insertion(inst, v, k)
+                    && best.is_none_or(|(b, _, _)| delta < b)
+                {
+                    best = Some((delta, t, k));
                 }
             }
         }
         // an empty vehicle is a candidate whenever the fleet allows it (distance objective)
         let open = sol.routes.iter().filter(|r| !r.c.is_empty()).count() < inst.fleet;
-        if open && best.map_or(false, |(b, _, _)| inst.d(0, v) + inst.d(v, 0) < b) {
+        if open && best.is_some_and(|(b, _, _)| inst.d(0, v) + inst.d(v, 0) < b) {
             best = None;
         }
         match best {
@@ -284,7 +300,7 @@ fn recreate(inst: &Inst, sol: &mut Sol, rng: &mut Rng, removed: &mut Vec<usize>)
 }
 
 /// Neighbour-list 2-opt descent on one route (symmetric distances, no time windows).
-fn two_opt(inst: &Inst, r: &mut Route, pos: &mut Vec<usize>) -> bool {
+fn two_opt(inst: &Inst, r: &mut Route, pos: &mut [usize]) -> bool {
     const K: usize = 12;
     let mut t: Vec<usize> = Vec::with_capacity(r.c.len() + 2);
     t.push(0);
@@ -341,7 +357,7 @@ fn two_opt(inst: &Inst, r: &mut Route, pos: &mut Vec<usize>) -> bool {
     any
 }
 
-fn polish(inst: &Inst, sol: &mut Sol, pos: &mut Vec<usize>) {
+fn polish(inst: &Inst, sol: &mut Sol, pos: &mut [usize]) {
     if inst.tw || !inst.symmetric {
         return;
     }
@@ -375,21 +391,29 @@ fn offer_pool(shared: &Mutex<Shared>, sol: &Sol, limit: usize) {
     }
 }
 
-fn worker(
-    inst: &Inst,
-    start: Sol,
+struct WorkerConfig {
     fleet: usize,
     seed: u64,
     deadline: Instant,
     t0: f64,
     t1: f64,
     limit: usize,
-    shared: &Mutex<Shared>,
-) {
+}
+
+fn worker(inst: &Inst, start: Sol, config: WorkerConfig, shared: &Mutex<Shared>) {
+    let WorkerConfig {
+        fleet,
+        seed,
+        deadline,
+        t0,
+        t1,
+        limit,
+    } = config;
     let mut rng = Rng(seed | 1);
     let mut cur = start;
     let mut cur_cost = cur.cost(inst, fleet);
     let mut best = cur.clone();
+    let mut cand = cur.clone();
     let mut best_cost = cur_cost;
     let mut removed = Vec::new();
     let mut pos = vec![usize::MAX; inst.n];
@@ -411,7 +435,7 @@ fn worker(
             temp = t0 * (t1 / t0).powf(frac.min(1.0));
         }
         it += 1;
-        let mut cand = cur.clone();
+        cand.reuse_from(&cur);
         ruin(inst, &mut cand, &mut rng, &mut removed);
         recreate(inst, &mut cand, &mut rng, &mut removed);
         if long_routes {
@@ -420,13 +444,13 @@ fn worker(
         }
         let cost = cand.cost(inst, fleet);
         if (cost as f64) < cur_cost as f64 - temp * rng.unit().max(1e-300).ln() {
-            cur = cand;
+            std::mem::swap(&mut cur, &mut cand);
             cur_cost = cost;
             acc += 1;
             if cost < best_cost {
                 polish(inst, &mut cur, &mut pos);
                 cur_cost = cur.cost(inst, fleet);
-                best = cur.clone();
+                best.reuse_from(&cur);
                 best_cost = cur_cost;
                 offer_pool(shared, &best, limit);
             } else if acc % 50 == 0 {
@@ -438,7 +462,7 @@ fn worker(
     let mut g = shared.lock().unwrap();
     g.iterations += it;
     g.accepted += acc;
-    if g.best.as_ref().map_or(true, |(c, _)| best_cost < *c) {
+    if g.best.as_ref().is_none_or(|(c, _)| best_cost < *c) {
         g.best = Some((best_cost, best));
     }
 }
@@ -474,10 +498,10 @@ pub fn solve(req: Request) -> Result<Response, String> {
         (vec![0; n], vec![INF; n], vec![0; n])
     };
     let mut near: Vec<Vec<usize>> = vec![vec![]; n];
-    for i in 1..n {
+    for (i, row) in near.iter_mut().enumerate().skip(1) {
         let mut v: Vec<usize> = (1..n).collect();
         v.sort_by_key(|&j| (req.dist[i * n + j], j));
-        near[i] = v;
+        *row = v;
     }
     let max_row = (0..n)
         .map(|i| (0..n).map(|j| req.dist[i * n + j]).max().unwrap_or(0))
@@ -547,8 +571,21 @@ pub fn solve(req: Request) -> Result<Response, String> {
                 .seed
                 .wrapping_add(0x5851_f42d_4c95_7f2d_u64.wrapping_mul(w as u64 + 1));
             let (t0, t1, fleet) = (req.temperature_start, req.temperature_end, req.max_vehicles);
-            scope
-                .spawn(move || worker(&inst, start, fleet, seed, deadline, t0, t1, limit, &shared));
+            scope.spawn(move || {
+                worker(
+                    &inst,
+                    start,
+                    WorkerConfig {
+                        fleet,
+                        seed,
+                        deadline,
+                        t0,
+                        t1,
+                        limit,
+                    },
+                    &shared,
+                )
+            });
         }
     });
     let g = shared.lock().unwrap();
@@ -718,6 +755,57 @@ mod tests {
                     (None, None) => {}
                 }
             }
+        }
+    }
+    #[test]
+    fn reusable_candidate_buffers_match_clone_reference_after_acceptance_and_rejection() {
+        let r = grid(30, false);
+        let n = r.n;
+        let inst = Inst {
+            n,
+            d: r.dist,
+            q: r.demand,
+            cap: r.capacity,
+            a: vec![0; n],
+            b: vec![INF; n],
+            s: vec![0; n],
+            near: (0..n)
+                .map(|i| {
+                    let mut v: Vec<usize> = (1..n).collect();
+                    v.sort_by_key(|&j| (r.seed.wrapping_add((i + j) as u64), j));
+                    v
+                })
+                .collect(),
+            penalty: 1_000_000,
+            fleet: n,
+            tw: false,
+            symmetric: true,
+        };
+        let mut source = Sol {
+            routes: vec![],
+            of: vec![usize::MAX; n],
+        };
+        let mut seed = Rng(1);
+        let mut missing: Vec<usize> = (1..n).collect();
+        recreate(&inst, &mut source, &mut seed, &mut missing);
+        let mut reference = source.clone();
+        let mut scratch = source.clone();
+        let (mut a, mut b) = (Rng(7), Rng(7));
+        for step in 0..120 {
+            let mut expected = reference.clone();
+            scratch.reuse_from(&source);
+            let (mut left, mut right) = (vec![], vec![]);
+            ruin(&inst, &mut expected, &mut a, &mut left);
+            recreate(&inst, &mut expected, &mut a, &mut left);
+            ruin(&inst, &mut scratch, &mut b, &mut right);
+            recreate(&inst, &mut scratch, &mut b, &mut right);
+            assert_eq!(scratch, expected);
+            assert_eq!(a.0, b.0);
+            if step % 3 != 0 {
+                reference = expected;
+                std::mem::swap(&mut source, &mut scratch);
+            }
+            assert_eq!(source, reference);
         }
     }
 }

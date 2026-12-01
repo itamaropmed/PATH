@@ -18,6 +18,9 @@ This module uses only the standard library on top of the SDK, so it runs whereve
 from __future__ import annotations
 
 import hmac
+from copy import deepcopy
+import math
+import signal
 import json
 import multiprocessing as mp
 import os
@@ -39,15 +42,15 @@ MAX_BODY = 64 * 1024 * 1024
 
 
 def _routing(text, params, seconds, workers, seed, report):
-    from .routing import read_vrplib, solve
+    from .routing import read_routing, solve
 
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "instance.vrp"
         path.write_text(text)
-        model = read_vrplib(path, kind=params.get("kind"))
+        model = read_routing(path, kind=params.get("kind"))
 
     def on_incumbent(elapsed, routes, distance):
-        report(distance / model.scale, routes)
+        report(distance / model.scale, {"routes": routes})
 
     result = solve(
         model,
@@ -76,9 +79,11 @@ def _maxcut(text, params, seconds, workers, seed, report):
 
     def observe(elapsed, paths, _report):
         sides = [p.payload["side"] for p in sorted(paths, key=lambda p: int(p.partition))]
-        report(graph.evaluate(sides), sides)
+        report(graph.evaluate(sides), {"sides": sides})
 
-    result = graph.solve(seconds, workers=workers, seed=seed, on_incumbent=observe)
+    result = graph.solve(
+        seconds, workers=workers, seed=seed, on_incumbent=observe, warmup_seconds=params.get("warmup_seconds")
+    )
     sides = [p.payload["side"] for p in sorted(result.selected, key=lambda p: int(p.partition))]
     return {
         "objective": graph.evaluate(sides),
@@ -95,15 +100,17 @@ class Family:
     formats: tuple[str, ...]
     run: object
     description: str
+    parameters: tuple[str, ...] = ()
 
 
 FAMILIES = {
     "routing": Family(
         "routing",
         "minimize",
-        ("vrplib",),
+        ("vrplib", "solomon"),
         _routing,
         "TSP / CVRP / CVRPTW: native route search + exact route-bank master; distance objective",
+        ("master", "kind"),
     ),
     "maxcut": Family(
         "maxcut",
@@ -111,6 +118,7 @@ FAMILIES = {
         ("biqmac",),
         _maxcut,
         "Weighted Max-Cut with signed and parallel edges; incremental native flips + bank selection",
+        ("warmup_seconds",),
     ),
 }
 
@@ -118,15 +126,28 @@ FAMILIES = {
 # ----------------------------------------------------------------------------- job processes
 
 
-def _child(family, text, params, seconds, workers, seed, events):
+def _child(family, text, params, seconds, workers, seed, events, started, group_ready):
     """Run one job in a fresh process; every event is a plain JSON-compatible dict."""
-    started = time.monotonic()
+    if os.name == "posix" and os.getpgrp() != os.getpid():
+        os.setsid()  # Native subprocesses inherit this job-owned process group.
+    if os.name == "posix":
+        group_ready.set()
 
     def report(objective, solution):
-        events.put({"type": "incumbent", "seconds": time.monotonic() - started, "objective": objective})
+        events.put(
+            {
+                "type": "incumbent",
+                "seconds": time.monotonic() - started,
+                "objective": objective,
+                "solution": deepcopy(solution),
+            }
+        )
 
     try:
-        result = FAMILIES[family].run(text, params, seconds, workers, seed, report)
+        remaining = seconds - (time.monotonic() - started)
+        if remaining <= 0:
+            raise TimeoutError("worker startup exhausted the job budget")
+        result = FAMILIES[family].run(text, params, remaining, workers, seed, report)
         events.put({"type": "done", "seconds": time.monotonic() - started, **result})
     except BaseException as exc:  # noqa: BLE001 - reported to the job owner, the process then exits
         events.put(
@@ -151,11 +172,14 @@ class Job:
     submitted: float = field(default_factory=time.time)
     status: str = "queued"  # queued, running, completed, failed, cancelled
     started: float | None = None
+    monotonic_started: float | None = None
     finished: float | None = None
     trace: list = field(default_factory=list)
     result: dict | None = None
+    incumbent: dict | None = None
     error: str | None = None
     process: object = None
+    group_ready: object = None
     events: object = None
 
     def view(self, *, solution=False):
@@ -173,20 +197,40 @@ class Job:
             "started": self.started,
             "finished": self.finished,
             "best_objective": best,
-            "trace": self.trace,
+            "trace": deepcopy(self.trace),
             "error": self.error,
         }
         if self.result:
             out["proof_scope"] = self.result.get("proof_scope", "none")
             out["diagnostics"] = self.result.get("diagnostics", {})
             if solution:
-                out["solution"] = self.result.get("solution")
+                out["solution"] = deepcopy(self.result.get("solution"))
+        if solution and "solution" not in out and self.incumbent is not None:
+            out["solution"] = deepcopy(self.incumbent)
+            out["proof_scope"] = "none"
+            out["solution_status"] = "validated_incumbent"
         return out
 
 
 class JobManager:
     def __init__(self, max_workers=None, max_seconds=3600.0, grace_seconds=5.0):
-        self.max_workers = max_workers or os.cpu_count() or 1
+        self.max_workers = (os.cpu_count() or 1) if max_workers is None else max_workers
+        if type(self.max_workers) is not int or self.max_workers < 1:
+            raise ValueError("max_workers must be a positive integer")
+        if (
+            isinstance(max_seconds, bool)
+            or not isinstance(max_seconds, (int, float))
+            or not math.isfinite(max_seconds)
+            or max_seconds <= 0
+        ):
+            raise ValueError("max_seconds must be finite and positive")
+        if (
+            isinstance(grace_seconds, bool)
+            or not isinstance(grace_seconds, (int, float))
+            or not math.isfinite(grace_seconds)
+            or grace_seconds < 0
+        ):
+            raise ValueError("grace_seconds must be finite and nonnegative")
         self.max_seconds = max_seconds
         self.grace = grace_seconds
         self.jobs: dict[str, Job] = {}
@@ -199,6 +243,8 @@ class JobManager:
 
     # -- API
     def submit(self, body):
+        if not isinstance(body, dict) or self.stopped.is_set():
+            raise ValueError("service is closed or submission is not an object")
         family = body.get("family")
         if family not in FAMILIES:
             raise ValueError(f"unknown family {family!r}; available: {sorted(FAMILIES)}")
@@ -208,7 +254,7 @@ class JobManager:
         seconds = body.get("seconds", 10)
         workers = body.get("workers", 1)
         seed = body.get("seed", 0)
-        params = body.get("parameters", {}) or {}
+        params = body.get("parameters", {})
         if (
             not isinstance(seconds, (int, float))
             or isinstance(seconds, bool)
@@ -221,7 +267,22 @@ class JobManager:
             raise ValueError("seed must be a nonnegative 31-bit integer")
         if not isinstance(params, dict) or "executable" in params:
             raise ValueError("parameters must be an object; executables are configured by the server")
-        job = Job(uuid.uuid4().hex, family, text, params, float(seconds), workers, seed)
+        if set(params) - set(FAMILIES[family].parameters):
+            raise ValueError("unknown parameters for " + family)
+        if "master" in params and type(params["master"]) is not bool:
+            raise ValueError("master must be boolean")
+        if "kind" in params and params["kind"] is not None and not isinstance(params["kind"], str):
+            raise ValueError("kind must be a string")
+        if "warmup_seconds" in params:
+            value = params["warmup_seconds"]
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+                or value <= 0
+            ):
+                raise ValueError("warmup_seconds must be finite and positive")
+        job = Job(uuid.uuid4().hex, family, text, dict(params), float(seconds), workers, seed)
         with self.lock:
             self.jobs[job.id] = job
             self.pending.append(job.id)
@@ -240,22 +301,50 @@ class JobManager:
                 self.pending.remove(job_id)
                 job.status, job.finished = "cancelled", time.time()
             elif job.status == "running":
-                job.process.terminate()
+                self._stop_job(job)
                 job.status, job.finished = "cancelled", time.time()
             return job
+
+    @staticmethod
+    def _stop_job(job):
+        process = job.process
+        if process is None:
+            return
+        if os.name == "posix" and job.group_ready is not None and job.group_ready.is_set():
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            return
+        if process.is_alive():
+            process.kill()
 
     def close(self):
         self.stopped.set()
         with self.lock:
-            for job in self.jobs.values():
-                if job.status == "running":
-                    job.process.terminate()
-                    job.status = "cancelled"
+            jobs = list(self.jobs.values())
+            for job in jobs:
+                self._stop_job(job)
+                if job.status in ("queued", "running"):
+                    job.status, job.finished = "cancelled", time.time()
+            self.pending.clear()
         self.thread.join(timeout=2)
+        for job in jobs:
+            if job.process is not None:
+                job.process.join(timeout=0.5)
+                if not job.process.is_alive():
+                    job.process = None
+                    if job.events is not None:
+                        job.events.close()
 
     # -- scheduler
     def _running_workers(self):
-        return sum(j.workers for j in self.jobs.values() if j.status == "running")
+        # A result or cancellation does not release CPU allowance until its worker exits.
+        return sum(
+            j.workers
+            for j in self.jobs.values()
+            if j.process is not None and (j.status == "running" or j.process.is_alive())
+        )
 
     def _loop(self):
         while not self.stopped.is_set():
@@ -266,28 +355,45 @@ class JobManager:
                         break
                     self.pending.pop(0)
                     self._start(job)
-                running = [
-                    j for j in self.jobs.values() if j.status in ("running", "cancelled") and j.process
-                ]
+                running = [j for j in self.jobs.values() if j.process is not None]
             for job in running:
                 self._drain(job)
             time.sleep(0.02)
 
     def _start(self, job):
         job.events = self.ctx.Queue()
+        job.group_ready = self.ctx.Event()
         params = dict(job.params)
         if job.family == "routing":
             params["executable"] = os.environ.get("PATHOPT_ROUTING_BIN")
+        job.monotonic_started = time.monotonic()
         job.process = self.ctx.Process(
             target=_child,
-            args=(job.family, job.text, params, job.seconds, job.workers, job.seed, job.events),
+            args=(
+                job.family,
+                job.text,
+                params,
+                job.seconds,
+                job.workers,
+                job.seed,
+                job.events,
+                job.monotonic_started,
+                job.group_ready,
+            ),
             daemon=True,
         )
         job.status, job.started = "running", time.time()
-        job.process.start()
+        try:
+            job.process.start()
+        except Exception as exc:
+            job.status, job.finished = "failed", time.time()
+            job.error = "worker start failed: " + type(exc).__name__ + ": " + str(exc)
+            job.process = None
+            job.text = ""
+            job.events.close()
 
     def _drain(self, job):
-        while True:
+        while job.status == "running":
             try:
                 event = job.events.get_nowait()
             except queue.Empty, OSError, ValueError:
@@ -297,6 +403,7 @@ class JobManager:
                     continue
                 if event["type"] == "incumbent":
                     job.trace.append({"seconds": event["seconds"], "objective": event["objective"]})
+                    job.incumbent = event.get("solution")
                 elif event["type"] == "done":
                     job.result = {k: v for k, v in event.items() if k not in ("type",)}
                     job.status, job.finished = "completed", time.time()
@@ -304,14 +411,22 @@ class JobManager:
                     job.error = event["error"]
                     job.status, job.finished = "failed", time.time()
         with self.lock:
-            overdue = job.status == "running" and time.time() - job.started > job.seconds + self.grace
+            overdue = (
+                job.status == "running"
+                and time.monotonic() - job.monotonic_started > job.seconds + self.grace
+            )
             if overdue:
-                job.process.terminate()
+                self._stop_job(job)
                 job.error = "job exceeded its time limit plus grace period and was stopped"
                 job.status, job.finished = "failed", time.time()
-            if job.status != "running" and not job.process.is_alive():
+            if not job.process.is_alive():
+                if job.status == "running":
+                    self._stop_job(job)
+                    job.status, job.finished = "failed", time.time()
+                    job.error = "worker exited without reporting a result"
                 job.process.join(timeout=0)
                 job.process = None
+                job.events.close()
                 job.text = ""  # release instance memory; results stay available
 
 
@@ -358,7 +473,12 @@ def make_handler(manager, token=None):
                 return self._send(
                     200,
                     {
-                        name: {"sense": f.sense, "formats": f.formats, "description": f.description}
+                        name: {
+                            "sense": f.sense,
+                            "formats": f.formats,
+                            "description": f.description,
+                            "parameters": f.parameters,
+                        }
                         for name, f in FAMILIES.items()
                     },
                 )

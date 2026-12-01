@@ -132,6 +132,48 @@
       "file": "1-Pat2.rcp",
       "status": "parsed",
       "error": null
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-cvrp",
+      "file": "0-A-n32-k5.vrp",
+      "status": "parsed",
+      "error": null,
+      "nodes": 32
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-cvrp",
+      "file": "1-A-n33-k5.vrp",
+      "status": "parsed",
+      "error": null,
+      "nodes": 33
+    },
+    {
+      "id": "traveling-salesman-problem-tsp",
+      "file": "0-br17.atsp",
+      "status": "parsed",
+      "error": null,
+      "nodes": 17
+    },
+    {
+      "id": "traveling-salesman-problem-tsp",
+      "file": "1-ft53.atsp",
+      "status": "parsed",
+      "error": null,
+      "nodes": 53
+    },
+    {
+      "id": "vehicle-routing-problem-with-time-windows-cvrptw",
+      "file": "0-C101.100.txt",
+      "status": "parsed",
+      "error": null,
+      "nodes": 101
+    },
+    {
+      "id": "vehicle-routing-problem-with-time-windows-cvrptw",
+      "file": "1-C101.25.txt",
+      "status": "parsed",
+      "error": null,
+      "nodes": 26
     }
   ]
 }

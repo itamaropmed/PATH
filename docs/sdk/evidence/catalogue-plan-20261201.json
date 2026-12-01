@@ -141,12 +141,14 @@
       "id": "capacitated-vehicle-routing-problem-cvrp",
       "title": "Capacitated Vehicle Routing Problem (CVRP)",
       "reference_url": "https://www.hexaly.com/templates/capacitated-vehicle-routing-problem-cvrp",
-      "runner": null,
-      "status": "implementation_needed",
+      "runner": "routing",
+      "status": "ready_to_attempt",
       "candidate_files": 2,
-      "selected_paths": [],
+      "selected_paths": [
+        "capacitated-vehicle-routing-problem-cvrp/0-A-n32-k5.vrp",
+        "capacitated-vehicle-routing-problem-cvrp/1-A-n33-k5.vrp"
+      ],
       "gaps": [
-        "exact_reader_model_validator_and_baselines_needed",
         "representative_comparison_and_competitive_gate_pending"
       ],
       "certified_win": false
@@ -973,12 +975,14 @@
       "id": "traveling-salesman-problem-tsp",
       "title": "Traveling Salesman Problem (TSP)",
       "reference_url": "https://www.hexaly.com/templates/traveling-salesman-problem-tsp",
-      "runner": null,
-      "status": "implementation_needed",
+      "runner": "routing",
+      "status": "ready_to_attempt",
       "candidate_files": 2,
-      "selected_paths": [],
+      "selected_paths": [
+        "traveling-salesman-problem-tsp/0-br17.atsp",
+        "traveling-salesman-problem-tsp/1-ft53.atsp"
+      ],
       "gaps": [
-        "exact_reader_model_validator_and_baselines_needed",
         "representative_comparison_and_competitive_gate_pending"
       ],
       "certified_win": false
@@ -1029,12 +1033,14 @@
       "id": "vehicle-routing-problem-with-time-windows-cvrptw",
       "title": "Vehicle Routing Problem with Time Windows (CVRPTW)",
       "reference_url": "https://www.hexaly.com/templates/vehicle-routing-problem-with-time-windows-cvrptw",
-      "runner": null,
-      "status": "implementation_needed",
+      "runner": "routing",
+      "status": "ready_to_attempt",
       "candidate_files": 2,
-      "selected_paths": [],
+      "selected_paths": [
+        "vehicle-routing-problem-with-time-windows-cvrptw/0-C101.100.txt",
+        "vehicle-routing-problem-with-time-windows-cvrptw/1-C101.25.txt"
+      ],
       "gaps": [
-        "exact_reader_model_validator_and_baselines_needed",
         "representative_comparison_and_competitive_gate_pending"
       ],
       "certified_win": false

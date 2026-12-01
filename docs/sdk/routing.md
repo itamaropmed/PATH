@@ -1,6 +1,6 @@
 # Routing family (TSP / CVRP / CVRPTW)
 
-Status: development release on branch `claude/path-service`. Covers three of the 20 routing templates in
+Status: SDK 0.2.7 development release, integrating `claude/path-service` through `4205c33` on `codex/path-sdk`. Covers three of the 20 routing templates in
 the 76-entry catalogue: traveling salesman, capacitated vehicle routing and vehicle routing with time
 windows. The other routing variants (pickup-and-delivery, backhauls, multi-depot, multi-trip, split
 delivery, prize collecting, clustered, location-routing, inventory routing, time-dependent, arc routing,
@@ -16,8 +16,7 @@ limit and optional ready/due/service times. `read_vrplib` reads VRPLIB files:
   decimal and stored in tenths (`scale = 10`); reported objectives divide by the scale.
 * Explicit `FULL_MATRIX` weights; only node 1 as depot.
 
-The objective is total distance with the fleet bounded by `VEHICLES` (or unbounded if absent). This is the
-CVRPLIB/DIMACS convention, so results are directly comparable with published best-known solutions.
+The objective is total distance with the fleet bounded by `VEHICLES` (at most one route per customer if absent). TSP and ATSP always use a single tour. Published best-known solutions are comparable only after checking the same fleet, distance rounding and objective conventions. A fleet size in a filename is not inferred.
 `RoutingModel.evaluate` is the single independent validator used by PATH and by every comparison method.
 
 ## Algorithm (PATH loop for routing)
@@ -36,8 +35,7 @@ CVRPLIB/DIMACS convention, so results are directly comparable with published bes
    hint; duplicate visits are removed where removal saves least, and the repaired solution is accepted only
    if the full evaluator accepts it. A mid-run selection at half time and a reserved final selection over
    the whole bank are scheduled; per-round selections switch on only after a selection has improved the
-   incumbent. `proof_scope="bank"` is only claimed for an exact partitioning optimum over the columns given
-   to the solver, never for the instance.
+   incumbent. `proof_scope="bank"` is only claimed for an exact partitioning optimum over the columns in the entire current bank, never for the instance. A priced subset optimum does not prove full-bank optimality.
 4. The better of the generator and master solutions seeds the next round.
 
 ## Comparison harness
@@ -53,3 +51,11 @@ scored by `RoutingModel.evaluate`.
 ## Results
 
 See `routing-study.md` for the dated screens.
+
+## Input ownership and exactness
+
+Distance, demand and time arrays are copied into read-only integer buffers. Fractional IDs and nonintegral matrix entries fail instead of being truncated. Indexed sections are reconciled by node ID; missing/duplicate IDs fail. Callbacks receive owned route snapshots. CP-SAT model construction consumes the selection budget.
+
+`read_routing` dispatches VRPLIB or raw Solomon text. `read_solomon` uses the explicit header fleet bound and DIMACS one-decimal truncated distances/times, reporting distance only. It does not implement Solomon's alternative lexicographic fleet-then-distance objective. ATSP FULL_MATRIX diagonal sentinels are normalized to zero; off-diagonal weights stay intact.
+
+The native worker reuses candidate buffers; seeded regression checks compare all caches and moves with the clone-based implementation. See [extension evidence](claude-extension.md) for its bounded performance screen.

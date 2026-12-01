@@ -110,3 +110,88 @@ def test_bank_master_never_worse_than_incumbent_and_rejects_forged_routes(routin
     assert not bank.add(result.routes[0], cost=m.route_distance(result.routes[0]) - 1)  # wrong cost
     routes, cost, proven = bank.master(result.routes, 1.0, 2, 0, cover=False)
     assert cost <= result.distance and m.evaluate(routes) == cost and proven
+
+
+def test_route_validation_does_not_truncate_fractional_customer_ids():
+    m = random_model(4, 9, capacity=100)
+    for bad in [[1.9, 2, 3], [True, 2, 3], ["1", 2, 3]]:
+        with pytest.raises(ValidationError):
+            m.evaluate([bad])
+        assert not RouteBank(m).add(bad)
+    assert m.evaluate([[np.int64(1), 2, 3]]) == m.evaluate([[1, 2, 3]])
+
+
+def test_routing_model_owns_immutable_integer_rules():
+    d = np.array([[0, 1], [1, 0]], dtype=np.int64)
+    q = np.array([0, 1])
+    m = RoutingModel("immutable", d, q, 2, 1)
+    d[0, 1] = 99
+    q[1] = 99
+    assert m.evaluate([[1]]) == 2
+    with pytest.raises(ValueError):
+        m.dist.setflags(write=True)
+    with pytest.raises(ValueError):
+        RoutingModel("fractional", d.astype(float), np.array([0, 1]), 2, 1)
+    with pytest.raises(ValueError):
+        RoutingModel("badscale", d, np.array([0, 1]), 2, 1, scale=0)
+
+
+def test_reduced_master_cannot_claim_an_all_bank_proof(monkeypatch):
+    m = random_model(4, 9, capacity=100)
+    bank = RouteBank(m)
+    bank.add([1, 2, 3])
+    bank.add([1])
+    bank.add([2, 3])
+    incumbent = [[1, 2, 3]]
+    monkeypatch.setattr(bank, "reduced_columns", lambda *args: [bank.routes[frozenset([1, 2, 3])]])
+    routes, cost, proven = bank.master(incumbent, 1, 1, 0, cover=False)
+    assert routes and cost == m.evaluate(routes) and not proven
+
+
+def test_callback_mutation_cannot_corrupt_routing_incumbent(routing_binary):
+    m = random_model(7, 1, capacity=100)
+
+    def mutate(elapsed, routes, cost):
+        routes[0].append(999)
+
+    result = solve(m, 1, workers=1, executable=routing_binary, on_incumbent=mutate)
+    assert m.evaluate(result.routes) == result.distance
+
+
+def test_raw_solomon_reader_uses_explicit_fixed_fleet_and_tenth_distances(tmp_path):
+    from pathopt.routing import read_routing
+
+    p = tmp_path / "renamed.txt"
+    p.write_text(
+        "C101\nVEHICLE\nNUMBER CAPACITY\n2 10\nCUSTOMER\nCUST NO. X Y DEMAND READY DUE SERVICE\n0 0 0 0 0 100 0\n1 1 1 2 0 50 1\n2 3 4 2 0 50 1\n"
+    )
+    m = read_routing(p)
+    assert m.scale == 10 and m.max_vehicles == 2 and m.capacity == 10
+    assert m.dist[0, 1] == 14 and m.service[1] == 10
+    m.evaluate([[1, 2]])
+
+
+def test_atsp_diagonal_sentinels_do_not_turn_into_multi_vehicle_problem(tmp_path):
+    from pathopt.routing import read_routing
+
+    p = tmp_path / "asymmetric"
+    p.write_text(
+        "NAME: tiny\nTYPE: ATSP\nDIMENSION: 3\nEDGE_WEIGHT_TYPE: EXPLICIT\nEDGE_WEIGHT_FORMAT: FULL_MATRIX\nEDGE_WEIGHT_SECTION\n999 1 5\n4 999 2\n3 7 999\nEOF\n"
+    )
+    m = read_routing(p)
+    assert m.max_vehicles == 1 and m.dist[0, 0] == 0 and m.evaluate([[1, 2]]) == 6
+    p.write_text(p.read_text().replace("999 1 5", "999 1.5 5"))
+    with pytest.raises(ValueError, match="fractional"):
+        read_routing(p)
+
+
+def test_vrplib_sections_are_indexed_by_ids_not_file_row_order(tmp_path):
+    p = tmp_path / "ids.vrp"
+    p.write_text(
+        "NAME: ids\nTYPE: CVRP\nDIMENSION: 3\nCAPACITY: 5\nNODE_COORD_SECTION\n2 3 0\n1 0 0\n3 0 4\nDEMAND_SECTION\n3 2\n1 0\n2 1\nDEPOT_SECTION\n1\n-1\nEOF\n"
+    )
+    m = read_vrplib(p)
+    assert m.dist[0, 1] == 3 and m.dist[0, 2] == 4 and list(m.demand) == [0, 1, 2]
+    p.write_text(p.read_text().replace("2 3 0", "3 3 0"))
+    with pytest.raises(ValueError, match="identifier"):
+        read_vrplib(p)

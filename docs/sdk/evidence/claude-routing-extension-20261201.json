@@ -1,0 +1,442 @@
+{
+  "configuration": {
+    "path": "/home/math/zarniti/PATH_Benchmarks/vrptw/inst/TSP/pr1002.vrp",
+    "seconds": 10,
+    "workers": 4,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "scope": "Isolated native-kernel ablation through identical new Python wrapper, no master, one public TSP. Alternating order; not Hexaly rebenchmark or all-instance superiority."
+  },
+  "binaries": {
+    "claude_reference": "8bed395a1c8e7eab8337ecb117a8f87bc0ebd6a5a5957fae1fbd1bae09c09fe0",
+    "reused_buffers": "727a2e9ab192d0b1df721a323f1bcedb2a605fa7ac5edb4e5433f8e89bdc9398"
+  },
+  "trials": [
+    {
+      "family": "TSP",
+      "instance": "pr1002.vrp",
+      "customers": 1001,
+      "method": "PATH no-master",
+      "seed": 0,
+      "workers": 4,
+      "budget_s": 10,
+      "direction": "minimize",
+      "status": "FEASIBLE",
+      "proof_scope": "none",
+      "errors": [],
+      "objective_at_budget": 267604.0,
+      "bks": 259045.0,
+      "infeasible_observations": 0,
+      "trace": [
+        {
+          "seconds": 0.8770471350289881,
+          "objective": 273672.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 2.74045219225809,
+          "objective": 268898.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 4.417698746081442,
+          "objective": 268706.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 5.958202846348286,
+          "objective": 268550.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 7.455692238174379,
+          "objective": 267714.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 8.906286993063986,
+          "objective": 267604.0,
+          "source": "path_incumbent"
+        }
+      ],
+      "elapsed_s": 10.135574425105006,
+      "diagnostics": {
+        "rounds": 6,
+        "iterations": 21376,
+        "master_calls": 0,
+        "master_improvements": 0,
+        "errors": [
+          "BudgetExpired: deadline"
+        ],
+        "bank_size": 1,
+        "bank_rejected": 0
+      },
+      "solver_statistics": {},
+      "sha256": "c9df9050bb796255fe701b1f5d5c6090caf848a1f5194ad87cc0fe36d2bb2f00",
+      "variant": "claude_reference",
+      "load_before": [
+        205.5,
+        217.43,
+        207.32
+      ],
+      "load_after": [
+        221.42,
+        220.44,
+        208.41
+      ]
+    },
+    {
+      "family": "TSP",
+      "instance": "pr1002.vrp",
+      "customers": 1001,
+      "method": "PATH no-master",
+      "seed": 0,
+      "workers": 4,
+      "budget_s": 10,
+      "direction": "minimize",
+      "status": "FEASIBLE",
+      "proof_scope": "none",
+      "errors": [],
+      "objective_at_budget": 264796.0,
+      "bks": 259045.0,
+      "infeasible_observations": 0,
+      "trace": [
+        {
+          "seconds": 0.907139821909368,
+          "objective": 276428.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 2.537906013894826,
+          "objective": 266442.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 4.275217239744961,
+          "objective": 265462.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 5.922303250059485,
+          "objective": 264917.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 7.445106232073158,
+          "objective": 264796.0,
+          "source": "path_incumbent"
+        }
+      ],
+      "elapsed_s": 10.020738050807267,
+      "diagnostics": {
+        "rounds": 6,
+        "iterations": 90944,
+        "master_calls": 0,
+        "master_improvements": 0,
+        "errors": [
+          "BudgetExpired: deadline"
+        ],
+        "bank_size": 1,
+        "bank_rejected": 0
+      },
+      "solver_statistics": {},
+      "sha256": "c9df9050bb796255fe701b1f5d5c6090caf848a1f5194ad87cc0fe36d2bb2f00",
+      "variant": "reused_buffers",
+      "load_before": [
+        221.42,
+        220.44,
+        208.41
+      ],
+      "load_after": [
+        220.1,
+        220.16,
+        208.44
+      ]
+    },
+    {
+      "family": "TSP",
+      "instance": "pr1002.vrp",
+      "customers": 1001,
+      "method": "PATH no-master",
+      "seed": 1,
+      "workers": 4,
+      "budget_s": 10,
+      "direction": "minimize",
+      "status": "FEASIBLE",
+      "proof_scope": "none",
+      "errors": [],
+      "objective_at_budget": 265639.0,
+      "bks": 259045.0,
+      "infeasible_observations": 0,
+      "trace": [
+        {
+          "seconds": 0.7863491610623896,
+          "objective": 269393.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 2.6973224449902773,
+          "objective": 266893.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 4.417026271112263,
+          "objective": 265917.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 6.093197479378432,
+          "objective": 265740.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 7.613504343200475,
+          "objective": 265718.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 9.06156436027959,
+          "objective": 265639.0,
+          "source": "path_incumbent"
+        }
+      ],
+      "elapsed_s": 10.018398002255708,
+      "diagnostics": {
+        "rounds": 6,
+        "iterations": 81920,
+        "master_calls": 0,
+        "master_improvements": 0,
+        "errors": [
+          "BudgetExpired: deadline"
+        ],
+        "bank_size": 1,
+        "bank_rejected": 0
+      },
+      "solver_statistics": {},
+      "sha256": "c9df9050bb796255fe701b1f5d5c6090caf848a1f5194ad87cc0fe36d2bb2f00",
+      "variant": "reused_buffers",
+      "load_before": [
+        220.1,
+        220.16,
+        208.44
+      ],
+      "load_after": [
+        213.69,
+        218.78,
+        208.12
+      ]
+    },
+    {
+      "family": "TSP",
+      "instance": "pr1002.vrp",
+      "customers": 1001,
+      "method": "PATH no-master",
+      "seed": 1,
+      "workers": 4,
+      "budget_s": 10,
+      "direction": "minimize",
+      "status": "FEASIBLE",
+      "proof_scope": "none",
+      "errors": [],
+      "objective_at_budget": 265885.0,
+      "bks": 259045.0,
+      "infeasible_observations": 0,
+      "trace": [
+        {
+          "seconds": 0.8287871349602938,
+          "objective": 269909.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 3.457368576899171,
+          "objective": 267068.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 7.5252928752452135,
+          "objective": 266285.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 9.00210203928873,
+          "objective": 265885.0,
+          "source": "path_incumbent"
+        }
+      ],
+      "elapsed_s": 10.021640226244926,
+      "diagnostics": {
+        "rounds": 4,
+        "iterations": 26944,
+        "master_calls": 0,
+        "master_improvements": 0,
+        "errors": [
+          "BudgetExpired: deadline"
+        ],
+        "bank_size": 1,
+        "bank_rejected": 0
+      },
+      "solver_statistics": {},
+      "sha256": "c9df9050bb796255fe701b1f5d5c6090caf848a1f5194ad87cc0fe36d2bb2f00",
+      "variant": "claude_reference",
+      "load_before": [
+        213.69,
+        218.78,
+        208.12
+      ],
+      "load_after": [
+        222.01,
+        220.43,
+        208.77
+      ]
+    },
+    {
+      "family": "TSP",
+      "instance": "pr1002.vrp",
+      "customers": 1001,
+      "method": "PATH no-master",
+      "seed": 2,
+      "workers": 4,
+      "budget_s": 10,
+      "direction": "minimize",
+      "status": "FEASIBLE",
+      "proof_scope": "none",
+      "errors": [],
+      "objective_at_budget": 264907.0,
+      "bks": 259045.0,
+      "infeasible_observations": 0,
+      "trace": [
+        {
+          "seconds": 0.8023342560045421,
+          "objective": 269689.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 2.7529399269260466,
+          "objective": 266004.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 4.525046218186617,
+          "objective": 265390.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 6.110195504035801,
+          "objective": 265116.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 7.662746166344732,
+          "objective": 264961.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 9.093327004928142,
+          "objective": 264907.0,
+          "source": "path_incumbent"
+        }
+      ],
+      "elapsed_s": 10.019386692903936,
+      "diagnostics": {
+        "rounds": 6,
+        "iterations": 79616,
+        "master_calls": 0,
+        "master_improvements": 0,
+        "errors": [
+          "BudgetExpired: deadline"
+        ],
+        "bank_size": 1,
+        "bank_rejected": 0
+      },
+      "solver_statistics": {},
+      "sha256": "c9df9050bb796255fe701b1f5d5c6090caf848a1f5194ad87cc0fe36d2bb2f00",
+      "variant": "claude_reference",
+      "load_before": [
+        222.01,
+        220.43,
+        208.77
+      ],
+      "load_after": [
+        215.01,
+        218.98,
+        208.43
+      ]
+    },
+    {
+      "family": "TSP",
+      "instance": "pr1002.vrp",
+      "customers": 1001,
+      "method": "PATH no-master",
+      "seed": 2,
+      "workers": 4,
+      "budget_s": 10,
+      "direction": "minimize",
+      "status": "FEASIBLE",
+      "proof_scope": "none",
+      "errors": [],
+      "objective_at_budget": 265876.0,
+      "bks": 259045.0,
+      "infeasible_observations": 0,
+      "trace": [
+        {
+          "seconds": 0.80303889606148,
+          "objective": 268836.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 2.8303702268749475,
+          "objective": 266941.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 4.550883647054434,
+          "objective": 266571.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 6.12213844107464,
+          "objective": 266110.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 7.633053366094828,
+          "objective": 265935.0,
+          "source": "path_incumbent"
+        },
+        {
+          "seconds": 9.00731512485072,
+          "objective": 265876.0,
+          "source": "path_incumbent"
+        }
+      ],
+      "elapsed_s": 10.019178600981832,
+      "diagnostics": {
+        "rounds": 6,
+        "iterations": 82624,
+        "master_calls": 0,
+        "master_improvements": 0,
+        "errors": [
+          "BudgetExpired: deadline"
+        ],
+        "bank_size": 1,
+        "bank_rejected": 0
+      },
+      "solver_statistics": {},
+      "sha256": "c9df9050bb796255fe701b1f5d5c6090caf848a1f5194ad87cc0fe36d2bb2f00",
+      "variant": "reused_buffers",
+      "load_before": [
+        215.01,
+        218.98,
+        208.43
+      ],
+      "load_after": [
+        208.85,
+        217.53,
+        208.07
+      ]
+    }
+  ]
+}

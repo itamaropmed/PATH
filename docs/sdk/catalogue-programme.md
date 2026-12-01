@@ -1,6 +1,6 @@
 # The 76-template development programme
 
-The pinned catalogue contains 76 distinct template entries. The current execution queue has **12 entries ready to attempt** with selected public inputs, and **64 entries needing an exact executable model/reader/validator/comparison combination**. Data-only samples span 69 entries (132 files); the others require an analytic specification or another source. These are separate gates. A dataset, reference builder or plugin interface does not count as competitive coverage.
+The pinned catalogue contains 76 distinct template entries. The current execution queue has **15 entries ready to attempt** with selected public inputs, and **61 entries needing an exact executable model/reader/validator/comparison combination**. Data-only samples span 69 entries (132 files); the others require an analytic specification or another source. These are separate gates. A dataset, reference builder or plugin interface does not count as competitive coverage.
 
 The objective is better quality under matched budgets, or equal quality reached sooner. Proven optima cannot be strictly improved in score. Records retain objective at cutoff and time to a common target; ties are not silently turned into wins. Individual screening outcomes do not certify a whole family.
 
@@ -26,7 +26,7 @@ Data folders use the catalogue id. The planner retains all 76 rows. Unsupported 
 | cantilevered-beam-problem | 0 | implementation_needed |
 | capacitated-arc-routing-problem-carp | 2 | implementation_needed |
 | capacitated-facility-location-problem-cflp | 2 | implementation_needed |
-| capacitated-vehicle-routing-problem-cvrp | 2 | implementation_needed |
+| capacitated-vehicle-routing-problem-cvrp | 2 | ready_to_attempt |
 | capacitated-vehicle-routing-problem-with-time-windows-and-regular-breaks | 2 | implementation_needed |
 | car-sequencing | 2 | implementation_needed |
 | car-sequencing-problem-with-colors | 2 | implementation_needed |
@@ -84,11 +84,11 @@ Data folders use the catalogue id. The planner retains all 76 rows. Unsupported 
 | surgery-scheduling-problem | 1 | implementation_needed |
 | time-dependent-routing-problem-with-time-windows-tdcvrptw | 2 | implementation_needed |
 | toy | 0 | implementation_needed |
-| traveling-salesman-problem-tsp | 2 | implementation_needed |
+| traveling-salesman-problem-tsp | 2 | ready_to_attempt |
 | traveling-salesman-problem-with-draft-limits-tspdl | 2 | implementation_needed |
 | truck-loading-problem | 2 | implementation_needed |
 | vehicle-routing-with-backhauls-vrpb | 2 | implementation_needed |
-| vehicle-routing-problem-with-time-windows-cvrptw | 2 | implementation_needed |
+| vehicle-routing-problem-with-time-windows-cvrptw | 2 | ready_to_attempt |
 | vehicle-routing-problem-with-transshipment-facilities-vrptf | 2 | implementation_needed |
 | wind-farm-layout-optimization-problem-wflop | 2 | implementation_needed |
 | workforce-scheduling-problem | 2 | implementation_needed |
@@ -108,4 +108,4 @@ Complete model and validator support for additional non-scheduling families usin
 
 The first [Max-Cut comparison](maxcut-study.md) completed all 27 trials. Input preflight exposed filename-based advertising/aircraft dispatch; explicit family selection fixes the renamed-file case and preserves legacy default detection.
 
-All 22 selected inputs for the 12 runnable entries pass the reader/model-construction preflight after the explicit-family fix. This does not certify solver performance for all these entries. The 64 remaining entries retain their implementation gates.
+All 28 selected inputs for the 15 runnable entries pass the reader/model-construction preflight after the explicit-family fix. This does not certify solver performance for all these entries. The 61 remaining entries retain their implementation gates.

@@ -14,6 +14,9 @@ from pathopt.templates import catalog
 RUNNERS = {name: "mode" for name in READERS}
 RUNNERS.update(
     {
+        "traveling-salesman-problem-tsp": "routing",
+        "capacitated-vehicle-routing-problem-cvrp": "routing",
+        "vehicle-routing-problem-with-time-windows-cvrptw": "routing",
         "advertising-campaign-problem": "advertising",
         "aircraft-landing-problem-2": "scheduling",
         "batch-scheduling-problem": "scheduling",
@@ -71,6 +74,10 @@ def execute(row, method, seconds, workers, seed):
         from .mode_campaign import trial
 
         return trial(name, path, method, seconds, workers, seed)
+    if runner == "routing":
+        from .routing_campaign import trial
+
+        return trial(path, method, seconds, workers, seed)
     if runner == "maxcut":
         from .maxcut_campaign import trial
 

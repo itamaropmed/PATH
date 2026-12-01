@@ -19,7 +19,7 @@ from ortools.sat.python import cp_model
 
 from pathopt.budget import Budget
 from pathopt.errors import ValidationError
-from pathopt.routing import read_solution, read_vrplib
+from pathopt.routing import read_solution, read_routing
 from pathopt.routing import solve as path_solve
 
 
@@ -30,10 +30,10 @@ class Trace:
         self.solver_statistics = {}
 
     def record(self, routes, source):
-        routes = [[int(v) for v in r] for r in routes if len(r)]
+        routes = [list(r) for r in routes if len(r)]
         try:
             value = self.model.evaluate(routes)
-        except (ValidationError, ValueError, TypeError):
+        except ValidationError, ValueError, TypeError:
             self.infeasible += 1
             return
         if self.best is None or value < self.best:
@@ -331,7 +331,7 @@ METHODS = {
 
 def trial(path, method, seconds, workers, seed, executable=None):
     started = time.monotonic()
-    model = read_vrplib(path)
+    model = read_routing(path)
     budget = Budget.seconds(seconds - (time.monotonic() - started), workers)
     trace = Trace(model, started)
     status, proof, errors, diagnostics = "UNKNOWN", "none", [], {}
@@ -355,7 +355,7 @@ def trial(path, method, seconds, workers, seed, executable=None):
         errors.append(type(exc).__name__ + ": " + str(exc)[:500])
     within = [e for e in trace.events if e["seconds"] <= seconds + 1e-9]
     bks = None
-    solution = Path(str(path).replace(".vrp", ".sol"))
+    solution = Path(path).with_suffix(".sol")
     if solution.exists():
         bks = read_solution(solution)[1]
     return {

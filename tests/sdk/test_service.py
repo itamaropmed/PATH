@@ -78,3 +78,170 @@ def test_authentication_validation_admission_and_cancel(service):
         time.sleep(0.1)
     assert client.job(second)["status"] == "running"
     assert client.cancel(second)["status"] == "cancelled"
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [{"max_workers": 0}, {"max_workers": True}, {"max_seconds": float("inf")}, {"grace_seconds": -1}],
+)
+def test_service_rejects_invalid_execution_limits(kwargs):
+    from pathopt.service import JobManager
+
+    with pytest.raises(ValueError):
+        JobManager(**kwargs)
+
+
+def exit_without_result(*args):
+    import os
+
+    os._exit(17)
+
+
+def test_dead_worker_fails_promptly_and_closed_manager_refuses_jobs(monkeypatch):
+    import pathopt.service as module
+
+    monkeypatch.setattr(module, "_child", exit_without_result)
+    manager = module.JobManager(max_workers=1)
+    try:
+        job = manager.submit({"family": "routing", "instance": VRP, "seconds": 30})
+        deadline = time.monotonic() + 5
+        while job.status in ("queued", "running") and time.monotonic() < deadline:
+            time.sleep(0.02)
+        assert job.status == "failed" and "without reporting" in job.error
+    finally:
+        manager.close()
+    with pytest.raises(ValueError):
+        manager.submit({"family": "routing", "instance": VRP})
+
+
+@pytest.mark.skipif(__import__("os").name != "posix", reason="POSIX process group contract")
+def test_cancellation_stops_native_process_and_its_descendant(tmp_path, monkeypatch):
+    import json, os, signal, sys
+    from pathopt.service import JobManager
+
+    record = tmp_path / "pids.json"
+    program = tmp_path / "native"
+    program.write_text(
+        "#!"
+        + sys.executable
+        + "\nimport os,subprocess,sys,time,json\n"
+        + "p=subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)'])\n"
+        + "open("
+        + repr(str(record))
+        + ",'w').write(json.dumps([os.getpid(),p.pid]))\ntime.sleep(60)\n"
+    )
+    program.chmod(0o700)
+    monkeypatch.setenv("PATHOPT_ROUTING_BIN", str(program))
+    manager = JobManager(max_workers=1)
+    pids = []
+
+    def live(pid):
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        stat = Path("/proc") / str(pid) / "stat"
+        return not (stat.exists() and stat.read_text().split()[2] == "Z")
+
+    try:
+        job = manager.submit({"family": "routing", "instance": VRP, "seconds": 30})
+        deadline = time.monotonic() + 7
+        while not record.exists() and time.monotonic() < deadline:
+            time.sleep(0.02)
+        assert record.exists(), job.view()
+        pids = json.loads(record.read_text())
+        manager.cancel(job.id)
+        deadline = time.monotonic() + 5
+        while any(live(p) for p in pids) and time.monotonic() < deadline:
+            time.sleep(0.02)
+        assert not any(live(p) for p in pids)
+    finally:
+        manager.close()
+        for pid in pids:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+
+
+def test_interrupted_job_keeps_owned_validated_incumbent_snapshot():
+    from pathopt.service import Job
+
+    job = Job(
+        "id",
+        "routing",
+        "",
+        {},
+        1,
+        1,
+        0,
+        status="failed",
+        trace=[{"seconds": 0.1, "objective": 9}],
+        incumbent={"routes": [[1, 2]]},
+    )
+    view = job.view(solution=True)
+    assert view["solution"] == {"routes": [[1, 2]]} and view["proof_scope"] == "none"
+    view["solution"]["routes"][0].append(99)
+    view["trace"][0]["objective"] = 0
+    assert job.incumbent == {"routes": [[1, 2]]} and job.view()["best_objective"] == 9
+
+
+@pytest.mark.parametrize("parameters", [{"master": "false"}, {"unknown": 1}, {"kind": 2}])
+def test_service_rejects_ignored_or_coerced_parameters(parameters):
+    from pathopt.service import JobManager
+
+    manager = JobManager(max_workers=1)
+    try:
+        with pytest.raises(ValueError):
+            manager.submit({"family": "routing", "instance": VRP, "parameters": parameters})
+    finally:
+        manager.close()
+
+
+def exit_after_spawning_native(family, text, params, seconds, workers, seed, events, started, group_ready):
+    import os, subprocess, sys
+
+    if os.getpgrp() != os.getpid():
+        os.setsid()
+    group_ready.set()
+    child = subprocess.Popen([sys.executable, "-c", "import time;time.sleep(60)"])
+    Path(text).write_text(str(child.pid))
+    os._exit(17)
+
+
+@pytest.mark.skipif(__import__("os").name != "posix", reason="POSIX process group contract")
+def test_worker_crash_cleans_native_descendant_before_releasing_slot(tmp_path, monkeypatch):
+    import os, signal
+    import pathopt.service as module
+
+    monkeypatch.setattr(module, "_child", exit_after_spawning_native)
+    manager = module.JobManager(max_workers=1)
+    record = tmp_path / "child-pid"
+    pid = None
+    try:
+        job = manager.submit({"family": "routing", "instance": str(record), "seconds": 30})
+        deadline = time.monotonic() + 5
+        while job.status in ("queued", "running") and time.monotonic() < deadline:
+            time.sleep(0.02)
+        assert job.status == "failed" and record.exists()
+        pid = int(record.read_text())
+        deadline = time.monotonic() + 5
+        while time.monotonic() < deadline:
+            try:
+                os.kill(pid, 0)
+            except ProcessLookupError:
+                break
+            stat = Path("/proc") / str(pid) / "stat"
+            if stat.exists() and stat.read_text().split()[2] == "Z":
+                break
+            time.sleep(0.02)
+        else:
+            pytest.fail("native descendant survived worker crash")
+        assert manager._running_workers() == 0
+    finally:
+        manager.close()
+        if pid is not None:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass

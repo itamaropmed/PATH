@@ -20,6 +20,7 @@ import math
 import os
 import time
 from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import numpy as np
@@ -44,16 +45,46 @@ class RoutingModel:
     kind: str = "CVRP"
 
     def __post_init__(self):
-        n = self.dist.shape[0]
+        # Own immutable integer arrays; a caller must not alter distances/rules during a solve.
+        for key in ("dist", "demand", "ready", "due", "service"):
+            value = getattr(self, key)
+            if value is None:
+                continue
+            array = np.asarray(value)
+            if array.dtype.kind not in "iu" or (array.size and (array.min() < 0 or array.max() > 2**60)):
+                raise ValueError("routing arrays must contain bounded nonnegative integers")
+            array = np.array(array, dtype=np.int64, copy=True)
+            owned = np.frombuffer(array.tobytes(), dtype=np.int64).reshape(array.shape)
+            object.__setattr__(self, key, owned)
+        for key in ("capacity", "max_vehicles", "scale"):
+            value = getattr(self, key)
+            if (
+                isinstance(value, (bool, np.bool_))
+                or not isinstance(value, (int, np.integer))
+                or not 0 < value <= 2**60
+            ):
+                raise ValueError("capacity, fleet and scale must be positive bounded integers")
+            object.__setattr__(self, key, int(value))
+        n = self.dist.shape[0] if self.dist.ndim else 0
         if self.dist.shape != (n, n) or n < 2 or self.demand.shape != (n,):
             raise ValueError("inconsistent routing dimensions")
-        if (self.dist < 0).any() or (self.demand < 0).any() or self.capacity <= 0 or self.max_vehicles < 1:
-            raise ValueError("negative distance/demand or invalid capacity/fleet")
-        if (self.demand > self.capacity).any():
-            raise ValueError("a customer demand exceeds vehicle capacity")
+        if self.demand[0] != 0 or np.any(np.diag(self.dist) != 0):
+            raise ValueError("depot demand and distance diagonal must be zero")
+        if (self.demand > self.capacity).any() or sum(map(int, self.demand)) > 2**60:
+            raise ValueError("customer demand exceeds capacity or integer envelope")
         tw = [self.ready, self.due, self.service]
         if any(v is not None for v in tw) and any(v is None or v.shape != (n,) for v in tw):
             raise ValueError("time windows need ready, due and service for every node")
+        if self.ready is not None and np.any(self.ready > self.due):
+            raise ValueError("time-window opening must not exceed closing")
+        # Match the native distance envelope and bound additions in route schedules.
+        if int(self.dist.max()) > ((2**63 - 1) // 8) // (4 * n):
+            raise ValueError("distance arithmetic exceeds native envelope")
+        if (
+            self.service is not None
+            and int(self.ready.max()) + sum(map(int, self.service)) + 2 * n * int(self.dist.max()) > 2**60
+        ):
+            raise ValueError("route time arithmetic exceeds supported envelope")
 
     @property
     def n(self):
@@ -74,7 +105,10 @@ class RoutingModel:
     def route_errors(self, route):
         if not route:
             return "empty route"
-        if any(type(v) is not int or not 0 < v < self.n for v in route) or len(set(route)) != len(route):
+        if any(
+            isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, np.integer)) or not 0 < v < self.n
+            for v in route
+        ) or len(set(route)) != len(route):
             return "invalid or repeated customer"
         if sum(int(self.demand[v]) for v in route) > self.capacity:
             return "capacity exceeded"
@@ -91,7 +125,12 @@ class RoutingModel:
 
     def evaluate(self, routes):
         """Independent full validation; returns the total integer distance or raises."""
-        routes = [list(map(int, r)) for r in routes if len(r)]
+        routes = [list(r) for r in routes if len(r)]
+        if any(
+            isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, np.integer)) for r in routes for v in r
+        ):
+            raise ValidationError("customer identifiers must be integers; no coercion is performed")
+        routes = [[int(v) for v in r] for r in routes]
         seen = [v for r in routes for v in r]
         if sorted(seen) != list(range(1, self.n)):
             raise ValidationError("every customer must be visited exactly once")
@@ -142,6 +181,14 @@ def _sections(path):
     return header, sections
 
 
+def _indexed_rows(sections, name, n):
+    rows = sections[name]
+    ids = [_integer_token(r[0]) for r in rows]
+    if sorted(ids) != list(range(1, n + 1)):
+        raise ValueError("routing section must contain each node identifier exactly once")
+    return [r for _, r in sorted(zip(ids, rows))]
+
+
 def read_vrplib(path, *, kind=None):
     """Read a VRPLIB CVRP, VRPTW or TSP instance (EUC_2D / EXPLICIT FULL_MATRIX)."""
     header, sec = _sections(path)
@@ -150,10 +197,14 @@ def read_vrplib(path, *, kind=None):
     vrptw = "TIME_WINDOW_SECTION" in sec
     weight_type = header.get("EDGE_WEIGHT_TYPE", "EUC_2D").upper()
     if weight_type in ("EUC_2D", "CEIL_2D"):
-        xy = np.array([[float(r[1]), float(r[2])] for r in sec["NODE_COORD_SECTION"]], dtype=float)
-        if xy.shape != (n, 2):
+        xy = np.array(
+            [[float(r[1]), float(r[2])] for r in _indexed_rows(sec, "NODE_COORD_SECTION", n)], dtype=float
+        )
+        if xy.shape != (n, 2) or not np.isfinite(xy).all():
             raise ValueError("coordinate count differs from DIMENSION")
         raw = np.sqrt(((xy[:, None, :] - xy[None, :, :]) ** 2).sum(-1))
+        if not np.isfinite(raw).all() or raw.max() * (10 if vrptw else 1) > 2**60:
+            raise ValueError("coordinate distance exceeds the supported envelope")
         if vrptw:
             dist = np.floor(raw * 10 + 1e-9).astype(np.int64)
         elif weight_type == "CEIL_2D":
@@ -161,28 +212,35 @@ def read_vrplib(path, *, kind=None):
         else:
             dist = np.floor(raw + 0.5).astype(np.int64)
     elif header.get("EDGE_WEIGHT_FORMAT") == "FULL_MATRIX":
-        values = [int(float(v)) for row in sec["EDGE_WEIGHT_SECTION"] for v in row]
+        values = [_integer_token(v) for row in sec["EDGE_WEIGHT_SECTION"] for v in row]
         dist = np.array(values, dtype=np.int64).reshape(n, n)
     else:
         raise ValueError("unsupported edge weight specification")
+    # TSPLIB uses diagonal sentinels in some explicit ATSP matrices; self-arcs are unused.
+    np.fill_diagonal(dist, 0)
     scale = 10 if vrptw else 1
     demand = (
-        np.array([int(r[1]) for r in sec["DEMAND_SECTION"]], dtype=np.int64)
+        np.array([int(r[1]) for r in _indexed_rows(sec, "DEMAND_SECTION", n)], dtype=np.int64)
         if "DEMAND_SECTION" in sec
         else np.zeros(n, dtype=np.int64)
     )
     capacity = int(header.get("CAPACITY", max(1, int(demand.sum()))))
-    if kind == "TSP":
+    if kind in ("TSP", "ATSP"):
         vehicles = 1
         capacity = max(1, int(demand.sum()))
     else:
         vehicles = int(header.get("VEHICLES", n - 1))
     ready = due = service = None
     if vrptw:
-        tw = np.array([[int(r[1]), int(r[2])] for r in sec["TIME_WINDOW_SECTION"]], dtype=np.int64)
+        tw = np.array(
+            [[int(r[1]), int(r[2])] for r in _indexed_rows(sec, "TIME_WINDOW_SECTION", n)], dtype=np.int64
+        )
         ready, due = tw[:, 0] * 10, tw[:, 1] * 10
         if "SERVICE_TIME_SECTION" in sec:
-            service = np.array([int(r[1]) for r in sec["SERVICE_TIME_SECTION"]], dtype=np.int64) * 10
+            service = (
+                np.array([int(r[1]) for r in _indexed_rows(sec, "SERVICE_TIME_SECTION", n)], dtype=np.int64)
+                * 10
+            )
         else:
             service = np.full(n, int(header.get("SERVICE_TIME", 0)) * 10, dtype=np.int64)
             service[0] = 0
@@ -203,6 +261,85 @@ def read_vrplib(path, *, kind=None):
     )
 
 
+def _integer_token(value):
+    try:
+        number = Decimal(value)
+    except InvalidOperation as exc:
+        raise ValueError("nonnumeric integer routing field") from exc
+    if not number.is_finite() or number != number.to_integral_value():
+        raise ValueError("fractional/nonfinite integer routing field")
+    return int(number)
+
+
+def read_solomon(path):
+    """Raw Solomon input; fixed header fleet bound and DIMACS tenth-distance objective."""
+    lines = [line.split() for line in Path(path).read_text().splitlines() if line.strip()]
+    fleet = None
+    rows = []
+    customer_section = False
+    for line in lines[1:]:
+        if line[0].upper() == "CUSTOMER":
+            customer_section = True
+            continue
+        if not customer_section and len(line) == 2:
+            try:
+                fleet = tuple(_integer_token(v) for v in line)
+            except ValueError:
+                continue
+        elif customer_section and len(line) == 7:
+            try:
+                index = _integer_token(line[0])
+            except ValueError:
+                continue  # column headers
+            rows.append((index, *line[1:]))
+    if fleet is None or len(rows) < 2 or sorted(r[0] for r in rows) != list(range(len(rows))):
+        raise ValueError("invalid Solomon fleet or customer identifiers")
+    rows.sort(key=lambda r: r[0])
+    xy = np.array([[float(r[1]), float(r[2])] for r in rows])
+    if not np.isfinite(xy).all():
+        raise ValueError("nonfinite customer coordinates")
+    distance = np.sqrt(((xy[:, None] - xy[None, :]) ** 2).sum(-1))
+    if not np.isfinite(distance).all() or np.max(distance) * 10 > 2**50:
+        raise ValueError("coordinate distance exceeds supported envelope")
+    dist = np.floor(distance * 10 + 1e-9).astype(np.int64)
+    raw_fields = [[_integer_token(v) for v in r[3:]] for r in rows]
+    if any(v < 0 or v > 2**50 for row in raw_fields for v in row):
+        raise ValueError("Solomon fields exceed the integer envelope")
+    fields = np.array(
+        [[q, opening * 10, closing * 10, service * 10] for q, opening, closing, service in raw_fields],
+        dtype=np.int64,
+    )
+    return RoutingModel(
+        Path(path).stem,
+        dist,
+        fields[:, 0],
+        fleet[1],
+        fleet[0],
+        ready=fields[:, 1],
+        due=fields[:, 2],
+        service=fields[:, 3],
+        scale=10,
+        kind="VRPTW",
+    )
+
+
+def read_routing(path, *, kind=None):
+    header, _ = _sections(path)
+    if "DIMENSION" in header:
+        model = read_vrplib(path)
+    else:
+        text = Path(path).read_text().upper()
+        if "VEHICLE" not in text or "CUSTOMER" not in text:
+            raise ValueError("unsupported routing input format")
+        model = read_solomon(path)
+    if kind is not None:
+        actual = "VRPTW" if model.has_time_windows else model.kind
+        requested = str(kind).upper().replace("CVRPTW", "VRPTW")
+        if requested != actual:
+            raise ValueError("declared routing kind differs from the input semantics")
+    return model
+
+
 def read_solution(path):
     routes, cost = [], None
     for line in Path(path).read_text().splitlines():
@@ -218,17 +355,20 @@ def read_solution(path):
 
 class RouteBank:
     def __init__(self, model, limit=30_000):
+        if type(limit) is not int or limit < 1:
+            raise ConfigurationError("bank limit must be a positive integer")
         self.model, self.limit = model, limit
         self.routes = {}  # frozenset -> (cost, tuple(route))
         self.rejected = 0
 
     def add(self, route, cost=None):
-        route = tuple(int(v) for v in route)
-        error = self.model.route_errors(list(route))
+        route = tuple(route)
+        error = self.model.route_errors(route)
         true_cost = self.model.route_distance(route) if error is None else None
         if error is not None or (cost is not None and cost != true_cost):
             self.rejected += 1
             return False
+        route = tuple(int(v) for v in route)
         key = frozenset(route)
         old = self.routes.get(key)
         if old is None or true_cost < old[0]:
@@ -242,7 +382,13 @@ class RouteBank:
         keep = {frozenset(r) for r in protected}
         # drop routes with the worst cost per customer, never the incumbent's routes
         ranked = sorted(self.routes.items(), key=lambda kv: kv[1][0] / len(kv[0]))
-        survivors = dict(ranked[: self.limit])
+        if len(keep) > self.limit:
+            raise ConfigurationError("bank limit cannot retain all protected incumbent routes")
+        survivors = {k: self.routes[k] for k in keep if k in self.routes}
+        for k, value in ranked:
+            if len(survivors) >= self.limit:
+                break
+            survivors.setdefault(k, value)
         for k in keep:
             if k in self.routes:
                 survivors[k] = self.routes[k]
@@ -258,6 +404,7 @@ class RouteBank:
         """
         started = time.monotonic()
         items = self.reduced_columns(incumbent, cover)
+        complete_bank = len(items) == len(self.routes)
         m = cp_model.CpModel()
         x = [m.new_bool_var(f"r{i}") for i in range(len(items))]
         cover_of = [[] for _ in range(self.model.n)]
@@ -275,8 +422,10 @@ class RouteBank:
         for (_, route), xi in zip(items, x):
             m.add_hint(xi, int(frozenset(route) in chosen))
         seconds -= time.monotonic() - started
+        if seconds <= 0:
+            return None, None, False
         solver = cp_model.CpSolver()
-        solver.parameters.max_time_in_seconds = max(0.05, seconds)
+        solver.parameters.max_time_in_seconds = seconds
         solver.parameters.num_search_workers = max(1, workers)
         solver.parameters.random_seed = seed % (2**31)
         status = solver.solve(m)
@@ -291,7 +440,7 @@ class RouteBank:
             cost = self.model.evaluate(routes)
         except ValidationError:
             return None, None, False
-        return routes, cost, status == cp_model.OPTIMAL and not cover
+        return routes, cost, status == cp_model.OPTIMAL and not cover and complete_bank
 
     def reduced_columns(self, incumbent, cover, keep=None):
         """Priced column subset: the incumbent's routes plus the routes with the lowest reduced cost.
@@ -391,7 +540,12 @@ def solve(
 ):
     """PATH routing: native generator rounds + exact route-bank master, all results revalidated."""
     started = time.monotonic()
-    if not (isinstance(seconds, (int, float)) and math.isfinite(seconds) and seconds > 0):
+    if not (
+        not isinstance(seconds, bool)
+        and isinstance(seconds, (int, float))
+        and math.isfinite(seconds)
+        and seconds > 0
+    ):
         raise ConfigurationError("seconds must be finite and positive")
     executable = executable_path(executable)
     budget = Budget.seconds(seconds, workers)
@@ -402,12 +556,13 @@ def solve(
     best_routes, best_cost, proof = None, None, "none"
 
     def improve(routes, cost, source):
-        nonlocal best_routes, best_cost
+        nonlocal best_routes, best_cost, proof
         if best_cost is None or cost < best_cost:
-            best_routes, best_cost = [list(r) for r in routes], cost
+            best_routes, best_cost = [[int(v) for v in r] for r in routes], cost
+            proof = "none"
             trace.append({"seconds": time.monotonic() - started, "distance": cost, "source": source})
             if on_incumbent:
-                on_incumbent(time.monotonic() - started, best_routes, cost)
+                on_incumbent(time.monotonic() - started, [r.copy() for r in best_routes], cost)
             return True
         return False
 

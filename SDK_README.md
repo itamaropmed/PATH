@@ -70,7 +70,7 @@ model or solution code was copied. `status=planned` entries are **not implemente
 
 ## Important status
 
-This is PATH solver 0.2.6, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
+This is PATH solver 0.2.7, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
 parity against engine `991e9d2` with `models==8.1.0` must be run inside that private environment before production
 rollout. See [production bridge](docs/sdk/production-bridge.md) and [release gates](docs/sdk/STATUS.md).
 A restricted-bank proof is never presented as global optimality of the original problem.
@@ -149,3 +149,10 @@ Build `pathopt-maxcut` and set `PATHOPT_MAXCUT_BIN` to use it; the core installa
 For an optional short initial graph-search batch, call `graph.solve(..., warmup_seconds=0.15)`.
 The [matched graph experiments](docs/sdk/maxcut-study.md) report final quality and time to target separately.
 A runnable `examples/sdk/maxcut.py` is included in CI.
+
+## Routing and job service (0.2.7)
+
+Integrated Claude's native route search and priced-bank master, then strengthened validation, input ownership,
+proof scoping and job cleanup. `read_routing` supports VRPLIB and raw Solomon files, including single-tour ATSP.
+`pathopt serve` provides budgeted jobs with POSIX native-descendant cancellation and retained validated incumbents.
+See [routing](docs/sdk/routing.md), [service](docs/sdk/service.md) and [measured extension scope](docs/sdk/claude-extension.md).
