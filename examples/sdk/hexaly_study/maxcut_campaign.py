@@ -52,14 +52,19 @@ def trial(path, method, seconds, workers, seed):
     trace.record(common, "common_seed")
     status, proof, errors, diagnostics = "UNKNOWN", "none", [], {}
     try:
-        if method == "PATH":
+        if method in ("PATH", "PATH burst"):
 
             def observe(elapsed, paths, report):
                 sides = [p.payload["side"] for p in sorted(paths, key=lambda p: int(p.partition))]
                 trace.record(sides, "path_validated_incumbent")
 
             result = graph.solve(
-                budget.remaining, workers=workers, seed=seed, initial=common, on_incumbent=observe
+                budget.remaining,
+                workers=workers,
+                seed=seed,
+                initial=common,
+                on_incumbent=observe,
+                warmup_seconds=0.15 if method == "PATH burst" else None,
             )
             status, proof, errors, diagnostics = (
                 str(result.status),

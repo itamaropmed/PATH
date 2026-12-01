@@ -145,3 +145,7 @@ Both retain the existing defaults and preserve validated incumbents. See [founde
 See the [76-entry execution queue and implementation gaps](docs/sdk/catalogue-programme.md).
 `MaxCutModel` adds a native incremental graph generator with ordinary validated PATH bank selection.
 Build `pathopt-maxcut` and set `PATHOPT_MAXCUT_BIN` to use it; the core installation remains Python-only.
+
+For an optional short initial graph-search batch, call `graph.solve(..., warmup_seconds=0.15)`.
+The [matched graph experiments](docs/sdk/maxcut-study.md) report final quality and time to target separately.
+A runnable `examples/sdk/maxcut.py` is included in CI.

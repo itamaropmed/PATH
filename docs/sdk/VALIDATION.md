@@ -165,3 +165,8 @@ check integer envelopes and zero-budget retention, bound tiny heuristic results 
 validate the end-to-end SDK result. A three-backend licensed tiny optimum gate passes on Energy1.
 The catalogue planner retains all 76 entries and cannot label incomplete, mismatched or failed comparisons
 as wins. Malformed data is recorded without aborting later campaign cases.
+
+The final local suite reports **333 passed, 17 skipped**. All 22 selected inputs across the 12 runnable
+catalogue entries parse after the explicit-family dispatch fix. All 27 original Max-Cut comparisons and nine
+separate first-batch timing ablations completed without reported solver errors. Native delta/zero-budget tests,
+Clippy, formatting, distribution builds and the runnable graph example pass.

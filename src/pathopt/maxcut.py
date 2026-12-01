@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import math
 from pathlib import Path
 
 from pydantic import Field, StrictInt, model_validator
@@ -42,14 +43,28 @@ class MaxCutModel(Spec):
             },
         )
 
-    def solve(self, seconds=60, *, workers=8, seed=0, initial=None, executable=None, on_incumbent=None):
+    def solve(
+        self,
+        seconds=60,
+        *,
+        workers=8,
+        seed=0,
+        initial=None,
+        executable=None,
+        on_incumbent=None,
+        warmup_seconds=None,
+    ):
         from .engine import Optimizer
         from .registry import default_registry
 
         initial = tuple(initial) if initial is not None else (0,) * self.vertices
         self.evaluate(initial)
         registry = default_registry()
-        registry.register("generator", "maxcut_native", lambda: NativeCutGenerator(self, initial, executable))
+        registry.register(
+            "generator",
+            "maxcut_native",
+            lambda warmup_seconds=None: NativeCutGenerator(self, initial, executable, warmup_seconds),
+        )
         return Optimizer(registry).solve(
             self.problem(),
             SolveConfig(
@@ -59,7 +74,7 @@ class MaxCutModel(Spec):
                 alpha=2 * self.vertices,
                 checkpoint_interval_s=min(3, max(0.2, seconds / 4)),
                 selection_fraction=0.15,
-                generators=(PluginSpec(name="maxcut_native"),),
+                generators=(PluginSpec(name="maxcut_native", parameters={"warmup_seconds": warmup_seconds}),),
             ),
             full_budget=True,
             on_incumbent=on_incumbent,
@@ -82,17 +97,27 @@ def read_maxcut(path):
 class NativeCutGenerator:
     cooperative = True
 
-    def __init__(self, graph, initial, executable=None):
+    def __init__(self, graph, initial, executable=None, warmup_seconds=None):
         self.graph, self.initial = graph, initial
+        if warmup_seconds is not None and (
+            isinstance(warmup_seconds, bool)
+            or not isinstance(warmup_seconds, (int, float))
+            or not math.isfinite(warmup_seconds)
+            or warmup_seconds <= 0
+        ):
+            raise ConfigurationError("warmup_seconds must be finite and positive")
+        self.warmup_seconds = warmup_seconds
         self.executable = executable or os.environ.get("PATHOPT_MAXCUT_BIN")
         if not self.executable or not Path(self.executable).is_file():
             raise ConfigurationError("build pathopt-maxcut and set PATHOPT_MAXCUT_BIN or executable")
         self.calls = self.flips = self.restarts = 0
 
     def checkpoint_state(self):
-        return self.diagnostics
+        return {**self.diagnostics, "warmup_seconds": self.warmup_seconds}
 
     def restore_state(self, state):
+        if state.get("warmup_seconds") != self.warmup_seconds:
+            raise ConfigurationError("graph warmup policy changed")
         values = [state[k] for k in ["calls", "flips", "restarts"]]
         if any(type(v) is not int or v < 0 for v in values):
             raise ConfigurationError("invalid graph search checkpoint")
@@ -131,7 +156,9 @@ class NativeCutGenerator:
                     "sides": sides,
                     "seed": ctx.rng.getrandbits(64),
                     "workers": budget.workers,
-                    "time_limit_ms": int(budget.remaining * 0.7 * 1000),
+                    "time_limit_ms": int(min(budget.remaining * 0.7, self.warmup_seconds) * 1000)
+                    if self.calls == 1 and self.warmup_seconds is not None
+                    else int(budget.remaining * 0.7 * 1000),
                 },
                 budget,
             )

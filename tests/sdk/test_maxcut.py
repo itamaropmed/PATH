@@ -68,3 +68,20 @@ def test_cut_native_proposals_reach_validated_sdk_result(cut_binary):
     sides = [p.payload["side"] for p in sorted(r.selected, key=lambda p: int(p.partition))]
     assert g.evaluate(sides) == r.objective.raw["cut"] == 7
     assert r.proof_scope in ("none", "bank")
+
+
+def test_warmup_is_opt_in_checkpointed_and_keeps_native_validation(cut_binary):
+    from pathopt.maxcut import NativeCutGenerator
+    from pathopt.errors import ConfigurationError
+
+    graph = MaxCutModel(vertices=2, edges=((0, 1, 4),))
+    generator = NativeCutGenerator(graph, (0, 0), cut_binary, 0.02)
+    restored = NativeCutGenerator(graph, (0, 0), cut_binary, 0.02)
+    restored.restore_state(generator.checkpoint_state())
+    with pytest.raises(ConfigurationError):
+        NativeCutGenerator(graph, (0, 0), cut_binary).restore_state(generator.checkpoint_state())
+    for value in [True, 0, float("nan")]:
+        with pytest.raises(ConfigurationError):
+            NativeCutGenerator(graph, (0, 0), cut_binary, value)
+    result = graph.solve(seconds=1, workers=2, executable=cut_binary, warmup_seconds=0.02)
+    assert not result.errors and result.objective.raw["cut"] == 4
