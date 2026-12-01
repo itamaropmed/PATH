@@ -23,3 +23,11 @@ D1 stores account/request metadata; R2 stores private files. Request owners alon
 The main navigation follows the categories inspected on https://www.hexaly.com/ and its tutorials, registration, login and pricing pages on 2026-12-01. PATH copy and teaching content are original. Equivalents are capability-specific: Python modeler, development job service, downloads, modeling operators, templates, benchmarking, journal and account/license requests. A browser studio, C++/C#/Java APIs, public compute cloud, approved customer stories, final commercial pricing and positions are not represented as shipped features.
 
 The source helper owns Site publication; `.openai/hosting.json` retains the same project ID and declares DB/BUCKET. Never include `.dev.vars`, `.env`, credentials, local database or synthetic test records in the archive. Apply only schema migrations to hosting; do not seed real or test accounts.
+
+## Per-template example library (2 December 2026)
+
+All 76 catalogue pages now have original problem/data/model/variable/objective/constraint/decomposition sections, per-variant semantic notes, validation guidance, related examples and five accessible language tabs. `lib/template-library.json` drives these pages; code and byte-verified ZIP bundles are included.
+
+22 small models are executable; the other 54 are **non-solving modeling blueprints**. Public benchmark comparison runner coverage remains 15/76. Neither teaching examples nor language wrappers increase that benchmark count. All 76 Python executions (22 solves plus 54 contract inspections) passed in local testing. The C11, C++17, Java and .NET 8 adapters compiled, and 24 execution/error/space-containing-path checks passed on macOS. Windows source branches are supplied but have not been executed. There are no native C/C++/Java/C# modeling bindings in this release: they run the same Python model with separate argv entries, forwarding output and exit status.
+
+`node tests/template-library.mjs` checks the catalogue count, language tabs, distinct descriptions, status separation and SHA-256 of every downloadable archive. Runnable Python sources also live in the PATH repository's `examples/sdk/catalogue_library`, with automated SDK regression checks. No vendor template code was copied. Source reference links identify the independently reviewed problem definitions.
