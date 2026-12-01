@@ -242,22 +242,33 @@ class RouteBank:
                 survivors[k] = self.routes[k]
         self.routes = survivors
 
-    def master(self, incumbent, seconds, workers, seed):
-        """Exact set partitioning over the bank; returns (routes, cost, proven_for_bank)."""
-        items = list(self.routes.values())
+    def master(self, incumbent, seconds, workers, seed, cover=True):
+        """Exact selection over the bank; returns (routes, cost, proven_for_bank).
+
+        ``cover=True`` solves set covering (each customer at least once) and then deletes duplicate
+        visits, keeping each customer where removing it saves least; every repaired route is revalidated
+        and the result is only used if the independent evaluator accepts it. Covering admits more
+        recombinations than exact partitioning; the partitioning optimum is the bank proof scope.
+        """
+        started = time.monotonic()
+        items = self.reduced_columns(incumbent, cover)
         m = cp_model.CpModel()
         x = [m.new_bool_var(f"r{i}") for i in range(len(items))]
-        cover = [[] for _ in range(self.model.n)]
+        cover_of = [[] for _ in range(self.model.n)]
         for i, (_, route) in enumerate(items):
             for v in route:
-                cover[v].append(x[i])
+                cover_of[v].append(x[i])
         for v in range(1, self.model.n):
-            m.add_exactly_one(cover[v])
+            if cover:
+                m.add_bool_or(cover_of[v])
+            else:
+                m.add_exactly_one(cover_of[v])
         m.add(sum(x) <= self.model.max_vehicles)
         m.minimize(sum(c * xi for (c, _), xi in zip(items, x)))
         chosen = {frozenset(r) for r in incumbent}
         for (_, route), xi in zip(items, x):
             m.add_hint(xi, int(frozenset(route) in chosen))
+        seconds -= time.monotonic() - started
         solver = cp_model.CpSolver()
         solver.parameters.max_time_in_seconds = max(0.05, seconds)
         solver.parameters.num_search_workers = max(1, workers)
@@ -266,7 +277,74 @@ class RouteBank:
         if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             return None, None, False
         routes = [list(route) for (_, route), xi in zip(items, x) if solver.value(xi)]
-        return routes, self.model.evaluate(routes), status == cp_model.OPTIMAL
+        if cover:
+            routes = self.remove_duplicates(routes)
+            if routes is None:
+                return None, None, False
+        try:
+            cost = self.model.evaluate(routes)
+        except ValidationError:
+            return None, None, False
+        return routes, cost, status == cp_model.OPTIMAL and not cover
+
+    def reduced_columns(self, incumbent, cover, keep=None):
+        """Priced column subset: the incumbent's routes plus the routes with the lowest reduced cost.
+
+        Duals are approximated from the incumbent: each customer carries its share of its route's cost,
+        proportional to its removal saving. This is a pricing heuristic for choosing columns; the
+        restricted master is exact over the subset actually given to the integer solver.
+        """
+        items = list(self.routes.values())
+        keep = keep or max(1500, 6 * self.model.n)
+        if len(items) <= keep:
+            return items
+        d = self.model.dist
+        dual = np.zeros(self.model.n)
+        for route in incumbent:
+            tour = [0, *route, 0]
+            saving = np.array(
+                [
+                    d[tour[i - 1], tour[i]] + d[tour[i], tour[i + 1]] - d[tour[i - 1], tour[i + 1]]
+                    for i in range(1, len(tour) - 1)
+                ],
+                dtype=float,
+            )
+            total = saving.sum()
+            weights = saving / total if total > 0 else np.full(len(route), 1 / len(route))
+            dual[route] = weights * self.model.route_distance(route)
+        reduced = np.array([c - dual[list(route)].sum() for c, route in items])
+        order = np.argsort(reduced, kind="stable")[:keep]
+        chosen = {frozenset(r) for r in incumbent}
+        picked = set(order.tolist()) | {i for i, (_, r) in enumerate(items) if frozenset(r) in chosen}
+        return [items[i] for i in sorted(picked)]
+
+    def remove_duplicates(self, routes):
+        model = self.model
+        where = {}
+        for k, r in enumerate(routes):
+            for v in r:
+                where.setdefault(v, []).append(k)
+        for v, ks in where.items():
+            if len(ks) < 2:
+                continue
+            options = []
+            for k in ks:
+                r = routes[k]
+                i = r.index(v)
+                trimmed = r[:i] + r[i + 1 :]
+                if trimmed and model.route_errors(trimmed) is not None:
+                    continue
+                saving = model.route_distance(r) - (model.route_distance(trimmed) if trimmed else 0)
+                options.append((saving, k))
+            if len(options) < len(ks) - 1:
+                return None
+            # keep v in the route where removal saves least; delete it everywhere else
+            options.sort()
+            keep = next((k for k in ks if k not in {k2 for _, k2 in options[-(len(ks) - 1) :]}), None)
+            for k in ks:
+                if k != keep:
+                    routes[k] = [u for u in routes[k] if u != v]
+        return [r for r in routes if r]
 
 
 # ----------------------------------------------------------------------------- solve
@@ -333,11 +411,30 @@ def solve(
     t_start = temperature[0] * model.scale
     t_end = temperature[1] * model.scale
     slice_s = max(0.25, seconds / rounds)
-    first = True
+    # Master schedule: one mid-run selection at half time and a reserved final selection over the whole
+    # bank. Per-round selections are enabled only after a selection has produced a validated improvement.
+    reserve = max(0.3, 0.08 * seconds) if master else 0.0
+    first, mid_done, per_round, master_share = True, False, False, 0.15
+
+    def run_master(limit):
+        nonlocal proof
+        bank.trim(best_routes)
+        diag["master_calls"] += 1
+        routes, cost, proven = bank.master(best_routes, limit, workers, int(rng.integers(2**31)))
+        if routes is not None and improve(routes, cost, "master"):
+            diag["master_improvements"] += 1
+            proof = "bank" if proven else "none"
+            return True
+        return False
+
     while budget.remaining > 0.05:
+        avail = budget.remaining - reserve
+        if avail <= 0.05:
+            break
         frac0 = (time.monotonic() - started) / seconds
-        share = min(slice_s, budget.remaining) if not first else min(budget.remaining, max(0.2, seconds / 20))
-        native_s = share * (0.75 if master and not first else 1.0)
+        native_s = min(max(0.2, seconds / 20) if first else slice_s, avail)
+        if per_round:
+            native_s *= 1 - master_share
         frac1 = min(1.0, frac0 + native_s / seconds)
         request = base | {
             "routes": best_routes or [],
@@ -368,15 +465,23 @@ def solve(
         for route, cost in response["pool"]:
             bank.add(route, cost)
         first = False
-        if master and best_routes is not None and budget.remaining > 0.05:
-            bank.trim(best_routes)
-            diag["master_calls"] += 1
-            routes, cost, proven = bank.master(
-                best_routes, min(budget.remaining, share * 0.25), workers, int(rng.integers(2**31))
-            )
-            if routes is not None and improve(routes, cost, "master"):
-                diag["master_improvements"] += 1
-                proof = "bank" if proven else "none"
+        if not master or best_routes is None:
+            continue
+        elapsed = (time.monotonic() - started) / seconds
+        if per_round:
+            limit = min(budget.remaining - reserve, slice_s * master_share)
+            if limit > 0.05:
+                if run_master(limit):
+                    master_share = min(0.3, master_share * 1.5)
+                else:
+                    master_share = max(0.05, master_share * 0.7)
+        elif not mid_done and elapsed >= 0.5:
+            mid_done = True
+            limit = min(budget.remaining - reserve, 0.08 * seconds)
+            if limit > 0.05:
+                per_round = run_master(limit)
+    if master and best_routes is not None and budget.remaining > 0.05:
+        run_master(budget.remaining)
     diag["bank_size"] = len(bank.routes)
     diag["bank_rejected"] = bank.rejected
     if best_routes is None:

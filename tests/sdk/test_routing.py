@@ -104,5 +104,5 @@ def test_bank_master_never_worse_than_incumbent_and_rejects_forged_routes(routin
         assert bank.add(r)
     assert not bank.add(result.routes[0][::-1] + [result.routes[0][0]])  # repeated customer
     assert not bank.add(result.routes[0], cost=m.route_distance(result.routes[0]) - 1)  # wrong cost
-    routes, cost, proven = bank.master(result.routes, 1.0, 2, 0)
+    routes, cost, proven = bank.master(result.routes, 1.0, 2, 0, cover=False)
     assert cost <= result.distance and m.evaluate(routes) == cost and proven
