@@ -1,0 +1,1040 @@
+<title>PATH Documentation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky top bar; three-column docs grid (navigation tree | article | on-this-page), collapsing to a drawer on phones. */
+:root {
+  --bg: #f6f8fb; --panel: #ffffff; --side: #eef2f7; --fg: #0e1b33; --muted: #56627a; --line: #dbe2ec;
+  --accent: #2a6fdb; --accent-ink: #ffffff; --accent-soft: #e3edfc;
+  --code-bg: #f1f4f9; --code-fg: #1b2740; --tok-k: #8a3fb8; --tok-s: #13805f; --tok-c: #7c879b; --tok-n: #b4501c; --tok-f: #1d5fc4;
+  --note-bg: #eaf6f1; --note-line: #2f9e78; --warn-bg: #fdf3e3; --warn-line: #c98318;
+  --ok: #1f8a5b; --planned: #8a94a6;
+  --f-head: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c1220; --panel: #111a2b; --side: #0f1727; --fg: #e4eaf5; --muted: #9aa6bd; --line: #23304a;
+  --accent: #6ea2ff; --accent-ink: #0c1220; --accent-soft: #18284a;
+  --code-bg: #0f1828; --code-fg: #dbe4f4; --tok-k: #d39bf2; --tok-s: #6fd3a8; --tok-c: #7f8aa3; --tok-n: #f0a070; --tok-f: #8fb8ff;
+  --note-bg: #10261f; --note-line: #3cc493; --warn-bg: #2a2010; --warn-line: #e3a23a;
+  --ok: #45c48a; --planned: #7f8aa3; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0c1220; --panel: #111a2b; --side: #0f1727; --fg: #e4eaf5; --muted: #9aa6bd; --line: #23304a;
+  --accent: #6ea2ff; --accent-ink: #0c1220; --accent-soft: #18284a;
+  --code-bg: #0f1828; --code-fg: #dbe4f4; --tok-k: #d39bf2; --tok-s: #6fd3a8; --tok-c: #7f8aa3; --tok-n: #f0a070; --tok-f: #8fb8ff;
+  --note-bg: #10261f; --note-line: #3cc493; --warn-bg: #2a2010; --warn-line: #e3a23a;
+  --ok: #45c48a; --planned: #7f8aa3; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.65 var(--f-body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--panel); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* top bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--panel); border-bottom: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top-in { display: flex; align-items: center; gap: 14px; height: 58px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font: 700 22px/1 var(--f-head); letter-spacing: .02em; }
+.brand:hover { text-decoration: none; }
+.brand img { height: 38px; width: auto; border-radius: 8px; }
+.brand small { font: 500 13px/1 var(--f-body); color: var(--muted); letter-spacing: 0; margin-left: 2px; }
+.ver { font: 500 12px/1 var(--f-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; white-space: nowrap; }
+.search { margin-left: auto; position: relative; flex: 0 1 300px; min-width: 0; }
+.search input { width: 100%; font: 14px var(--f-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 8px 32px; }
+.search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; stroke: var(--muted); }
+.menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); padding: 6px 9px; font: 14px var(--f-body); cursor: pointer; }
+.theme-btn { background: none; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); padding: 6px 9px; font: 13px var(--f-body); cursor: pointer; white-space: nowrap; }
+
+/* grid */
+.wrap { display: grid; grid-template-columns: 272px minmax(0, 1fr) 210px; max-width: 1400px; margin: 0 auto; }
+nav.side { position: sticky; top: calc(58px + env(safe-area-inset-top, 0px)); height: calc(100vh - 58px - env(safe-area-inset-top, 0px)); overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line); padding: 18px 12px 40px max(16px, env(safe-area-inset-left, 0px)); }
+.grp { margin-bottom: 6px; }
+.grp > button { width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: 0; cursor: pointer;
+  font: 600 12px/1.2 var(--f-body); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 10px 8px 6px; text-align: left; }
+.grp > button .chev { transition: transform .15s; font-size: 10px; }
+.grp.closed > button .chev { transform: rotate(-90deg); }
+.grp.closed ul { display: none; }
+.grp ul { list-style: none; margin: 0; padding: 0; }
+.grp li a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--fg); font-size: 14px; line-height: 1.35; }
+.grp li a:hover { background: var(--accent-soft); text-decoration: none; }
+.grp li a.on { background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.nohits { color: var(--muted); font-size: 13px; padding: 8px; }
+
+main { min-width: 0; padding-block: 28px 80px; padding-left: max(16px, 4vw); padding-right: max(16px, 4vw); }
+article { max-width: 780px; }
+.crumb { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.crumb a { color: var(--muted); }
+h1, h2, h3 { font-family: var(--f-head); text-wrap: balance; color: var(--fg); }
+h1 { font-size: 36px; line-height: 1.15; margin: 0 0 14px; letter-spacing: -.01em; }
+h2 { font-size: 23px; margin: 38px 0 10px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17.5px; margin: 26px 0 8px; }
+p, li { max-width: 70ch; }
+.lead { font-size: 17px; color: var(--muted); }
+code { font: 13.5px var(--f-mono); background: var(--code-bg); color: var(--code-fg); padding: 1px 5px; border-radius: 4px; }
+pre { margin: 0; overflow-x: auto; }
+pre code { display: block; background: none; padding: 14px 16px; line-height: 1.55; font-size: 13px; border-radius: 0; white-space: pre; }
+.code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; margin: 14px 0 18px; overflow: hidden; }
+.code-bar { display: flex; align-items: center; border-bottom: 1px solid var(--line); background: var(--panel); }
+.code-bar button.tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 14px; font: 500 13px var(--f-body); color: var(--muted); cursor: pointer; }
+.code-bar button.tab.on { color: var(--fg); border-bottom-color: var(--accent); }
+.code-bar .copy { margin-left: auto; background: none; border: 0; color: var(--muted); font: 12px var(--f-body); padding: 8px 12px; cursor: pointer; }
+.code-bar .lbl { font: 500 12px var(--f-mono); color: var(--muted); padding: 8px 14px; }
+.k { color: var(--tok-k); } .s { color: var(--tok-s); } .c { color: var(--tok-c); font-style: italic; } .n { color: var(--tok-n); } .f { color: var(--tok-f); }
+.out { border-top: 1px dashed var(--line); color: var(--muted); }
+.note, .warn { border-left: 3px solid var(--note-line); background: var(--note-bg); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+.warn { border-left-color: var(--warn-line); background: var(--warn-bg); }
+.note b:first-child, .warn b:first-child { display: block; font: 600 12px var(--f-body); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 2px; }
+.tbl { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { font: 600 12px var(--f-body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+.pill { display: inline-block; font: 600 11px/1 var(--f-body); letter-spacing: .04em; padding: 4px 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.ok { color: var(--ok); } .pill.pl { color: var(--planned); }
+.pager { display: flex; gap: 12px; margin-top: 48px; }
+.pager a { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--panel); min-width: 0; }
+.pager a:hover { border-color: var(--accent); text-decoration: none; }
+.pager small { display: block; color: var(--muted); font-size: 12px; }
+.pager span { font-weight: 600; color: var(--fg); }
+.pager .next { text-align: right; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+.cards a { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--panel); color: var(--fg); }
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards b { font-family: var(--f-head); font-size: 16px; display: block; margin-bottom: 4px; }
+.cards span { color: var(--muted); font-size: 13.5px; }
+figure { margin: 18px 0; }
+figure svg { width: 100%; height: auto; max-width: 100%; }
+figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+aside.toc { position: sticky; top: calc(58px + env(safe-area-inset-top, 0px)); height: calc(100vh - 58px); overflow-y: auto; padding: 30px 16px 40px 8px; font-size: 13px; }
+aside.toc b { font: 600 12px var(--f-body); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+aside.toc ul { list-style: none; padding: 0; margin: 8px 0 0; border-left: 1px solid var(--line); }
+aside.toc li a { display: block; padding: 3px 10px; color: var(--muted); }
+aside.toc li.h3 a { padding-left: 22px; }
+aside.toc li a:hover { color: var(--accent); }
+template { display: none; }
+
+@media (max-width: 1180px) { .wrap { grid-template-columns: 260px minmax(0, 1fr); } aside.toc { display: none; } }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  .menu-btn { display: inline-block; }
+  nav.side { position: fixed; z-index: 25; left: 0; top: calc(58px + env(safe-area-inset-top, 0px)); width: min(320px, 88vw); transform: translateX(-102%); transition: transform .2s; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  nav.side.open { transform: none; }
+  .ver, .brand small { display: none; }
+  h1 { font-size: 29px; }
+  .pager { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="top"><div class="top-in">
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="#overview"><img src="path-mark.png" alt="PATH hypergraph mark">PATH <small>Docs</small></a>
+  <span class="ver">pathopt 0.2.6 · service preview</span>
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"></label>
+  <button class="theme-btn" id="themeBtn" aria-label="Switch color theme">Theme</button>
+</div></header>
+
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Documentation"></nav>
+  <main><article id="page"></article></main>
+  <aside class="toc" id="toc"></aside>
+</div>
+
+<!-- ============================================================ PAGES ============================================================ -->
+
+<template id="overview" data-title="What is PATH" data-group="Getting started">
+<p class="lead">PATH is an optimization engine for combinatorial problems. You state decisions, rules and an objective, as with CP-SAT or Hexaly. PATH then solves the problem by building a bank of partial solutions, called pathways, and selecting the best compatible combination exactly.</p>
+<h2 id="how">How a solve works</h2>
+<p>Every solve repeats the same four steps until the time limit:</p>
+<ol>
+<li><b>Generate.</b> Search methods (CP-SAT neighbourhoods, genetic and annealing search, fast native kernels, or your own code) propose pathways: assignments for one block of the problem, or complete solutions.</li>
+<li><b>Bank.</b> Each pathway is validated against the rules and stored once. The bank is bounded by <code>alpha</code>.</li>
+<li><b>Select.</b> An exact master problem over the bank chooses one pathway per block so that every shared rule holds and the objective is best. Shared rules are the edges of a hypergraph whose nodes are the pathways.</li>
+<li><b>Validate.</b> The assembled solution is checked against the original model before it becomes the incumbent and seeds the next round.</li>
+</ol>
+<p>The master step lets PATH combine pieces found by different methods at different times. That recombination is the large coordinated move that small-step local search cannot make.</p>
+<h2 id="use">Three ways to use it</h2>
+<div class="cards">
+<a href="#first-model"><b>Model it</b><span>Write decisions, constraints and an objective with the <code>Model</code> API.</span></a>
+<a href="#families"><b>Use a family</b><span>Read a public instance (routing, scheduling, packing, Max-Cut) and solve it directly.</span></a>
+<a href="#tut-service"><b>Call the service</b><span>Submit jobs over HTTP/JSON and poll validated incumbents.</span></a>
+</div>
+<h2 id="guarantees">What PATH guarantees</h2>
+<ul>
+<li>Every reported solution has passed an independent validator for the original model.</li>
+<li>A status of optimal is labelled with its <a href="#proof">proof scope</a>: the whole problem, or only the pathways in the bank.</li>
+<li>Rules PATH cannot represent exactly are refused with an error; they are never silently weakened. See <a href="#refusals">Unsupported semantics</a>.</li>
+</ul>
+</template>
+
+<template id="install" data-title="Installation" data-group="Getting started">
+<p class="lead">PATH is the Python package <code>pathopt-sdk</code> plus optional Rust kernels for speed-critical search.</p>
+<h2 id="python">Python package</h2>
+<p>PATH requires Python 3.14. The repository uses <code>uv</code>.</p>
+<div class="code" data-lang="sh"><pre><code>git clone https://github.com/itamaropmed/PATH.git
+cd PATH
+git checkout claude/path-service        # routing family and service preview
+uv sync --python 3.14 --extra dev
+uv run pytest -q                        # SDK test suite</code></pre></div>
+<p>Dependencies are pydantic, OR-Tools 9.15, PyYAML, cloudpickle and numpy. The Hexaly comparison backend is an optional extra (<code>--extra hexaly</code>) and needs your own licence.</p>
+<h2 id="native">Native kernels</h2>
+<p>Routing, Max-Cut, packing, project scheduling, flow shop and job shop have Rust search kernels. Build them once with Cargo:</p>
+<div class="code" data-lang="sh"><pre><code>cargo build --release --manifest-path native/pathopt-core/Cargo.toml
+export PATHOPT_ROUTING_BIN=$PWD/native/pathopt-core/target/release/pathopt-routing
+export PATHOPT_MAXCUT_BIN=$PWD/native/pathopt-core/target/release/pathopt-maxcut</code></pre></div>
+<p>The full list of executables and variables is in <a href="#native">Native kernels</a>.</p>
+<div class="note"><b>Note</b>Native kernels exchange JSON with Python. Python re-scores every native answer with its own evaluator, so a kernel bug produces an error, not a wrong result.</div>
+</template>
+
+<template id="first-model" data-title="Solving your first model" data-group="Tutorials">
+<p class="lead">Four nurses, three shifts, one preference cost per nurse and shift. Every shift needs at least one nurse. We want the cheapest assignment.</p>
+<h2 id="decisions">Declare decisions</h2>
+<p>A <code>Model</code> holds integer and Boolean decisions. Here each nurse gets a shift index and three Boolean indicators.</p>
+<div class="code" data-lang="py"><pre><code>from pathopt import Model
+
+model = Model("shift_assignment")
+nurses = ["ana", "ben", "carmel", "dov"]
+cost = {"ana": [3, 1, 4], "ben": [2, 5, 1], "carmel": [4, 2, 3], "dov": [1, 3, 5]}
+
+shift = {n: model.int_var(0, 2, name=f"shift_{n}") for n in nurses}
+choose = {(n, s): model.bool_var(name=f"{n}_on_{s}") for n in nurses for s in range(3)}</code></pre></div>
+<h2 id="rules">State the rules and the objective</h2>
+<div class="code" data-lang="py"><pre><code>for n in nurses:
+    model.constraint(model.sum(choose[n, s] for s in range(3)) == 1)
+    model.constraint(shift[n] == model.sum(s * choose[n, s] for s in range(3)))
+
+for s in range(3):                                   # every shift is covered
+    model.constraint(model.sum(choose[n, s] for n in nurses) >= 1)
+
+model.minimize(model.sum(cost[n][s] * choose[n, s] for n in nurses for s in range(3)))</code></pre></div>
+<h2 id="blocks">Tell PATH how to decompose</h2>
+<p>A path block groups decisions that one pathway assigns together. One block per nurse means each pathway is a complete plan for one nurse, and the master combines nurse plans while respecting the coverage rule that links them.</p>
+<div class="code" data-lang="py"><pre><code>for n in nurses:
+    model.path_block(n, [shift[n], *(choose[n, s] for s in range(3))])</code></pre></div>
+<p>Decisions you leave out of every block become single-decision blocks automatically.</p>
+<h2 id="solve">Solve and read the result</h2>
+<div class="code" data-lang="py"><pre><code>result = model.solve(seconds=2, workers=2, seed=0)
+print(result.status, result.objective)
+print({n: result.value(shift[n]) for n in nurses})</code></pre>
+<pre class="out"><code>FEASIBLE 5.0
+{'ana': 1, 'ben': 2, 'carmel': 1, 'dov': 0}</code></pre></div>
+<p><code>result.value(expr)</code> evaluates any expression of the model on the solution. <code>result.status</code> and the proof scope are explained in <a href="#proof">Solution status and proof scope</a>.</p>
+</template>
+
+<template id="tut-scheduling" data-title="Scheduling with interval decisions" data-group="Tutorials">
+<p class="lead">Three tasks share a resource of capacity 2. Assembly waits for preparation and inspection. Finishing after time 6 costs overtime.</p>
+<div class="code" data-lang="py"><pre><code>from pathopt import Model, PluginSpec
+
+model = Model("team_schedule")
+prepare  = model.interval(name="prepare",  duration=2, horizon=9)
+inspect  = model.interval(name="inspect",  duration=3, horizon=9)
+assemble = model.interval(name="assemble", duration=4, horizon=9)
+
+model.constraint(prepare.end &lt;= assemble.start)
+model.constraint(inspect.end &lt;= assemble.start)
+model.cumulative([prepare, inspect, assemble], demands=[1, 1, 2], capacity=2)
+
+overtime = model.soft_constraint(assemble.end &lt;= 6, name="overtime")
+makespan = model.max([prepare.end, inspect.end, assemble.end])
+model.minimize(makespan + 2 * overtime)
+
+model.path_block("preparation", [prepare.start, inspect.start])
+model.path_block("assembly", [assemble.start])
+
+result = model.solve(
+    seconds=2, workers=4, seed=42, alpha=100,
+    generators=[
+        PluginSpec(name="cpsat_lns", parameters={"relax_fraction": 0.5}),
+        PluginSpec(name="ga", parameters={"population_size": 8, "batch_size": 16}),
+        PluginSpec(name="sa", parameters={"temperature": 2, "cooling": 0.95, "batch_size": 16}),
+    ],
+    selection="cpsat",
+)
+print(result.objective, result.value(makespan), result.value(overtime), result.values)</code></pre>
+<pre class="out"><code>9.0 7 1 {'prepare.start': 0, 'inspect.start': 0, 'assemble.start': 3}</code></pre></div>
+<h2 id="read">What happened</h2>
+<ul>
+<li>Three generators proposed pathways for the two blocks in parallel slices.</li>
+<li>The CP-SAT master combined a preparation pathway and an assembly pathway that together respect precedence and capacity.</li>
+<li>The soft constraint returned a violation expression, <code>overtime</code>, which the objective prices at 2 per unit. Assembly ends at 7, one unit late.</li>
+</ul>
+<p>See <a href="#intervals">Interval variables</a> for every interval rule.</p>
+</template>
+
+<template id="tut-routing" data-title="Routing with the route bank" data-group="Tutorials">
+<p class="lead">Solve a public vehicle-routing instance with time windows. The routing family reads VRPLIB files directly; no modelling is needed.</p>
+<div class="code" data-lang="py"><pre><code>from pathopt.routing import read_vrplib, read_solution, solve
+
+model = read_vrplib("VRPTW/Solomon/R105.vrp")       # DIMACS conventions, distances in tenths
+result = solve(model, seconds=10, workers=8, seed=0)
+
+print(result.objective, len(result.routes), result.proof_scope)
+print(read_solution("VRPTW/Solomon/R105.sol")[1])  # best-known value for comparison</code></pre></div>
+<h2 id="inside">What PATH does here</h2>
+<ol>
+<li>The Rust kernel <code>pathopt-routing</code> runs parallel ruin-and-recreate search and returns its best routes plus a pool of distinct feasible routes.</li>
+<li>Each route is revalidated and stored in the route bank, one per customer set, keeping the cheapest order.</li>
+<li>An exact set-covering master recombines routes from different workers and rounds; duplicate visits are removed only where the validator accepts the result.</li>
+<li>The best solution seeds the next round.</li>
+</ol>
+<h2 id="watch">Watch the search</h2>
+<div class="code" data-lang="py"><pre><code>def show(elapsed, routes, distance):
+    print(f"{elapsed:6.2f}s  {distance / model.scale:.1f}  ({len(routes)} vehicles)")
+
+solve(model, seconds=10, workers=8, on_incumbent=show)</code></pre></div>
+<p>Results on public instances against Hexaly, CP-SAT and OR-Tools are on the <a href="#fam-routing">routing family</a> page.</p>
+</template>
+
+<template id="tut-project" data-title="Project scheduling" data-group="Tutorials">
+<p class="lead"><code>ProjectModel</code> declares activities, renewable resources and finish-to-start precedences, and minimizes the makespan.</p>
+<div class="code" data-lang="py"><pre><code>from pathopt import Activity, ProjectModel
+
+project = ProjectModel(
+    activities=(
+        Activity(id="design",  duration=3, demands={"engineers": 2}),
+        Activity(id="build",   duration=5, demands={"engineers": 2, "crane": 1}),
+        Activity(id="wiring",  duration=4, demands={"engineers": 1}),
+        Activity(id="inspect", duration=2, demands={"engineers": 1}),
+    ),
+    capacities={"engineers": 3, "crane": 1},
+    precedence=(("design", "build"), ("design", "wiring"),
+                ("build", "inspect"), ("wiring", "inspect")),
+)
+result = project.solve(seconds=2, workers=2, seed=0)
+print(result.status, result.objective.raw, result.solution, result.proof_scope)</code></pre>
+<pre class="out"><code>FEASIBLE {'makespan': 10.0} [0, 3, 3, 8] bank</code></pre></div>
+<p><code>solution</code> lists start times in activity order. <code>objective.raw</code> holds each KPI in its own units; <code>objective.value</code> is the internal score PATH maximizes, so penalties appear with a negative sign there.</p>
+<p>Patterson-format files load with <code>load_schedule("resource-constrained-project-scheduling-problem-rcpsp", path)</code>; pass <code>native=True</code> to <code>solve</code> to use the Rust project kernel.</p>
+</template>
+
+<template id="tut-generator" data-title="Adding your own search method" data-group="Tutorials">
+<p class="lead">A generator is any object with a <code>generate(context, budget)</code> method that yields pathways. Register it, name it in the solve configuration, and PATH treats it like a built-in method.</p>
+<div class="code" data-lang="py"><pre><code>from pathopt import Optimizer, PluginSpec, SolveConfig, default_registry
+from pathopt.templates import build
+
+class ToyTabu:
+    cooperative = True      # runs in-process and checks the budget itself
+    stateless = True        # nothing to checkpoint
+
+    def generate(self, context, budget):
+        tabu = set()
+        for _ in range(100):
+            if budget.expired:
+                return
+            for key in context.problem.partitions:
+                p = context.adapter.random_candidate(context.problem, key, context.rng)
+                if p.id not in tabu and context.valid(p):
+                    tabu.add(p.id)
+                    yield p
+
+registry = default_registry().register("generator", "my_tabu", ToyTabu)
+problem = build("knapsack", {"capacity": 3, "items": [
+    {"id": "a", "weight": 2, "value": 4},
+    {"id": "b", "weight": 3, "value": 7},
+]})
+result = Optimizer(registry).solve(
+    problem, SolveConfig(time_limit_s=0.5, alpha=4, generators=(PluginSpec(name="my_tabu"),)))
+print(result.status, result.objective.value)</code></pre></div>
+<h2 id="rules">Rules for generators</h2>
+<ul>
+<li>A generator only proposes. PATH validates every pathway, owns the bank and decides what is selected.</li>
+<li>Yield a <code>SolutionProposal</code> to suggest a complete solution; it replaces the incumbent atomically if it validates and improves.</li>
+<li>Non-cooperative generators run in a spawned process so the deadline is enforced from outside.</li>
+<li>Stateful generators implement <code>checkpoint_state</code> and <code>restore_state</code> so checkpoints can resume them.</li>
+</ul>
+<p>For a <code>Model</code>, use <code>model.register_generator(name, function)</code> instead.</p>
+</template>
+
+<template id="tut-service" data-title="Running PATH as a service" data-group="Tutorials">
+<p class="lead"><code>pathopt serve</code> exposes solver families over HTTP/JSON. Clients submit a job, watch its validated incumbents, fetch the solution, or cancel it.</p>
+<h2 id="start">Start the server</h2>
+<div class="code" data-lang="sh"><pre><code>export PATHOPT_ROUTING_BIN=$PWD/native/pathopt-core/target/release/pathopt-routing
+export PATHOPT_SERVICE_TOKEN=change-me
+pathopt serve --host 127.0.0.1 --port 8765 --max-workers 32</code></pre></div>
+<h2 id="submit">Submit and wait</h2>
+<div class="code tabs">
+<pre data-tab="Python client"><code>from pathopt.service import Client
+
+client = Client("http://127.0.0.1:8765", token="change-me")
+job = client.submit("routing", open("R105.vrp").read(), seconds=30, workers=8, seed=0)
+result = client.wait(job)
+print(result["status"], result["best_objective"], result["proof_scope"])
+print(result["solution"]["routes"][:2])</code></pre>
+<pre data-tab="HTTP"><code>POST /v1/jobs
+Authorization: Bearer change-me
+Content-Type: application/json
+
+{"family": "routing", "instance": "NAME : R105\nTYPE : VRPTW\n...",
+ "seconds": 30, "workers": 8, "seed": 0}
+
+202 Accepted
+{"id": "3f0c9a…", "status": "queued"}
+
+GET /v1/jobs/3f0c9a…/solution</code></pre>
+<pre data-tab="curl"><code>curl -s -X POST http://127.0.0.1:8765/v1/jobs \
+  -H "Authorization: Bearer change-me" -H "Content-Type: application/json" \
+  -d "$(jq -n --rawfile i R105.vrp '{family:"routing",instance:$i,seconds:30,workers:8}')"
+
+curl -s -H "Authorization: Bearer change-me" http://127.0.0.1:8765/v1/jobs/&lt;id&gt;</code></pre>
+</div>
+<p>Each job runs in its own process. Queued jobs start in order when enough workers are free. The full endpoint list is in <a href="#service-api">Service API</a>.</p>
+</template>
+
+<template id="principles" data-title="Basic principles" data-group="Modeling principles">
+<p class="lead">A PATH model has the same three parts as any optimization model, plus one more: how the problem divides into pathway blocks.</p>
+<h2 id="parts">The four parts of a model</h2>
+<div class="tbl"><table><thead><tr><th>Part</th><th>What you write</th><th>Where</th></tr></thead><tbody>
+<tr><td>Decisions</td><td>Integer, Boolean and interval variables with finite domains</td><td><a href="#operators">Operators</a></td></tr>
+<tr><td>Rules</td><td>Hard constraints, soft constraints with priced violation, global rules (cumulative, no-overlap, all-different)</td><td><a href="#soft">Soft constraints</a></td></tr>
+<tr><td>Objective</td><td>One expression to minimize or maximize</td><td><a href="#soft">Objectives</a></td></tr>
+<tr><td>Decomposition</td><td>Path blocks: which decisions one pathway assigns together</td><td><a href="#blocks">Path blocks</a></td></tr>
+</tbody></table></div>
+<h2 id="good-blocks">Choosing blocks</h2>
+<ul>
+<li>Put tightly coupled decisions in the same block, so that a pathway already satisfies the rules inside it (one nurse's week, one vehicle's route, one machine's sequence).</li>
+<li>Rules that cross blocks become hyperedges the master must respect. Fewer, simpler crossing rules make the master faster.</li>
+<li>Blocks should be numerous enough to recombine. A single block reduces PATH to its generators.</li>
+</ul>
+<h2 id="integers">Integer arithmetic</h2>
+<p>Coefficients are exact rationals and all evaluation is exact. Products of two decisions are refused, because they need a nonlinear backend; linearize them with Boolean indicators as in the <a href="#first-model">first tutorial</a>.</p>
+</template>
+
+<template id="pathways" data-title="Pathways, bank and master" data-group="Modeling principles">
+<p class="lead">A pathway is one validated assignment of one block. The bank stores pathways; the master chooses one pathway per block.</p>
+<figure>
+<svg viewBox="0 0 720 230" role="img" aria-label="PATH loop: generators feed the bank, the master selects, the validated incumbent feeds the generators">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--muted)"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="13" fill="var(--fg)">
+<rect x="10" y="40" width="160" height="120" rx="12" fill="var(--panel)" stroke="var(--line)"/>
+<text x="90" y="66" text-anchor="middle" font-weight="600">Generators</text>
+<text x="90" y="92" text-anchor="middle" fill="var(--muted)">CP-SAT LNS · GA · SA</text>
+<text x="90" y="112" text-anchor="middle" fill="var(--muted)">tabu · native kernels</text>
+<text x="90" y="132" text-anchor="middle" fill="var(--muted)">your own code</text>
+<rect x="240" y="40" width="200" height="120" rx="12" fill="var(--panel)" stroke="var(--line)"/>
+<text x="340" y="66" text-anchor="middle" font-weight="600">Bank (alpha pathways)</text>
+<circle cx="285" cy="100" r="9" fill="#ef5d55"/><circle cx="315" cy="122" r="9" fill="#ef5d55"/>
+<circle cx="350" cy="96" r="9" fill="#4a90f0"/><circle cx="378" cy="126" r="9" fill="#4a90f0"/>
+<circle cx="410" cy="102" r="9" fill="#f2b93b"/><circle cx="340" cy="140" r="9" fill="#2bb594"/>
+<path d="M285 100 350 96 410 102M315 122 378 126 340 140" stroke="var(--muted)" stroke-width="1.5" fill="none"/>
+<rect x="510" y="40" width="200" height="120" rx="12" fill="var(--panel)" stroke="var(--accent)"/>
+<text x="610" y="66" text-anchor="middle" font-weight="600">Exact master</text>
+<text x="610" y="92" text-anchor="middle" fill="var(--muted)">one pathway per block</text>
+<text x="610" y="112" text-anchor="middle" fill="var(--muted)">all hyperedges hold</text>
+<text x="610" y="132" text-anchor="middle" fill="var(--muted)">best objective</text>
+<path d="M170 100h66" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M440 100h66" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M610 160v40H90v-36" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<text x="350" y="218" text-anchor="middle" fill="var(--muted)">validated incumbent seeds the next round</text>
+</g></svg>
+<figcaption>Every arrow passes through validation: pathways when they enter the bank, solutions when they leave the master.</figcaption>
+</figure>
+<h2 id="alpha">Bank size: alpha</h2>
+<p><code>alpha</code> bounds the number of pathways kept. A larger bank gives the master more combinations and takes longer to select over. Eviction keeps the pathways of the incumbent and at least one pathway per block.</p>
+<h2 id="time">Time split</h2>
+<p><code>selection_fraction</code> is the share of each round given to the master; the rest goes to generators. With <code>scheduler="asynchronous"</code>, the master runs continuously on its own workers while generators keep producing.</p>
+<h2 id="restricted">What the master proves</h2>
+<p>The master is exact over the bank. An optimal master answer proves the solution is best among combinations of the pathways in the bank, not over the whole problem. PATH reports this as <code>proof_scope="bank"</code>.</p>
+</template>
+
+<template id="soft" data-title="Soft constraints and objectives" data-group="Modeling principles">
+<p class="lead">A soft constraint returns its violation as an expression. You decide what that violation costs by putting it in the objective.</p>
+<div class="code" data-lang="py"><pre><code>late = model.soft_constraint(job.end &lt;= 40, name="due_date")   # late >= 0
+model.minimize(makespan + 5 * late)</code></pre></div>
+<ul>
+<li>Soft constraints support <code>&lt;=</code>, <code>&gt;=</code> and <code>==</code>. The violation is the amount by which the relation fails, and zero when it holds.</li>
+<li>Names must be unique; they appear in diagnostics.</li>
+<li>A model has one objective, set by <code>minimize</code> or <code>maximize</code>.</li>
+</ul>
+<h2 id="kpis">Objectives at the problem level</h2>
+<p>Problems built from templates or adapters describe the objective with KPIs. Each KPI has a role (<code>gain</code>, <code>penalty</code> or <code>report</code>), a unit and a scale. Lexicographic objectives use <code>ObjectivePhase</code> entries, optimized in order.</p>
+<div class="code" data-lang="py"><pre><code>from pathopt import KPISpec, ObjectivePhase, ObjectiveSpec
+
+objective = ObjectiveSpec(
+    kpis=(KPISpec(id="unserved", role="penalty"), KPISpec(id="travel", role="penalty", unit="km")),
+    phases=(ObjectivePhase(id="service", weights={"unserved": 1}),
+            ObjectivePhase(id="cost", weights={"travel": 1})),
+)</code></pre></div>
+<p>Results report each KPI in its own unit in <code>objective.raw</code>, and the weighted score PATH maximizes in <code>objective.value</code>.</p>
+</template>
+
+<template id="proof" data-title="Solution status and proof scope" data-group="Modeling principles">
+<p class="lead">Every result carries a status and a proof scope. Read both before calling a solution optimal.</p>
+<h2 id="status">Status values</h2>
+<div class="tbl"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>FEASIBLE</code></td><td>A validated solution exists. Check <code>proof_scope</code> for any optimality claim.</td></tr>
+<tr><td><code>NO_FEASIBLE_SOLUTION</code></td><td>No valid solution was found within the time limit. This is not an infeasibility proof.</td></tr>
+<tr><td><code>INFEASIBLE_RESTRICTED_BANK</code></td><td>No combination of the current bank satisfies the rules. Other pathways may still exist.</td></tr>
+<tr><td><code>CANCELLED</code></td><td>The solve was cancelled; the last validated incumbent, if any, is kept.</td></tr>
+<tr><td><code>ERROR</code></td><td>A plugin or configuration failed; see <code>errors</code>.</td></tr>
+</tbody></table></div>
+<h2 id="scope">Proof scope</h2>
+<div class="tbl"><table><thead><tr><th>proof_scope</th><th>What is proven</th></tr></thead><tbody>
+<tr><td><code>global</code></td><td>The solution is optimal for the original model (for example a closed bound from an exact method).</td></tr>
+<tr><td><code>bank</code></td><td>The solution is the best combination of the pathways currently in the bank.</td></tr>
+<tr><td><code>none</code></td><td>No optimality claim.</td></tr>
+</tbody></table></div>
+<div class="warn"><b>Caution</b>A plateau, agreement between seeds, or an optimal master over a restricted bank is not a proof for the instance. Only <code>global</code> is.</div>
+</template>
+
+<template id="refusals" data-title="Unsupported semantics" data-group="Modeling principles">
+<p class="lead">PATH refuses rules it cannot evaluate exactly, instead of solving a weaker problem.</p>
+<div class="tbl"><table><thead><tr><th>You write</th><th>PATH raises</th><th>Instead</th></tr></thead><tbody>
+<tr><td><code>x * y</code> with two decisions</td><td><code>UnsupportedFeature</code></td><td>Linearize with Boolean indicators</td></tr>
+<tr><td><code>a &lt;= b and b &lt;= c</code>, chained comparisons</td><td><code>ConfigurationError</code></td><td>Add each relation with its own <code>constraint</code></td></tr>
+<tr><td><code>if x &gt;= 3:</code> on an expression</td><td><code>ConfigurationError</code></td><td>Expressions have no Python truth value</td></tr>
+<tr><td>Soft constraint with <code>!=</code>, <code>&lt;</code> or <code>&gt;</code></td><td><code>UnsupportedFeature</code></td><td>Use <code>&lt;=</code>, <code>&gt;=</code> or <code>==</code></td></tr>
+<tr><td>Cumulative with variable durations or demands</td><td><code>ConfigurationError</code></td><td>Fixed-duration intervals and constant demands</td></tr>
+<tr><td>A selector that cannot encode a global term</td><td>error before solving</td><td>Choose a selector that supports it, or <code>enumerate</code> for small banks</td></tr>
+</tbody></table></div>
+</template>
+
+<template id="operators" data-title="Operators reference" data-group="Mathematical operators">
+<p class="lead">Every operator available in the <code>Model</code> API. Arithmetic is exact over integers and rationals.</p>
+<div class="tbl"><table><thead><tr><th>Function</th><th>Description</th><th>Arguments</th><th>Result</th><th>Arity</th><th>Symbol</th></tr></thead><tbody>
+<tr><th colspan="6">Decisions</th></tr>
+<tr><td><code>int_var</code></td><td>Integer decision in [lower, upper]</td><td>int, int, name</td><td>expr</td><td>2</td><td></td></tr>
+<tr><td><code>bool_var</code></td><td>Boolean decision as 0 or 1</td><td>name</td><td>expr</td><td>0</td><td></td></tr>
+<tr><td><code>interval</code></td><td>Fixed-duration task with a start decision in [0, horizon − duration]</td><td>duration, horizon, name</td><td>interval</td><td>2</td><td></td></tr>
+<tr><th colspan="6">Arithmetic</th></tr>
+<tr><td>add</td><td>Sum of two or more expressions or constants</td><td>expr, number</td><td>expr</td><td>n ≥ 2</td><td><code>+</code></td></tr>
+<tr><td>sub</td><td>Difference</td><td>expr, number</td><td>expr</td><td>2</td><td><code>-</code></td></tr>
+<tr><td>neg</td><td>Negation</td><td>expr</td><td>expr</td><td>1</td><td><code>-</code></td></tr>
+<tr><td>scale</td><td>Product with a constant (exact rational)</td><td>expr, number</td><td>expr</td><td>2</td><td><code>*</code></td></tr>
+<tr><td>divide</td><td>Division by a nonzero constant (exact rational)</td><td>expr, number</td><td>expr</td><td>2</td><td><code>/</code></td></tr>
+<tr><td><code>abs</code></td><td>Absolute value</td><td>expr</td><td>expr</td><td>1</td><td><code>abs()</code></td></tr>
+<tr><td><code>sum</code></td><td>Sum of an iterable of expressions</td><td>iterable</td><td>expr</td><td>n ≥ 0</td><td></td></tr>
+<tr><td><code>max</code></td><td>Maximum</td><td>iterable</td><td>expr</td><td>n ≥ 1</td><td></td></tr>
+<tr><td><code>min</code></td><td>Minimum</td><td>iterable</td><td>expr</td><td>n ≥ 1</td><td></td></tr>
+<tr><th colspan="6">Relational (used inside constraints)</th></tr>
+<tr><td>eq, ne</td><td>Equal, not equal</td><td>expr, expr</td><td>relation</td><td>2</td><td><code>==</code> <code>!=</code></td></tr>
+<tr><td>le, ge</td><td>Less or equal, greater or equal</td><td>expr, expr</td><td>relation</td><td>2</td><td><code>&lt;=</code> <code>&gt;=</code></td></tr>
+<tr><td>lt, gt</td><td>Strictly less, strictly greater</td><td>expr, expr</td><td>relation</td><td>2</td><td><code>&lt;</code> <code>&gt;</code></td></tr>
+<tr><th colspan="6">Rules</th></tr>
+<tr><td><code>constraint</code></td><td>Hard rule</td><td>relation, name?</td><td>none</td><td>1</td><td></td></tr>
+<tr><td><code>soft_constraint</code></td><td>Violation amount of a relation, ≥ 0</td><td>relation (<code>&lt;=</code> <code>&gt;=</code> <code>==</code>), name</td><td>expr</td><td>1</td><td></td></tr>
+<tr><td><code>cumulative</code></td><td>Resource usage of intervals never exceeds capacity</td><td>intervals, demands, capacity</td><td>none</td><td>3</td><td></td></tr>
+<tr><td><code>no_overlap</code></td><td>Intervals never overlap</td><td>intervals</td><td>none</td><td>1</td><td></td></tr>
+<tr><td><code>all_different</code></td><td>All expressions take distinct values</td><td>expressions</td><td>none</td><td>1</td><td></td></tr>
+<tr><th colspan="6">Decomposition and objective</th></tr>
+<tr><td><code>path_block</code></td><td>Decisions one pathway assigns together</td><td>name, decisions</td><td>none</td><td>2</td><td></td></tr>
+<tr><td><code>minimize</code>, <code>maximize</code></td><td>Set the objective</td><td>expr</td><td>none</td><td>1</td><td></td></tr>
+</tbody></table></div>
+<div class="note"><b>Note</b>Everything not in this table is refused rather than approximated. See <a href="#refusals">Unsupported semantics</a>.</div>
+</template>
+
+<template id="intervals" data-title="Interval variables" data-group="Mathematical operators">
+<p class="lead">An interval is a task with a fixed duration and a start decision. Its end is an expression.</p>
+<h2 id="create">Creating intervals</h2>
+<div class="code" data-lang="py"><pre><code>task = model.interval(name="cut", duration=4, horizon=20)
+task.start        # integer decision in [0, 16]
+task.duration     # 4
+task.end          # expression task.start + 4</code></pre></div>
+<h2 id="rules">Rules over intervals</h2>
+<div class="code" data-lang="py"><pre><code>model.constraint(cut.end &lt;= weld.start)                         # precedence
+model.no_overlap([cut, weld, paint])                            # one machine
+model.cumulative([cut, weld, paint], demands=[2, 1, 2], capacity=3)
+makespan = model.max([cut.end, weld.end, paint.end])</code></pre></div>
+<h2 id="families">Larger scheduling models</h2>
+<p>For job shop, flexible job shop, flow shop, open shop, parallel machines and multi-mode projects, use the scheduling families. They read public formats and bring their own native search. See <a href="#fam-scheduling">Scheduling families</a>.</p>
+</template>
+
+<template id="blocks" data-title="Path blocks" data-group="Mathematical operators">
+<p class="lead">Path blocks are PATH's own modelling construct. A block names a group of decisions that one pathway assigns together. The master can choose a different pathway for each block, but it never mixes decisions from two pathways inside one block.</p>
+<h2 id="declare">Declaring blocks</h2>
+<div class="code" data-lang="py"><pre><code>model.path_block("preparation", [prepare.start, inspect.start])
+model.path_block("assembly", [assemble.start])</code></pre></div>
+<ul>
+<li>Blocks must be named, nonempty and disjoint.</li>
+<li>Every decision not in a block gets an automatic block <code>variable:&lt;name&gt;</code>.</li>
+<li>Rules entirely inside one block are satisfied by every pathway of that block. Rules spanning blocks become hyperedges in the master.</li>
+</ul>
+<h2 id="examples">Typical decompositions</h2>
+<div class="tbl"><table><thead><tr><th>Problem</th><th>One block is</th><th>Crossing rules</th></tr></thead><tbody>
+<tr><td>Staff rostering</td><td>One employee's schedule</td><td>Coverage per shift</td></tr>
+<tr><td>Vehicle routing</td><td>One vehicle's route</td><td>Each customer visited once</td></tr>
+<tr><td>Surgery scheduling</td><td>One surgeon's or patient's pathway</td><td>Room and bed capacity per day</td></tr>
+<tr><td>Bin packing</td><td>One bin's content</td><td>Each item packed once</td></tr>
+<tr><td>Project scheduling</td><td>A group of activities</td><td>Precedence and resource capacity</td></tr>
+</tbody></table></div>
+</template>
+
+<template id="hypergraph" data-title="Candidate hypergraph" data-group="Mathematical operators">
+<p class="lead">The master sees the bank as a hypergraph: pathways are nodes and every rule that links blocks is a hyperedge.</p>
+<h2 id="edges">Hyperedge kinds</h2>
+<div class="tbl"><table><thead><tr><th>Kind</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Partition</td><td>Exactly one pathway per block is selected</td></tr>
+<tr><td>Coverage</td><td>An item is covered a required number of times (for example each customer exactly once)</td></tr>
+<tr><td>Incompatibility</td><td>Two pathways cannot be selected together</td></tr>
+<tr><td>Weighted capacity</td><td>The weighted sum over selected pathways respects a capacity</td></tr>
+</tbody></table></div>
+<p>Global rules that are not additive, and non-additive objectives, keep an exact symbolic encoding for the master. A selector that cannot encode them refuses the problem.</p>
+<h2 id="inspect">Inspecting the hypergraph</h2>
+<div class="code" data-lang="py"><pre><code>result = model.solve(seconds=5, capture_hypergraph=True)
+graph = result.hypergraph          # nodes, hyperedges and revision of the final bank</code></pre></div>
+<p>Graph updates carry stable identifiers and revisions, so an asynchronous master can detect a stale snapshot and revalidate its answer.</p>
+</template>
+
+<template id="families" data-title="Families and catalogue coverage" data-group="Problem families">
+<p class="lead">A family is a ready model for one problem class: a strict reader for public formats, an independent evaluator, and tuned generators. The catalogue tracks 76 classes across six categories.</p>
+<div class="tbl"><table><thead><tr><th>Category</th><th class="num">Classes</th><th class="num">Runnable in PATH</th><th>Runnable classes</th></tr></thead><tbody>
+<tr><td>Scheduling</td><td class="num">28</td><td class="num">9</td><td>RCPSP, multi-mode RCPSP, job shop, flexible job shop, flow shop, open shop, parallel machines, aircraft landing, batch scheduling</td></tr>
+<tr><td>Routing</td><td class="num">20</td><td class="num">3</td><td>TSP, CVRP, CVRPTW</td></tr>
+<tr><td>Packing</td><td class="num">12</td><td class="num">1</td><td>Bin packing (scalar, vector, conflicts)</td></tr>
+<tr><td>Location</td><td class="num">7</td><td class="num">1</td><td>Max-Cut</td></tr>
+<tr><td>Nonlinear</td><td class="num">6</td><td class="num">1</td><td>Advertising campaign</td></tr>
+<tr><td>Simulation</td><td class="num">3</td><td class="num">0</td><td></td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>76</b></td><td class="num"><b>15</b></td><td></td></tr>
+</tbody></table></div>
+<p>Runnable means a model, a validator and a matched comparison configuration exist. The remaining classes are listed in the catalogue with their status and are refused until they pass the same gates.</p>
+<div class="code" data-lang="sh"><pre><code>pathopt templates                  # the full catalogue with status
+pathopt templates --implemented    # builder ids you can solve today
+pathopt templates rcpsp            # one entry</code></pre></div>
+<div class="cards">
+<a href="#fam-routing"><b>Routing</b><span>TSP, CVRP, CVRPTW with a route bank</span></a>
+<a href="#fam-scheduling"><b>Scheduling</b><span>Projects, shops, machines</span></a>
+<a href="#fam-packing"><b>Packing</b><span>Patterns with exact item coverage</span></a>
+<a href="#fam-maxcut"><b>Max-Cut</b><span>Signed weighted graphs</span></a>
+</div>
+</template>
+
+<template id="fam-routing" data-title="Routing (TSP, CVRP, CVRPTW)" data-group="Problem families">
+<p class="lead">Vehicle routing with capacity, optional time windows and a fleet limit, minimizing total distance.</p>
+<h2 id="formats">Input and conventions</h2>
+<ul>
+<li>VRPLIB files: <code>EUC_2D</code> coordinates or an explicit full matrix; node 1 is the depot.</li>
+<li>CVRP and TSP use TSPLIB nearest-integer distances. VRPTW uses the DIMACS convention: distances and times truncated to one decimal, stored in tenths (<code>model.scale == 10</code>).</li>
+<li>The fleet is bounded by <code>VEHICLES</code> when the file gives it.</li>
+</ul>
+<h2 id="results">Development results</h2>
+<p>Ten seconds, eight workers, three seeds, energy1 under shared load. Median gap to the best-known solution, in percent. "Search only" is PATH without the master.</p>
+<div class="tbl"><table><thead><tr><th>Instance</th><th class="num">PATH search only</th><th class="num">Hexaly</th><th class="num">CP-SAT</th><th class="num">OR-Tools routing</th></tr></thead><tbody>
+<tr><td>X-n110-k13</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">22.5</td><td class="num">6.77</td></tr>
+<tr><td>X-n228-k23</td><td class="num">0.49</td><td class="num">0.71</td><td class="num">29.9</td><td class="num">14.1</td></tr>
+<tr><td>X-n303-k21</td><td class="num">0.54</td><td class="num">1.02</td><td class="num">35.2</td><td class="num">15.0</td></tr>
+<tr><td>X-n513-k21</td><td class="num">0.71</td><td class="num">1.52</td><td class="num">517</td><td class="num">17.1</td></tr>
+<tr><td>X-n1001-k43</td><td class="num">2.45</td><td class="num">2.39</td><td class="num">none</td><td class="num">16.9</td></tr>
+<tr><td>R105</td><td class="num">0.00</td><td class="num">0.98</td><td class="num">4.52</td><td class="num">8.49</td></tr>
+<tr><td>RC205</td><td class="num">0.00</td><td class="num">0.32</td><td class="num">12.4</td><td class="num">5.57</td></tr>
+<tr><td>R1_2_1</td><td class="num">0.14</td><td class="num">1.19</td><td class="num">0.56</td><td class="num">6.00</td></tr>
+<tr><td>RC2_4_1</td><td class="num">0.58</td><td class="num">1.44</td><td class="num">44.8</td><td class="num">21.8</td></tr>
+</tbody></table></div>
+<p>Against Hexaly: 7 wins, 1 tie, 1 loss. Against CP-SAT and OR-Tools routing: 9 wins. One instance per size is a development screen, not a family-wide claim. Sixty-second, TSP and full-PATH runs are in progress.</p>
+<h2 id="api">API</h2>
+<p>See <a href="#api-routing">pathopt.routing</a>.</p>
+</template>
+
+<template id="fam-scheduling" data-title="Scheduling families" data-group="Problem families">
+<p class="lead">Readers and models for the common scheduling formats, each with an independent schedule checker. <code>load_schedule(catalogue_id, path)</code> picks the strict reader for a catalogue entry.</p>
+<div class="tbl"><table><thead><tr><th>Class</th><th>Model</th><th>Reader / format</th><th>Native kernel</th></tr></thead><tbody>
+<tr><td>RCPSP</td><td><code>ProjectModel</code></td><td>Patterson <code>.rcp</code></td><td><code>pathopt-project</code></td></tr>
+<tr><td>Multi-mode RCPSP</td><td><code>ModeScheduleModel</code></td><td>PSPLIB <code>.mm</code></td><td></td></tr>
+<tr><td>Job shop</td><td><code>ModeScheduleModel</code></td><td>Taillard / OR-Library</td><td><code>pathopt-jobshop</code></td></tr>
+<tr><td>Flexible job shop</td><td><code>ModeScheduleModel</code></td><td>Brandimarte <code>.fjs</code></td><td></td></tr>
+<tr><td>Flow shop</td><td><code>ModeScheduleModel</code></td><td>Taillard</td><td><code>pathopt-flow</code></td></tr>
+<tr><td>Open shop</td><td><code>ModeScheduleModel</code></td><td>Taillard</td><td></td></tr>
+<tr><td>Parallel machines</td><td><code>ModeScheduleModel</code></td><td>p_cmax</td><td></td></tr>
+</tbody></table></div>
+<div class="code" data-lang="py"><pre><code>from pathopt import load_schedule
+
+model = load_schedule("job-shop-scheduling-problem-jssp", "ta01.txt")   # catalogue id, then file
+result = model.solve(seconds=30, workers=8, seed=0)
+print(result.objective.raw)</code></pre></div>
+<p>Variants with extra semantics (setup times, changeovers, stochastic durations, preemption, states) are not yet supported and are refused.</p>
+</template>
+
+<template id="fam-packing" data-title="Packing" data-group="Problem families">
+<p class="lead"><code>PackingModel</code> packs items with scalar or vector sizes into the fewest bins, with optional pairwise conflicts.</p>
+<div class="code" data-lang="py"><pre><code>from pathopt import PackingModel
+
+packing = PackingModel(
+    sizes=((4,), (6,), (3,), (7,), (2,)),
+    capacities=(10,),
+    conflicts=((1, 3),),            # items 1 and 3 never share a bin
+)
+result = packing.solve(seconds=5, workers=4, seed=0)
+print(result.objective.raw, packing.lower_bound())</code></pre></div>
+<ul>
+<li>Pathways are bin patterns; the master enforces that each item is packed exactly once.</li>
+<li>Generators: diversified first fit, CP-SAT repacking of selected bins, and the native ejection-chain kernel (<code>native=True</code>).</li>
+<li><code>lower_bound()</code> is the larger of the volume bound and the large-item bound per dimension.</li>
+</ul>
+</template>
+
+<template id="fam-maxcut" data-title="Max-Cut" data-group="Problem families">
+<p class="lead">Weighted Max-Cut with signed and parallel edges, read from the Biq Mac format.</p>
+<div class="code" data-lang="py"><pre><code>from pathopt import read_maxcut
+
+graph = read_maxcut("g05_60.0")
+result = graph.solve(seconds=10, workers=8, seed=0, warmup_seconds=0.15)
+sides = [p.payload["side"] for p in sorted(result.selected, key=lambda p: int(p.partition))]
+print(graph.evaluate(sides))</code></pre></div>
+<p>The native kernel updates flip gains only for neighbours of the flipped vertex. <code>warmup_seconds</code> enables a short first batch so a good cut is published sooner; it is opt-in.</p>
+<div class="tbl"><table><thead><tr><th>Instance</th><th class="num">PATH</th><th class="num">CP-SAT</th><th class="num">Hexaly</th></tr></thead><tbody>
+<tr><td>g05_60.0</td><td class="num">536</td><td class="num">526</td><td class="num">536</td></tr>
+<tr><td>g05_100.0</td><td class="num">1,430</td><td class="num">1,386</td><td class="num">1,428</td></tr>
+<tr><td>t3g5_7777</td><td class="num">11,552,046</td><td class="num">11,363,709</td><td class="num">11,543,850</td></tr>
+</tbody></table></div>
+<p>Median over three seeds at ten seconds with eight workers; higher is better.</p>
+</template>
+
+<template id="generators" data-title="Generators" data-group="Search">
+<p class="lead">Generators propose pathways. Name them in <code>generators</code> as strings or <code>PluginSpec</code> objects with parameters.</p>
+<div class="tbl"><table><thead><tr><th>Name</th><th>Method</th><th>Parameters</th></tr></thead><tbody>
+<tr><td><code>cpsat_lns</code></td><td>CP-SAT large-neighbourhood search around the incumbent, or a family's native local model</td><td><code>relax_fraction</code></td></tr>
+<tr><td><code>milp</code></td><td>MILP-based neighbourhood harvesting</td><td></td></tr>
+<tr><td><code>ga</code></td><td>Genetic search with mutation and crossover of pathways</td><td><code>population_size</code> 16, <code>mutation_rate</code> 0.25, <code>batch_size</code> 64</td></tr>
+<tr><td><code>sa</code></td><td>Simulated annealing per block</td><td><code>temperature</code> 1.0, <code>cooling</code> 0.98, <code>batch_size</code> 64, <code>minimum_temperature</code></td></tr>
+<tr><td><code>tabu</code></td><td>Tabu search with optional feasible restarts</td><td><code>tenure</code> 12, <code>neighbors</code> 8, <code>batch_size</code> 32, <code>restart_after</code> 0</td></tr>
+<tr><td><code>random_restart</code></td><td>Independent random pathways</td><td><code>batch_size</code> 64</td></tr>
+<tr><td><code>portfolio</code></td><td>UCB allocation of time between strategies, credited by novelty or by validated incumbent improvements</td><td><code>reward_mode</code></td></tr>
+<tr><td><code>parallel</code></td><td>Runs several strategies in spawned processes within one worker budget</td><td><code>strategies</code>, <code>worker_weights</code>, <code>timeout_policy</code></td></tr>
+</tbody></table></div>
+<div class="code" data-lang="py"><pre><code>generators = [
+    PluginSpec(name="cpsat_lns", parameters={"relax_fraction": 0.3}),
+    PluginSpec(name="tabu", parameters={"tenure": 20, "restart_after": 5}),
+]</code></pre></div>
+<p>Families add their own generators, for example the native routing, packing, project and flow kernels. You can add yours: see <a href="#tut-generator">Adding your own search method</a>.</p>
+</template>
+
+<template id="selectors" data-title="Selectors" data-group="Search">
+<p class="lead">The selector solves the master problem over the bank.</p>
+<div class="tbl"><table><thead><tr><th>Name</th><th>Method</th><th>Use when</th></tr></thead><tbody>
+<tr><td><code>cpsat</code> / <code>hypergraph</code></td><td>Exact CP-SAT model of the candidate hypergraph</td><td>Default; supports partition, coverage, capacity and the global terms of most families</td></tr>
+<tr><td><code>milp</code></td><td>MILP over the bank (SCIP backend), with numerical checks of every phase</td><td>Linear objectives with many continuous-valued KPIs</td></tr>
+<tr><td><code>rust</code></td><td>Native exact branch and bound with resource reachability pruning</td><td>Additive banks where fast restricted selection matters</td></tr>
+<tr><td><code>enumerate</code></td><td>Exhaustive reference selector</td><td>Tiny banks and arbitrary evaluable global terms; used as a test oracle</td></tr>
+</tbody></table></div>
+<p>A selector that cannot encode a rule of the problem raises an error before the solve starts.</p>
+</template>
+
+<template id="config" data-title="SolveConfig parameters" data-group="Search">
+<p class="lead"><code>SolveConfig</code> controls an engine-level solve. <code>Model.solve</code> accepts the same settings as keyword arguments.</p>
+<div class="tbl"><table><thead><tr><th>Field</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>time_limit_s</code></td><td class="num">10</td><td>Wall-clock limit in seconds</td></tr>
+<tr><td><code>workers</code></td><td class="num">1</td><td>Worker budget shared by generators and master</td></tr>
+<tr><td><code>seed</code></td><td class="num">0</td><td>Random seed</td></tr>
+<tr><td><code>alpha</code></td><td class="num">1000</td><td>Bank size</td></tr>
+<tr><td><code>per_partition_limit</code></td><td>none</td><td>Maximum pathways kept per block</td></tr>
+<tr><td><code>generators</code></td><td><code>cpsat_lns</code></td><td>Generator specs</td></tr>
+<tr><td><code>selector</code></td><td><code>cpsat</code></td><td>Master selector</td></tr>
+<tr><td><code>selection_fraction</code></td><td class="num">0.3</td><td>Share of each round given to the master</td></tr>
+<tr><td><code>checkpoint_interval_s</code></td><td class="num">0.25</td><td>Round length for the checkpointed scheduler</td></tr>
+<tr><td><code>validation_reserve_fraction</code></td><td class="num">0.05</td><td>Time kept for final validation</td></tr>
+<tr><td><code>scheduler</code></td><td><code>checkpointed</code></td><td><code>checkpointed</code> rounds, or <code>asynchronous</code> master alongside generators</td></tr>
+<tr><td><code>master_workers</code></td><td>none</td><td>Workers reserved for the asynchronous master</td></tr>
+<tr><td><code>checkpoint_path</code></td><td>none</td><td>Where to write checkpoints</td></tr>
+<tr><td><code>capture_hypergraph</code></td><td>false</td><td>Return the final candidate hypergraph</td></tr>
+<tr><td><code>max_trace_events</code></td><td class="num">10000</td><td>Bound on recorded progress events</td></tr>
+</tbody></table></div>
+</template>
+
+<template id="native" data-title="Native kernels" data-group="Search">
+<p class="lead">Rust executables for the inner loops that dominate run time. Python validates every answer they return.</p>
+<div class="tbl"><table><thead><tr><th>Executable</th><th>Variable</th><th>Used by</th></tr></thead><tbody>
+<tr><td><code>pathopt-routing</code></td><td><code>PATHOPT_ROUTING_BIN</code></td><td>Routing family, service</td></tr>
+<tr><td><code>pathopt-maxcut</code></td><td><code>PATHOPT_MAXCUT_BIN</code></td><td>Max-Cut family, service</td></tr>
+<tr><td><code>pathopt-packing</code></td><td><code>PATHOPT_PACKING_BIN</code></td><td>Packing with <code>native=True</code></td></tr>
+<tr><td><code>pathopt-project</code></td><td><code>PATHOPT_PROJECT_BIN</code></td><td>Project scheduling with <code>native=True</code></td></tr>
+<tr><td><code>pathopt-flow</code></td><td><code>PATHOPT_FLOW_BIN</code></td><td>Flow shop</td></tr>
+<tr><td><code>pathopt-core</code></td><td><code>PATHOPT_RUST_BIN</code></td><td><code>rust</code> selector</td></tr>
+</tbody></table></div>
+<p>Kernels receive a deadline and a worker count, run their threads inside it, and return JSON. A response whose score disagrees with the Python evaluator raises <code>ValidationError</code>.</p>
+</template>
+
+<template id="callbacks" data-title="Callbacks and progress" data-group="Features">
+<p class="lead">Follow a solve while it runs.</p>
+<div class="tbl"><table><thead><tr><th>Callback</th><th>Called with</th><th>When</th></tr></thead><tbody>
+<tr><td><code>on_incumbent</code></td><td>elapsed seconds, selected pathways, report</td><td>Each validated improvement</td></tr>
+<tr><td><code>on_progress</code></td><td><code>ProgressEvent</code></td><td>Each round: bank size, generated count, objective, selector status</td></tr>
+<tr><td><code>on_snapshot</code></td><td>checkpoint state</td><td>Each checkpoint (engine level)</td></tr>
+</tbody></table></div>
+<div class="code" data-lang="py"><pre><code>def progress(event):
+    print(f"{event.elapsed_s:5.1f}s  bank={event.active_alpha}  best={event.objective}")
+
+result = model.solve(seconds=30, workers=8, on_progress=progress)</code></pre></div>
+<p>Callbacks receive owned copies; changing them never changes the bank. The routing family calls <code>on_incumbent(elapsed, routes, distance)</code>.</p>
+<h2 id="cancel">Cancelling</h2>
+<div class="code" data-lang="py"><pre><code>import threading
+stop = threading.Event()
+result = model.solve(seconds=600, cancel=stop)     # stop.set() from another thread</code></pre></div>
+<p>A cancelled solve returns <code>CANCELLED</code> with the last validated incumbent.</p>
+</template>
+
+<template id="checkpoints" data-title="Checkpoints, resume and replan" data-group="Features">
+<p class="lead">Long solves can stop and continue, and plans can be recomputed when data changes.</p>
+<div class="code" data-lang="py"><pre><code>result = model.solve(seconds=300, checkpoint_path="run.ckpt")
+# later, continue the same search state
+result = model.solve(seconds=300, resume_from="run.ckpt")
+# data or settings changed: start fresh search state, keep the model
+result = model.solve(seconds=300, resume_from="run.ckpt", replan=True)</code></pre></div>
+<ul>
+<li>Resume requires compatible search settings; a changed policy fails with a clear error.</li>
+<li>An interrupted or corrupt checkpoint never replaces a valid incumbent.</li>
+<li>Checkpoints record the SDK version; profiles from older versions need recalibration.</li>
+</ul>
+</template>
+
+<template id="service-api" data-title="Service API" data-group="Features">
+<p class="lead">Endpoints of <code>pathopt serve</code>, all under <code>/v1</code>.</p>
+<div class="tbl"><table><thead><tr><th>Method</th><th>Path</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>GET</td><td><code>/health</code></td><td>Liveness and worker capacity</td></tr>
+<tr><td>GET</td><td><code>/families</code></td><td>Families with objective sense, input formats and description</td></tr>
+<tr><td>POST</td><td><code>/jobs</code></td><td>Submit a job; returns <code>{id, status}</code> with 202</td></tr>
+<tr><td>GET</td><td><code>/jobs</code></td><td>All jobs, without solutions</td></tr>
+<tr><td>GET</td><td><code>/jobs/{id}</code></td><td>Status, incumbent trace, best objective, diagnostics</td></tr>
+<tr><td>GET</td><td><code>/jobs/{id}/solution</code></td><td>The same plus the final solution</td></tr>
+<tr><td>DELETE</td><td><code>/jobs/{id}</code></td><td>Cancel a queued or running job</td></tr>
+</tbody></table></div>
+<h2 id="body">Job request</h2>
+<div class="tbl"><table><thead><tr><th>Field</th><th>Type</th><th>Rules</th></tr></thead><tbody>
+<tr><td><code>family</code></td><td>string</td><td><code>routing</code> or <code>maxcut</code></td></tr>
+<tr><td><code>instance</code></td><td>string</td><td>Instance text in the family's format; body at most 64 MB</td></tr>
+<tr><td><code>seconds</code></td><td>number</td><td>In (0, <code>--max-seconds</code>], default 10</td></tr>
+<tr><td><code>workers</code></td><td>integer</td><td>1 to <code>--max-workers</code></td></tr>
+<tr><td><code>seed</code></td><td>integer</td><td>0 to 2<sup>31</sup> − 1</td></tr>
+<tr><td><code>parameters</code></td><td>object</td><td>Family options such as <code>master</code> for routing; executables cannot be set by clients</td></tr>
+</tbody></table></div>
+<h2 id="job">Job states</h2>
+<p><code>queued</code> → <code>running</code> → <code>completed</code>, <code>failed</code> or <code>cancelled</code>. A job that runs past its time limit plus a grace period is stopped and marked failed.</p>
+<h2 id="security">Operation</h2>
+<ul>
+<li>Bearer-token authentication with constant-time comparison, from <code>PATHOPT_SERVICE_TOKEN</code>.</li>
+<li>Binds to localhost by default. Put TLS and an authenticating proxy in front before exposing it.</li>
+<li>Jobs are held in memory for the life of the server process.</li>
+</ul>
+</template>
+
+<template id="api-model" data-title="Model and ModelResult" data-group="Python API reference">
+<h2 id="model">class Model(name="model")</h2>
+<div class="tbl"><table><thead><tr><th>Method</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>int_var(lower, upper, *, name)</code></td><td>Expression</td></tr>
+<tr><td><code>bool_var(*, name)</code></td><td>Expression</td></tr>
+<tr><td><code>interval(*, duration, horizon, name)</code></td><td>Interval</td></tr>
+<tr><td><code>sum(expressions)</code>, <code>max(expressions)</code>, <code>min(expressions)</code></td><td>Expression</td></tr>
+<tr><td><code>constraint(relation, *, name=None)</code></td><td>None</td></tr>
+<tr><td><code>soft_constraint(relation, *, name)</code></td><td>Expression (violation)</td></tr>
+<tr><td><code>cumulative(intervals, demands, capacity)</code></td><td>None</td></tr>
+<tr><td><code>no_overlap(intervals)</code>, <code>all_different(expressions)</code></td><td>None</td></tr>
+<tr><td><code>path_block(name, variables)</code></td><td>None</td></tr>
+<tr><td><code>minimize(expression)</code>, <code>maximize(expression)</code></td><td>None</td></tr>
+<tr><td><code>register_generator(name, function, *, cooperative=False, stateless=False)</code></td><td>None</td></tr>
+<tr><td><code>solve(*, seconds=60, workers=1, seed=0, alpha=None, generators=None, selection="hypergraph", parallel=False, continuous=False, master_workers=None, checkpoint_interval_s=None, selection_fraction=0.2, checkpoint_path=None, resume_from=None, replan=False, cancel=None, on_progress=None, on_incumbent=None, capture_hypergraph=False, registry=None)</code></td><td>ModelResult</td></tr>
+</tbody></table></div>
+<h2 id="result">class ModelResult</h2>
+<div class="tbl"><table><thead><tr><th>Attribute</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>values</code></td><td>Decision name → value</td></tr>
+<tr><td><code>objective</code></td><td>Objective value in model units</td></tr>
+<tr><td><code>value(expression)</code></td><td>Evaluate any model expression on the solution</td></tr>
+<tr><td><code>status</code>, <code>errors</code></td><td>From the engine result</td></tr>
+<tr><td><code>hypergraph</code></td><td>Final candidate hypergraph when captured</td></tr>
+<tr><td><code>raw</code></td><td>The full <code>SolveResult</code></td></tr>
+</tbody></table></div>
+</template>
+
+<template id="api-optimizer" data-title="Optimizer, solve and results" data-group="Python API reference">
+<h2 id="optimizer">class Optimizer(registry=None)</h2>
+<p><code>solve(problem, config=None, *, adapter=None, cancel=None, on_progress=None, on_snapshot=None, on_incumbent=None, resume_from=None, replan=False, codec=None, profile=None, full_budget=False)</code> returns a <code>SolveResult</code>. The module-level <code>pathopt.solve(problem, config)</code> uses the default registry.</p>
+<h2 id="solveresult">class SolveResult</h2>
+<div class="tbl"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>See <a href="#proof">status values</a></td></tr>
+<tr><td><code>selected</code></td><td>Selected pathways (<code>PathCandidate</code>)</td></tr>
+<tr><td><code>solution</code></td><td>The assembled solution, family-specific</td></tr>
+<tr><td><code>objective</code></td><td><code>raw</code> KPIs, <code>contributions</code>, <code>constant</code>, <code>value</code>, <code>phase_values</code></td></tr>
+<tr><td><code>proof_scope</code></td><td><code>global</code>, <code>bank</code> or <code>none</code></td></tr>
+<tr><td><code>bound</code></td><td>Bound reported by the master, if any</td></tr>
+<tr><td><code>trace</code></td><td>Progress events</td></tr>
+<tr><td><code>bank_counts</code></td><td>Pathways per block</td></tr>
+<tr><td><code>elapsed_s</code>, <code>stop_reason</code>, <code>errors</code>, <code>diagnostics</code>, <code>fingerprint</code></td><td>Run information</td></tr>
+</tbody></table></div>
+<h2 id="registry">Registry</h2>
+<p><code>default_registry()</code> returns a registry with the built-in adapters, generators and selectors. <code>registry.register(kind, name, factory)</code> adds a plugin of kind <code>generator</code>, <code>selector</code>, <code>adapter</code>, <code>constraint</code> or <code>kpi</code>.</p>
+<h2 id="pluginspec">PluginSpec</h2>
+<p><code>PluginSpec(name, version="1", execution="auto", parameters={})</code>. <code>execution</code> is <code>auto</code>, <code>process</code> or <code>inline</code>.</p>
+</template>
+
+<template id="api-routing" data-title="pathopt.routing" data-group="Python API reference">
+<h2 id="model">RoutingModel</h2>
+<p>Frozen dataclass: <code>name</code>, <code>dist</code> (n × n int64, node 0 is the depot), <code>demand</code>, <code>capacity</code>, <code>max_vehicles</code>, optional <code>ready</code>, <code>due</code>, <code>service</code>, <code>scale</code>, <code>kind</code>.</p>
+<div class="tbl"><table><thead><tr><th>Method</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>evaluate(routes)</code></td><td>Total integer distance; raises <code>ValidationError</code> on any violated rule</td></tr>
+<tr><td><code>route_errors(route)</code></td><td>None or the first violated rule</td></tr>
+<tr><td><code>route_distance(route)</code></td><td>Integer distance of one route</td></tr>
+</tbody></table></div>
+<h2 id="functions">Functions</h2>
+<div class="tbl"><table><thead><tr><th>Function</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>read_vrplib(path, *, kind=None)</code></td><td>RoutingModel</td></tr>
+<tr><td><code>read_solution(path)</code></td><td>(routes, cost)</td></tr>
+<tr><td><code>solve(model, seconds=60.0, *, workers=8, seed=0, initial=None, executable=None, on_incumbent=None, master=True, rounds=8, pool_limit=4000, bank_limit=30000, temperature=(100.0, 1.0))</code></td><td>RoutingResult</td></tr>
+</tbody></table></div>
+<h2 id="result">RoutingResult</h2>
+<p><code>routes</code>, <code>distance</code> (integer), <code>objective</code> (distance / scale), <code>proof_scope</code>, <code>elapsed_s</code>, <code>trace</code>, <code>diagnostics</code> (rounds, iterations, master calls and improvements, bank size).</p>
+<h2 id="bank">RouteBank</h2>
+<p><code>add(route, cost=None)</code> revalidates and stores a route. <code>master(incumbent, seconds, workers, seed, cover=True)</code> runs the exact selection over a priced column subset.</p>
+</template>
+
+<template id="api-service" data-title="pathopt.service" data-group="Python API reference">
+<h2 id="serve">serve(host="127.0.0.1", port=8765, max_workers=None, max_seconds=3600.0, token=None)</h2>
+<p>Returns <code>(server, manager)</code>; call <code>server.serve_forever()</code>. The CLI <code>pathopt serve</code> does this for you.</p>
+<h2 id="client">class Client(url, token=None, timeout=30)</h2>
+<div class="tbl"><table><thead><tr><th>Method</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>families()</code></td><td>Available families</td></tr>
+<tr><td><code>submit(family, instance, seconds=10, workers=1, seed=0, **parameters)</code></td><td>Job id</td></tr>
+<tr><td><code>job(job_id, solution=False)</code></td><td>Job view</td></tr>
+<tr><td><code>wait(job_id, poll=0.2, timeout=None)</code></td><td>Final job view with solution</td></tr>
+<tr><td><code>cancel(job_id)</code></td><td>Job status</td></tr>
+</tbody></table></div>
+<h2 id="manager">class JobManager(max_workers=None, max_seconds=3600.0, grace_seconds=5.0)</h2>
+<p>FIFO admission over spawned job processes. <code>submit(body)</code>, <code>get(id)</code>, <code>cancel(id)</code>, <code>close()</code>.</p>
+</template>
+
+<template id="changelog" data-title="Changelog" data-group="Changelog">
+<h2 id="preview">Service preview (branch claude/path-service)</h2>
+<ul>
+<li>Routing family: TSP, CVRP and CVRPTW with the native <code>pathopt-routing</code> kernel, route bank and exact set-covering master.</li>
+<li><code>pathopt serve</code>: HTTP/JSON job service with process isolation, admission control and token authentication; <code>pathopt.service.Client</code>.</li>
+<li>Matched routing comparisons against Hexaly, CP-SAT, OR-Tools routing and PyVRP.</li>
+</ul>
+<h2 id="v026">0.2.6</h2>
+<ul><li>Native Max-Cut kernel with incremental flip gains; optional short first batch.</li><li>Executable queue for all 76 catalogue entries.</li></ul>
+<h2 id="v025">0.2.5</h2>
+<ul><li>Opt-in stall-aware scheduling repair and feasible tabu restarts; direction-aware convergence metrics.</li></ul>
+<h2 id="v024">0.2.4</h2>
+<ul><li>Rust selector bounds remaining resource usage across blocks and prunes impossible branches early.</li></ul>
+<h2 id="v023">0.2.3</h2>
+<ul><li>Native flow-search throughput: reused insertion labels and buffers, bounded deadline polling.</li></ul>
+<h2 id="v022">0.2.2</h2>
+<ul><li>Generator allocation can be credited by validated incumbent improvements; reuse of completed master proofs on unchanged banks.</li></ul>
+<h2 id="v021">0.2.1</h2>
+<ul><li>Per-run adapter isolation through factories and clone hooks.</li></ul>
+<h2 id="v020">0.2.0</h2>
+<ul><li>Client field mapping, function-based extensions, tabu and random restart, adaptive portfolio, timed solving, SCIP MILP selector.</li></ul>
+<h2 id="v011">0.1.1</h2>
+<ul><li>Transactional bank admission, owned callback copies, incumbent protection on plugin failure, explicit replanning.</li></ul>
+</template>
+
+<script>
+(function () {
+  const pages = [...document.querySelectorAll("template[id]")];
+  const order = pages.map(t => t.id);
+  const byId = Object.fromEntries(pages.map(t => [t.id, t]));
+  const groups = [];
+  pages.forEach(t => { const g = t.dataset.group; let e = groups.find(x => x.name === g); if (!e) groups.push(e = { name: g, items: [] }); e.items.push(t); });
+
+  const side = document.getElementById("side");
+  let closed = {};
+  try { closed = JSON.parse(localStorage.getItem("pathdocs-closed") || "{}"); } catch (e) {}
+  function buildNav(filter) {
+    side.innerHTML = "";
+    let hits = 0;
+    groups.forEach(g => {
+      const items = g.items.filter(t => !filter || (t.dataset.title + " " + t.content.textContent).toLowerCase().includes(filter));
+      if (!items.length) return;
+      hits += items.length;
+      const div = document.createElement("div");
+      div.className = "grp" + (closed[g.name] && !filter ? " closed" : "");
+      const b = document.createElement("button");
+      b.innerHTML = `<span>${g.name}</span><span class="chev">▾</span>`;
+      b.setAttribute("aria-expanded", String(!div.classList.contains("closed")));
+      b.onclick = () => { div.classList.toggle("closed"); closed[g.name] = div.classList.contains("closed"); b.setAttribute("aria-expanded", String(!closed[g.name])); try { localStorage.setItem("pathdocs-closed", JSON.stringify(closed)); } catch (e) {} };
+      const ul = document.createElement("ul");
+      items.forEach(t => { const li = document.createElement("li"); li.innerHTML = `<a href="#${t.id}" data-id="${t.id}">${t.dataset.title}</a>`; ul.appendChild(li); });
+      div.append(b, ul); side.appendChild(div);
+    });
+    if (!hits) side.innerHTML = '<div class="nohits">No pages match this search.</div>';
+    mark();
+  }
+  function mark() { side.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.id === current)); }
+
+  const KW = /\b(from|import|as|def|class|return|yield|for|in|if|else|elif|while|with|not|and|or|is|None|True|False|lambda|try|except|raise|pass|continue|break)\b/;
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function highlight(src, lang) {
+    if (lang === "http" ) return esc(src);
+    const re = lang === "sh"
+      ? /(#[^\n]*)|("(?:[^"\\]|\\.)*"|'[^']*')|(\b\d+(?:\.\d+)?\b)/g
+      : /(#[^\n]*)|(f?"(?:[^"\\\n]|\\.)*"|f?'(?:[^'\\\n]|\\.)*')|(\b\d+(?:\.\d+)?\b)|\b(from|import|as|def|class|return|yield|for|in|if|else|elif|while|with|not|and|or|is|None|True|False|lambda|try|except|raise|pass)\b|\b([A-Za-z_]\w*)(?=\()/g;
+    let out = "", last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      const t = esc(m[0]);
+      out += m[1] ? `<span class="c">${t}</span>` : m[2] ? `<span class="s">${t}</span>` : m[3] ? `<span class="n">${t}</span>` : m[4] ? `<span class="k">${t}</span>` : `<span class="f">${t}</span>`;
+      last = m.index + m[0].length;
+    }
+    return out + esc(src.slice(last));
+  }
+
+  function copyBtn(getText) {
+    const b = document.createElement("button"); b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+    b.onclick = () => {
+      const text = getText();
+      const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1400); };
+      const fallback = () => { const r = document.createRange(); const node = b.closest(".code").querySelector("pre:not([hidden]) code"); r.selectNodeContents(node); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; };
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    };
+    return b;
+  }
+
+  function enhance(root) {
+    root.querySelectorAll(".code").forEach(box => {
+      const pres = [...box.querySelectorAll(":scope > pre:not(.out)")];
+      const bar = document.createElement("div"); bar.className = "code-bar";
+      if (box.classList.contains("tabs")) {
+        pres.forEach((p, i) => {
+          const tab = p.dataset.tab; const b = document.createElement("button"); b.type = "button"; b.className = "tab" + (i ? "" : " on"); b.textContent = tab;
+          if (i) p.hidden = true;
+          b.onclick = () => { pres.forEach(x => x.hidden = x !== p); bar.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); };
+          bar.appendChild(b);
+          const code = p.querySelector("code"); const lang = /HTTP/.test(tab) ? "http" : /curl/.test(tab) ? "sh" : "py";
+          code.innerHTML = highlight(code.textContent, lang);
+        });
+      } else {
+        const lang = box.dataset.lang || "py";
+        const lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = lang === "sh" ? "Shell" : "Python"; bar.appendChild(lbl);
+        pres.forEach(p => { const code = p.querySelector("code"); code.innerHTML = highlight(code.textContent, lang); });
+      }
+      bar.appendChild(copyBtn(() => box.querySelector(":scope > pre:not(.out):not([hidden]) code").textContent));
+      box.prepend(bar);
+    });
+  }
+
+  const page = document.getElementById("page"), toc = document.getElementById("toc");
+  let current = null;
+  function show(id) {
+    if (!byId[id]) id = "overview";
+    current = id;
+    const t = byId[id];
+    const i = order.indexOf(id);
+    page.innerHTML = `<div class="crumb"><a href="#overview">Docs</a> › ${t.dataset.group} › ${t.dataset.title}</div><h1>${t.dataset.title}</h1>`;
+    page.appendChild(t.content.cloneNode(true));
+    enhance(page);
+    const prev = order[i - 1], next = order[i + 1];
+    const pager = document.createElement("div"); pager.className = "pager";
+    pager.innerHTML = (prev ? `<a href="#${prev}"><small>Previous</small><span>${byId[prev].dataset.title}</span></a>` : "<span style='flex:1'></span>") +
+                      (next ? `<a class="next" href="#${next}"><small>Next</small><span>${byId[next].dataset.title}</span></a>` : "");
+    page.appendChild(pager);
+    const hs = [...page.querySelectorAll("h2[id], h3[id]")];
+    toc.innerHTML = hs.length ? "<b>On this page</b><ul>" + hs.map(h => `<li class="${h.tagName.toLowerCase()}"><a href="#${id}" data-target="${h.id}">${h.textContent}</a></li>`).join("") + "</ul>" : "";
+    toc.querySelectorAll("a").forEach(a => a.onclick = e => { e.preventDefault(); const el = page.querySelector("#" + CSS.escape(a.dataset.target)); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    mark();
+    document.title = t.dataset.title + " · PATH Documentation";
+    window.scrollTo(0, 0);
+    side.classList.remove("open");
+  }
+  function route() { show((location.hash || "#overview").slice(1)); }
+  window.addEventListener("hashchange", route);
+  document.getElementById("q").addEventListener("input", e => buildNav(e.target.value.trim().toLowerCase()));
+  document.getElementById("menuBtn").onclick = () => side.classList.toggle("open");
+  document.getElementById("themeBtn").onclick = () => {
+    const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    r.dataset.theme = dark ? "light" : "dark";
+  };
+  buildNav("");
+  route();
+})();
+</script>
