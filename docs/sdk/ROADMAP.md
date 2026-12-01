@@ -1,6 +1,6 @@
 # PATH SDK development roadmap
 
-The current artifact is 0.2.2, a standalone release candidate. Each step below has an acceptance gate; broad
+The current artifact is 0.2.3, a standalone release candidate. Each step below has an acceptance gate; broad
 problem coverage will come from independently verified adapters, not a claim that one decomposition fits all.
 
 ## 1. Execution isolation and checkpoint compatibility
@@ -72,3 +72,9 @@ feedback loop from bank optimization to generation. Novelty allocation remains t
 checkpoint compatibility, non-additive objectives, numerical phase tolerance and asynchronous master events
 have regression coverage. See [the three-stage search plan](three-stage-search.md) for the remaining
 algorithmic experiments and the representative paired-ablation gate.
+
+## Delivered in 0.2.3
+
+Optional native flow search reuses per-worker insertion workspaces and local buffers, with bounded-work
+deadline polling. Exact recurrence and move-sequence regression checks accompany the change. Performance
+claims remain scoped to measured cases; the 76-template audit does not become all-template solver support.

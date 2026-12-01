@@ -110,3 +110,26 @@ See [competitive research](competitive-research.md) for sources, implementation 
 [mode-aware scheduling](mode-scheduling.md#optional-native-permutation-flow-generation).
 It is a heuristic generator, not the exact restricted-bank selector. The Python modeling API, typed constraints,
 independent original-schedule validator, bank admission and dynamic master remain in use.
+
+## 0.2.3 reusable flow-search workspace
+
+The optional permutation-flow kernel now owns prefix/suffix insertion labels per worker. It resets all
+recurrence boundaries when reusing storage, returns an insertion position rather than constructing an unused
+trial permutation, and reuses local permutation/removal buffers. Worker workspaces reserve the validated
+maximum request shape. No mutable workspace is shared between threads.
+
+Clock polling in an insertion sweep is batched at 32 rows (at most 128 machines per row under existing input
+limits), with an unconditional check on entry and checks at surrounding search boundaries. This bounds work
+between polls; it does not promise a hard real-time guarantee under OS preemption. Existing outer process
+cancellation, warm-solution retention and independent Python validation remain in force.
+
+The recurrence, earliest-position tie behavior and move sequence under an unexpired deadline are unchanged.
+Tests compare every insertion position with brute force across shrinking/growing shapes and compare entire
+descent move sequences with a naive reference. A manual ignored release-mode profile measures fresh versus
+reused label workspaces without imposing a noisy performance assertion in CI.
+
+A local predeclared synthetic 200-job/20-machine native-only experiment (600 ms, one worker, five seeds,
+alternating executable order) observed median 118 versus 100 iterations after these changes. Median objective
+quality tied at 11714. This is native-kernel throughput evidence, not a whole-SDK speedup, improved median
+objective, or superiority over Hexaly. Raw source/binary hashes, traces and new-instance comparisons are stored
+outside Git in the dated `path_rust_workspace_20261201` study artifacts.

@@ -76,56 +76,81 @@ fn permutation(order: &[usize], n: usize) -> bool {
     }
     true
 }
-fn insert(
-    times: &[Vec<u64>],
-    partial: &[usize],
-    job: usize,
-    deadline: Instant,
-) -> Option<(Vec<usize>, u64)> {
-    let n = partial.len();
-    let m = times[0].len();
-    if Instant::now() >= deadline {
-        return None;
+// At most 32 rows x 128 machines of recurrence work between clock polls.
+const DEADLINE_POLL_ROWS: usize = 32;
+
+#[derive(Default)]
+struct InsertionWorkspace {
+    head: Vec<u64>,
+    tail: Vec<u64>,
+}
+impl InsertionWorkspace {
+    fn with_capacity(jobs: usize, machines: usize) -> Self {
+        Self {
+            head: Vec::with_capacity((jobs + 1) * machines),
+            tail: Vec::with_capacity((jobs + 1) * (machines + 1)),
+        }
     }
-    let mut head = vec![0u64; (n + 1) * m];
-    let mut tail = vec![0u64; (n + 1) * (m + 1)];
-    for (i, &j) in partial.iter().enumerate() {
+
+    fn best_insert(
+        &mut self,
+        times: &[Vec<u64>],
+        partial: &[usize],
+        job: usize,
+        deadline: Instant,
+    ) -> Option<(usize, u64)> {
+        let n = partial.len();
+        let m = times[0].len();
         if Instant::now() >= deadline {
             return None;
         }
-        for k in 0..m {
-            head[(i + 1) * m + k] =
-                head[i * m + k].max(if k == 0 { 0 } else { head[(i + 1) * m + k - 1] })
-                    + times[j][k];
+        self.head.resize((n + 1) * m, 0);
+        self.tail.resize((n + 1) * (m + 1), 0);
+        let head = &mut self.head;
+        let tail = &mut self.tail;
+        // Interior cells are overwritten by the recurrence. Reset all boundary cells,
+        // including when the partial permutation shrinks or the machine count changes.
+        head[..m].fill(0);
+        tail[n * (m + 1)..(n + 1) * (m + 1)].fill(0);
+        for i in 0..n {
+            tail[i * (m + 1) + m] = 0;
         }
+        for (i, &j) in partial.iter().enumerate() {
+            if i.is_multiple_of(DEADLINE_POLL_ROWS) && Instant::now() >= deadline {
+                return None;
+            }
+            for k in 0..m {
+                head[(i + 1) * m + k] =
+                    head[i * m + k].max(if k == 0 { 0 } else { head[(i + 1) * m + k - 1] })
+                        + times[j][k];
+            }
+        }
+        for i in (0..n).rev() {
+            if i.is_multiple_of(DEADLINE_POLL_ROWS) && Instant::now() >= deadline {
+                return None;
+            }
+            for k in (0..m).rev() {
+                tail[i * (m + 1) + k] = tail[(i + 1) * (m + 1) + k].max(tail[i * (m + 1) + k + 1])
+                    + times[partial[i]][k];
+            }
+        }
+        let (mut best, mut position) = (u64::MAX, 0);
+        for i in 0..=n {
+            if i.is_multiple_of(DEADLINE_POLL_ROWS) && Instant::now() >= deadline {
+                return None;
+            }
+            let (mut end, mut value) = (0u64, 0u64);
+            for k in 0..m {
+                end = head[i * m + k].max(end) + times[job][k];
+                value = value.max(end + tail[i * (m + 1) + k]);
+            }
+            if value < best {
+                best = value;
+                position = i;
+            }
+        }
+        Some((position, best))
     }
-    for i in (0..n).rev() {
-        if Instant::now() >= deadline {
-            return None;
-        }
-        for k in (0..m).rev() {
-            tail[i * (m + 1) + k] =
-                tail[(i + 1) * (m + 1) + k].max(tail[i * (m + 1) + k + 1]) + times[partial[i]][k];
-        }
-    }
-    let (mut best, mut position) = (u64::MAX, 0);
-    for i in 0..=n {
-        if Instant::now() >= deadline {
-            return None;
-        }
-        let (mut end, mut value) = (0u64, 0u64);
-        for k in 0..m {
-            end = head[i * m + k].max(end) + times[job][k];
-            value = value.max(end + tail[i * (m + 1) + k]);
-        }
-        if value < best {
-            best = value;
-            position = i;
-        }
-    }
-    let mut result = partial.to_vec();
-    result.insert(position, job);
-    Some((result, best))
 }
 fn descent(
     times: &[Vec<u64>],
@@ -133,23 +158,30 @@ fn descent(
     rng: &mut Rng,
     deadline: Instant,
     passes: usize,
+    workspace: &mut InsertionWorkspace,
 ) {
     let mut score = completion(times, order);
+    let mut jobs = Vec::with_capacity(order.len());
+    let mut partial = Vec::with_capacity(order.len());
     for _ in 0..passes {
         let mut changed = false;
-        let mut jobs = order.clone();
+        jobs.clear();
+        jobs.extend_from_slice(order);
         rng.shuffle(&mut jobs);
-        for j in jobs {
+        for &j in &jobs {
             if Instant::now() >= deadline {
                 return;
             }
-            let mut partial = order.clone();
+            partial.clear();
+            partial.extend_from_slice(order);
             partial.remove(partial.iter().position(|&x| x == j).unwrap());
-            let Some((trial, value)) = insert(times, &partial, j, deadline) else {
+            let Some((position, value)) = workspace.best_insert(times, &partial, j, deadline)
+            else {
                 return;
             };
             if value < score {
-                *order = trial;
+                partial.insert(position, j);
+                std::mem::swap(order, &mut partial);
                 score = value;
                 changed = true;
             }
@@ -227,6 +259,7 @@ pub fn solve_flow(r: FlowRequest) -> Result<FlowResponse, String> {
         handles.push(std::thread::spawn(move || {
             let mut rng = Rng::new(seed);
             let mut order = warm;
+            let mut workspace = InsertionWorkspace::with_capacity(n, m);
             let publish = |candidate: &[usize]| {
                 let value = completion(&times, candidate);
                 let mut history = best.lock().unwrap();
@@ -247,41 +280,48 @@ pub fn solve_flow(r: FlowRequest) -> Result<FlowResponse, String> {
             if worker % 3 != 2 {
                 jobs.sort_by_key(|&j| std::cmp::Reverse(times[j].iter().sum::<u64>()));
             }
-            let mut constructed = vec![];
+            let mut constructed = Vec::with_capacity(n);
             for j in jobs {
-                if let Some((next, _)) = insert(&times, &constructed, j, deadline) {
-                    constructed = next;
+                if let Some((position, _)) =
+                    workspace.best_insert(&times, &constructed, j, deadline)
+                {
+                    constructed.insert(position, j);
                 } else {
                     break;
                 }
             }
             if constructed.len() == n {
                 order = constructed;
-                descent(&times, &mut order, &mut rng, deadline, 2);
+                descent(&times, &mut order, &mut rng, deadline, 2, &mut workspace);
                 publish(&order);
             }
             let mean = sum as f64 / (n * m) as f64;
             let temperature = mean * [0.0, 0.02, 0.04, 0.08, 0.16][worker % 5];
             let mut score = completion(&times, &order);
             let mut round = 0usize;
+            let mut partial = Vec::with_capacity(n);
+            let mut removed = Vec::with_capacity(8);
             while Instant::now() < deadline {
                 if best.lock().unwrap().last().unwrap().objective <= lower {
                     break;
                 }
-                let mut partial = order.clone();
+                partial.clear();
+                partial.extend_from_slice(&order);
                 let count = [2, 3, 4, 6, 8][worker % 5].min(n);
-                let mut removed = vec![];
+                removed.clear();
                 for _ in 0..count {
                     let position = rng.next(partial.len());
                     removed.push(partial.remove(position));
                 }
                 if round.is_multiple_of(3) && !partial.is_empty() {
-                    descent(&times, &mut partial, &mut rng, deadline, 1);
+                    descent(&times, &mut partial, &mut rng, deadline, 1, &mut workspace);
                 }
                 let mut complete = true;
-                for j in removed {
-                    if let Some((next, _)) = insert(&times, &partial, j, deadline) {
-                        partial = next;
+                for &j in &removed {
+                    if let Some((position, _)) =
+                        workspace.best_insert(&times, &partial, j, deadline)
+                    {
+                        partial.insert(position, j);
                     } else {
                         complete = false;
                         break;
@@ -290,14 +330,14 @@ pub fn solve_flow(r: FlowRequest) -> Result<FlowResponse, String> {
                 if !complete {
                     break;
                 }
-                descent(&times, &mut partial, &mut rng, deadline, 2);
+                descent(&times, &mut partial, &mut rng, deadline, 2, &mut workspace);
                 let value = completion(&times, &partial);
                 publish(&partial);
                 if value <= score
                     || temperature > 0.0
                         && rng.real() < ((score as f64 - value as f64) / temperature).exp()
                 {
-                    order = partial;
+                    std::mem::swap(&mut order, &mut partial);
                     score = value;
                 }
                 round += 1;
@@ -338,13 +378,16 @@ mod tests {
                     .collect();
                 let mut partial: Vec<_> = (0..n - 1).collect();
                 rng.shuffle(&mut partial);
-                let (order, score) = insert(
-                    &times,
-                    &partial,
-                    n - 1,
-                    Instant::now() + Duration::from_secs(1),
-                )
-                .unwrap();
+                let (position, score) = InsertionWorkspace::default()
+                    .best_insert(
+                        &times,
+                        &partial,
+                        n - 1,
+                        Instant::now() + Duration::from_secs(1),
+                    )
+                    .unwrap();
+                let mut order = partial.clone();
+                order.insert(position, n - 1);
                 let expected = (0..n)
                     .map(|i| {
                         let mut trial = partial.clone();
@@ -359,6 +402,135 @@ mod tests {
             }
         }
     }
+    #[test]
+    fn workspace_reuse_matches_bruteforce_across_shape_changes() {
+        let mut workspace = InsertionWorkspace::default();
+        let mut rng = Rng::new(842);
+        let deadline = Instant::now() + Duration::from_secs(3);
+        for n in [12, 2, 9, 1, 6, 3, 11] {
+            for m in [5, 1, 3, 2, 6] {
+                let times: Vec<Vec<_>> = (0..n)
+                    .map(|_| (0..m).map(|_| rng.next(11) as u64).collect())
+                    .collect();
+                let mut partial: Vec<_> = (0..n - 1).collect();
+                rng.shuffle(&mut partial);
+                let actual = workspace
+                    .best_insert(&times, &partial, n - 1, deadline)
+                    .unwrap();
+                let expected = (0..n)
+                    .map(|position| {
+                        let mut trial = partial.clone();
+                        trial.insert(position, n - 1);
+                        (position, completion(&times, &trial))
+                    })
+                    .min_by_key(|&(_, value)| value)
+                    .unwrap();
+                assert_eq!(actual, expected);
+            }
+        }
+        assert!(
+            workspace
+                .best_insert(&[vec![1]], &[], 0, Instant::now())
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn workspace_descent_matches_naive_reference_moves() {
+        let mut data_rng = Rng::new(519);
+        let deadline = Instant::now() + Duration::from_secs(3);
+        for n in 1..9 {
+            for m in 1..5 {
+                let times: Vec<Vec<_>> = (0..n)
+                    .map(|_| (0..m).map(|_| data_rng.next(11) as u64).collect())
+                    .collect();
+                let mut actual: Vec<_> = (0..n).collect();
+                data_rng.shuffle(&mut actual);
+                let mut expected = actual.clone();
+                let (mut rng, mut ref_rng) = (Rng::new(71), Rng::new(71));
+                descent(
+                    &times,
+                    &mut actual,
+                    &mut rng,
+                    deadline,
+                    3,
+                    &mut InsertionWorkspace::default(),
+                );
+                let mut score = completion(&times, &expected);
+                for _ in 0..3 {
+                    let mut changed = false;
+                    let mut jobs = expected.clone();
+                    ref_rng.shuffle(&mut jobs);
+                    for j in jobs {
+                        let mut partial = expected.clone();
+                        partial.remove(partial.iter().position(|&v| v == j).unwrap());
+                        let (trial, value) = (0..=partial.len())
+                            .map(|position| {
+                                let mut trial = partial.clone();
+                                trial.insert(position, j);
+                                let value = completion(&times, &trial);
+                                (trial, value)
+                            })
+                            .min_by_key(|(_, value)| *value)
+                            .unwrap();
+                        if value < score {
+                            expected = trial;
+                            score = value;
+                            changed = true;
+                        }
+                    }
+                    if !changed {
+                        break;
+                    }
+                }
+                assert_eq!(actual, expected);
+            }
+        }
+    }
+
+    #[test]
+    #[ignore = "manual release-mode insertion workspace measurement, not a timing assertion"]
+    fn profile_insertion_workspace() {
+        let mut rng = Rng::new(17);
+        let times: Vec<Vec<_>> = (0..200)
+            .map(|_| (0..20).map(|_| (rng.next(99) + 1) as u64).collect())
+            .collect();
+        let partial: Vec<_> = (0..199).collect();
+        let deadline = Instant::now() + Duration::from_secs(60);
+        let mut measurements = [vec![], vec![]];
+        for round in 0..6 {
+            for mode in [round % 2, 1 - round % 2] {
+                let start = Instant::now();
+                let mut workspace = InsertionWorkspace::default();
+                let mut checksum = 0u64;
+                for _ in 0..4000 {
+                    if mode == 0 {
+                        workspace = InsertionWorkspace::default();
+                    }
+                    let (position, score) = workspace
+                        .best_insert(
+                            std::hint::black_box(&times),
+                            std::hint::black_box(&partial),
+                            199,
+                            deadline,
+                        )
+                        .unwrap();
+                    checksum = checksum.wrapping_add(score + position as u64);
+                }
+                assert!(checksum > 0);
+                std::hint::black_box(checksum);
+                measurements[mode].push(start.elapsed().as_secs_f64());
+            }
+        }
+        for values in &mut measurements {
+            values.sort_by(f64::total_cmp);
+        }
+        println!(
+            "workspace_profile fresh_s={} reuse_s={} sweeps=4000 shape=200x20 repeats=6",
+            measurements[0][3], measurements[1][3]
+        );
+    }
+
     fn request() -> FlowRequest {
         FlowRequest {
             schema_version: 1,

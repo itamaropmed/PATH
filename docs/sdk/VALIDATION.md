@@ -105,3 +105,19 @@ Restricted-bank solve reuse has regressions for unchanged proven banks (one sele
 payloads. The bounded server probe completed 16 exploratory trials plus four corrected licensed Hexaly replay
 trials; the original four license-configuration errors are retained outside Git. These loaded-host, two-seed
 observations are not promoted into the main benchmark scorecard or a certified speedup claim.
+
+## 2026-12-01 — 0.2.3 native flow workspace
+
+- Python regression suite: **300 passed, 16 skipped** (licensed tests require explicit local opt-in).
+- Rust suite: **19 passed, 1 ignored**. The ignored test is an explicit manual release-mode timing profile,
+  not a skipped correctness gate. Rust formatting, Clippy and release build pass.
+- New tests compare reused insertion labels across shrinking/growing problem shapes with every direct insertion
+  position and compare complete descent moves with a naive reference using the same random seed.
+- The isolated workspace profile and a five-seed, alternating-order native-only throughput study are retained
+  in the dated workspace artifacts. Median iterations increased from 100 to 118 at a 600ms search budget on
+  the predeclared synthetic 200x20 case; median objective tied. This is not an end-to-end SDK speedup claim.
+- Two public instances were selected before tuning (`tai50_10`, `tai100_10`) for previous/new native PATH,
+  CP-SAT and licensed Hexaly comparisons. A faulty external study wrapper lacked a spawn main guard; its
+  process tree was stopped and the attempt preserved/excluded. A guarded exact-instance multiprocessing
+  smoke test passed before the corrected campaign started. This wrapper error does not count as a solver win.
+- No Greatmix source, production service or patient-data input was modified or benchmarked.

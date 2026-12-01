@@ -156,3 +156,10 @@ See [the three-stage search plan](three-stage-search.md) for algorithmic targets
 Checkpointed master search also reuses a completed proof on an unchanged bank and resolves again on any
 bank change; unproven results are retried. Bank ID checks avoid copying full payloads. Public licensed
 Hexaly probes record official post-solve iteration statistics with raw traces, not inferred hidden moves.
+
+## 0.2.3 native flow-search throughput
+
+The flow kernel reuses insertion labels and permutation buffers and batches deadline polling within bounded
+work. Rust correctness tests compare insertion scores and descent moves with naive references. Native protocol
+and Python validation stay unchanged; this does not port every domain or the full solver to Rust. See
+[native scope and measurement](native-backend.md) for the predeclared synthetic throughput experiment.
