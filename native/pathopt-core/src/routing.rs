@@ -61,6 +61,8 @@ struct Inst {
     near: Vec<Vec<usize>>,
     penalty: i64,
     fleet: usize,
+    tw: bool,
+    symmetric: bool,
 }
 
 impl Inst {
@@ -281,6 +283,73 @@ fn recreate(inst: &Inst, sol: &mut Sol, rng: &mut Rng, removed: &mut Vec<usize>)
     sol.compact();
 }
 
+/// Neighbour-list 2-opt descent on one route (symmetric distances, no time windows).
+fn two_opt(inst: &Inst, r: &mut Route, pos: &mut Vec<usize>) -> bool {
+    const K: usize = 12;
+    let mut t: Vec<usize> = Vec::with_capacity(r.c.len() + 2);
+    t.push(0);
+    t.extend_from_slice(&r.c);
+    t.push(0);
+    let m = t.len();
+    if m < 5 {
+        return false;
+    }
+    for (i, &v) in t.iter().enumerate().take(m - 1).skip(1) {
+        pos[v] = i;
+    }
+    let mut any = false;
+    let mut improved = true;
+    let mut rounds = 0;
+    while improved && rounds < 50 {
+        improved = false;
+        rounds += 1;
+        for i in 0..m - 1 {
+            let a = t[i];
+            if a == 0 {
+                continue;
+            }
+            for &c in inst.near[a].iter().take(K) {
+                let j = pos[c];
+                if j == usize::MAX || j >= m - 1 || t[j] != c {
+                    continue;
+                }
+                let (lo, hi) = if j > i { (i, j) } else { (j, i) };
+                if hi <= lo + 1 {
+                    continue;
+                }
+                let (p, q, x, y) = (t[lo], t[lo + 1], t[hi], t[hi + 1]);
+                let delta = inst.d(p, x) + inst.d(q, y) - inst.d(p, q) - inst.d(x, y);
+                if delta < 0 {
+                    t[lo + 1..=hi].reverse();
+                    for (k, &v) in t.iter().enumerate().take(hi + 1).skip(lo + 1) {
+                        pos[v] = k;
+                    }
+                    improved = true;
+                    any = true;
+                    break;
+                }
+            }
+        }
+    }
+    for &v in &t[1..m - 1] {
+        pos[v] = usize::MAX;
+    }
+    if any {
+        r.c = t[1..m - 1].to_vec();
+        r.refresh(inst);
+    }
+    any
+}
+
+fn polish(inst: &Inst, sol: &mut Sol, pos: &mut Vec<usize>) {
+    if inst.tw || !inst.symmetric {
+        return;
+    }
+    for r in sol.routes.iter_mut() {
+        two_opt(inst, r, pos);
+    }
+}
+
 fn route_key(c: &[usize]) -> Vec<usize> {
     c.to_vec()
 }
@@ -323,6 +392,8 @@ fn worker(
     let mut best = cur.clone();
     let mut best_cost = cur_cost;
     let mut removed = Vec::new();
+    let mut pos = vec![usize::MAX; inst.n];
+    let long_routes = (inst.n - 1) as f64 / cur.used().max(1) as f64 > 50.0;
     let begin = Instant::now();
     let total = deadline
         .saturating_duration_since(begin)
@@ -343,14 +414,20 @@ fn worker(
         let mut cand = cur.clone();
         ruin(inst, &mut cand, &mut rng, &mut removed);
         recreate(inst, &mut cand, &mut rng, &mut removed);
+        if long_routes {
+            // long tours: string reinsertion alone lacks crossing removal
+            polish(inst, &mut cand, &mut pos);
+        }
         let cost = cand.cost(inst, fleet);
         if (cost as f64) < cur_cost as f64 - temp * rng.unit().max(1e-300).ln() {
             cur = cand;
             cur_cost = cost;
             acc += 1;
             if cost < best_cost {
+                polish(inst, &mut cur, &mut pos);
+                cur_cost = cur.cost(inst, fleet);
                 best = cur.clone();
-                best_cost = cost;
+                best_cost = cur_cost;
                 offer_pool(shared, &best, limit);
             } else if acc % 50 == 0 {
                 offer_pool(shared, &cur, limit);
@@ -406,8 +483,11 @@ pub fn solve(req: Request) -> Result<Response, String> {
         .map(|i| (0..n).map(|j| req.dist[i * n + j]).max().unwrap_or(0))
         .max()
         .unwrap_or(0);
+    let symmetric = (0..n).all(|i| (0..i).all(|j| req.dist[i * n + j] == req.dist[j * n + i]));
     let inst = Inst {
         n,
+        tw,
+        symmetric,
         d: req.dist,
         q: req.demand,
         cap: req.capacity,
@@ -614,6 +694,8 @@ mod tests {
             near: vec![vec![]; n],
             penalty: 1,
             fleet: n,
+            tw: true,
+            symmetric: true,
         };
         let r = Route::new(&inst, vec![1, 6, 11]).unwrap();
         for v in [2usize, 3, 4, 5, 7] {
