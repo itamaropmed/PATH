@@ -104,6 +104,8 @@ def trial(template, path, method, seconds, workers, seed):
             "PATH feedback",
             "PATH adaptive",
             "PATH movable times",
+            "PATH critical",
+            "PATH ordered",
         ):
             adapter = ModeAdapter(data.model)
 
@@ -111,12 +113,19 @@ def trial(template, path, method, seconds, workers, seed):
                 trace.record(adapter.reconstruct(None, selected), "path_validated_incumbent")
 
             options = {}
-            if method in ("PATH adaptive", "PATH movable times"):
+            if method in ("PATH adaptive", "PATH movable times", "PATH critical", "PATH ordered"):
                 options["generators"] = (
                     PluginSpec(name="mode_schedule_construct"),
                     PluginSpec(
                         name="mode_schedule_cp",
-                        parameters={"adaptive": True, "fix_starts": method != "PATH movable times"},
+                        parameters={
+                            "adaptive": True,
+                            "fix_starts": method not in ("PATH movable times", "PATH ordered"),
+                            "fix_order": method == "PATH ordered",
+                            "neighborhood": "critical"
+                            if method in ("PATH critical", "PATH ordered")
+                            else "random",
+                        },
                     ),
                 )
             if method in ("PATH novelty", "PATH feedback"):
@@ -207,6 +216,8 @@ def main():
             "PATH feedback",
             "PATH adaptive",
             "PATH movable times",
+            "PATH critical",
+            "PATH ordered",
             "CP-SAT",
             "Hexaly",
             "Hexaly structured",

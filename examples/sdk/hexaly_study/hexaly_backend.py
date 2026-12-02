@@ -9,11 +9,10 @@ from __future__ import annotations
 import math
 import os
 import tempfile
+import time
+from collections import defaultdict
 from contextlib import contextmanager
 from pathlib import Path
-from collections import defaultdict
-
-import time
 
 
 def build_model(optimizer, data, budget):
@@ -250,7 +249,7 @@ def build_model(optimizer, data, budget):
     return objective, decode, warm
 
 
-def _solve_hexaly(data, budget, common, trace, seed):
+def _solve_hexaly(data, budget, common, trace, seed, stop_policy=None):
     import hexaly.optimizer as hx
 
     with hx.HexalyOptimizer() as opt:
@@ -282,6 +281,8 @@ def _solve_hexaly(data, budget, common, trace, seed):
             ):
                 trace.record(decode(), "hexaly_observation")
                 observed[0] = now
+                if stop_policy is not None and stop_policy(trace, now):
+                    optimizer.stop()
                 if hasattr(trace, "bounds"):
                     bound = float(optimizer.solution.get_objective_bound(0))
                     if math.isfinite(bound):

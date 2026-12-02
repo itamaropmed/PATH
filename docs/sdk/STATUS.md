@@ -185,3 +185,7 @@ exclude late/worsening observations. A predeclared matched comparison is retaine
 correctness gates; performance regressions are not hidden. See [research and implementation boundaries](founders-research.md).
 
 The completed [convergence study](convergence-study.md) does not justify changing the default search policy.
+
+## Gap-driven repair and separate plateau experiments — 2026-12-02
+
+Added opt-in critical-chain and order-preserving mode-schedule neighborhoods, an explicit gap-audit queue, and a separate stop/repair/restart comparison harness. Defaults remain unchanged: ft10 ablations did not improve reliably. In three equal-total-budget Mk02 intervention trials, PATH repair reduced Hexaly's observed plateau from 29 to 27; restarted Hexaly retained but did not further improve the repaired result. CP-SAT repair also helped. See [the protocol, all results and limitations](plateau-study.md). This is 66 development trials, not new coverage of all catalogue families.

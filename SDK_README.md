@@ -162,3 +162,5 @@ See [routing](docs/sdk/routing.md), [service](docs/sdk/service.md) and [measured
 Six [learning chapters](docs/site/README.md) now teach the variables, three scheduling models, five generator
 interfaces and measured alpha exploration. Runnable examples are under `examples/sdk/tutorials`.
 The expanded website and persistent account/license request portal source are in [web/portal](web/portal/PRODUCT_SITE.md).
+
+[Gap-driven repair experiments](docs/sdk/plateau-study.md) document optional scheduling neighborhoods and a separate licensed plateau-handoff experiment. Standalone PATH has no Hexaly search dependency; experimental policies remain opt-in until broader evidence supports promotion.

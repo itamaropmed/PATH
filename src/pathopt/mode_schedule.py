@@ -749,15 +749,22 @@ class ModeConstructGenerator:
 class ModeCPGenerator:
     cooperative = True
 
-    def __init__(self, adaptive=False, patience=2, fix_starts=True):
+    def __init__(self, adaptive=False, patience=2, fix_starts=True, neighborhood="random", fix_order=False):
         if (
             type(adaptive) is not bool
             or type(fix_starts) is not bool
+            or type(fix_order) is not bool
+            or (fix_order and fix_starts)
             or type(patience) is not int
             or patience < 1
+            or neighborhood not in ("random", "critical")
         ):
-            raise ConfigurationError("adaptive must be boolean and patience a positive integer")
+            raise ConfigurationError(
+                "adaptive/fix_starts/fix_order must be boolean; patience positive; neighborhood random or critical; "
+                "fix_order requires fix_starts=False"
+            )
         self.adaptive, self.patience, self.fix_starts = adaptive, patience, fix_starts
+        self.neighborhood, self.fix_order = neighborhood, fix_order
         self.round = self.stalls = self.full_relaxations = 0
         self.best = None
 
@@ -767,6 +774,8 @@ class ModeCPGenerator:
             "adaptive": self.adaptive,
             "patience": self.patience,
             "fix_starts": self.fix_starts,
+            "neighborhood": self.neighborhood,
+            "fix_order": self.fix_order,
             "stalls": self.stalls,
             "best": self.best,
             "full_relaxations": self.full_relaxations,
@@ -774,7 +783,9 @@ class ModeCPGenerator:
 
     def restore_state(self, state):
         if (
-            state.get("adaptive", False) != self.adaptive
+            state.get("fix_order", False) != self.fix_order
+            or state.get("neighborhood", "random") != self.neighborhood
+            or state.get("adaptive", False) != self.adaptive
             or state.get("patience", 2) != self.patience
             or state.get("fix_starts", True) != self.fix_starts
         ):
@@ -795,11 +806,51 @@ class ModeCPGenerator:
         return {
             "adaptive": self.adaptive,
             "fix_starts": self.fix_starts,
+            "neighborhood": self.neighborhood,
+            "fix_order": self.fix_order,
             "rounds": self.round,
             "stalled_rounds": self.stalls,
             "full_relaxations": self.full_relaxations,
             "best_observed_makespan": self.best,
         }
+
+    def critical_blocks(self, adapter, warm):
+        """Trace tight precedence/unit-capacity arcs back from latest finishes.
+
+        For cumulative resources, only precedence arcs are used: a pairwise
+        machine order would be an incorrect description of those resources.
+        This graph guides search only; the complete CP model enforces feasibility.
+        """
+        data = adapter.data
+        ends = [s + t.modes[k].duration for t, (k, s) in zip(data.tasks, warm)]
+        incoming = [[] for _ in data.tasks]
+        for a, b in data.precedence:
+            i, j = adapter.positions[a], adapter.positions[b]
+            if ends[i] == warm[j][1]:
+                incoming[j].append(i)
+        for resource, capacity in data.capacities.items():
+            if capacity != 1:
+                continue
+            users = sorted(
+                (
+                    i
+                    for i, t in enumerate(data.tasks)
+                    if t.modes[warm[i][0]].demands.get(resource, 0) == 1 and ends[i] > warm[i][1]
+                ),
+                key=lambda i: (warm[i][1], i),
+            )
+            for i, j in itertools.pairwise(users):
+                if ends[i] == warm[j][1]:
+                    incoming[j].append(i)
+        last = max(ends)
+        pending = [i for i, end in enumerate(ends) if end == last]
+        critical = set(pending)
+        while pending:
+            for i in incoming[pending.pop()]:
+                if i not in critical:
+                    critical.add(i)
+                    pending.append(i)
+        return {b for b, ids in adapter.blocks.items() if any(adapter.positions[t] in critical for t in ids)}
 
     def relaxed_blocks(self, adapter, warm, rng):
         """Expand on observed global stalls; periodically remove every incumbent fixing."""
@@ -814,6 +865,13 @@ class ModeCPGenerator:
         if count == len(blocks):
             self.full_relaxations += 1
             return set(blocks)
+        if self.neighborhood == "critical":
+            # Keep random peers so that a critical-chain heuristic cannot exclude
+            # mode changes on currently noncritical jobs. Full release still occurs.
+            critical = sorted(self.critical_blocks(adapter, warm))
+            chosen = set(rng.sample(critical, min(len(critical), max(1, (count + 1) // 2))))
+            chosen.update(rng.sample([b for b in blocks if b not in chosen], count - len(chosen)))
+            return chosen
         # Always include a terminal block; random peers explore coupled mode/resource changes.
         anchor = max(
             blocks,
@@ -844,22 +902,42 @@ class ModeCPGenerator:
                     yield SolutionProposal(paths=adapter.split(points))
                 return
             model, starts, modes, makespan = mode_cp_model(data, work, warm)
-            if warm is not None and (self.adaptive or self.round % 4):
+            if warm is not None and (self.adaptive or self.neighborhood == "critical" or self.round % 4):
                 blocks = list(adapter.blocks)
                 relaxed = (
                     self.relaxed_blocks(adapter, warm, ctx.rng)
-                    if self.adaptive
+                    if self.adaptive or self.neighborhood == "critical"
                     else set(ctx.rng.sample(blocks, max(1, len(blocks) // 2)))
                 )
-                if self.adaptive:
+                if self.adaptive or self.neighborhood == "critical":
                     model.add(makespan < data.evaluate(warm))
+                fixed = set()
                 for block, ids in adapter.blocks.items():
                     if block not in relaxed:
                         for task in ids:
                             i = adapter.positions[task]
+                            fixed.add(i)
                             model.add(modes[i] == warm[i][0])
                             if self.fix_starts:
                                 model.add(starts[i] == warm[i][1])
+                if self.fix_order:
+                    # Retain the unary-resource order of fixed tasks, not their
+                    # absolute times. Relaxed tasks may move across that order.
+                    for resource, capacity in data.capacities.items():
+                        work.check()
+                        if capacity != 1:
+                            continue
+                        users = sorted(
+                            (
+                                i
+                                for i in fixed
+                                if data.tasks[i].modes[warm[i][0]].demands.get(resource, 0) == 1
+                                and data.tasks[i].modes[warm[i][0]].duration > 0
+                            ),
+                            key=lambda i: (warm[i][1], i),
+                        )
+                        for i, j in itertools.pairwise(users):
+                            model.add(starts[j] >= starts[i] + data.tasks[i].modes[warm[i][0]].duration)
             solver, status = solve_cp(model, work, ctx.rng.randrange(2**30))
             if status in (cp_model.FEASIBLE, cp_model.OPTIMAL):
                 points = [(solver.value(m), solver.value(s)) for m, s in zip(modes, starts)]
