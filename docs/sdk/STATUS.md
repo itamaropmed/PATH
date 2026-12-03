@@ -189,3 +189,9 @@ The completed [convergence study](convergence-study.md) does not justify changin
 ## Gap-driven repair and separate plateau experiments — 2026-12-02
 
 Added opt-in critical-chain and order-preserving mode-schedule neighborhoods, an explicit gap-audit queue, and a separate stop/repair/restart comparison harness. Defaults remain unchanged: ft10 ablations did not improve reliably. In three equal-total-budget Mk02 intervention trials, PATH repair reduced Hexaly's observed plateau from 29 to 27; restarted Hexaly retained but did not further improve the repaired result. CP-SAT repair also helped. See [the protocol, all results and limitations](plateau-study.md). This is 66 development trials, not new coverage of all catalogue families.
+
+## 0.2.8 native scheduling portfolios and shutdown hardening — 2026-12-03
+
+Opt-in RCPSP diversification and complementary-policy generation preserve the ordinary bank/master and independent validation. In a fresh five-case, three-seed, twenty-second/eight-worker comparison, diversified native PATH strictly beats both tested competitors on all five medians, versus four for the previous native policy. Two individual native-policy regressions remain visible. A separate exploratory three-case portfolio follow-up also beats both competitors on all three medians. These are overlapping development cases, not eight distinct wins or an all-family claim.
+
+The experimental fixed-machine job-shop plugin passed feasibility/integration checks but lost its comparative performance gate; it remains an explicit research plugin with no convenience flag or default promotion. Service shutdown now tolerates concurrent reaping and does not signal an already-killed owned process group twice. See [all 123 full-SDK observations, frozen configurations and limitations](scheduling-upgrade-20261203.md). No new HTTP service family or private production deployment is included.
