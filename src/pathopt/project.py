@@ -123,9 +123,10 @@ class ProjectModel(Spec):
         registry.register("constraint", "project_rules", ProjectRules(adapter))
         registry.register("generator", "project_sgs", ProjectSGSGenerator)
         registry.register("generator", "project_lns", ProjectLNSGenerator)
-        from .project_native import ProjectNativeGenerator
+        from .project_native import ProjectNativeGenerator, ProjectNativePortfolioGenerator
 
         registry.register("generator", "project_native", ProjectNativeGenerator)
+        registry.register("generator", "project_native_portfolio", ProjectNativePortfolioGenerator)
         registry.register("selector", "project_master", ProjectSelector)
         problem = ProblemSpec(
             id=self.id,
@@ -161,6 +162,8 @@ class ProjectModel(Spec):
         master_workers=None,
         capture_hypergraph=False,
         native=False,
+        native_adaptive=False,
+        native_portfolio=False,
         native_executable=None,
         initial=None,
     ):
@@ -174,6 +177,12 @@ class ProjectModel(Spec):
 
         registry = default_registry()
         problem, _ = self.problem(registry)
+        if type(native_portfolio) is not bool or native_portfolio and (not native or native_adaptive):
+            raise ConfigurationError(
+                "native_portfolio requires native=True and cannot combine with native_adaptive"
+            )
+        if type(native_adaptive) is not bool or native_adaptive and not native:
+            raise ConfigurationError("native_adaptive requires native=True and a boolean value")
         if native and generators is not None:
             raise ConfigurationError("choose native=True or explicit generators, not both")
         if initial is not None and not native:
@@ -185,8 +194,12 @@ class ProjectModel(Spec):
                 self.evaluate(initial)
             generators = (
                 PluginSpec(
-                    name="project_native",
-                    parameters={"executable": executable_path(native_executable), "initial": initial},
+                    name="project_native_portfolio" if native_portfolio else "project_native",
+                    parameters={
+                        "executable": executable_path(native_executable),
+                        "initial": initial,
+                        **({} if native_portfolio else {"adaptive": native_adaptive}),
+                    },
                 ),
             )
         if generators is None:

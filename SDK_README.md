@@ -70,7 +70,7 @@ model or solution code was copied. `status=planned` entries are **not implemente
 
 ## Important status
 
-This is PATH solver 0.2.7, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
+This is PATH solver 0.2.8, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
 parity against engine `991e9d2` with `models==8.1.0` must be run inside that private environment before production
 rollout. See [production bridge](docs/sdk/production-bridge.md) and [release gates](docs/sdk/STATUS.md).
 A restricted-bank proof is never presented as global optimality of the original problem.
@@ -164,3 +164,9 @@ interfaces and measured alpha exploration. Runnable examples are under `examples
 The expanded website and persistent account/license request portal source are in [web/portal](web/portal/PRODUCT_SITE.md).
 
 [Gap-driven repair experiments](docs/sdk/plateau-study.md) document optional scheduling neighborhoods and a separate licensed plateau-handoff experiment. Standalone PATH has no Hexaly search dependency; experimental policies remain opt-in until broader evidence supports promotion.
+
+## Native scheduling portfolios (0.2.8)
+
+Optional RCPSP diversification adds sequence insertion, elite-rank recombination, backward scheduling and randomized longest-tail starts. `project.solve(..., native=True, native_adaptive=True)` selects it; `native_portfolio=True` instead runs complementary policies within one shared worker ceiling and exchanges validated incumbents between slices. The original policy remains the default. Native bounds are independently checked before they can stop generation.
+
+An experimental `mode_schedule_jobshop_native` generator is available for fixed-machine unary job shops with `PATHOPT_JOBSHOP_BIN`. It did not pass the comparative performance gate and is not promoted to a convenience flag or default. This connects the existing Rust critical-path search to the ordinary PATH candidate bank, exact scheduling master and independent validator. Flexible-machine, release/deadline, nonrenewable and permutation variants are explicitly refused by this generator. See [mode scheduling](docs/sdk/mode-scheduling.md) and [native scope](docs/sdk/native-backend.md).

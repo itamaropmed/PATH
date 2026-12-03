@@ -151,3 +151,13 @@ bound finds and proves the bank optimum in 40 nodes. This is a mechanism check. 
 assignment, scheduling, bin-packing, set-cover, CVRP and VRPTW cases also match exhaustive enumeration.
 CVRP/VRPTW here use integer distances; this is not public large-instance routing evidence. Non-additive
 objectives and unsupported constraint encodings retain the documented capability errors.
+
+## Native scheduling policies (SDK 0.2.8 / native 0.1.5)
+
+The RCPSP kernel reuses its resource profile allocation, and checks the clock during long feasibility scans. `native_adaptive=True` adds an eight-schedule elite pool, sequence insertion, rank recombination, backward scheduling and randomized longest-tail restarts. With multiple workers, one in four retains the earlier policy; the others use the diversified moves. New moves remain opt-in. A shared best incumbent is protected and every returned improvement is revalidated in Python.
+
+`project.solve(seconds=30, workers=8, native=True, native_portfolio=True)` instead splits the declared workers between two native policies, retains both policies' validated progress, and sends the latest shared incumbent to both on the next slice. One-worker runs alternate policies across slices. `native_portfolio` and `native_adaptive` cannot be requested together. Set `PATHOPT_PROJECT_BIN` to the newly built `pathopt-project` executable. This portfolio still feeds the ordinary bank/master and does not call Hexaly.
+
+Checkpoints bind the policy and preserve search counters. The native bound is independently recomputed from precedence and resource work before being used for exhaustion. Exact internal native thread replay is not claimed. An older binary remains usable for the original policy; requesting a new policy against an incompatible binary fails explicitly.
+
+The fixed-machine `pathopt-jobshop` executable now has an SDK generator and domain integration; see [the supported semantics](mode-scheduling.md#optional-native-fixed-machine-job-shop-generation). No HTTP service family is added in this increment.

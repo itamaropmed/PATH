@@ -106,3 +106,23 @@ Python objective checks and original-schedule validation.
 For asynchronous scheduling, an optional selector preparation hook builds the current graph before isolated
 master optimization. Graph output can therefore remain populated when that optimization times out;
 `solve_completed_for_revision` and `matches_final_bank` distinguish completed, stale and unsolved snapshots.
+
+## Optional native fixed-machine job-shop generation
+
+```bash
+cargo build --release --locked --manifest-path native/pathopt-core/Cargo.toml
+export PATHOPT_JOBSHOP_BIN="$PWD/native/pathopt-core/target/release/pathopt-jobshop"
+```
+
+```python
+from pathopt import PluginSpec
+
+result = model.solve(seconds=30, workers=8, continuous=True,
+                     generators=(PluginSpec(name="mode_schedule_jobshop_native"),))
+```
+
+This generator is experimental. The completed three-instance development comparison did not improve on the default CP-based PATH portfolio; it is not promoted to a convenience flag or default policy.
+
+Each operation must have one positive-duration mode using one unary machine. Releases, deadlines, nonrenewable consumption and common-permutation rules need another generator; they are refused before search. Independent decoding checks the exact machine partition, original precedences, cycles, capacities and objective. Returned machine orders become earliest feasible schedules and then ordinary job-block PATH candidates. The existing CP-SAT master enforces the original rules across bank selections; this is not a plain additive MWIS model.
+
+Each native subprocess is single-threaded. The generator divides its worker allowance across independent seeds, starts with a short batch, and subsequently reuses the latest validated global incumbent. All subprocess deadlines share the parent cancellation signal. Native search provides no original-problem proof. The Python scheduling generators remain the default.

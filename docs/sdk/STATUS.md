@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.7 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.8 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,

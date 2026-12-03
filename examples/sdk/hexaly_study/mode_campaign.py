@@ -106,6 +106,7 @@ def trial(template, path, method, seconds, workers, seed):
             "PATH movable times",
             "PATH critical",
             "PATH ordered",
+            "PATH jobshop native",
         ):
             adapter = ModeAdapter(data.model)
 
@@ -113,6 +114,8 @@ def trial(template, path, method, seconds, workers, seed):
                 trace.record(adapter.reconstruct(None, selected), "path_validated_incumbent")
 
             options = {}
+            if method == "PATH jobshop native":
+                options["generators"] = (PluginSpec(name="mode_schedule_jobshop_native"),)
             if method in ("PATH adaptive", "PATH movable times", "PATH critical", "PATH ordered"):
                 options["generators"] = (
                     PluginSpec(name="mode_schedule_construct"),
@@ -218,6 +221,7 @@ def main():
             "PATH movable times",
             "PATH critical",
             "PATH ordered",
+            "PATH jobshop native",
             "CP-SAT",
             "Hexaly",
             "Hexaly structured",

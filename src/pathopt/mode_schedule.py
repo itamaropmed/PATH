@@ -295,6 +295,9 @@ class ModeScheduleModel(Spec):
         from .flow_native import FlowNativeGenerator
 
         registry.register("generator", "mode_schedule_flow_native", FlowNativeGenerator)
+        from .jobshop_native import JobShopNativeGenerator
+
+        registry.register("generator", "mode_schedule_jobshop_native", JobShopNativeGenerator)
         problem = ProblemSpec(
             id=self.id,
             family="mode_schedule",

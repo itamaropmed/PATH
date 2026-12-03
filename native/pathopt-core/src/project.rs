@@ -19,6 +19,8 @@ pub struct ProjectRequest {
     pub seed: u64,
     pub workers: usize,
     pub time_limit_ms: u64,
+    #[serde(default)]
+    pub adaptive: bool,
 }
 #[derive(Clone, Serialize)]
 pub struct ProjectImprovement {
@@ -35,6 +37,9 @@ pub struct ProjectResponse {
     pub workers: usize,
     pub lower_bound: usize,
     pub proof_scope: &'static str,
+    pub adaptive: bool,
+    pub operator_calls: [u64; 4],
+    pub operator_improvements: [u64; 4],
 }
 struct Data {
     durations: Vec<usize>,
@@ -44,6 +49,7 @@ struct Data {
     predecessors: Vec<Vec<usize>>,
     horizon: usize,
     lower: usize,
+    tails: Vec<usize>,
 }
 struct Rng(u64);
 impl Rng {
@@ -139,6 +145,10 @@ fn prepare(r: &ProjectRequest) -> Result<Data, String> {
             lower = lower.max(((work + cap as i128 - 1) / cap as i128) as usize);
         }
     }
+    let mut tails = vec![0; n];
+    for &i in order.iter().rev() {
+        tails[i] = r.durations[i] + successors[i].iter().map(|&j| tails[j]).max().unwrap_or(0);
+    }
     Ok(Data {
         durations: r.durations.clone(),
         demands: r.demands.clone(),
@@ -147,6 +157,7 @@ fn prepare(r: &ProjectRequest) -> Result<Data, String> {
         predecessors,
         horizon,
         lower,
+        tails,
     })
 }
 fn validate(data: &Data, starts: &[usize]) -> Result<usize, String> {
@@ -195,7 +206,13 @@ fn validate(data: &Data, starts: &[usize]) -> Result<usize, String> {
         .max()
         .unwrap_or(0))
 }
-fn sgs(data: &Data, priority: &[i64], reverse: bool, deadline: Instant) -> Option<Vec<usize>> {
+fn sgs(
+    data: &Data,
+    priority: &[i64],
+    reverse: bool,
+    deadline: Instant,
+    profile: &mut Vec<i64>,
+) -> Option<Vec<usize>> {
     let (pred, succ) = if reverse {
         (&data.successors, &data.predecessors)
     } else {
@@ -210,7 +227,8 @@ fn sgs(data: &Data, priority: &[i64], reverse: bool, deadline: Instant) -> Optio
     }
     let mut starts = vec![0; degree.len()];
     let mut ends = vec![0; degree.len()];
-    let mut profile = vec![0_i64; data.horizon * data.capacities.len()];
+    profile.resize(data.horizon * data.capacities.len(), 0);
+    profile.fill(0);
     while let Some(Reverse((_, i))) = ready.pop() {
         if Instant::now() >= deadline {
             return None;
@@ -228,6 +246,9 @@ fn sgs(data: &Data, priority: &[i64], reverse: bool, deadline: Instant) -> Optio
                         continue;
                     }
                     for time in (start..start + duration).rev() {
+                        if time % 1024 == 0 && Instant::now() >= deadline {
+                            return None;
+                        }
                         if profile[r * data.horizon + time] + demand > data.capacities[r] {
                             start = time + 1;
                             continue 'search;
@@ -264,26 +285,97 @@ fn span(data: &Data, starts: &[usize]) -> usize {
         .max()
         .unwrap_or(0)
 }
-fn justify(data: &Data, starts: &[usize], deadline: Instant) -> Option<Vec<usize>> {
+fn justify(
+    data: &Data,
+    starts: &[usize],
+    deadline: Instant,
+    profile: &mut Vec<i64>,
+) -> Option<Vec<usize>> {
     let backward_priority: Vec<_> = starts
         .iter()
         .zip(&data.durations)
         .map(|(&t, &d)| -((t + d) as i64))
         .collect();
-    let backwards = sgs(data, &backward_priority, true, deadline)?;
+    let backwards = sgs(data, &backward_priority, true, deadline, profile)?;
     let end = span(data, &backwards);
     let right: Vec<_> = backwards
         .iter()
         .zip(&data.durations)
         .map(|(&t, &d)| (end - t - d) as i64)
         .collect();
-    let left = sgs(data, &right, false, deadline)?;
+    let left = sgs(data, &right, false, deadline, profile)?;
     Some(if span(data, &left) <= span(data, starts) {
         left
     } else {
         starts.to_vec()
     })
 }
+// Priority orders need not themselves be topological: SGS admits only ready activities.
+// Every operator therefore retains the original DAG and resource semantics.
+fn adaptive_priority(
+    data: &Data,
+    current: &[usize],
+    reference: &[usize],
+    operator: usize,
+    rng: &mut Rng,
+) -> (Vec<i64>, bool) {
+    let n = current.len();
+    let mut order: Vec<_> = (0..n).collect();
+    order.sort_unstable_by_key(|&i| (current[i], i));
+    let mut rank = vec![0_i64; n];
+    for (k, &i) in order.iter().enumerate() {
+        rank[i] = k as i64;
+    }
+    match operator {
+        0 => {
+            // Sequence insertion changes ordering directly, including across large idle gaps.
+            for _ in 0..(1 + rng.next((n / 12).max(1))) {
+                let from = rng.next(n);
+                let item = order.remove(from);
+                let to = rng.next(n);
+                order.insert(to, item);
+            }
+            for (k, &i) in order.iter().enumerate() {
+                rank[i] = k as i64;
+            }
+            (rank, false)
+        }
+        1 => {
+            // Blend independent rank orders without imposing extra precedence constraints.
+            let mut other: Vec<_> = (0..n).collect();
+            other.sort_unstable_by_key(|&i| (reference[i], i));
+            let mut other_rank = vec![0_i64; n];
+            for (k, &i) in other.iter().enumerate() {
+                other_rank[i] = k as i64;
+            }
+            let weight = 1 + rng.next(4) as i64;
+            for i in 0..n {
+                rank[i] = weight * rank[i] + (5 - weight) * other_rank[i] + rng.next(4) as i64;
+            }
+            (rank, false)
+        }
+        2 => {
+            // Right-to-left scheduling explores a different resource-resolution direction.
+            let priority = current
+                .iter()
+                .zip(&data.durations)
+                .map(|(&t, &d)| -((t + d) as i64) + rng.next((data.lower / 8).max(2)) as i64)
+                .collect();
+            (priority, true)
+        }
+        _ => {
+            // Randomized longest-tail starts diversify away from the incumbent time ordering.
+            let scale = (data.lower / 2).max(2);
+            let priority = data
+                .tails
+                .iter()
+                .map(|&tail| -(tail as i64) + rng.next(scale) as i64)
+                .collect();
+            (priority, false)
+        }
+    }
+}
+
 pub fn solve_project(request: ProjectRequest) -> Result<ProjectResponse, String> {
     let started = Instant::now();
     let data = Arc::new(prepare(&request)?);
@@ -298,6 +390,9 @@ pub fn solve_project(request: ProjectRequest) -> Result<ProjectResponse, String>
     }]);
     let iterations = AtomicU64::new(0);
     let schedules = AtomicU64::new(0);
+    let calls: [AtomicU64; 4] = std::array::from_fn(|_| AtomicU64::new(0));
+    let gains: [AtomicU64; 4] = std::array::from_fn(|_| AtomicU64::new(0));
+    let elite = Mutex::new(vec![request.starts.clone()]);
     std::thread::scope(|scope| {
         for worker in 0..request.workers {
             let data = &data;
@@ -306,46 +401,92 @@ pub fn solve_project(request: ProjectRequest) -> Result<ProjectResponse, String>
             let log = &log;
             let iterations = &iterations;
             let schedules = &schedules;
+            let calls = &calls;
+            let gains = &gains;
+            let elite = &elite;
+            let adaptive = request.adaptive && (request.workers == 1 || worker % 4 != 0);
             let seed = request.seed.wrapping_add(worker as u64 * 0x100000001b3);
             scope.spawn(move || {
                 let mut rng = Rng::new(seed);
                 let mut current = best.lock().unwrap().clone();
                 let mut value = span(data, &current);
                 let mut step = 0;
+                let mut profile = Vec::new();
+                let mut stalled = 0_usize;
                 while Instant::now() < deadline && best_value.load(Ordering::Relaxed) > data.lower {
                     step += 1;
-                    let scale = (best_value.load(Ordering::Relaxed) as f64
-                        / (8 + rng.next(90)) as f64)
-                        .max(2.0);
-                    let mut priority: Vec<_> = current.iter().map(|&t| t as i64).collect();
-                    if step % 127 == 0 {
-                        for p in &mut priority {
-                            *p = rng.next(data.horizon.max(1)) as i64;
-                        }
+                    let operator = if adaptive { rng.next(4) } else { 0 };
+                    let (priority, reverse) = if adaptive {
+                        calls[operator].fetch_add(1, Ordering::Relaxed);
+                        let reference = {
+                            let pool = elite.lock().unwrap();
+                            pool[rng.next(pool.len())].clone()
+                        };
+                        adaptive_priority(data, &current, &reference, operator, &mut rng)
                     } else {
-                        let count = (data.durations.len() / 8).max(2);
-                        for _ in 0..count {
-                            let i = rng.next(priority.len());
-                            priority[i] += (scale * (2.0 * rng.real() - 1.0)) as i64;
+                        let scale = (best_value.load(Ordering::Relaxed) as f64
+                            / (8 + rng.next(90)) as f64)
+                            .max(2.0);
+                        let mut priority: Vec<_> = current.iter().map(|&t| t as i64).collect();
+                        if step % 127 == 0 {
+                            for p in &mut priority {
+                                *p = rng.next(data.horizon.max(1)) as i64;
+                            }
+                        } else {
+                            let count = (data.durations.len() / 8).max(2);
+                            for _ in 0..count {
+                                let i = rng.next(priority.len());
+                                priority[i] += (scale * (2.0 * rng.real() - 1.0)) as i64;
+                            }
                         }
-                    }
-                    let Some(mut candidate) = sgs(data, &priority, false, deadline) else {
+                        (priority, false)
+                    };
+                    let Some(mut candidate) = sgs(data, &priority, reverse, deadline, &mut profile)
+                    else {
                         break;
                     };
+                    if reverse {
+                        let end = span(data, &candidate);
+                        candidate = candidate
+                            .iter()
+                            .zip(&data.durations)
+                            .map(|(&t, &d)| end - t - d)
+                            .collect();
+                    }
                     schedules.fetch_add(1, Ordering::Relaxed);
                     let raw = span(data, &candidate);
                     if raw <= value + value / 20 || step % 5 == 0 {
-                        let Some(justified) = justify(data, &candidate, deadline) else {
+                        let Some(justified) = justify(data, &candidate, deadline, &mut profile)
+                        else {
                             break;
                         };
                         candidate = justified;
                         schedules.fetch_add(2, Ordering::Relaxed);
                     }
                     let score = span(data, &candidate);
+                    stalled += 1;
+                    if adaptive
+                        && score
+                            <= best_value.load(Ordering::Relaxed)
+                                + best_value.load(Ordering::Relaxed) / 30
+                    {
+                        let mut pool = elite.lock().unwrap();
+                        if !pool.contains(&candidate) {
+                            if pool.len() >= 8 {
+                                let remove = rng.next(pool.len());
+                                pool.remove(remove);
+                            }
+                            pool.push(candidate.clone());
+                        }
+                    }
                     if score < best_value.load(Ordering::Relaxed) {
                         let mut incumbent = best.lock().unwrap();
                         if score < span(data, &incumbent) {
                             *incumbent = candidate.clone();
+                            stalled = 0;
+                            if adaptive {
+                                gains[operator].fetch_add(1, Ordering::Relaxed);
+                            }
                             best_value.store(score, Ordering::Relaxed);
                             let mut events = log.lock().unwrap();
                             if events.len() >= 16 {
@@ -368,13 +509,20 @@ pub fn solve_project(request: ProjectRequest) -> Result<ProjectResponse, String>
                         current = candidate;
                         value = score;
                     }
-                    if step % 256 == 0
+                    if (adaptive && stalled >= 96)
+                        || step % 256 == 0
                         || value
                             > best_value.load(Ordering::Relaxed)
                                 + best_value.load(Ordering::Relaxed) / 20
                     {
-                        current = best.lock().unwrap().clone();
+                        current = if adaptive && rng.next(3) != 0 {
+                            let pool = elite.lock().unwrap();
+                            pool[rng.next(pool.len())].clone()
+                        } else {
+                            best.lock().unwrap().clone()
+                        };
                         value = span(data, &current);
+                        stalled = 0;
                     }
                     iterations.fetch_add(1, Ordering::Relaxed);
                 }
@@ -395,6 +543,9 @@ pub fn solve_project(request: ProjectRequest) -> Result<ProjectResponse, String>
         workers: request.workers,
         lower_bound: data.lower,
         proof_scope: "none",
+        adaptive: request.adaptive,
+        operator_calls: std::array::from_fn(|i| calls[i].load(Ordering::Relaxed)),
+        operator_improvements: std::array::from_fn(|i| gains[i].load(Ordering::Relaxed)),
     })
 }
 #[cfg(test)]
@@ -411,7 +562,85 @@ mod tests {
             seed: 42,
             workers: 2,
             time_limit_ms: 100,
+            adaptive: false,
         }
+    }
+    #[test]
+    fn all_diversification_moves_preserve_original_rules_and_reuse_workspace() {
+        let mut rng = Rng::new(903);
+        let deadline = Instant::now() + Duration::from_secs(2);
+        let mut profile = Vec::new();
+        for _ in 0..24 {
+            let n = 7;
+            let durations: Vec<_> = (0..n).map(|_| rng.next(4)).collect();
+            let mut time = 0;
+            let starts: Vec<_> = durations
+                .iter()
+                .map(|&d| {
+                    let t = time;
+                    time += d;
+                    t
+                })
+                .collect();
+            let mut edges = vec![];
+            for i in 0..n {
+                for j in i + 1..n {
+                    if rng.next(5) == 0 {
+                        edges.push([i, j]);
+                    }
+                }
+            }
+            let r = ProjectRequest {
+                schema_version: 1,
+                durations,
+                demands: (0..n)
+                    .map(|_| vec![rng.next(4) as i64, rng.next(3) as i64])
+                    .collect(),
+                capacities: vec![3, 2],
+                precedence: edges,
+                starts: starts.clone(),
+                seed: 0,
+                workers: 1,
+                time_limit_ms: 10,
+                adaptive: true,
+            };
+            let data = prepare(&r).unwrap();
+            validate(&data, &starts).unwrap();
+            for operator in 0..4 {
+                let (priority, reverse) =
+                    adaptive_priority(&data, &starts, &starts, operator, &mut rng);
+                let mut generated = sgs(&data, &priority, reverse, deadline, &mut profile).unwrap();
+                if reverse {
+                    let end = span(&data, &generated);
+                    generated = generated
+                        .iter()
+                        .zip(&data.durations)
+                        .map(|(&t, &d)| end - t - d)
+                        .collect();
+                }
+                let score = validate(&data, &generated).unwrap();
+                let improved = justify(&data, &generated, deadline, &mut profile).unwrap();
+                assert!(validate(&data, &improved).unwrap() <= score);
+            }
+        }
+    }
+    #[test]
+    fn optional_policy_keeps_protocol_compatibility_and_deadlines() {
+        let mut value = serde_json::to_value(serde_json::json!({
+            "schema_version":1,"durations":[2,2,1],"demands":[[1],[1],[2]],"capacities":[2],
+            "precedence":[[0,2],[1,2]],"starts":[0,2,4],"seed":42,"workers":1,"time_limit_ms":0
+        }))
+        .unwrap();
+        let legacy: ProjectRequest = serde_json::from_value(value.clone()).unwrap();
+        assert!(!legacy.adaptive);
+        value["adaptive"] = serde_json::json!(true);
+        let request: ProjectRequest = serde_json::from_value(value).unwrap();
+        let data = prepare(&request).unwrap();
+        assert!(sgs(&data, &[0, 1, 2], false, Instant::now(), &mut Vec::new()).is_none());
+        let result = solve_project(request).unwrap();
+        assert!(result.adaptive);
+        assert_eq!(result.improvements.last().unwrap().objective, 5);
+        assert_eq!(result.operator_calls, [0; 4]);
     }
     #[test]
     fn reaches_tiny_exhaustive_optimum() {
@@ -454,6 +683,7 @@ mod tests {
             seed: 0,
             workers: 1,
             time_limit_ms: 10,
+            adaptive: false,
         };
         assert_eq!(
             solve_project(r)

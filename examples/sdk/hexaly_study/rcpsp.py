@@ -123,7 +123,15 @@ def trial(path, method, seconds, workers, seed):
                 proof_time = time.monotonic() - started
             if trace.bounds:
                 bound = trace.bounds[-1]["bound"]
-        elif method in {"PATH", "PATH async", "PATH native", "PATH native async", "PATH sequential"}:
+        elif method in {
+            "PATH",
+            "PATH async",
+            "PATH native",
+            "PATH native async",
+            "PATH native adaptive",
+            "PATH native portfolio",
+            "PATH sequential",
+        }:
             # The same independently checked seed is available to every method.
             # The internal model reconstructs this deterministic seed within its budget.
             generators = (
@@ -143,7 +151,9 @@ def trial(path, method, seconds, workers, seed):
                 generators=generators,
                 on_incumbent=capture,
                 continuous=method in {"PATH async", "PATH native async"},
-                native=method in {"PATH native", "PATH native async"},
+                native="native" in method,
+                native_adaptive=method == "PATH native adaptive",
+                native_portfolio=method == "PATH native portfolio",
                 initial=common if "native" in method else None,
             )
             errors = list(result.errors)
@@ -200,7 +210,17 @@ def main():
         or a.workers < 1
         or a.seeds < 1
         or not set(a.methods)
-        <= {"PATH", "PATH async", "PATH native", "PATH native async", "PATH sequential", "CP-SAT", "Hexaly"}
+        <= {
+            "PATH",
+            "PATH async",
+            "PATH native",
+            "PATH native async",
+            "PATH native adaptive",
+            "PATH native portfolio",
+            "PATH sequential",
+            "CP-SAT",
+            "Hexaly",
+        }
     ):
         p.error("invalid budgets, seed count or methods")
     a.output.mkdir(parents=True, exist_ok=True)
