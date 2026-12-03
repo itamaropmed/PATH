@@ -245,3 +245,53 @@ def test_worker_crash_cleans_native_descendant_before_releasing_slot(tmp_path, m
                 os.kill(pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
+
+
+def test_close_tolerates_scheduler_reaping_during_join():
+    import threading
+    from types import SimpleNamespace
+    from pathopt.service import JobManager
+
+    manager = JobManager.__new__(JobManager)
+    manager.stopped = threading.Event()
+    manager.lock = threading.RLock()
+    manager.pending = []
+    manager.thread = SimpleNamespace(join=lambda **kwargs: None)
+    job = SimpleNamespace(status="completed", group_ready=None, process=None, events=None)
+
+    class ReapedDuringJoin:
+        def is_alive(self):
+            return False
+
+        def join(self, **kwargs):
+            # Deterministically reproduce the scheduler clearing the field while
+            # the shutdown thread waits for its original process to finish.
+            job.process = None
+
+    job.process = ReapedDuringJoin()
+    manager.jobs = {"test": job}
+    manager.close()
+    assert job.process is None and manager.stopped.is_set()
+
+
+@pytest.mark.skipif(__import__("os").name != "posix", reason="POSIX process group contract")
+def test_successfully_killed_process_group_is_not_signalled_twice(monkeypatch):
+    import threading
+    from types import SimpleNamespace
+    from pathopt.service import JobManager
+    import pathopt.service as module
+
+    ready = threading.Event()
+    ready.set()
+    job = SimpleNamespace(process=SimpleNamespace(pid=12345), group_ready=ready, group_stopped=False)
+    calls = []
+
+    def killpg(pid, sig):
+        if calls:
+            raise PermissionError("stale group identifier must not be signalled again")
+        calls.append(pid)
+
+    monkeypatch.setattr(module.os, "killpg", killpg)
+    JobManager._stop_job(job)
+    JobManager._stop_job(job)
+    assert calls == [12345] and job.group_stopped

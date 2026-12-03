@@ -180,6 +180,7 @@ class Job:
     error: str | None = None
     process: object = None
     group_ready: object = None
+    group_stopped: bool = False
     events: object = None
 
     def view(self, *, solution=False):
@@ -311,10 +312,15 @@ class JobManager:
         if process is None:
             return
         if os.name == "posix" and job.group_ready is not None and job.group_ready.is_set():
+            if job.group_stopped:
+                return
             try:
                 os.killpg(process.pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
+            # A successful SIGKILL already covers every member of this owned group.
+            # Do not signal its stale/reusable identifier again during close/reaping.
+            job.group_stopped = True
             return
         if process.is_alive():
             process.kill()
@@ -330,12 +336,17 @@ class JobManager:
             self.pending.clear()
         self.thread.join(timeout=2)
         for job in jobs:
-            if job.process is not None:
-                job.process.join(timeout=0.5)
-                if not job.process.is_alive():
-                    job.process = None
-                    if job.events is not None:
-                        job.events.close()
+            # The scheduler can finish reaping while join() releases the GIL.
+            # Keep the owned process reference and clear only that same process.
+            process = job.process
+            if process is not None:
+                process.join(timeout=0.5)
+                if not process.is_alive():
+                    with self.lock:
+                        if job.process is process:
+                            job.process = None
+                            if job.events is not None:
+                                job.events.close()
 
     # -- scheduler
     def _running_workers(self):
@@ -419,12 +430,15 @@ class JobManager:
                 self._stop_job(job)
                 job.error = "job exceeded its time limit plus grace period and was stopped"
                 job.status, job.finished = "failed", time.time()
-            if not job.process.is_alive():
+            process = job.process
+            if process is None:
+                return
+            if not process.is_alive():
                 if job.status == "running":
                     self._stop_job(job)
                     job.status, job.finished = "failed", time.time()
                     job.error = "worker exited without reporting a result"
-                job.process.join(timeout=0)
+                process.join(timeout=0)
                 job.process = None
                 job.events.close()
                 job.text = ""  # release instance memory; results stay available
