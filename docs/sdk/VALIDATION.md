@@ -209,3 +209,25 @@ GitHub CI for job-shop/service implementation `4b4fc3c` passed all integration s
 [verified run](https://github.com/itamaropmed/PATH/actions/runs/47805872189), including
 440 Python tests (17 licensed skips), 36 Rust tests (one manual profile ignored), examples,
 lint/format/Clippy, wheel build and template listing.
+
+
+## 0.2.11 normal stopping and original scheduling certificates
+
+The full local suite passed 453 tests with 17 licensed opt-in skips before two additional target
+checks; the final targeted early-stop/async/project suite passed 46 tests. Rust remains unchanged
+at 0.1.7 with 36 passing tests and one optional manual profile ignored. Python F lint/format and
+Cargo formatting checks passed.
+
+The completed [native block study](jobshop-search.md) contains 90 whole-SDK trials and the
+[normal/certified stopping follow-up](early-stopping.md) contains 54. All 144 final schedules
+were independently replayed against original public inputs, capacities, precedence and makespan,
+with complete input/source hashes and no recorded trial errors. CP-SAT losses, late observations,
+control policies and the failed launcher before the first baseline score are retained separately.
+
+Release implementation `d302016` passed [GitHub CI](https://github.com/itamaropmed/PATH/actions/runs/47811573369):
+**457 Python passed, 17 licensed opt-in skips; 36 Rust passed, one manual profile ignored**,
+plus all examples, lint/format/Clippy, wheel build and template listing. The failed first CI's
+timing-dependent ownership fixture and the subsequently fixed expired-slice handoff are documented
+in the [release-confirmation report](early-stopping.md); no failing run was silently relabelled.
+The final 54-trial confirmation independently replays every original schedule and matches six critical
+release-source hashes. Together with the earlier 90+54 studies, 198 final schedules were replayed.
