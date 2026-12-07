@@ -1,0 +1,2675 @@
+{
+  "date": "2026-12-07",
+  "scope": "Native-only development pilot; not whole-SDK or competitor superiority",
+  "source_sha256": {
+    "native/pathopt-core/src/jobshop.rs": "4357f80843f471a2e7393e3cf20623069b3c22a071af73d5e05a2c66522f9aea",
+    "src/pathopt/jobshop_native.py": "8bee01dd31f8adb677ddf94c9208e4597e3f259bd1b6de64293e1594b8a00e3b"
+  },
+  "binary_sha256": "fc56e2a3ea9e1401888af4d49b78b7bdfa93d6d2d875bafd0826eb413f7ab3d7",
+  "trials": [
+    {
+      "instance": "ft10.txt",
+      "policy": "adjacent",
+      "seed": 0,
+      "budget_ms": 3000,
+      "objective": 1068,
+      "elapsed_s": 3.084448569919914,
+      "iterations": 13435,
+      "evaluations": 0,
+      "restarts": 0,
+      "data_sha256": "83c2158b2ac80ce8545deba9827afa7a6cd97a0a497d72135c5632afbc69d7c3",
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "objective": 1219
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1202
+        },
+        {
+          "elapsed_ms": 1,
+          "objective": 1187
+        },
+        {
+          "elapsed_ms": 1,
+          "objective": 1178
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1177
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1175
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1167
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1166
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1158
+        },
+        {
+          "elapsed_ms": 21,
+          "objective": 1142
+        },
+        {
+          "elapsed_ms": 21,
+          "objective": 1139
+        },
+        {
+          "elapsed_ms": 22,
+          "objective": 1137
+        },
+        {
+          "elapsed_ms": 22,
+          "objective": 1128
+        },
+        {
+          "elapsed_ms": 25,
+          "objective": 1118
+        },
+        {
+          "elapsed_ms": 25,
+          "objective": 1117
+        },
+        {
+          "elapsed_ms": 25,
+          "objective": 1111
+        },
+        {
+          "elapsed_ms": 25,
+          "objective": 1107
+        },
+        {
+          "elapsed_ms": 26,
+          "objective": 1104
+        },
+        {
+          "elapsed_ms": 155,
+          "objective": 1102
+        },
+        {
+          "elapsed_ms": 155,
+          "objective": 1100
+        },
+        {
+          "elapsed_ms": 160,
+          "objective": 1098
+        },
+        {
+          "elapsed_ms": 160,
+          "objective": 1097
+        },
+        {
+          "elapsed_ms": 160,
+          "objective": 1093
+        },
+        {
+          "elapsed_ms": 161,
+          "objective": 1087
+        },
+        {
+          "elapsed_ms": 161,
+          "objective": 1084
+        },
+        {
+          "elapsed_ms": 213,
+          "objective": 1083
+        },
+        {
+          "elapsed_ms": 213,
+          "objective": 1080
+        },
+        {
+          "elapsed_ms": 377,
+          "objective": 1077
+        },
+        {
+          "elapsed_ms": 544,
+          "objective": 1073
+        },
+        {
+          "elapsed_ms": 545,
+          "objective": 1069
+        },
+        {
+          "elapsed_ms": 727,
+          "objective": 1068
+        }
+      ],
+      "final_orders_sha256": "29dea49bf92c845f3dc26582ad45e774a1508f2017432eed346208525be1b46d",
+      "original_model_validation": "passed in pilot for every improvement"
+    },
+    {
+      "instance": "ft10.txt",
+      "policy": "critical_blocks",
+      "seed": 0,
+      "budget_ms": 3000,
+      "objective": 943,
+      "elapsed_s": 3.0967936730012298,
+      "iterations": 16775,
+      "evaluations": 775326,
+      "restarts": 39,
+      "data_sha256": "83c2158b2ac80ce8545deba9827afa7a6cd97a0a497d72135c5632afbc69d7c3",
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "objective": 1219
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1202
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1187
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1178
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1176
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1165
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1156
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1143
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1141
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1129
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1126
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1123
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1114
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1108
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1107
+        },
+        {
+          "elapsed_ms": 28,
+          "objective": 1098
+        },
+        {
+          "elapsed_ms": 28,
+          "objective": 1088
+        },
+        {
+          "elapsed_ms": 28,
+          "objective": 1083
+        },
+        {
+          "elapsed_ms": 53,
+          "objective": 1076
+        },
+        {
+          "elapsed_ms": 54,
+          "objective": 1074
+        },
+        {
+          "elapsed_ms": 54,
+          "objective": 1070
+        },
+        {
+          "elapsed_ms": 55,
+          "objective": 1039
+        },
+        {
+          "elapsed_ms": 55,
+          "objective": 1037
+        },
+        {
+          "elapsed_ms": 55,
+          "objective": 1031
+        },
+        {
+          "elapsed_ms": 338,
+          "objective": 1026
+        },
+        {
+          "elapsed_ms": 338,
+          "objective": 1022
+        },
+        {
+          "elapsed_ms": 339,
+          "objective": 1019
+        },
+        {
+          "elapsed_ms": 681,
+          "objective": 1014
+        },
+        {
+          "elapsed_ms": 681,
+          "objective": 1003
+        },
+        {
+          "elapsed_ms": 681,
+          "objective": 1002
+        },
+        {
+          "elapsed_ms": 681,
+          "objective": 988
+        },
+        {
+          "elapsed_ms": 682,
+          "objective": 981
+        },
+        {
+          "elapsed_ms": 820,
+          "objective": 977
+        },
+        {
+          "elapsed_ms": 820,
+          "objective": 974
+        },
+        {
+          "elapsed_ms": 820,
+          "objective": 971
+        },
+        {
+          "elapsed_ms": 820,
+          "objective": 969
+        },
+        {
+          "elapsed_ms": 820,
+          "objective": 965
+        },
+        {
+          "elapsed_ms": 945,
+          "objective": 964
+        },
+        {
+          "elapsed_ms": 945,
+          "objective": 963
+        },
+        {
+          "elapsed_ms": 2722,
+          "objective": 959
+        },
+        {
+          "elapsed_ms": 2722,
+          "objective": 949
+        },
+        {
+          "elapsed_ms": 2722,
+          "objective": 945
+        },
+        {
+          "elapsed_ms": 2722,
+          "objective": 943
+        }
+      ],
+      "final_orders_sha256": "742c41868405858aba478d727b9a80783a06da8c797ca920cb57fd8af3578139",
+      "original_model_validation": "passed in pilot for every improvement"
+    },
+    {
+      "instance": "ft10.txt",
+      "policy": "critical_blocks",
+      "seed": 1,
+      "budget_ms": 3000,
+      "objective": 972,
+      "elapsed_s": 3.075241157785058,
+      "iterations": 17809,
+      "evaluations": 807924,
+      "restarts": 40,
+      "data_sha256": "83c2158b2ac80ce8545deba9827afa7a6cd97a0a497d72135c5632afbc69d7c3",
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "objective": 1219
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1202
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1187
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1178
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1176
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1165
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1154
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1135
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1129
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1128
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1126
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1123
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1114
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1110
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1107
+        },
+        {
+          "elapsed_ms": 5,
+          "objective": 1106
+        },
+        {
+          "elapsed_ms": 5,
+          "objective": 1105
+        },
+        {
+          "elapsed_ms": 5,
+          "objective": 1098
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1097
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1095
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1085
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1082
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1081
+        },
+        {
+          "elapsed_ms": 9,
+          "objective": 1080
+        },
+        {
+          "elapsed_ms": 10,
+          "objective": 1074
+        },
+        {
+          "elapsed_ms": 10,
+          "objective": 1073
+        },
+        {
+          "elapsed_ms": 10,
+          "objective": 1071
+        },
+        {
+          "elapsed_ms": 10,
+          "objective": 1070
+        },
+        {
+          "elapsed_ms": 18,
+          "objective": 1066
+        },
+        {
+          "elapsed_ms": 26,
+          "objective": 1065
+        },
+        {
+          "elapsed_ms": 27,
+          "objective": 1062
+        },
+        {
+          "elapsed_ms": 28,
+          "objective": 1054
+        },
+        {
+          "elapsed_ms": 30,
+          "objective": 1046
+        },
+        {
+          "elapsed_ms": 56,
+          "objective": 1040
+        },
+        {
+          "elapsed_ms": 155,
+          "objective": 1034
+        },
+        {
+          "elapsed_ms": 156,
+          "objective": 1030
+        },
+        {
+          "elapsed_ms": 156,
+          "objective": 1029
+        },
+        {
+          "elapsed_ms": 156,
+          "objective": 1024
+        },
+        {
+          "elapsed_ms": 156,
+          "objective": 1021
+        },
+        {
+          "elapsed_ms": 161,
+          "objective": 1019
+        },
+        {
+          "elapsed_ms": 162,
+          "objective": 1017
+        },
+        {
+          "elapsed_ms": 162,
+          "objective": 1016
+        },
+        {
+          "elapsed_ms": 162,
+          "objective": 1014
+        },
+        {
+          "elapsed_ms": 162,
+          "objective": 1009
+        },
+        {
+          "elapsed_ms": 589,
+          "objective": 996
+        },
+        {
+          "elapsed_ms": 590,
+          "objective": 995
+        },
+        {
+          "elapsed_ms": 590,
+          "objective": 993
+        },
+        {
+          "elapsed_ms": 590,
+          "objective": 991
+        },
+        {
+          "elapsed_ms": 1268,
+          "objective": 990
+        },
+        {
+          "elapsed_ms": 1269,
+          "objective": 986
+        },
+        {
+          "elapsed_ms": 1455,
+          "objective": 985
+        },
+        {
+          "elapsed_ms": 1455,
+          "objective": 984
+        },
+        {
+          "elapsed_ms": 1455,
+          "objective": 982
+        },
+        {
+          "elapsed_ms": 1968,
+          "objective": 978
+        },
+        {
+          "elapsed_ms": 1969,
+          "objective": 977
+        },
+        {
+          "elapsed_ms": 1969,
+          "objective": 973
+        },
+        {
+          "elapsed_ms": 2676,
+          "objective": 972
+        }
+      ],
+      "final_orders_sha256": "37832d96a02b903462cd8457ce0fae622a88091108e198239f2c6990d5b61c68",
+      "original_model_validation": "passed in pilot for every improvement"
+    },
+    {
+      "instance": "ft10.txt",
+      "policy": "adjacent",
+      "seed": 1,
+      "budget_ms": 3000,
+      "objective": 1015,
+      "elapsed_s": 3.0546870408579707,
+      "iterations": 13481,
+      "evaluations": 0,
+      "restarts": 0,
+      "data_sha256": "83c2158b2ac80ce8545deba9827afa7a6cd97a0a497d72135c5632afbc69d7c3",
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "objective": 1219
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1202
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1187
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1178
+        },
+        {
+          "elapsed_ms": 6,
+          "objective": 1170
+        },
+        {
+          "elapsed_ms": 6,
+          "objective": 1160
+        },
+        {
+          "elapsed_ms": 6,
+          "objective": 1159
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1156
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1134
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1130
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1126
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1114
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1111
+        },
+        {
+          "elapsed_ms": 13,
+          "objective": 1103
+        },
+        {
+          "elapsed_ms": 15,
+          "objective": 1097
+        },
+        {
+          "elapsed_ms": 15,
+          "objective": 1090
+        },
+        {
+          "elapsed_ms": 26,
+          "objective": 1089
+        },
+        {
+          "elapsed_ms": 26,
+          "objective": 1088
+        },
+        {
+          "elapsed_ms": 27,
+          "objective": 1085
+        },
+        {
+          "elapsed_ms": 28,
+          "objective": 1082
+        },
+        {
+          "elapsed_ms": 29,
+          "objective": 1080
+        },
+        {
+          "elapsed_ms": 807,
+          "objective": 1074
+        },
+        {
+          "elapsed_ms": 808,
+          "objective": 1072
+        },
+        {
+          "elapsed_ms": 809,
+          "objective": 1071
+        },
+        {
+          "elapsed_ms": 848,
+          "objective": 1070
+        },
+        {
+          "elapsed_ms": 1068,
+          "objective": 1060
+        },
+        {
+          "elapsed_ms": 1068,
+          "objective": 1054
+        },
+        {
+          "elapsed_ms": 1069,
+          "objective": 1052
+        },
+        {
+          "elapsed_ms": 1069,
+          "objective": 1051
+        },
+        {
+          "elapsed_ms": 1085,
+          "objective": 1050
+        },
+        {
+          "elapsed_ms": 1085,
+          "objective": 1049
+        },
+        {
+          "elapsed_ms": 1085,
+          "objective": 1048
+        },
+        {
+          "elapsed_ms": 1085,
+          "objective": 1042
+        },
+        {
+          "elapsed_ms": 1086,
+          "objective": 1040
+        },
+        {
+          "elapsed_ms": 1086,
+          "objective": 1036
+        },
+        {
+          "elapsed_ms": 1110,
+          "objective": 1028
+        },
+        {
+          "elapsed_ms": 1110,
+          "objective": 1019
+        },
+        {
+          "elapsed_ms": 1114,
+          "objective": 1018
+        },
+        {
+          "elapsed_ms": 1114,
+          "objective": 1017
+        },
+        {
+          "elapsed_ms": 1506,
+          "objective": 1016
+        },
+        {
+          "elapsed_ms": 1601,
+          "objective": 1015
+        }
+      ],
+      "final_orders_sha256": "805d3844436d265cdc17b4dcb936b45bd5f5bdd524843e19970aaec9a7a7d679",
+      "original_model_validation": "passed in pilot for every improvement"
+    },
+    {
+      "instance": "ft10.txt",
+      "policy": "adjacent",
+      "seed": 2,
+      "budget_ms": 3000,
+      "objective": 957,
+      "elapsed_s": 3.065085619688034,
+      "iterations": 13473,
+      "evaluations": 0,
+      "restarts": 0,
+      "data_sha256": "83c2158b2ac80ce8545deba9827afa7a6cd97a0a497d72135c5632afbc69d7c3",
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "objective": 1219
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1202
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1187
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1178
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1170
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1160
+        },
+        {
+          "elapsed_ms": 5,
+          "objective": 1159
+        },
+        {
+          "elapsed_ms": 5,
+          "objective": 1156
+        },
+        {
+          "elapsed_ms": 5,
+          "objective": 1134
+        },
+        {
+          "elapsed_ms": 5,
+          "objective": 1130
+        },
+        {
+          "elapsed_ms": 6,
+          "objective": 1126
+        },
+        {
+          "elapsed_ms": 6,
+          "objective": 1114
+        },
+        {
+          "elapsed_ms": 6,
+          "objective": 1111
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1108
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1103
+        },
+        {
+          "elapsed_ms": 11,
+          "objective": 1098
+        },
+        {
+          "elapsed_ms": 13,
+          "objective": 1096
+        },
+        {
+          "elapsed_ms": 14,
+          "objective": 1092
+        },
+        {
+          "elapsed_ms": 36,
+          "objective": 1091
+        },
+        {
+          "elapsed_ms": 40,
+          "objective": 1085
+        },
+        {
+          "elapsed_ms": 42,
+          "objective": 1082
+        },
+        {
+          "elapsed_ms": 44,
+          "objective": 1080
+        },
+        {
+          "elapsed_ms": 725,
+          "objective": 1073
+        },
+        {
+          "elapsed_ms": 729,
+          "objective": 1068
+        },
+        {
+          "elapsed_ms": 1430,
+          "objective": 1061
+        },
+        {
+          "elapsed_ms": 1491,
+          "objective": 1053
+        },
+        {
+          "elapsed_ms": 1635,
+          "objective": 1046
+        },
+        {
+          "elapsed_ms": 1635,
+          "objective": 1040
+        },
+        {
+          "elapsed_ms": 1638,
+          "objective": 1034
+        },
+        {
+          "elapsed_ms": 1639,
+          "objective": 1032
+        },
+        {
+          "elapsed_ms": 1646,
+          "objective": 1029
+        },
+        {
+          "elapsed_ms": 1646,
+          "objective": 1023
+        },
+        {
+          "elapsed_ms": 1884,
+          "objective": 1016
+        },
+        {
+          "elapsed_ms": 1885,
+          "objective": 1009
+        },
+        {
+          "elapsed_ms": 1885,
+          "objective": 986
+        },
+        {
+          "elapsed_ms": 1885,
+          "objective": 982
+        },
+        {
+          "elapsed_ms": 2003,
+          "objective": 979
+        },
+        {
+          "elapsed_ms": 2004,
+          "objective": 971
+        },
+        {
+          "elapsed_ms": 2004,
+          "objective": 970
+        },
+        {
+          "elapsed_ms": 2005,
+          "objective": 967
+        },
+        {
+          "elapsed_ms": 2413,
+          "objective": 966
+        },
+        {
+          "elapsed_ms": 2418,
+          "objective": 962
+        },
+        {
+          "elapsed_ms": 2490,
+          "objective": 960
+        },
+        {
+          "elapsed_ms": 2490,
+          "objective": 957
+        }
+      ],
+      "final_orders_sha256": "f18ecdf3f20e7b8d70c1be8e134b696932bddef7a60d99cabdee6da08528f9c0",
+      "original_model_validation": "passed in pilot for every improvement"
+    },
+    {
+      "instance": "ft10.txt",
+      "policy": "critical_blocks",
+      "seed": 2,
+      "budget_ms": 3000,
+      "objective": 977,
+      "elapsed_s": 3.0653359880670905,
+      "iterations": 18367,
+      "evaluations": 821899,
+      "restarts": 42,
+      "data_sha256": "83c2158b2ac80ce8545deba9827afa7a6cd97a0a497d72135c5632afbc69d7c3",
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "objective": 1219
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1202
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1187
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1178
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1176
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1173
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1141
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1134
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1128
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1126
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1123
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1107
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1104
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1100
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1095
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1094
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1093
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1084
+        },
+        {
+          "elapsed_ms": 5,
+          "objective": 1081
+        },
+        {
+          "elapsed_ms": 32,
+          "objective": 1076
+        },
+        {
+          "elapsed_ms": 33,
+          "objective": 1072
+        },
+        {
+          "elapsed_ms": 33,
+          "objective": 1069
+        },
+        {
+          "elapsed_ms": 33,
+          "objective": 1068
+        },
+        {
+          "elapsed_ms": 34,
+          "objective": 1066
+        },
+        {
+          "elapsed_ms": 34,
+          "objective": 1065
+        },
+        {
+          "elapsed_ms": 34,
+          "objective": 1064
+        },
+        {
+          "elapsed_ms": 37,
+          "objective": 1062
+        },
+        {
+          "elapsed_ms": 37,
+          "objective": 1056
+        },
+        {
+          "elapsed_ms": 38,
+          "objective": 1055
+        },
+        {
+          "elapsed_ms": 53,
+          "objective": 1049
+        },
+        {
+          "elapsed_ms": 54,
+          "objective": 1045
+        },
+        {
+          "elapsed_ms": 54,
+          "objective": 1042
+        },
+        {
+          "elapsed_ms": 54,
+          "objective": 1034
+        },
+        {
+          "elapsed_ms": 55,
+          "objective": 1028
+        },
+        {
+          "elapsed_ms": 57,
+          "objective": 1025
+        },
+        {
+          "elapsed_ms": 58,
+          "objective": 1020
+        },
+        {
+          "elapsed_ms": 58,
+          "objective": 1016
+        },
+        {
+          "elapsed_ms": 58,
+          "objective": 1015
+        },
+        {
+          "elapsed_ms": 64,
+          "objective": 1011
+        },
+        {
+          "elapsed_ms": 64,
+          "objective": 1008
+        },
+        {
+          "elapsed_ms": 66,
+          "objective": 1001
+        },
+        {
+          "elapsed_ms": 66,
+          "objective": 1000
+        },
+        {
+          "elapsed_ms": 66,
+          "objective": 999
+        },
+        {
+          "elapsed_ms": 68,
+          "objective": 996
+        },
+        {
+          "elapsed_ms": 68,
+          "objective": 994
+        },
+        {
+          "elapsed_ms": 68,
+          "objective": 993
+        },
+        {
+          "elapsed_ms": 85,
+          "objective": 991
+        },
+        {
+          "elapsed_ms": 203,
+          "objective": 990
+        },
+        {
+          "elapsed_ms": 203,
+          "objective": 982
+        },
+        {
+          "elapsed_ms": 203,
+          "objective": 981
+        },
+        {
+          "elapsed_ms": 1508,
+          "objective": 979
+        },
+        {
+          "elapsed_ms": 1508,
+          "objective": 977
+        }
+      ],
+      "final_orders_sha256": "36db8b9077a715053caca0d6801b363ac5ad0900249140e7d3f4f8bfee6366b2",
+      "original_model_validation": "passed in pilot for every improvement"
+    },
+    {
+      "instance": "ft20.txt",
+      "policy": "adjacent",
+      "seed": 0,
+      "budget_ms": 3000,
+      "objective": 1554,
+      "elapsed_s": 3.0306627531535923,
+      "iterations": 7440,
+      "evaluations": 0,
+      "restarts": 0,
+      "data_sha256": "e1b1762714f2eabd89a6a44db0f29ef58044eaffe07ef3229f1adee78f33a3b2",
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "objective": 1611
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1606
+        },
+        {
+          "elapsed_ms": 1,
+          "objective": 1603
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1601
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1599
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1598
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1595
+        },
+        {
+          "elapsed_ms": 3,
+          "objective": 1592
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1578
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1577
+        },
+        {
+          "elapsed_ms": 4,
+          "objective": 1576
+        },
+        {
+          "elapsed_ms": 5,
+          "objective": 1564
+        },
+        {
+          "elapsed_ms": 5,
+          "objective": 1555
+        },
+        {
+          "elapsed_ms": 5,
+          "objective": 1554
+        }
+      ],
+      "final_orders_sha256": "9cfa7e7c8bceac9556056537d767919f30f7593f13d70fa7afd8edad14d2d1d2",
+      "original_model_validation": "passed in pilot for every improvement"
+    },
+    {
+      "instance": "ft20.txt",
+      "policy": "critical_blocks",
+      "seed": 0,
+      "budget_ms": 3000,
+      "objective": 1178,
+      "elapsed_s": 3.210274818819016,
+      "iterations": 9469,
+      "evaluations": 882659,
+      "restarts": 19,
+      "data_sha256": "e1b1762714f2eabd89a6a44db0f29ef58044eaffe07ef3229f1adee78f33a3b2",
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "objective": 1611
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1606
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1601
+        },
+        {
+          "elapsed_ms": 1,
+          "objective": 1595
+        },
+        {
+          "elapsed_ms": 1,
+          "objective": 1592
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1579
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1576
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1554
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1533
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1531
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1520
+        },
+        {
+          "elapsed_ms": 9,
+          "objective": 1509
+        },
+        {
+          "elapsed_ms": 9,
+          "objective": 1503
+        },
+        {
+          "elapsed_ms": 9,
+          "objective": 1496
+        },
+        {
+          "elapsed_ms": 9,
+          "objective": 1491
+        },
+        {
+          "elapsed_ms": 10,
+          "objective": 1490
+        },
+        {
+          "elapsed_ms": 16,
+          "objective": 1489
+        },
+        {
+          "elapsed_ms": 22,
+          "objective": 1480
+        },
+        {
+          "elapsed_ms": 22,
+          "objective": 1467
+        },
+        {
+          "elapsed_ms": 22,
+          "objective": 1461
+        },
+        {
+          "elapsed_ms": 23,
+          "objective": 1460
+        },
+        {
+          "elapsed_ms": 23,
+          "objective": 1458
+        },
+        {
+          "elapsed_ms": 23,
+          "objective": 1454
+        },
+        {
+          "elapsed_ms": 24,
+          "objective": 1452
+        },
+        {
+          "elapsed_ms": 24,
+          "objective": 1448
+        },
+        {
+          "elapsed_ms": 24,
+          "objective": 1435
+        },
+        {
+          "elapsed_ms": 25,
+          "objective": 1426
+        },
+        {
+          "elapsed_ms": 25,
+          "objective": 1424
+        },
+        {
+          "elapsed_ms": 30,
+          "objective": 1422
+        },
+        {
+          "elapsed_ms": 31,
+          "objective": 1420
+        },
+        {
+          "elapsed_ms": 47,
+          "objective": 1419
+        },
+        {
+          "elapsed_ms": 51,
+          "objective": 1418
+        },
+        {
+          "elapsed_ms": 52,
+          "objective": 1406
+        },
+        {
+          "elapsed_ms": 52,
+          "objective": 1397
+        },
+        {
+          "elapsed_ms": 55,
+          "objective": 1396
+        },
+        {
+          "elapsed_ms": 55,
+          "objective": 1388
+        },
+        {
+          "elapsed_ms": 56,
+          "objective": 1386
+        },
+        {
+          "elapsed_ms": 56,
+          "objective": 1383
+        },
+        {
+          "elapsed_ms": 57,
+          "objective": 1379
+        },
+        {
+          "elapsed_ms": 60,
+          "objective": 1368
+        },
+        {
+          "elapsed_ms": 67,
+          "objective": 1365
+        },
+        {
+          "elapsed_ms": 68,
+          "objective": 1364
+        },
+        {
+          "elapsed_ms": 68,
+          "objective": 1362
+        },
+        {
+          "elapsed_ms": 70,
+          "objective": 1356
+        },
+        {
+          "elapsed_ms": 70,
+          "objective": 1351
+        },
+        {
+          "elapsed_ms": 109,
+          "objective": 1347
+        },
+        {
+          "elapsed_ms": 109,
+          "objective": 1345
+        },
+        {
+          "elapsed_ms": 110,
+          "objective": 1344
+        },
+        {
+          "elapsed_ms": 112,
+          "objective": 1341
+        },
+        {
+          "elapsed_ms": 112,
+          "objective": 1340
+        },
+        {
+          "elapsed_ms": 112,
+          "objective": 1336
+        },
+        {
+          "elapsed_ms": 112,
+          "objective": 1332
+        },
+        {
+          "elapsed_ms": 118,
+          "objective": 1331
+        },
+        {
+          "elapsed_ms": 127,
+          "objective": 1330
+        },
+        {
+          "elapsed_ms": 128,
+          "objective": 1324
+        },
+        {
+          "elapsed_ms": 154,
+          "objective": 1323
+        },
+        {
+          "elapsed_ms": 155,
+          "objective": 1322
+        },
+        {
+          "elapsed_ms": 160,
+          "objective": 1314
+        },
+        {
+          "elapsed_ms": 160,
+          "objective": 1312
+        },
+        {
+          "elapsed_ms": 160,
+          "objective": 1308
+        },
+        {
+          "elapsed_ms": 161,
+          "objective": 1305
+        },
+        {
+          "elapsed_ms": 162,
+          "objective": 1298
+        },
+        {
+          "elapsed_ms": 162,
+          "objective": 1292
+        },
+        {
+          "elapsed_ms": 162,
+          "objective": 1289
+        },
+        {
+          "elapsed_ms": 163,
+          "objective": 1287
+        },
+        {
+          "elapsed_ms": 163,
+          "objective": 1267
+        },
+        {
+          "elapsed_ms": 164,
+          "objective": 1264
+        },
+        {
+          "elapsed_ms": 164,
+          "objective": 1263
+        },
+        {
+          "elapsed_ms": 164,
+          "objective": 1261
+        },
+        {
+          "elapsed_ms": 165,
+          "objective": 1260
+        },
+        {
+          "elapsed_ms": 219,
+          "objective": 1259
+        },
+        {
+          "elapsed_ms": 219,
+          "objective": 1255
+        },
+        {
+          "elapsed_ms": 237,
+          "objective": 1251
+        },
+        {
+          "elapsed_ms": 261,
+          "objective": 1250
+        },
+        {
+          "elapsed_ms": 262,
+          "objective": 1249
+        },
+        {
+          "elapsed_ms": 262,
+          "objective": 1248
+        },
+        {
+          "elapsed_ms": 262,
+          "objective": 1238
+        },
+        {
+          "elapsed_ms": 263,
+          "objective": 1235
+        },
+        {
+          "elapsed_ms": 265,
+          "objective": 1234
+        },
+        {
+          "elapsed_ms": 265,
+          "objective": 1232
+        },
+        {
+          "elapsed_ms": 266,
+          "objective": 1225
+        },
+        {
+          "elapsed_ms": 266,
+          "objective": 1220
+        },
+        {
+          "elapsed_ms": 278,
+          "objective": 1219
+        },
+        {
+          "elapsed_ms": 362,
+          "objective": 1215
+        },
+        {
+          "elapsed_ms": 363,
+          "objective": 1213
+        },
+        {
+          "elapsed_ms": 363,
+          "objective": 1210
+        },
+        {
+          "elapsed_ms": 363,
+          "objective": 1209
+        },
+        {
+          "elapsed_ms": 364,
+          "objective": 1207
+        },
+        {
+          "elapsed_ms": 364,
+          "objective": 1206
+        },
+        {
+          "elapsed_ms": 364,
+          "objective": 1205
+        },
+        {
+          "elapsed_ms": 369,
+          "objective": 1201
+        },
+        {
+          "elapsed_ms": 369,
+          "objective": 1199
+        },
+        {
+          "elapsed_ms": 369,
+          "objective": 1196
+        },
+        {
+          "elapsed_ms": 370,
+          "objective": 1194
+        },
+        {
+          "elapsed_ms": 370,
+          "objective": 1193
+        },
+        {
+          "elapsed_ms": 370,
+          "objective": 1192
+        },
+        {
+          "elapsed_ms": 371,
+          "objective": 1188
+        },
+        {
+          "elapsed_ms": 2191,
+          "objective": 1185
+        },
+        {
+          "elapsed_ms": 2814,
+          "objective": 1183
+        },
+        {
+          "elapsed_ms": 2815,
+          "objective": 1180
+        },
+        {
+          "elapsed_ms": 2815,
+          "objective": 1178
+        }
+      ],
+      "final_orders_sha256": "7012e1606bf45416083b2d7b5fe1a5cae1dd6bd4954230402b2a8e9070ba7a0c",
+      "original_model_validation": "passed in pilot for every improvement"
+    },
+    {
+      "instance": "ft20.txt",
+      "policy": "critical_blocks",
+      "seed": 1,
+      "budget_ms": 3000,
+      "objective": 1178,
+      "elapsed_s": 3.115997368004173,
+      "iterations": 8828,
+      "evaluations": 811113,
+      "restarts": 18,
+      "data_sha256": "e1b1762714f2eabd89a6a44db0f29ef58044eaffe07ef3229f1adee78f33a3b2",
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "objective": 1611
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1606
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1601
+        },
+        {
+          "elapsed_ms": 1,
+          "objective": 1595
+        },
+        {
+          "elapsed_ms": 1,
+          "objective": 1592
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1579
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1576
+        },
+        {
+          "elapsed_ms": 7,
+          "objective": 1573
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1564
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1554
+        },
+        {
+          "elapsed_ms": 8,
+          "objective": 1522
+        },
+        {
+          "elapsed_ms": 9,
+          "objective": 1511
+        },
+        {
+          "elapsed_ms": 9,
+          "objective": 1509
+        },
+        {
+          "elapsed_ms": 10,
+          "objective": 1496
+        },
+        {
+          "elapsed_ms": 10,
+          "objective": 1495
+        },
+        {
+          "elapsed_ms": 10,
+          "objective": 1494
+        },
+        {
+          "elapsed_ms": 11,
+          "objective": 1493
+        },
+        {
+          "elapsed_ms": 24,
+          "objective": 1488
+        },
+        {
+          "elapsed_ms": 24,
+          "objective": 1486
+        },
+        {
+          "elapsed_ms": 29,
+          "objective": 1484
+        },
+        {
+          "elapsed_ms": 30,
+          "objective": 1482
+        },
+        {
+          "elapsed_ms": 30,
+          "objective": 1479
+        },
+        {
+          "elapsed_ms": 31,
+          "objective": 1477
+        },
+        {
+          "elapsed_ms": 31,
+          "objective": 1474
+        },
+        {
+          "elapsed_ms": 31,
+          "objective": 1472
+        },
+        {
+          "elapsed_ms": 32,
+          "objective": 1470
+        },
+        {
+          "elapsed_ms": 37,
+          "objective": 1469
+        },
+        {
+          "elapsed_ms": 38,
+          "objective": 1464
+        },
+        {
+          "elapsed_ms": 42,
+          "objective": 1454
+        },
+        {
+          "elapsed_ms": 42,
+          "objective": 1453
+        },
+        {
+          "elapsed_ms": 42,
+          "objective": 1452
+        },
+        {
+          "elapsed_ms": 43,
+          "objective": 1451
+        },
+        {
+          "elapsed_ms": 43,
+          "objective": 1444
+        },
+        {
+          "elapsed_ms": 43,
+          "objective": 1442
+        },
+        {
+          "elapsed_ms": 45,
+          "objective": 1439
+        },
+        {
+          "elapsed_ms": 48,
+          "objective": 1435
+        },
+        {
+          "elapsed_ms": 49,
+          "objective": 1433
+        },
+        {
+          "elapsed_ms": 50,
+          "objective": 1429
+        },
+        {
+          "elapsed_ms": 50,
+          "objective": 1425
+        },
+        {
+          "elapsed_ms": 50,
+          "objective": 1423
+        },
+        {
+          "elapsed_ms": 51,
+          "objective": 1415
+        },
+        {
+          "elapsed_ms": 64,
+          "objective": 1411
+        },
+        {
+          "elapsed_ms": 65,
+          "objective": 1402
+        },
+        {
+          "elapsed_ms": 65,
+          "objective": 1400
+        },
+        {
+          "elapsed_ms": 66,
+          "objective": 1398
+        },
+        {
+          "elapsed_ms": 68,
+          "objective": 1395
+        },
+        {
+          "elapsed_ms": 68,
+          "objective": 1371
+        },
+        {
+          "elapsed_ms": 101,
+          "objective": 1368
+        },
+        {
+          "elapsed_ms": 102,
+          "objective": 1356
+        },
+        {
+          "elapsed_ms": 102,
+          "objective": 1354
+        },
+        {
+          "elapsed_ms": 102,
+          "objective": 1329
+        },
+        {
+          "elapsed_ms": 103,
+          "objective": 1323
+        },
+        {
+          "elapsed_ms": 107,
+          "objective": 1321
+        },
+        {
+          "elapsed_ms": 108,
+          "objective": 1299
+        },
+        {
+          "elapsed_ms": 108,
+          "objective": 1293
+        },
+        {
+          "elapsed_ms": 141,
+          "objective": 1290
+        },
+        {
+          "elapsed_ms": 142,
+          "objective": 1286
+        },
+        {
+          "elapsed_ms": 145,
+          "objective": 1285
+        },
+        {
+          "elapsed_ms": 146,
+          "objective": 1283
+        },
+        {
+          "elapsed_ms": 162,
+          "objective": 1280
+        },
+        {
+          "elapsed_ms": 162,
+          "objective": 1277
+        },
+        {
+          "elapsed_ms": 163,
+          "objective": 1276
+        },
+        {
+          "elapsed_ms": 164,
+          "objective": 1275
+        },
+        {
+          "elapsed_ms": 165,
+          "objective": 1274
+        },
+        {
+          "elapsed_ms": 166,
+          "objective": 1273
+        },
+        {
+          "elapsed_ms": 167,
+          "objective": 1272
+        },
+        {
+          "elapsed_ms": 182,
+          "objective": 1270
+        },
+        {
+          "elapsed_ms": 182,
+          "objective": 1268
+        },
+        {
+          "elapsed_ms": 182,
+          "objective": 1266
+        },
+        {
+          "elapsed_ms": 186,
+          "objective": 1262
+        },
+        {
+          "elapsed_ms": 187,
+          "objective": 1258
+        },
+        {
+          "elapsed_ms": 188,
+          "objective": 1255
+        },
+        {
+          "elapsed_ms": 188,
+          "objective": 1252
+        },
+        {
+          "elapsed_ms": 189,
+          "objective": 1245
+        },
+        {
+          "elapsed_ms": 198,
+          "objective": 1242
+        },
+        {
+          "elapsed_ms": 199,
+          "objective": 1241
+        },
+        {
+          "elapsed_ms": 212,
+          "objective": 1237
+        },
+        {
+          "elapsed_ms": 251,
+          "objective": 1236
+        },
+        {
+          "elapsed_ms": 251,
+          "objective": 1234
+        },
+        {
+          "elapsed_ms": 252,
+          "objective": 1232
+        },
+        {
+          "elapsed_ms": 273,
+          "objective": 1226
+        },
+        {
+          "elapsed_ms": 275,
+          "objective": 1225
+        },
+        {
+          "elapsed_ms": 278,
+          "objective": 1224
+        },
+        {
+          "elapsed_ms": 279,
+          "objective": 1223
+        },
+        {
+          "elapsed_ms": 281,
+          "objective": 1220
+        },
+        {
+          "elapsed_ms": 281,
+          "objective": 1219
+        },
+        {
+          "elapsed_ms": 283,
+          "objective": 1208
+        },
+        {
+          "elapsed_ms": 284,
+          "objective": 1206
+        },
+        {
+          "elapsed_ms": 284,
+          "objective": 1205
+        },
+        {
+          "elapsed_ms": 529,
+          "objective": 1204
+        },
+        {
+          "elapsed_ms": 529,
+          "objective": 1198
+        },
+        {
+          "elapsed_ms": 529,
+          "objective": 1196
+        },
+        {
+          "elapsed_ms": 531,
+          "objective": 1192
+        },
+        {
+          "elapsed_ms": 532,
+          "objective": 1185
+        },
+        {
+          "elapsed_ms": 532,
+          "objective": 1184
+        },
+        {
+          "elapsed_ms": 711,
+          "objective": 1183
+        },
+        {
+          "elapsed_ms": 712,
+          "objective": 1180
+        },
+        {
+          "elapsed_ms": 2808,
+          "objective": 1178
+        }
+      ],
+      "final_orders_sha256": "085264a0562f9843bb30f43fe87da020e12a099aa5f0cc69a0d48eafda8cbad7",
+      "original_model_validation": "passed in pilot for every improvement"
+    },
+    {
+      "instance": "ft20.txt",
+      "policy": "adjacent",
+      "seed": 1,
+      "budget_ms": 3000,
+      "objective": 1556,
+      "elapsed_s": 3.018670513294637,
+      "iterations": 7155,
+      "evaluations": 0,
+      "restarts": 0,
+      "data_sha256": "e1b1762714f2eabd89a6a44db0f29ef58044eaffe07ef3229f1adee78f33a3b2",
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "objective": 1611
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1606
+        },
+        {
+          "elapsed_ms": 18,
+          "objective": 1601
+        },
+        {
+          "elapsed_ms": 18,
+          "objective": 1599
+        },
+        {
+          "elapsed_ms": 19,
+          "objective": 1598
+        },
+        {
+          "elapsed_ms": 19,
+          "objective": 1596
+        },
+        {
+          "elapsed_ms": 20,
+          "objective": 1595
+        },
+        {
+          "elapsed_ms": 20,
+          "objective": 1592
+        },
+        {
+          "elapsed_ms": 20,
+          "objective": 1585
+        },
+        {
+          "elapsed_ms": 25,
+          "objective": 1576
+        },
+        {
+          "elapsed_ms": 25,
+          "objective": 1575
+        },
+        {
+          "elapsed_ms": 25,
+          "objective": 1564
+        },
+        {
+          "elapsed_ms": 26,
+          "objective": 1556
+        }
+      ],
+      "final_orders_sha256": "19f453267cc1ffcd181a7bdf723182f26034a7f4c228c4972eaa8380fc971b4a",
+      "original_model_validation": "passed in pilot for every improvement"
+    },
+    {
+      "instance": "ft20.txt",
+      "policy": "adjacent",
+      "seed": 2,
+      "budget_ms": 3000,
+      "objective": 1554,
+      "elapsed_s": 3.0386941097676754,
+      "iterations": 8799,
+      "evaluations": 0,
+      "restarts": 0,
+      "data_sha256": "e1b1762714f2eabd89a6a44db0f29ef58044eaffe07ef3229f1adee78f33a3b2",
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "objective": 1611
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1606
+        },
+        {
+          "elapsed_ms": 15,
+          "objective": 1603
+        },
+        {
+          "elapsed_ms": 15,
+          "objective": 1601
+        },
+        {
+          "elapsed_ms": 16,
+          "objective": 1599
+        },
+        {
+          "elapsed_ms": 16,
+          "objective": 1598
+        },
+        {
+          "elapsed_ms": 16,
+          "objective": 1595
+        },
+        {
+          "elapsed_ms": 17,
+          "objective": 1592
+        },
+        {
+          "elapsed_ms": 17,
+          "objective": 1577
+        },
+        {
+          "elapsed_ms": 17,
+          "objective": 1576
+        },
+        {
+          "elapsed_ms": 17,
+          "objective": 1564
+        },
+        {
+          "elapsed_ms": 18,
+          "objective": 1555
+        },
+        {
+          "elapsed_ms": 18,
+          "objective": 1554
+        }
+      ],
+      "final_orders_sha256": "ba264fdc76074ee7b88c6c4243fb58c7f1c586971eac8a51f05d1900f40470a4",
+      "original_model_validation": "passed in pilot for every improvement"
+    },
+    {
+      "instance": "ft20.txt",
+      "policy": "critical_blocks",
+      "seed": 2,
+      "budget_ms": 3000,
+      "objective": 1173,
+      "elapsed_s": 3.180861482862383,
+      "iterations": 9250,
+      "evaluations": 862778,
+      "restarts": 17,
+      "data_sha256": "e1b1762714f2eabd89a6a44db0f29ef58044eaffe07ef3229f1adee78f33a3b2",
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "objective": 1611
+        },
+        {
+          "elapsed_ms": 0,
+          "objective": 1606
+        },
+        {
+          "elapsed_ms": 1,
+          "objective": 1601
+        },
+        {
+          "elapsed_ms": 1,
+          "objective": 1595
+        },
+        {
+          "elapsed_ms": 1,
+          "objective": 1592
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1579
+        },
+        {
+          "elapsed_ms": 2,
+          "objective": 1576
+        },
+        {
+          "elapsed_ms": 18,
+          "objective": 1574
+        },
+        {
+          "elapsed_ms": 19,
+          "objective": 1571
+        },
+        {
+          "elapsed_ms": 19,
+          "objective": 1568
+        },
+        {
+          "elapsed_ms": 19,
+          "objective": 1566
+        },
+        {
+          "elapsed_ms": 20,
+          "objective": 1564
+        },
+        {
+          "elapsed_ms": 20,
+          "objective": 1562
+        },
+        {
+          "elapsed_ms": 34,
+          "objective": 1527
+        },
+        {
+          "elapsed_ms": 35,
+          "objective": 1523
+        },
+        {
+          "elapsed_ms": 35,
+          "objective": 1522
+        },
+        {
+          "elapsed_ms": 37,
+          "objective": 1517
+        },
+        {
+          "elapsed_ms": 38,
+          "objective": 1507
+        },
+        {
+          "elapsed_ms": 38,
+          "objective": 1506
+        },
+        {
+          "elapsed_ms": 42,
+          "objective": 1504
+        },
+        {
+          "elapsed_ms": 43,
+          "objective": 1498
+        },
+        {
+          "elapsed_ms": 45,
+          "objective": 1497
+        },
+        {
+          "elapsed_ms": 45,
+          "objective": 1493
+        },
+        {
+          "elapsed_ms": 98,
+          "objective": 1488
+        },
+        {
+          "elapsed_ms": 98,
+          "objective": 1487
+        },
+        {
+          "elapsed_ms": 98,
+          "objective": 1482
+        },
+        {
+          "elapsed_ms": 111,
+          "objective": 1481
+        },
+        {
+          "elapsed_ms": 111,
+          "objective": 1476
+        },
+        {
+          "elapsed_ms": 112,
+          "objective": 1470
+        },
+        {
+          "elapsed_ms": 112,
+          "objective": 1456
+        },
+        {
+          "elapsed_ms": 118,
+          "objective": 1440
+        },
+        {
+          "elapsed_ms": 119,
+          "objective": 1438
+        },
+        {
+          "elapsed_ms": 121,
+          "objective": 1437
+        },
+        {
+          "elapsed_ms": 122,
+          "objective": 1435
+        },
+        {
+          "elapsed_ms": 123,
+          "objective": 1431
+        },
+        {
+          "elapsed_ms": 123,
+          "objective": 1424
+        },
+        {
+          "elapsed_ms": 124,
+          "objective": 1420
+        },
+        {
+          "elapsed_ms": 124,
+          "objective": 1413
+        },
+        {
+          "elapsed_ms": 124,
+          "objective": 1408
+        },
+        {
+          "elapsed_ms": 124,
+          "objective": 1407
+        },
+        {
+          "elapsed_ms": 125,
+          "objective": 1404
+        },
+        {
+          "elapsed_ms": 125,
+          "objective": 1391
+        },
+        {
+          "elapsed_ms": 125,
+          "objective": 1389
+        },
+        {
+          "elapsed_ms": 126,
+          "objective": 1374
+        },
+        {
+          "elapsed_ms": 143,
+          "objective": 1365
+        },
+        {
+          "elapsed_ms": 143,
+          "objective": 1357
+        },
+        {
+          "elapsed_ms": 144,
+          "objective": 1354
+        },
+        {
+          "elapsed_ms": 145,
+          "objective": 1348
+        },
+        {
+          "elapsed_ms": 177,
+          "objective": 1346
+        },
+        {
+          "elapsed_ms": 188,
+          "objective": 1345
+        },
+        {
+          "elapsed_ms": 188,
+          "objective": 1342
+        },
+        {
+          "elapsed_ms": 189,
+          "objective": 1331
+        },
+        {
+          "elapsed_ms": 189,
+          "objective": 1328
+        },
+        {
+          "elapsed_ms": 189,
+          "objective": 1322
+        },
+        {
+          "elapsed_ms": 190,
+          "objective": 1321
+        },
+        {
+          "elapsed_ms": 190,
+          "objective": 1309
+        },
+        {
+          "elapsed_ms": 190,
+          "objective": 1303
+        },
+        {
+          "elapsed_ms": 190,
+          "objective": 1302
+        },
+        {
+          "elapsed_ms": 191,
+          "objective": 1298
+        },
+        {
+          "elapsed_ms": 191,
+          "objective": 1295
+        },
+        {
+          "elapsed_ms": 191,
+          "objective": 1292
+        },
+        {
+          "elapsed_ms": 210,
+          "objective": 1291
+        },
+        {
+          "elapsed_ms": 215,
+          "objective": 1288
+        },
+        {
+          "elapsed_ms": 218,
+          "objective": 1287
+        },
+        {
+          "elapsed_ms": 218,
+          "objective": 1283
+        },
+        {
+          "elapsed_ms": 218,
+          "objective": 1281
+        },
+        {
+          "elapsed_ms": 218,
+          "objective": 1279
+        },
+        {
+          "elapsed_ms": 219,
+          "objective": 1277
+        },
+        {
+          "elapsed_ms": 496,
+          "objective": 1274
+        },
+        {
+          "elapsed_ms": 672,
+          "objective": 1273
+        },
+        {
+          "elapsed_ms": 672,
+          "objective": 1272
+        },
+        {
+          "elapsed_ms": 693,
+          "objective": 1271
+        },
+        {
+          "elapsed_ms": 734,
+          "objective": 1270
+        },
+        {
+          "elapsed_ms": 735,
+          "objective": 1265
+        },
+        {
+          "elapsed_ms": 735,
+          "objective": 1262
+        },
+        {
+          "elapsed_ms": 735,
+          "objective": 1260
+        },
+        {
+          "elapsed_ms": 765,
+          "objective": 1257
+        },
+        {
+          "elapsed_ms": 765,
+          "objective": 1254
+        },
+        {
+          "elapsed_ms": 765,
+          "objective": 1251
+        },
+        {
+          "elapsed_ms": 766,
+          "objective": 1248
+        },
+        {
+          "elapsed_ms": 766,
+          "objective": 1247
+        },
+        {
+          "elapsed_ms": 766,
+          "objective": 1245
+        },
+        {
+          "elapsed_ms": 767,
+          "objective": 1243
+        },
+        {
+          "elapsed_ms": 768,
+          "objective": 1242
+        },
+        {
+          "elapsed_ms": 768,
+          "objective": 1238
+        },
+        {
+          "elapsed_ms": 769,
+          "objective": 1236
+        },
+        {
+          "elapsed_ms": 769,
+          "objective": 1233
+        },
+        {
+          "elapsed_ms": 769,
+          "objective": 1232
+        },
+        {
+          "elapsed_ms": 771,
+          "objective": 1228
+        },
+        {
+          "elapsed_ms": 773,
+          "objective": 1221
+        },
+        {
+          "elapsed_ms": 773,
+          "objective": 1220
+        },
+        {
+          "elapsed_ms": 774,
+          "objective": 1218
+        },
+        {
+          "elapsed_ms": 774,
+          "objective": 1213
+        },
+        {
+          "elapsed_ms": 775,
+          "objective": 1209
+        },
+        {
+          "elapsed_ms": 794,
+          "objective": 1208
+        },
+        {
+          "elapsed_ms": 794,
+          "objective": 1206
+        },
+        {
+          "elapsed_ms": 802,
+          "objective": 1203
+        },
+        {
+          "elapsed_ms": 1166,
+          "objective": 1201
+        },
+        {
+          "elapsed_ms": 1166,
+          "objective": 1200
+        },
+        {
+          "elapsed_ms": 1167,
+          "objective": 1196
+        },
+        {
+          "elapsed_ms": 1176,
+          "objective": 1195
+        },
+        {
+          "elapsed_ms": 1177,
+          "objective": 1191
+        },
+        {
+          "elapsed_ms": 1178,
+          "objective": 1190
+        },
+        {
+          "elapsed_ms": 1178,
+          "objective": 1185
+        },
+        {
+          "elapsed_ms": 1404,
+          "objective": 1184
+        },
+        {
+          "elapsed_ms": 1455,
+          "objective": 1182
+        },
+        {
+          "elapsed_ms": 1455,
+          "objective": 1181
+        },
+        {
+          "elapsed_ms": 1455,
+          "objective": 1180
+        },
+        {
+          "elapsed_ms": 1505,
+          "objective": 1178
+        },
+        {
+          "elapsed_ms": 1519,
+          "objective": 1174
+        },
+        {
+          "elapsed_ms": 1520,
+          "objective": 1173
+        }
+      ],
+      "final_orders_sha256": "0aed50fa8a05c4eb8bd09210b07cf25f05bb62a9f27e3f64945fa66e3e9a65a1",
+      "original_model_validation": "passed in pilot for every improvement"
+    }
+  ]
+}

@@ -57,6 +57,8 @@ ft20 1,554 versus 1,178. These exclude normal SDK bank/master work, include deve
 and do not establish a win over CP-SAT or Hexaly. Full logs and source hashes are retained on Energy1
 under `~/studies/path_jobshop_blocks_20261207`; the pilot and full-SDK phases remain separate.
 
+[Compact pilot evidence](evidence/jobshop-blocks-pilot-20261207.json) retains every score improvement, source/binary hashes and final-order hashes. Legacy evaluation counters are zero because that policy does not instrument them; iteration counts across different neighborhoods are not equal units of work.
+
 The full-SDK acceptance study freezes the policy before sampling la09, la06 and orb05 (seed 20261207),
 adds known ft10/ft20/la36, and runs three seeds at twelve seconds with a four-worker ceiling. It compares
 default PATH, legacy native PATH, block native PATH, original CP-SAT and structured Hexaly: 90 trials.
