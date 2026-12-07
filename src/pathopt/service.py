@@ -184,6 +184,62 @@ def _knapsack(text, params, seconds, workers, seed, report):
     }
 
 
+def _jobshop(text, params, seconds, workers, seed, report):
+    from .jobshop_native import lower_bound, structure
+    from .mode_schedule import ModeAdapter, ModeScheduleModel
+    from .models import PluginSpec
+    from .schedule_templates import read_job_shop
+
+    started = time.monotonic()
+    if params.get("format", "taillard") == "mode_json":
+        model = ModeScheduleModel.model_validate(json.loads(text))
+    else:
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "shop.txt"
+            path.write_text(text)
+            model = read_job_shop(path)
+    structure(model)  # Fixed unary machines only; reject unencoded variants for every policy.
+    bound = lower_bound(model)
+    adapter = ModeAdapter(model)
+
+    def observe(elapsed, paths, _report):
+        points = adapter.reconstruct(None, paths)
+        report(model.evaluate(points), {"points": points, "task_ids": [t.id for t in model.tasks]})
+
+    strategy = params.get("strategy", "python")
+    options = {}
+    if strategy != "python":
+        options["generators"] = (
+            PluginSpec(
+                name="mode_schedule_jobshop_native",
+                parameters={
+                    "policy": "critical_blocks" if strategy == "blocks" else "adjacent",
+                    "executable": params.get("executable"),
+                },
+            ),
+        )
+    remaining = seconds - (time.monotonic() - started)
+    if remaining <= 0:
+        raise TimeoutError("job-shop parsing exhausted job budget")
+    result = model.solve(remaining, workers=workers, seed=seed, on_incumbent=observe, **options)
+    if result.errors:
+        raise RuntimeError("job-shop optimization failed: " + "; ".join(result.errors))
+    points = adapter.reconstruct(None, result.selected) if result.selected else None
+    objective = model.evaluate(points) if points is not None else None
+    return {
+        "objective": objective,
+        "solution": {"points": points, "task_ids": [t.id for t in model.tasks]}
+        if points is not None
+        else None,
+        "proof_scope": "global" if objective is not None and objective == bound else result.proof_scope,
+        "solver_status": str(result.status),
+        "bound": bound,
+        "bound_scope": "global",
+        "bound_direction": "lower",
+        "diagnostics": result.diagnostics,
+    }
+
+
 @dataclass(frozen=True)
 class Family:
     name: str
@@ -195,6 +251,14 @@ class Family:
 
 
 FAMILIES = {
+    "jobshop": Family(
+        "jobshop",
+        "minimize",
+        ("taillard", "mode_json"),
+        _jobshop,
+        "Fixed unary-machine job shop; independently validated native or CP path generation",
+        ("strategy", "format"),
+    ),
     "rcpsp": Family(
         "rcpsp",
         "minimize",
@@ -379,6 +443,11 @@ class JobManager:
             raise ValueError("parameters must be an object; executables are configured by the server")
         if set(params) - set(FAMILIES[family].parameters):
             raise ValueError("unknown parameters for " + family)
+        if family == "jobshop":
+            if params.get("strategy", "python") not in ("python", "native", "blocks"):
+                raise ValueError("unknown job-shop strategy")
+            if params.get("format", "taillard") not in ("taillard", "mode_json"):
+                raise ValueError("unsupported job-shop format")
         if family == "rcpsp":
             if params.get("strategy", "portfolio") not in ("native", "diversified", "portfolio", "python"):
                 raise ValueError("unknown RCPSP strategy")
@@ -492,6 +561,7 @@ class JobManager:
         binary_env = {
             "routing": "PATHOPT_ROUTING_BIN",
             "rcpsp": "PATHOPT_PROJECT_BIN",
+            "jobshop": "PATHOPT_JOBSHOP_BIN",
             "knapsack": "PATHOPT_KNAPSACK_BIN",
         }
         if job.family in binary_env:

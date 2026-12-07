@@ -350,3 +350,45 @@ def test_rcpsp_service_rejects_unregistered_strategy_before_queue(service):
     for kwargs in ({"strategy": "arbitrary_code"}, {"format": "unsupported"}, {"executable": "/bin/sh"}):
         with pytest.raises(RuntimeError, match="400"):
             client.submit("rcpsp", "3 1", seconds=1, **kwargs)
+
+
+@pytest.mark.parametrize("strategy", ["python", "blocks"])
+@pytest.mark.parametrize("format", ["taillard", "mode_json"])
+def test_jobshop_service_validates_original_solution_and_scoped_bound(service, monkeypatch, strategy, format):
+    from pathopt.jobshop_native import lower_bound
+    from pathopt.schedule_templates import flexible_jobs
+
+    root = Path(__file__).resolve().parents[2] / "native/pathopt-core/target/release"
+    monkeypatch.setenv("PATHOPT_JOBSHOP_BIN", str(root / "pathopt-jobshop"))
+    model = flexible_jobs([[[(0, 2)], [(1, 1)]], [[(1, 2)], [(0, 1)]]], 2)
+    text = (
+        model.model_dump_json()
+        if format == "mode_json"
+        else "nb_jobs nb_machines\n2 2 0 0 0 0\nTimes\n2 1\n2 1\nMachines\n1 2\n2 1\n"
+    )
+    url, _ = service
+    client = Client(url, token="secret")
+    job = client.wait(
+        client.submit("jobshop", text, seconds=3, workers=2, strategy=strategy, format=format), timeout=30
+    )
+    assert job["status"] == "completed", job
+    assert model.evaluate([tuple(point) for point in job["solution"]["points"]]) == 3
+    assert job["best_objective"] == job["bound"] == lower_bound(model) == 3
+    assert job["proof_scope"] == job["bound_scope"] == "global"
+    assert job["bound_direction"] == "lower" and job["solver_status"] == "FEASIBLE"
+
+
+def test_jobshop_service_refuses_variants_and_client_executables(service):
+    from pathopt.schedule_templates import flexible_jobs
+
+    url, _ = service
+    client = Client(url, token="secret")
+    model = flexible_jobs([[[(0, 2), (1, 2)]]], 2)
+    for kwargs in ({"strategy": "unknown"}, {"format": "anything"}, {"executable": "/bin/sh"}):
+        with pytest.raises(RuntimeError, match="400"):
+            client.submit("jobshop", "opaque", seconds=1, **kwargs)
+    job = client.wait(
+        client.submit("jobshop", model.model_dump_json(), seconds=2, format="mode_json"), timeout=20
+    )
+    assert job["status"] == "failed" and "one mode" in job["error"]
+    assert job["best_objective"] is None and "proof_scope" not in job

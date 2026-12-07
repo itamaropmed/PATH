@@ -80,16 +80,21 @@ def test_native_response_is_independently_validated(binary, monkeypatch):
         native_jobshop(tiny(), warm, Budget.seconds(1), 0, executable=binary)
 
 
-def test_native_search_and_sdk_paths_reach_known_optimum(binary):
+@pytest.mark.parametrize("policy", ["adjacent", "critical_blocks"])
+def test_native_search_and_sdk_paths_reach_known_optimum(binary, policy):
     data = tiny()
     warm = [(0, 0), (0, 4), (0, 2), (0, 5)]
-    points, iterations = native_jobshop(data, warm, Budget.seconds(2), 0, executable=binary)
+    points, iterations = native_jobshop(data, warm, Budget.seconds(2), 0, executable=binary, policy=policy)
     assert data.evaluate(points) == 3 and iterations >= 0
     result = data.solve(
         3,
         workers=2,
         initial=warm,
-        generators=(PluginSpec(name="mode_schedule_jobshop_native", parameters={"executable": binary}),),
+        generators=(
+            PluginSpec(
+                name="mode_schedule_jobshop_native", parameters={"executable": binary, "policy": policy}
+            ),
+        ),
         capture_hypergraph=True,
     )
     assert result.selected and not result.errors
@@ -101,7 +106,11 @@ def test_native_search_and_sdk_paths_reach_known_optimum(binary):
         data.solve(
             1,
             native_flow=True,
-            generators=(PluginSpec(name="mode_schedule_jobshop_native", parameters={"executable": binary}),),
+            generators=(
+                PluginSpec(
+                    name="mode_schedule_jobshop_native", parameters={"executable": binary, "policy": policy}
+                ),
+            ),
         )
 
 
@@ -114,6 +123,12 @@ def test_native_policy_checkpoint_validation(binary):
         JobShopNativeGenerator(executable=binary, warmup_seconds=1).restore_state(
             generator.checkpoint_state()
         )
+    with pytest.raises(CheckpointError):
+        JobShopNativeGenerator(executable=binary, policy="critical_blocks").restore_state(
+            generator.checkpoint_state()
+        )
+    with pytest.raises(ConfigurationError):
+        JobShopNativeGenerator(executable=binary, policy="unknown")
     for value in (0, True, float("nan")):
         with pytest.raises(ConfigurationError):
             JobShopNativeGenerator(executable=binary, warmup_seconds=value)

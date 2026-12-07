@@ -46,6 +46,19 @@ def structure(data):
     return resources, owners
 
 
+def lower_bound(data):
+    """Original fixed-machine makespan bound, independent of any candidate bank."""
+    resources, owners = structure(data)
+    predecessors, _, order = data.indexed()
+    ends = [0] * len(data.tasks)
+    load = [0] * len(resources)
+    for i in order:
+        duration = data.tasks[i].modes[0].duration
+        ends[i] = duration + max((ends[j] for j in predecessors[i]), default=0)
+        load[owners[i]] += duration
+    return max(max(ends, default=0), max(load, default=0))
+
+
 def decode_orders(data, orders, budget=None):
     resources, owners = structure(data)
     n = len(data.tasks)
@@ -87,7 +100,9 @@ def decode_orders(data, orders, budget=None):
     return points
 
 
-def native_jobshop(data, warm, budget, seed, *, executable=None):
+def native_jobshop(data, warm, budget, seed, *, executable=None, policy="adjacent"):
+    if policy not in ("adjacent", "critical_blocks"):
+        raise ConfigurationError("unknown native job-shop search policy")
     resources, owners = structure(data)
     previous = data.evaluate(warm)
     orders = [[] for _ in resources]
@@ -101,6 +116,7 @@ def native_jobshop(data, warm, budget, seed, *, executable=None):
             "precedence": [[positions[a], positions[b]] for a, b in data.precedence],
             "orders": orders,
             "seed": seed,
+            **({"policy": policy} if policy != "adjacent" else {}),
             "time_limit_ms": max(0, int((budget.remaining * 0.75 - 0.02) * 1000)),
         },
         budget,
@@ -126,30 +142,40 @@ def native_jobshop(data, warm, budget, seed, *, executable=None):
 class JobShopNativeGenerator:
     cooperative = True
 
-    def __init__(self, executable=None, warmup_seconds=0.2):
+    def __init__(self, executable=None, warmup_seconds=0.2, policy="adjacent"):
         if (
             type(warmup_seconds) not in (int, float)
             or not math.isfinite(warmup_seconds)
             or warmup_seconds <= 0
         ):
             raise ConfigurationError("warmup_seconds must be finite and positive")
+        if policy not in ("adjacent", "critical_blocks"):
+            raise ConfigurationError("unknown native job-shop search policy")
+        self.policy = policy
         self.executable = executable_path(executable)
         self.warmup_seconds = warmup_seconds
         self.round = self.iterations = 0
 
     def checkpoint_state(self):
-        return {"round": self.round, "iterations": self.iterations, "warmup_seconds": self.warmup_seconds}
+        return {
+            "round": self.round,
+            "iterations": self.iterations,
+            "warmup_seconds": self.warmup_seconds,
+            "policy": self.policy,
+        }
 
     def restore_state(self, state):
-        if state.get("warmup_seconds") != self.warmup_seconds or any(
-            type(state.get(k)) is not int or state[k] < 0 for k in ("round", "iterations")
+        if (
+            state.get("policy", "adjacent") != self.policy
+            or state.get("warmup_seconds") != self.warmup_seconds
+            or any(type(state.get(k)) is not int or state[k] < 0 for k in ("round", "iterations"))
         ):
             raise CheckpointError("invalid native job-shop checkpoint or changed policy")
         self.round, self.iterations = state["round"], state["iterations"]
 
     @property
     def diagnostics(self):
-        return {"rounds": self.round, "native_iterations": self.iterations}
+        return {"rounds": self.round, "native_iterations": self.iterations, "policy": self.policy}
 
     def generate(self, ctx, budget):
         adapter = ctx.adapter
@@ -173,6 +199,7 @@ class JobShopNativeGenerator:
                     Budget(work.deadline, 1, work.cancelled),
                     ctx.rng.getrandbits(64),
                     executable=self.executable,
+                    **({"policy": self.policy} if self.policy != "adjacent" else {}),
                 )
                 for _ in range(work.workers)
             ]

@@ -8,6 +8,7 @@ PATHOPT_ROUTING_BIN=native/pathopt-core/target/release/pathopt-routing \
 PATHOPT_MAXCUT_BIN=native/pathopt-core/target/release/pathopt-maxcut \
 PATHOPT_PROJECT_BIN=native/pathopt-core/target/release/pathopt-project \
 PATHOPT_KNAPSACK_BIN=native/pathopt-core/target/release/pathopt-knapsack \
+PATHOPT_JOBSHOP_BIN=native/pathopt-core/target/release/pathopt-jobshop \
 PATHOPT_SERVICE_TOKEN=change-me \
 pathopt serve --host 127.0.0.1 --port 8765 --max-workers 32
 ```
@@ -35,7 +36,7 @@ print(result["best_objective"], result["solution"]["routes"])
 
 Families: `routing` (VRPLIB or raw Solomon text: TSP, ATSP, CVRP, CVRPTW), `maxcut` (Biq Mac text),
 `rcpsp` (single-mode renewable Patterson text or strict `ProjectModel` JSON), and `knapsack`
-(single-capacity integer input: item count, weights, values, capacity). Further families require their own gates.
+(single-capacity integer input: item count, weights, values, capacity), and `jobshop` (Taillard time/machine matrices or strict `ModeScheduleModel` JSON for fixed unary machines). Further families require their own gates.
 
 ```python
 # Server-owned native binary; clients select a registered search policy.
@@ -49,12 +50,12 @@ result = client.wait(job)
 print(result["solution"]["selected"], result["best_objective"])
 ```
 
-RCPSP and knapsack responses expose `solver_status` independently of the job's lifecycle status.
+RCPSP, job-shop and knapsack responses expose `solver_status` independently of the job's lifecycle status.
 Their `bound` has explicit `bound_scope="global"` and `bound_direction` (`lower` for makespan,
 `upper` for profit). RCPSP uses precedence and renewable-resource energy bounds; knapsack uses the
 native fractional bound or its completed exact-search certificate. A global bound does not itself
 mean `proof_scope="global"`: the retained validated solution must attain a certified global optimum.
-Other families retain their existing response fields.
+Job-shop uses original precedence/machine-work lower bounds; attaining the independently recomputed bound certifies its retained original solution. Other families retain their existing response fields.
 
 ## Guarantees and limits
 
@@ -67,6 +68,18 @@ Other families retain their existing response fields.
   executables. Request bodies are limited to 64 MB.
 * Jobs and results are kept in memory for the lifetime of the server process (no persistence yet).
 
-Submission validates declared parameter names and types. Routing accepts `master` and `kind`; Max-Cut accepts `warmup_seconds`. RCPSP accepts `format` and `strategy` (`native`, `diversified`, `portfolio`, `python`); knapsack has no request parameters. `/families` lists them. Unknown settings fail rather than being ignored. Deadline accounting starts before worker startup, using a monotonic clock. Worker slots remain charged until process cleanup, including silent crashes.
+Submission validates declared parameter names and types. Routing accepts `master` and `kind`; Max-Cut accepts `warmup_seconds`. RCPSP accepts `format` and `strategy` (`native`, `diversified`, `portfolio`, `python`); knapsack has no request parameters. Job-shop accepts `format` (`taillard`, `mode_json`) and `strategy` (`python`, `native`, `blocks`); the default is `python`, while `blocks` is experimental. All job-shop strategies refuse flexible/multimode variants. `/families` lists them. Unknown settings fail rather than being ignored. Deadline accounting starts before worker startup, using a monotonic clock. Worker slots remain charged until process cleanup, including silent crashes.
 
 The latest independently validated incumbent remains available after cancellation/failure with `solution_status="validated_incumbent"` and no proof claim. Returned snapshots own their data. The service remains a development API: no durable job store or platform-independent process-tree isolation is claimed.
+
+
+```python
+job = client.submit("jobshop", open("ft20.txt").read(), seconds=12, workers=4,
+                    strategy="blocks", format="taillard")
+result = client.wait(job)
+print(result["best_objective"], result["solution"]["points"], result["proof_scope"])
+```
+
+Each point is `[mode_index, start_time]` in returned `task_ids` order. A Taillard input has the literal
+`nb_jobs nb_machines` header, six dimension/reference fields, a `Times` matrix and a `Machines` matrix;
+reference objective fields are not constraints or proof certificates. See [job-shop scope](jobshop-search.md).

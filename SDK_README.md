@@ -70,7 +70,7 @@ model or solution code was copied. `status=planned` entries are **not implemente
 
 ## Important status
 
-This is PATH solver 0.2.9, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
+This is PATH solver 0.2.10, a release candidate with transactional bank admission and isolated incumbent snapshots. Synthetic core/bridge tests run independently of Greatmix. Live
 parity against engine `991e9d2` with `models==8.1.0` must be run inside that private environment before production
 rollout. See [production bridge](docs/sdk/production-bridge.md) and [release gates](docs/sdk/STATUS.md).
 A restricted-bank proof is never presented as global optimality of the original problem.
@@ -182,3 +182,5 @@ build. See [knapsack](docs/sdk/knapsack.md) for the strict input scope, global-p
 comparison protocol. The [HTTP service](docs/sdk/service.md) now supports routing, Max-Cut, RCPSP and knapsack.
 The catalogue execution queue has 16 runnable comparison entries; 60 still need exact implementations and
 representative evaluation. Those counts are distinct from the bounded reference-template builders above.
+
+Optional [job-shop block search](docs/sdk/jobshop-search.md) and the fixed-machine job-shop HTTP endpoint extend the native search/service layer; the block policy remains experimental.

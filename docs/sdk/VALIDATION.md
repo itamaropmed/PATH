@@ -193,3 +193,14 @@ GitHub CI for implementation `be19fa5` subsequently passed the complete suite: *
 passed, 17 licensed skips; 33 Rust passed, one manual profile ignored**, plus formatting, Clippy,
 all runnable CI examples (including knapsack), wheel creation and template listing.
 [Verified run](https://github.com/itamaropmed/PATH/actions/runs/47802139318).
+
+
+## 0.2.10 optional job-shop blocks and five-family service
+
+Local complete suite: **440 Python passed, 17 licensed opt-in skips; 36 Rust passed,
+one manual profile ignored**. Targeted HTTP/native integration: 34 passed. New Rust tests
+compare reused DAG scores and reversible insertions with an independent original-graph oracle;
+HTTP tests check both strict JSON and Taillard input, original solution reconstruction, bound
+attainment, unknown strategies and refusal of flexible variants. Formatting/F lint/Clippy pass.
+The full matched 90-trial performance study is separate and does not gate this optional policy
+into a default. See [job-shop policy and study scope](jobshop-search.md).

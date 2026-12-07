@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.9 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.10 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -213,3 +213,17 @@ never serialized proof claims. See [knapsack scope and evidence](knapsack.md).
 The catalogue has 16 executable comparison runners and 60 remaining implementation gaps; this is
 not 16 certified family-wide wins. Service jobs remain in memory. Private BL/Reuth production
 validation, durable service operations, native packaging and broad held-out evaluation remain gates.
+
+
+## 0.2.10 optional native job-shop block policy and service endpoint
+
+The Rust job-shop kernel now offers `critical_blocks`: reusable exact DAG scoring, critical-block
+insertions, pair-based tabu, bounded elite restarts and active-schedule construction. The old `adjacent`
+policy stays the plugin default. The existing Python/CP scheduling default remains unchanged.
+[Job-shop development and acceptance](jobshop-search.md) separates its native-only pilot from the
+90-trial whole-SDK comparison. No performance promotion is based on the pilot alone.
+
+The service adds fixed-machine `jobshop`, with operator-owned executables, strict strategy/format
+selection, independent validation and explicitly scoped original makespan lower bounds. Attaining an
+independent original bound is distinguished from a restricted-bank optimum. HTTP now covers five
+families; the catalogue still has 16 runnable comparison entries and 60 missing implementations.

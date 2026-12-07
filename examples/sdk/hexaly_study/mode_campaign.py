@@ -18,7 +18,7 @@ from pathopt.flow_search import flow_structure
 from pathopt.mode_schedule import ModeAdapter, mode_cp_model
 from pathopt.schedule_templates import READERS, parallel_cp_model, parallel_structure
 
-from .hexaly_backend import solve_hexaly
+from .hexaly_backend import _solve_hexaly, license_token
 from .models import Trace, solve_model
 
 
@@ -69,6 +69,15 @@ class CampaignTrace(Trace):
 
 
 def trial(template, path, method, seconds, workers, seed):
+    queued = time.monotonic()
+    with license_token(Budget.seconds(120, workers)):
+        waited = time.monotonic() - queued
+        result = _trial(template, path, method, seconds, workers, seed)
+    result["license_wait_s"] = waited
+    return result
+
+
+def _trial(template, path, method, seconds, workers, seed):
     data = Data(READERS[template](path), template)
     started = time.monotonic()
     budget = Budget.seconds(seconds, workers)
@@ -95,7 +104,7 @@ def trial(template, path, method, seconds, workers, seed):
                 proof = "global"
         elif method in ("Hexaly", "Hexaly structured"):
             data.structured_disjunctive = method == "Hexaly structured"
-            status, proof = solve_hexaly(data, budget, common, trace, seed)
+            status, proof = _solve_hexaly(data, budget, common, trace, seed)
             returned_feasible = status in ("FEASIBLE", "OPTIMAL")
         elif method in (
             "PATH",
@@ -107,6 +116,7 @@ def trial(template, path, method, seconds, workers, seed):
             "PATH critical",
             "PATH ordered",
             "PATH jobshop native",
+            "PATH jobshop blocks",
         ):
             adapter = ModeAdapter(data.model)
 
@@ -114,8 +124,15 @@ def trial(template, path, method, seconds, workers, seed):
                 trace.record(adapter.reconstruct(None, selected), "path_validated_incumbent")
 
             options = {}
-            if method == "PATH jobshop native":
-                options["generators"] = (PluginSpec(name="mode_schedule_jobshop_native"),)
+            if method in ("PATH jobshop native", "PATH jobshop blocks"):
+                options["generators"] = (
+                    PluginSpec(
+                        name="mode_schedule_jobshop_native",
+                        parameters={
+                            "policy": "critical_blocks" if method == "PATH jobshop blocks" else "adjacent"
+                        },
+                    ),
+                )
             if method in ("PATH adaptive", "PATH movable times", "PATH critical", "PATH ordered"):
                 options["generators"] = (
                     PluginSpec(name="mode_schedule_construct"),
@@ -181,6 +198,7 @@ def trial(template, path, method, seconds, workers, seed):
         "objective_at_budget": within[-1]["objective"] if within else None,
         "status": status,
         "proof_scope": proof,
+        "proof_time_s": time.monotonic() - started if proof == "global" else None,
         "errors": errors,
         "trace": trace.events,
         "observed_incumbents": trace.observed_incumbents,
@@ -222,6 +240,7 @@ def main():
             "PATH critical",
             "PATH ordered",
             "PATH jobshop native",
+            "PATH jobshop blocks",
             "CP-SAT",
             "Hexaly",
             "Hexaly structured",
