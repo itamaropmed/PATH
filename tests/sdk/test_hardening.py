@@ -49,12 +49,38 @@ class ContextMutator:
         yield from ctx.adapter.catalog(ctx.problem)
 
 
+class CatalogForOwnership:
+    cooperative = True
+
+    def __init__(self):
+        self.calls = 0
+
+    def generate(self, ctx, budget):
+        paths = list(ctx.adapter.catalog(ctx.problem))
+        self.calls += 1
+        # This fixture has empty/item alternatives per partition. A later bank
+        # revision forces the aliasing selector to run again on a real incumbent.
+        yield from paths[::2] if self.calls == 1 else paths
+
+    def checkpoint_state(self):
+        return {"calls": self.calls}
+
+    def restore_state(self, state):
+        self.calls = state["calls"]
+
+
 class AliasingSelector(EnumeratingSelector):
     def __init__(self):
         super().__init__()
         self.previous = ()
+        self.calls = 0
+
+    @property
+    def diagnostics(self):
+        return {"ownership_test_calls": self.calls}
 
     def solve(self, ctx, bank, budget, warm_start=()):
+        self.calls += 1
         for paths in (ctx.incumbent, warm_start, self.previous):
             if paths:
                 paths[0].metrics["value"] = 999
@@ -71,6 +97,10 @@ def test_plugin_aliases_cannot_corrupt_incumbent(mutator, knapsack, registry):
         options["generators"] = (PluginSpec(name="mutator"),)
     else:
         registry.register("selector", "mutator", AliasingSelector)
+        # Exercise selector aliasing deterministically, independent of a tiny
+        # CP-SAT generation slice's startup time on a shared CI runner.
+        registry.register("generator", "catalog_for_ownership", CatalogForOwnership)
+        options["generators"] = (PluginSpec(name="catalog_for_ownership"),)
         options["selector"] = PluginSpec(name="mutator")
     result = Optimizer(registry).solve(
         knapsack,
@@ -79,6 +109,8 @@ def test_plugin_aliases_cannot_corrupt_incumbent(mutator, knapsack, registry):
     )
     assert result.selected and not result.errors, result.errors
     assert evaluate(knapsack, result.selected, registry) == result.objective
+    if mutator == "selector":
+        assert result.diagnostics["selector"]["backend"]["ownership_test_calls"] >= 2
 
 
 @pytest.mark.parametrize("score", [math.nan, math.inf, -math.inf, (), (1, math.nan)])

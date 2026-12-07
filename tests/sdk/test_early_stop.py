@@ -310,3 +310,51 @@ def test_explicit_full_budget_mode_keeps_exploring_after_bound_is_attained():
     assert result.proof_scope == "global" and result.objective.value == result.bound == -1
     with pytest.raises(ConfigurationError, match="boolean"):
         model.solve(1, stop_when_proven=1)
+
+
+class ExpiredSliceProposal:
+    cooperative = True
+    stateless = True
+    exhausted = True
+
+    def generate(self, ctx, budget):
+        path = next(iter(ctx.adapter.catalog(ctx.problem)))
+        budget.deadline = 0  # Deterministic slice expiry; the parent budget remains live.
+        yield SolutionProposal(paths=(path,))
+
+
+class ExpiredBufferedCatalog:
+    cooperative = True
+    stateless = True
+    exhausted = True
+
+    def generate(self, ctx, budget):
+        paths = list(ctx.adapter.catalog(ctx.problem))
+        budget.deadline = 0
+        return paths
+
+
+def test_already_produced_proposal_is_not_lost_at_slice_boundary(tmp_path):
+    problem, registry, config = setup(tmp_path)
+    registry.register("generator", "expired_proposal", ExpiredSliceProposal)
+    config = config.model_copy(update={"generators": (PluginSpec(name="expired_proposal"),)})
+    result = Optimizer(registry).solve(problem, config, stop_when=lambda *args: True)
+    assert not result.errors and result.selected and result.objective.value == 5
+    assert result.stop_reason == "target_reached" and result.proof_scope == "none"
+
+
+def test_all_already_buffered_partitions_are_admitted_after_slice_expiry(knapsack, registry):
+    registry.register("generator", "expired_buffer", ExpiredBufferedCatalog)
+    result = Optimizer(registry).solve(
+        knapsack,
+        SolveConfig(
+            time_limit_s=2,
+            workers=1,
+            alpha=6,
+            generators=(PluginSpec(name="expired_buffer"),),
+            selector=PluginSpec(name="enumerate"),
+        ),
+    )
+    assert not result.errors and len(result.selected) == 3 and result.objective.value == 9
+    assert result.bank_counts["active"] == 6 and result.proof_scope == "bank"
+    assert result.stop_reason == "generator_exhausted"

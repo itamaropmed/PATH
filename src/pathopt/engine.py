@@ -348,30 +348,36 @@ class Optimizer:
                         generators[gi], batch = isolated_call(generator, context, child, "generator")
                     else:
                         batch = generator.generate(context, child)
+                    buffered = isinstance(batch, (list, tuple))
                     try:
                         for path in batch:
-                            if child.expired:
-                                break
+                            # Generation has already produced this value. A slice
+                            # ending must not lose a candidate committed to plugin
+                            # state. Admission is charged to the original budget.
+                            budget.check()
                             if isinstance(path, SolutionProposal):
                                 proposed = snapshot(path.paths)
                                 value = validated_report(proposed, allow_infeasible=True)
                                 if value is None:
                                     bank.counts["generated"] += len(proposed)
                                     bank.counts["rejected"] += len(proposed)
+                                    if child.expired and not buffered:
+                                        break
                                     continue
                                 if better(value, report):
                                     if bank.admit_solution(proposed, valid, score):
                                         accept_incumbent(proposed, value)
                                 else:
                                     for candidate in proposed:
-                                        if child.expired:
-                                            break
+                                        budget.check()
                                         bank.admit(candidate, valid, score)
                             else:
                                 bank.admit(path, valid, score)
                             if asynchronous:
                                 take_master()
                                 submit_master()
+                            if child.expired and not buffered:
+                                break
                     finally:
                         close = getattr(batch, "close", None)
                         if callable(close):
