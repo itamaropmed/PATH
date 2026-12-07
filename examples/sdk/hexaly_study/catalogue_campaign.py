@@ -23,6 +23,7 @@ RUNNERS.update(
         "bin-packing-problem-bpp": "packing:bpp",
         "resource-constrained-project-scheduling-problem-rcpsp": "project",
         "max-cut-problem": "maxcut",
+        "knapsack-problem": "knapsack",
     }
 )
 
@@ -76,6 +77,10 @@ def execute(row, method, seconds, workers, seed):
         return trial(name, path, method, seconds, workers, seed)
     if runner == "routing":
         from .routing_campaign import trial
+
+        return trial(path, method, seconds, workers, seed)
+    if runner == "knapsack":
+        from .knapsack_campaign import trial
 
         return trial(path, method, seconds, workers, seed)
     if runner == "maxcut":

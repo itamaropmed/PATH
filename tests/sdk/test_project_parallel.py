@@ -376,3 +376,35 @@ def test_report_excludes_late_scores_and_keeps_errors_and_missing_observations()
     assert result["PATH"]["max_overrun_s"] == 1
     assert result["CP-SAT"]["missing_at_budget"] == 1
     assert result["Hexaly"]["errors"] == 1 and result["Hexaly"]["target_hits"] == 0
+
+
+def test_original_project_bounds_are_not_restricted_bank_bounds(tmp_path):
+    from pathopt.project import read_patterson
+
+    p = tmp_path / "tiny.rcp"
+    p.write_text("3 1\n2\n2 1 1 3\n2 1 1 3\n1 2 0\n")
+    model = read_patterson(p)
+    assert model.lower_bound() == 3 and model.evaluate([0, 0, 2]) == 3
+    # No precedence: renewable-resource work alone supplies the stronger bound.
+    work = ProjectModel(
+        activities=(
+            Activity(id="a", duration=3, demands={"r": 2}),
+            Activity(id="b", duration=3, demands={"r": 2}),
+        ),
+        capacities={"r": 2},
+    )
+    assert work.lower_bound() == 6
+    for text in ("3 1", "1 0 1 1 2", "1 0 1 1 1", "1 0 1 0 99"):
+        p.write_text(text)
+        with pytest.raises(ValueError):
+            read_patterson(p)
+
+
+def test_project_setup_is_charged_to_public_budget(monkeypatch):
+    import pathopt.project as module
+    from pathopt.errors import BudgetExpired
+
+    ticks = iter([1.0, 3.0])
+    monkeypatch.setattr(module, "monotonic", lambda: next(ticks))
+    with pytest.raises(BudgetExpired, match="setup"):
+        tiny().solve(seconds=1)

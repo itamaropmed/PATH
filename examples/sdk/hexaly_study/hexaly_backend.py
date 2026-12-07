@@ -17,6 +17,21 @@ from pathlib import Path
 
 def build_model(optimizer, data, budget):
     m = optimizer.model
+    if data.family == "knapsack":
+        x = [m.bool() for _ in data.model.weights]
+        m.constraint(m.sum([w * v for w, v in zip(data.model.weights, x)]) <= data.model.capacity)
+        objective = m.sum([p * v for p, v in zip(data.model.values, x)])
+        m.maximize(objective)
+
+        def decode():
+            return [i for i, v in enumerate(x) if int(v.value)]
+
+        def warm(selected):
+            selected = set(selected)
+            for i, v in enumerate(x):
+                v.value = int(i in selected)
+
+        return objective, decode, warm
     if data.family == "maxcut":
         sides = [m.bool() for _ in range(data.graph.vertices)]
         objective = m.sum([w * m.neq(sides[a], sides[b]) for a, b, w in data.graph.edges])

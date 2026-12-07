@@ -161,3 +161,17 @@ The RCPSP kernel reuses its resource profile allocation, and checks the clock du
 Checkpoints bind the policy and preserve search counters. The native bound is independently recomputed from precedence and resource work before being used for exhaustion. Exact internal native thread replay is not claimed. An older binary remains usable for the original policy; requesting a new policy against an incompatible binary fails explicitly.
 
 The fixed-machine `pathopt-jobshop` executable now has an SDK generator and domain integration; see [the supported semantics](mode-scheduling.md#optional-native-fixed-machine-job-shop-generation). No HTTP service family is added in this increment.
+
+
+## 0.2.9 exact single-capacity knapsack generator
+
+`pathopt-knapsack` is a separate exact original-problem backend, unlike the generic restricted-bank
+selector. Its rational fractional relaxation fixes decisions only when violating them cannot improve
+the incumbent. Remaining items use GCD-scaled capacity DP or deadline-bounded exact branch-and-bound.
+It supports up to 100,000 nonnegative integer items, capacity/individual weights at most 2^50, and
+aggregate values at most 2^50. It currently runs one native thread. The parent process bounds its
+runtime and independently checks every selected item, capacity and objective.
+
+Set `PATHOPT_KNAPSACK_BIN` after the ordinary Cargo release build. See [model, proof scopes and
+comparison evidence](knapsack.md). A timeout returns a feasible incumbent and global upper bound,
+not an infeasibility claim. Resuming restores the incumbent but rebuilds native search state.

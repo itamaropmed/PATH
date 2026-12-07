@@ -295,3 +295,58 @@ def test_successfully_killed_process_group_is_not_signalled_twice(monkeypatch):
     JobManager._stop_job(job)
     JobManager._stop_job(job)
     assert calls == [12345] and job.group_stopped
+
+
+@pytest.mark.parametrize(
+    "family,text,parameters,objective",
+    [
+        ("knapsack", "3\n3 4 5\n4 5 10\n7\n", {}, 10),
+        ("rcpsp", "3 1\n2\n2 1 1 3\n2 1 1 3\n1 2 0\n", {"strategy": "portfolio"}, 3),
+    ],
+)
+def test_new_native_service_families_return_independently_validated_results(
+    service, monkeypatch, family, text, parameters, objective
+):
+    root = Path(__file__).resolve().parents[2] / "native/pathopt-core/target/release"
+    monkeypatch.setenv("PATHOPT_KNAPSACK_BIN", str(root / "pathopt-knapsack"))
+    monkeypatch.setenv("PATHOPT_PROJECT_BIN", str(root / "pathopt-project"))
+    url, _ = service
+    client = Client(url, token="secret")
+    assert family in client.families()
+    job = client.wait(client.submit(family, text, seconds=3, workers=2, **parameters), timeout=30)
+    assert job["status"] == "completed", job
+    assert job["best_objective"] == objective and job["trace"]
+    assert job["solver_status"] == "FEASIBLE"
+    assert job["bound_scope"] == "global" and job["bound"] == objective
+    assert job["bound_direction"] == ("upper" if family == "knapsack" else "lower")
+    if family == "knapsack":
+        from pathopt import KnapsackModel
+
+        assert (
+            KnapsackModel(weights=(3, 4, 5), values=(4, 5, 10), capacity=7).evaluate(
+                job["solution"]["selected"]
+            )
+            == 10
+        )
+        assert job["proof_scope"] == "global"
+    else:
+        from pathopt import ProjectModel, Activity
+
+        model = ProjectModel(
+            activities=(
+                Activity(id="0", duration=2, demands={"0": 1}),
+                Activity(id="1", duration=2, demands={"0": 1}),
+                Activity(id="2", duration=1, demands={"0": 2}),
+            ),
+            capacities={"0": 2},
+            precedence=(("0", "2"), ("1", "2")),
+        )
+        assert model.evaluate(job["solution"]["starts"]) == 3
+
+
+def test_rcpsp_service_rejects_unregistered_strategy_before_queue(service):
+    url, _ = service
+    client = Client(url, token="secret")
+    for kwargs in ({"strategy": "arbitrary_code"}, {"format": "unsupported"}, {"executable": "/bin/sh"}):
+        with pytest.raises(RuntimeError, match="400"):
+            client.submit("rcpsp", "3 1", seconds=1, **kwargs)

@@ -86,9 +86,9 @@ __all__ += [
 ]
 
 from .parallel import ParallelGenerator
-from .project import Activity, ProjectModel
+from .project import Activity, ProjectModel, read_patterson
 
-__all__ += ["Activity", "ParallelGenerator", "ProjectModel"]
+__all__ += ["Activity", "ParallelGenerator", "ProjectModel", "read_patterson"]
 
 from .modeling import Expression, Interval, Model, ModelResult
 
@@ -113,3 +113,7 @@ __all__ += ["load_schedule"]
 from .maxcut import MaxCutModel, read_maxcut
 
 __all__ += ["MaxCutModel", "read_maxcut"]
+
+from .knapsack import KnapsackModel, read_knapsack
+
+__all__ += ["KnapsackModel", "read_knapsack"]

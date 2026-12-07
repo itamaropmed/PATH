@@ -14,7 +14,7 @@ from pathlib import Path
 
 from ortools.sat.python import cp_model
 
-from pathopt import Activity, PluginSpec, ProjectModel
+from pathopt import PluginSpec, ProjectModel
 from pathopt.budget import Budget
 from pathopt.errors import BudgetExpired
 from pathopt.project import project_cp_model, serial_schedule
@@ -33,42 +33,9 @@ class ProjectData:
 
 
 def load_patterson(path):
-    tokens = Path(path).read_text().split()
-    try:
-        values = [int(t) for t in tokens]
-        cursor = 0
+    from pathopt.project import read_patterson
 
-        def read():
-            nonlocal cursor
-            value = values[cursor]
-            cursor += 1
-            return value
-
-        n, m = read(), read()
-        if not 1 <= n <= 10000 or not 0 <= m <= 1000:
-            raise ValueError("invalid dimensions")
-        capacities = {str(r): read() for r in range(m)}
-        activities = []
-        edges = []
-        for i in range(n):
-            duration = read()
-            demands = {str(r): read() for r in range(m)}
-            count = read()
-            if not 0 <= count <= n:
-                raise ValueError("invalid successor count")
-            for _ in range(count):
-                j = read() - 1
-                if not 0 <= j < n:
-                    raise ValueError("invalid successor id")
-                edges.append((str(i), str(j)))
-            activities.append(Activity(id=str(i), duration=duration, demands=demands))
-        if cursor != len(values):
-            raise ValueError("unexpected trailing tokens")
-        return ProjectModel(
-            id=Path(path).stem, activities=tuple(activities), capacities=capacities, precedence=tuple(edges)
-        )
-    except (IndexError, ValueError) as exc:
-        raise ValueError("invalid Patterson instance: " + str(exc)) from exc
+    return read_patterson(path)
 
 
 class ProjectTrace(Trace):

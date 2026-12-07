@@ -1,6 +1,6 @@
 # The 76-template development programme
 
-The pinned catalogue contains 76 distinct template entries. The current execution queue has **15 entries ready to attempt** with selected public inputs, and **61 entries needing an exact executable model/reader/validator/comparison combination**. Data-only samples span 69 entries (132 files); the others require an analytic specification or another source. These are separate gates. A dataset, reference builder or plugin interface does not count as competitive coverage.
+The pinned catalogue contains 76 distinct template entries. The current execution queue has **16 entries with executable comparison runners** with selected public inputs, and **60 entries needing an exact executable model/reader/validator/comparison combination**. Data-only samples span 69 entries (132 files); the others require an analytic specification or another source. The December 7 knapsack study separately obtains all eight non-toy public inputs from the linked archive. These are separate gates. A dataset, reference builder or plugin interface does not count as competitive coverage.
 
 The objective is better quality under matched budgets, or equal quality reached sooner. Proven optima cannot be strictly improved in score. Records retain objective at cutoff and time to a common target; ties are not silently turned into wins. Individual screening outcomes do not certify a whole family.
 
@@ -49,7 +49,7 @@ Data folders use the catalogue id. The planner retains all 76 rows. Unsupported 
 | job-shop-scheduling-problem-jssp | 2 | ready_to_attempt |
 | job-shop-scheduling-problem-with-intensity | 2 | implementation_needed |
 | k-means-clustering-problem-mssc | 2 | implementation_needed |
-| knapsack-problem | 2 | implementation_needed |
+| knapsack-problem | 2 | ready_to_attempt |
 | location-routing-problem-lrp | 2 | implementation_needed |
 | max-cut-problem | 2 | ready_to_attempt |
 | movie-shoot-scheduling-problem-2 | 2 | implementation_needed |

@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.8 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.9 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -195,3 +195,21 @@ Added opt-in critical-chain and order-preserving mode-schedule neighborhoods, an
 Opt-in RCPSP diversification and complementary-policy generation preserve the ordinary bank/master and independent validation. In a fresh five-case, three-seed, twenty-second/eight-worker comparison, diversified native PATH strictly beats both tested competitors on all five medians, versus four for the previous native policy. Two individual native-policy regressions remain visible. A separate exploratory three-case portfolio follow-up also beats both competitors on all three medians. These are overlapping development cases, not eight distinct wins or an all-family claim.
 
 The experimental fixed-machine job-shop plugin passed feasibility/integration checks but lost its comparative performance gate; it remains an explicit research plugin with no convenience flag or default promotion. Service shutdown now tolerates concurrent reaping and does not signal an already-killed owned process group twice. See [all 123 full-SDK observations, frozen configurations and limitations](scheduling-upgrade-20261203.md). No new HTTP service family or private production deployment is included.
+
+
+## 0.2.9 exact native knapsack and service expansion (2026-12-07)
+
+A single-capacity integer `KnapsackModel` uses lazy block candidates, the ordinary capacity master,
+and a new optional Rust generator: rational fractional dual bounds, reduced-cost fixing, bounded
+capacity DP and an exact branch-and-bound fallback. Global proof is promoted only when the
+independently validated retained solution attains the native exact certificate. Public SDK installation
+still needs no private solver, license or Rust compiler; the native executable is built separately.
+
+The service now accepts RCPSP and knapsack, with original-problem bounds explicitly scoped and
+separate from restricted-bank optimality. Native results that outlive a generation slice are retained
+for retry instead of falsely exhausting the generator. Checkpoints restore feasible warm solutions,
+never serialized proof claims. See [knapsack scope and evidence](knapsack.md).
+
+The catalogue has 16 executable comparison runners and 60 remaining implementation gaps; this is
+not 16 certified family-wide wins. Service jobs remain in memory. Private BL/Reuth production
+validation, durable service operations, native packaging and broad held-out evaluation remain gates.

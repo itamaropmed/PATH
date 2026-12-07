@@ -7,6 +7,8 @@ need explicit additional models; they are never inferred from unknown input fiel
 from __future__ import annotations
 
 import heapq
+import math
+from time import monotonic
 from collections import defaultdict
 
 import numpy as np
@@ -117,6 +119,19 @@ class ProjectModel(Spec):
                     raise ValueError("renewable resource capacity violation")
         return max(t + a.duration for t, a in zip(starts, self.activities))
 
+    def lower_bound(self):
+        """Original-problem makespan bound from precedence and renewable energy."""
+        _, predecessors, order = self.indexed()
+        ends = [0] * len(self.activities)
+        for i in order:
+            ends[i] = self.activities[i].duration + max((ends[j] for j in predecessors[i]), default=0)
+        bound = max(ends, default=0)
+        for resource, capacity in self.capacities.items():
+            energy = sum(a.duration * a.demands.get(resource, 0) for a in self.activities)
+            if capacity:
+                bound = max(bound, (energy + capacity - 1) // capacity)
+        return bound
+
     def problem(self, registry):
         adapter = ProjectAdapter(self)
         registry.register("adapter", "project", adapter)
@@ -175,6 +190,9 @@ class ProjectModel(Spec):
         from .engine import Optimizer
         from .registry import default_registry
 
+        started = monotonic()
+        if type(seconds) not in (int, float) or not math.isfinite(seconds) or seconds <= 0:
+            raise ConfigurationError("seconds must be finite and positive")
         registry = default_registry()
         problem, _ = self.problem(registry)
         if type(native_portfolio) is not bool or native_portfolio and (not native or native_adaptive):
@@ -217,8 +235,11 @@ class ProjectModel(Spec):
                         },
                     ),
                 )
+        remaining = seconds - (monotonic() - started)
+        if remaining <= 0:
+            raise BudgetExpired("project setup exhausted budget")
         config = SolveConfig(
-            time_limit_s=seconds,
+            time_limit_s=remaining,
             workers=workers,
             seed=seed,
             alpha=alpha if alpha is not None else 6 * len(self.activities),
@@ -570,3 +591,43 @@ class ProjectLNSGenerator:
                 yield SolutionProposal(paths=ctx.adapter.split(solution))
         except BudgetExpired:
             return
+
+
+def read_patterson(path):
+    """Read the strict single-mode renewable Patterson format; no unsupported variants inferred."""
+    from pathlib import Path
+
+    values = [int(v) for v in Path(path).read_text().split()]
+    cursor = 0
+
+    def read():
+        nonlocal cursor
+        if cursor >= len(values):
+            raise ValueError("truncated Patterson instance")
+        value = values[cursor]
+        cursor += 1
+        return value
+
+    n, m = read(), read()
+    if not 1 <= n <= 10000 or not 0 <= m <= 1000:
+        raise ValueError("invalid Patterson dimensions")
+    capacities = {str(r): read() for r in range(m)}
+    activities = []
+    edges = []
+    for i in range(n):
+        duration = read()
+        demands = {str(r): read() for r in range(m)}
+        count = read()
+        if not 0 <= count <= n:
+            raise ValueError("invalid successor count")
+        for _ in range(count):
+            j = read() - 1
+            if not 0 <= j < n:
+                raise ValueError("invalid successor id")
+            edges.append((str(i), str(j)))
+        activities.append(Activity(id=str(i), duration=duration, demands=demands))
+    if cursor != len(values):
+        raise ValueError("unexpected Patterson trailing values")
+    return ProjectModel(
+        id=Path(path).stem, activities=tuple(activities), capacities=capacities, precedence=tuple(edges)
+    )

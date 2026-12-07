@@ -93,6 +93,97 @@ def _maxcut(text, params, seconds, workers, seed, report):
     }
 
 
+def _rcpsp(text, params, seconds, workers, seed, report):
+    from .project import ProjectModel, read_patterson
+
+    started = time.monotonic()
+    if params.get("format", "patterson") == "project_json":
+        model = ProjectModel.model_validate(json.loads(text))
+    else:
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "project.rcp"
+            path.write_text(text)
+            model = read_patterson(path)
+    strategy = params.get("strategy", "portfolio")
+    native = strategy != "python"
+    positions = {a.id: i for i, a in enumerate(model.activities)}
+
+    def observe(elapsed, paths, _report):
+        starts = [0] * len(model.activities)
+        for path in paths:
+            starts[positions[path.partition]] = path.payload["start"]
+        report(model.evaluate(starts), {"starts": starts, "activity_ids": [a.id for a in model.activities]})
+
+    remaining = seconds - (time.monotonic() - started)
+    if remaining <= 0:
+        raise TimeoutError("project parsing exhausted job budget")
+    result = model.solve(
+        remaining,
+        workers=workers,
+        seed=seed,
+        native=native,
+        native_adaptive=strategy == "diversified",
+        native_portfolio=strategy == "portfolio",
+        native_executable=params.get("executable"),
+        on_incumbent=observe,
+    )
+    if result.errors:
+        raise RuntimeError("project optimization failed: " + "; ".join(result.errors))
+    solution = None
+    objective = None
+    if result.selected:
+        starts = [0] * len(model.activities)
+        for path in result.selected:
+            starts[positions[path.partition]] = path.payload["start"]
+        objective = model.evaluate(starts)
+        solution = {"starts": starts, "activity_ids": [a.id for a in model.activities]}
+    return {
+        "objective": objective,
+        "solution": solution,
+        "proof_scope": result.proof_scope,
+        "diagnostics": result.diagnostics,
+        "solver_status": str(result.status),
+        "bound": model.lower_bound(),
+        "bound_scope": "global",
+        "bound_direction": "lower",
+        "errors": list(result.errors),
+    }
+
+
+def _knapsack(text, params, seconds, workers, seed, report):
+    from .knapsack import read_knapsack
+
+    started = time.monotonic()
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / "knapsack.in"
+        path.write_text(text)
+        model = read_knapsack(path)
+
+    def observe(elapsed, paths, _report):
+        selected = sorted(i for path in paths for i in path.payload["selected"])
+        report(model.evaluate(selected), {"selected": selected})
+
+    remaining = seconds - (time.monotonic() - started)
+    if remaining <= 0:
+        raise TimeoutError("knapsack parsing exhausted job budget")
+    result = model.solve(
+        remaining, workers=workers, seed=seed, executable=params.get("executable"), on_incumbent=observe
+    )
+    if result.errors:
+        raise RuntimeError("knapsack optimization failed: " + "; ".join(result.errors))
+    selected = result.solution
+    return {
+        "objective": model.evaluate(selected) if selected is not None else None,
+        "solution": {"selected": selected} if selected is not None else None,
+        "proof_scope": result.proof_scope,
+        "diagnostics": result.diagnostics,
+        "solver_status": str(result.status),
+        "bound": result.diagnostics.get("native_knapsack", {}).get("upper_bound"),
+        "bound_scope": "global",
+        "bound_direction": "upper",
+    }
+
+
 @dataclass(frozen=True)
 class Family:
     name: str
@@ -104,6 +195,21 @@ class Family:
 
 
 FAMILIES = {
+    "rcpsp": Family(
+        "rcpsp",
+        "minimize",
+        ("patterson", "project_json"),
+        _rcpsp,
+        "Single-mode renewable project scheduling; validated native policies and exact bank master",
+        ("strategy", "format"),
+    ),
+    "knapsack": Family(
+        "knapsack",
+        "maximize",
+        ("orlib_knapsack",),
+        _knapsack,
+        "Single-capacity integer knapsack with dual-reduced native search and block-bank selection",
+    ),
     "routing": Family(
         "routing",
         "minimize",
@@ -203,7 +309,10 @@ class Job:
         }
         if self.result:
             out["proof_scope"] = self.result.get("proof_scope", "none")
-            out["diagnostics"] = self.result.get("diagnostics", {})
+            out["diagnostics"] = deepcopy(self.result.get("diagnostics", {}))
+            for name in ("solver_status", "bound", "bound_scope", "bound_direction"):
+                if name in self.result:
+                    out[name] = self.result[name]
             if solution:
                 out["solution"] = deepcopy(self.result.get("solution"))
         if solution and "solution" not in out and self.incumbent is not None:
@@ -270,6 +379,11 @@ class JobManager:
             raise ValueError("parameters must be an object; executables are configured by the server")
         if set(params) - set(FAMILIES[family].parameters):
             raise ValueError("unknown parameters for " + family)
+        if family == "rcpsp":
+            if params.get("strategy", "portfolio") not in ("native", "diversified", "portfolio", "python"):
+                raise ValueError("unknown RCPSP strategy")
+            if params.get("format", "patterson") not in ("patterson", "project_json"):
+                raise ValueError("unsupported RCPSP format")
         if "master" in params and type(params["master"]) is not bool:
             raise ValueError("master must be boolean")
         if "kind" in params and params["kind"] is not None and not isinstance(params["kind"], str):
@@ -375,8 +489,13 @@ class JobManager:
         job.events = self.ctx.Queue()
         job.group_ready = self.ctx.Event()
         params = dict(job.params)
-        if job.family == "routing":
-            params["executable"] = os.environ.get("PATHOPT_ROUTING_BIN")
+        binary_env = {
+            "routing": "PATHOPT_ROUTING_BIN",
+            "rcpsp": "PATHOPT_PROJECT_BIN",
+            "knapsack": "PATHOPT_KNAPSACK_BIN",
+        }
+        if job.family in binary_env:
+            params["executable"] = os.environ.get(binary_env[job.family])
         job.monotonic_started = time.monotonic()
         job.process = self.ctx.Process(
             target=_child,
