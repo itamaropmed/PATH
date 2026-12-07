@@ -181,6 +181,7 @@ class ProjectModel(Spec):
         native_portfolio=False,
         native_executable=None,
         initial=None,
+        stop_when_proven=True,
     ):
         """Default domain portfolio, or any registered generator specs supplied by the client.
 
@@ -191,10 +192,14 @@ class ProjectModel(Spec):
         from .registry import default_registry
 
         started = monotonic()
+        if type(stop_when_proven) is not bool:
+            raise ConfigurationError("stop_when_proven must be boolean")
+        certificate_model = self.model_copy(deep=True)
+        original_bound = certificate_model.lower_bound()
         if type(seconds) not in (int, float) or not math.isfinite(seconds) or seconds <= 0:
             raise ConfigurationError("seconds must be finite and positive")
         registry = default_registry()
-        problem, _ = self.problem(registry)
+        problem, certificate_adapter = certificate_model.problem(registry)
         if type(native_portfolio) is not bool or native_portfolio and (not native or native_adaptive):
             raise ConfigurationError(
                 "native_portfolio requires native=True and cannot combine with native_adaptive"
@@ -251,7 +256,20 @@ class ProjectModel(Spec):
             master_workers=master_workers,
             capture_hypergraph=capture_hypergraph,
         )
-        return Optimizer(registry).solve(problem, config, full_budget=not native, on_incumbent=on_incumbent)
+        from .scheduling_bounds import at_makespan_bound, finish_makespan
+
+        result = Optimizer(registry).solve(
+            problem,
+            config,
+            full_budget=not native,
+            on_incumbent=on_incumbent,
+            stop_when=at_makespan_bound(certificate_model, certificate_adapter, problem, original_bound)
+            if stop_when_proven
+            else None,
+        )
+        return finish_makespan(
+            result, certificate_model, certificate_adapter, problem, original_bound, started
+        )
 
 
 def serial_schedule(project, priorities=None, budget=None):
@@ -433,6 +451,9 @@ class ProjectRules:
 
 class ProjectSelector:
     cooperative = True
+    # Keep ordinary async project preparation in its worker; the target-return
+    # hook can still capture the final graph without launching an optimization.
+    prepare_hypergraph_in_parent = False
 
     def __init__(self, max_pair_checks=10_000):
         if type(max_pair_checks) is not int or max_pair_checks < 0:
@@ -464,12 +485,20 @@ class ProjectSelector:
         ):
             raise UnsupportedFeature("project master supports renewable makespan projects only")
 
+    def prepare_hypergraph(self, ctx, bank, budget):
+        project_hypergraph(
+            self.hypergraph,
+            ctx.problem,
+            bank,
+            ctx.adapter.project,
+            budget=budget,
+            max_pair_checks=self.max_pair_checks,
+        )
+
     def solve(self, ctx, bank, budget, warm_start=()):
         project = ctx.adapter.project
         warm = ctx.adapter.reconstruct(ctx.problem, warm_start) if warm_start else None
-        project_hypergraph(
-            self.hypergraph, ctx.problem, bank, project, budget=budget, max_pair_checks=self.max_pair_checks
-        )
+        self.prepare_hypergraph(ctx, bank, budget)
         model, starts, _ = project_cp_model(project, budget, warm)
         choices = {p.id: model.new_bool_var("path_" + str(i)) for i, p in enumerate(bank)}
         self.hypergraph.encode_edges(model, choices, budget)

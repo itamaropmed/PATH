@@ -94,4 +94,4 @@ solution, and promote global proof only on equality. User predicates may termina
 never create proof claims. Include seed/checkpoint incumbents, asynchronous master cleanup, caller
 cancellation precedence, invalid/mutating callbacks and unchanged multi-phase/global objective semantics
 in the gate. Preserve the frozen 0.2.10 study as its baseline; do not patch a running campaign or pool
-post-upgrade best outcomes. This is planned work, not a delivered API in 0.2.10.
+post-upgrade best outcomes. This was planned in 0.2.10 and is implemented/tested in 0.2.11; see [normal targets and certified scheduling termination](early-stopping.md).

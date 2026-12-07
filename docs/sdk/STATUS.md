@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.10 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.11 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -227,3 +227,16 @@ The service adds fixed-machine `jobshop`, with operator-owned executables, stric
 selection, independent validation and explicitly scoped original makespan lower bounds. Attaining an
 independent original bound is distinguished from a restricted-bank optimum. HTTP now covers five
 families; the catalogue still has 16 runnable comparison entries and 60 missing implementations.
+
+
+## 0.2.11 normal targets and original scheduling bound certificates
+
+`Optimizer.solve(stop_when=...)` provides normal, budgeted stopping on owned validated incumbent
+snapshots without creating proof claims. Scheduling wrappers default to independent original-bound
+termination, with a full-budget opt-out. Exact bound attainment is checked against owned original
+model data; cancellation clears proof/phase/bound claims, active generators close, and asynchronous
+masters are reaped before return. [Semantics and targeted ablation](early-stopping.md).
+
+The completed [90-trial job-shop comparison](jobshop-search.md) retains its CP-SAT losses and
+tradeoffs against default PATH. Neither that study nor early stopping establishes all-family
+competitiveness. Catalogue runner coverage remains 16/76; the HTTP service supports five families.

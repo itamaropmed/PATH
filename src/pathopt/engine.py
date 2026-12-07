@@ -21,6 +21,10 @@ from .protocols import IncumbentFeedback, SearchContext
 from .registry import default_registry
 
 
+class _TargetReached(Exception):
+    """Internal normal termination, separate from cancellation and plugin failures."""
+
+
 class Optimizer:
     def __init__(self, registry=None):
         self.registry = registry or default_registry()
@@ -40,7 +44,10 @@ class Optimizer:
         codec=None,
         profile=None,
         full_budget=False,
+        stop_when=None,
     ):
+        if stop_when is not None and not callable(stop_when):
+            raise ConfigurationError("stop_when must be callable or None")
         # Freeze registrations for this run; later registrations affect only later solves.
         registry = self.registry.fork()
         config = config or SolveConfig()
@@ -109,6 +116,24 @@ class Optimizer:
             budget.check()
             return value
 
+        def check_target():
+            if stop_when is None or not incumbent or report is None:
+                return
+            budget.check()
+            if problem.fingerprint != identity:
+                raise ValidationError("callback mutated the running problem")
+            state_check = getattr(adapter, "validate_search_state", None)
+            if callable(state_check):
+                state_check(problem)
+            reached = stop_when(time.monotonic() - started, snapshot(incumbent), report.model_copy(deep=True))
+            if type(reached) is not bool:
+                raise ValidationError("stop_when must return a boolean")
+            budget.check()  # Cancellation/deadline takes precedence over a callback's request.
+            if problem.fingerprint != identity:
+                raise ValidationError("stop_when mutated the running problem")
+            if reached:
+                raise _TargetReached
+
         def accept_incumbent(selected, value):
             nonlocal incumbent, report
             previous_ids = tuple(p.id for p in incumbent)
@@ -128,6 +153,7 @@ class Optimizer:
                     observe(feedback)
             if on_incumbent:
                 on_incumbent(feedback.elapsed_s, snapshot(incumbent), report.model_copy(deep=True))
+            check_target()
 
         asynchronous = config.scheduler == "asynchronous"
         master_workers = (config.master_workers or max(1, config.workers // 3)) if asynchronous else 0
@@ -210,7 +236,7 @@ class Optimizer:
                 rng=random.Random(rng.getrandbits(64)),
             )
             prepare_graph = getattr(selector, "prepare_hypergraph", None)
-            if prepare_graph:
+            if prepare_graph and getattr(selector, "prepare_hypergraph_in_parent", True):
                 prepare_graph(master_context, candidates, search_budget)
             try:
                 owned_selector, owned_context = cloudpickle.loads(
@@ -283,6 +309,7 @@ class Optimizer:
                 if p is not None:
                     bank.admit(p, valid, score)
         try:
+            check_target()  # A resumed validated incumbent may already satisfy the new target.
             while not search_budget.expired:
                 if asynchronous:
                     take_master()
@@ -321,29 +348,34 @@ class Optimizer:
                         generators[gi], batch = isolated_call(generator, context, child, "generator")
                     else:
                         batch = generator.generate(context, child)
-                    for path in batch:
-                        if child.expired:
-                            break
-                        if isinstance(path, SolutionProposal):
-                            proposed = snapshot(path.paths)
-                            value = validated_report(proposed, allow_infeasible=True)
-                            if value is None:
-                                bank.counts["generated"] += len(proposed)
-                                bank.counts["rejected"] += len(proposed)
-                                continue
-                            if better(value, report):
-                                if bank.admit_solution(proposed, valid, score):
-                                    accept_incumbent(proposed, value)
+                    try:
+                        for path in batch:
+                            if child.expired:
+                                break
+                            if isinstance(path, SolutionProposal):
+                                proposed = snapshot(path.paths)
+                                value = validated_report(proposed, allow_infeasible=True)
+                                if value is None:
+                                    bank.counts["generated"] += len(proposed)
+                                    bank.counts["rejected"] += len(proposed)
+                                    continue
+                                if better(value, report):
+                                    if bank.admit_solution(proposed, valid, score):
+                                        accept_incumbent(proposed, value)
+                                else:
+                                    for candidate in proposed:
+                                        if child.expired:
+                                            break
+                                        bank.admit(candidate, valid, score)
                             else:
-                                for candidate in proposed:
-                                    if child.expired:
-                                        break
-                                    bank.admit(candidate, valid, score)
-                        else:
-                            bank.admit(path, valid, score)
-                        if asynchronous:
-                            take_master()
-                            submit_master()
+                                bank.admit(path, valid, score)
+                            if asynchronous:
+                                take_master()
+                                submit_master()
+                    finally:
+                        close = getattr(batch, "close", None)
+                        if callable(close):
+                            close()
                 if problem.fingerprint != identity:
                     raise ValidationError("plugin mutated the running problem")
                 state_check = getattr(adapter, "validate_search_state", None)
@@ -442,6 +474,33 @@ class Optimizer:
                     break
             if asynchronous:
                 take_master()
+        except _TargetReached:
+            stop_reason = "target_reached"
+            trace.append(
+                ProgressEvent(
+                    elapsed_s=time.monotonic() - started,
+                    active_alpha=bank.active,
+                    generated=bank.counts["generated"],
+                    objective=report.value,
+                    phase_values=report.phase_values,
+                    selector_status="TARGET_REACHED",
+                    phase_optimal=(),
+                )
+            )
+            if on_progress:
+                try:
+                    on_progress(trace[-1])
+                except Exception as exc:
+                    errors.append(f"terminal progress failed: {type(exc).__name__}: {exc}")
+                    stop_reason = "error"
+            if config.checkpoint_path and not budget.expired:
+                try:
+                    save_checkpoint(
+                        config.checkpoint_path, problem, config, bank, incumbent, generators, rng, codec
+                    )
+                except Exception as exc:
+                    errors.append(f"checkpoint failed: {type(exc).__name__}: {exc}")
+                    stop_reason = "error"
         except BudgetExpired:
             pass
         except ConfigurationError:
@@ -456,6 +515,27 @@ class Optimizer:
                 if master_cancel is not None:
                     master_cancel.set()
                 master_executor.shutdown(wait=True, cancel_futures=True)
+        if stop_reason == "target_reached" and config.capture_hypergraph and not budget.expired:
+            prepare_graph = getattr(selector, "prepare_hypergraph", None)
+            if callable(prepare_graph):
+                try:
+                    if binder:
+                        binder(budget)
+                    prepare_graph(
+                        replace(
+                            context,
+                            problem=problem.model_copy(deep=True),
+                            incumbent=snapshot(incumbent),
+                            bank=bank.candidates,
+                        ),
+                        bank.candidates,
+                        budget,
+                    )
+                except BudgetExpired:
+                    pass
+                except Exception as exc:
+                    errors.append(f"hypergraph preparation failed: {type(exc).__name__}: {exc}")
+                    stop_reason = "error"
         if on_snapshot and trace:
             final_event = ProgressEvent(
                 elapsed_s=time.monotonic() - started,
@@ -489,6 +569,7 @@ class Optimizer:
             and {p.id for p in last.selected} == {p.id for p in incumbent}
             and last_bank == bank.candidate_ids
             and not errors
+            and status == Status.FEASIBLE
         ):
             proof, phase_optimal, bound = last.proof_scope, last.phase_optimal, last.bound
         solution = None
@@ -498,6 +579,7 @@ class Optimizer:
             except Exception as e:
                 errors.append(f"reconstruction failed: {type(e).__name__}: {e}")
                 status, stop_reason, proof = Status.ERROR, "error", "none"
+                phase_optimal, bound = (), None
         diagnostics = {
             "scheduler": async_stats,
             "selection_slice_timeouts": selection_timeouts,
@@ -525,6 +607,9 @@ class Optimizer:
                 graph_snapshot["scope"] = "latest_master_graph"
                 graph_snapshot["solve_completed_for_revision"] = graph.solved_revision == graph.revision
                 graph_snapshot["matches_final_bank"] = set(graph.nodes) == {p.id for p in bank.candidates}
+        if budget.cancelled.is_set():
+            status, stop_reason, proof = Status.CANCELLED, "cancelled", "none"
+            phase_optimal, bound = (), None
         # Only publish an incumbent which completed independent validation while time remained.
         return SolveResult(
             status=status,

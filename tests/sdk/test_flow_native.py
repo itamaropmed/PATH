@@ -149,6 +149,7 @@ def test_finished_seed_no_longer_consumes_active_generator_allowance():
         initial=[(0, 0)],
         registry=registry,
         generators=(PluginSpec(name="budget_probe"),),
+        stop_when_proven=False,  # This test exercises continued generator allocation.
     )
     assert data.evaluate(result.solution) == 1
     assert len(allowances) >= 2

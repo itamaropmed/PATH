@@ -117,6 +117,8 @@ def _trial(template, path, method, seconds, workers, seed):
             "PATH ordered",
             "PATH jobshop native",
             "PATH jobshop blocks",
+            "PATH jobshop blocks full budget",
+            "PATH jobshop blocks checkpointed",
         ):
             adapter = ModeAdapter(data.model)
 
@@ -124,15 +126,29 @@ def _trial(template, path, method, seconds, workers, seed):
                 trace.record(adapter.reconstruct(None, selected), "path_validated_incumbent")
 
             options = {}
-            if method in ("PATH jobshop native", "PATH jobshop blocks"):
+            if method in (
+                "PATH jobshop native",
+                "PATH jobshop blocks",
+                "PATH jobshop blocks full budget",
+                "PATH jobshop blocks checkpointed",
+            ):
                 options["generators"] = (
                     PluginSpec(
                         name="mode_schedule_jobshop_native",
                         parameters={
-                            "policy": "critical_blocks" if method == "PATH jobshop blocks" else "adjacent"
+                            "policy": "critical_blocks"
+                            if method
+                            in (
+                                "PATH jobshop blocks",
+                                "PATH jobshop blocks full budget",
+                                "PATH jobshop blocks checkpointed",
+                            )
+                            else "adjacent"
                         },
                     ),
                 )
+            if method == "PATH jobshop blocks full budget":
+                options["stop_when_proven"] = False
             if method in ("PATH adaptive", "PATH movable times", "PATH critical", "PATH ordered"):
                 options["generators"] = (
                     PluginSpec(name="mode_schedule_construct"),
@@ -167,7 +183,7 @@ def _trial(template, path, method, seconds, workers, seed):
                 budget.remaining,
                 workers=workers,
                 seed=seed,
-                continuous=True,
+                continuous=method != "PATH jobshop blocks checkpointed",
                 initial=common,
                 on_incumbent=capture,
                 native_flow=method == "PATH native",
@@ -241,6 +257,8 @@ def main():
             "PATH ordered",
             "PATH jobshop native",
             "PATH jobshop blocks",
+            "PATH jobshop blocks full budget",
+            "PATH jobshop blocks checkpointed",
             "CP-SAT",
             "Hexaly",
             "Hexaly structured",

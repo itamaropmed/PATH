@@ -325,6 +325,31 @@ class ModeScheduleModel(Spec):
         )
         return problem, adapter
 
+    def lower_bound(self):
+        """Original makespan relaxation: releases/precedence and renewable-resource work."""
+        predecessors, _, order = self.indexed()
+        ends = [0] * len(self.tasks)
+        for i in order:
+            task = self.tasks[i]
+            ends[i] = max(task.release, max((ends[j] for j in predecessors[i]), default=0)) + min(
+                mode.duration for mode in task.modes
+            )
+        bound = max(ends, default=0)
+        for resource, capacity in self.capacities.items():
+            if capacity:
+                energy = sum(
+                    min(mode.duration * mode.demands.get(resource, 0) for mode in task.modes)
+                    for task in self.tasks
+                )
+                bound = max(bound, (energy + capacity - 1) // capacity)
+        capacity = sum(self.capacities.values())
+        if capacity:
+            energy = sum(
+                min(mode.duration * sum(mode.demands.values()) for mode in task.modes) for task in self.tasks
+            )
+            bound = max(bound, (energy + capacity - 1) // capacity)
+        return bound
+
     def solve(
         self,
         seconds=60,
@@ -343,6 +368,7 @@ class ModeScheduleModel(Spec):
         master_workers=None,
         native_flow=False,
         native_executable=None,
+        stop_when_proven=True,
     ):
         """Solve with the default portfolio or application-registered generation/selection plugins.
 
@@ -350,6 +376,10 @@ class ModeScheduleModel(Spec):
         Registrations are forked per run; the caller's registry is not modified.
         """
         started = monotonic()
+        if type(stop_when_proven) is not bool:
+            raise ConfigurationError("stop_when_proven must be boolean")
+        certificate_model = self.model_copy(deep=True)
+        original_bound = certificate_model.lower_bound()
         if (
             isinstance(seconds, bool)
             or not isinstance(seconds, (int, float))
@@ -361,7 +391,7 @@ class ModeScheduleModel(Spec):
         from .registry import default_registry
 
         registry = registry.fork() if registry is not None else default_registry()
-        problem, _ = self.problem(registry)
+        problem, certificate_adapter = certificate_model.problem(registry)
         from .flow_search import flow_structure
 
         if native_flow:
@@ -403,8 +433,20 @@ class ModeScheduleModel(Spec):
             master_workers=master_workers,
             generators=tuple(generation),
         )
-        return Optimizer(registry).solve(
-            problem, config, full_budget=True, on_incumbent=on_incumbent, cancel=cancel
+        from .scheduling_bounds import at_makespan_bound, finish_makespan
+
+        result = Optimizer(registry).solve(
+            problem,
+            config,
+            full_budget=True,
+            on_incumbent=on_incumbent,
+            cancel=cancel,
+            stop_when=at_makespan_bound(certificate_model, certificate_adapter, problem, original_bound)
+            if stop_when_proven
+            else None,
+        )
+        return finish_makespan(
+            result, certificate_model, certificate_adapter, problem, original_bound, started, cancel=cancel
         )
 
 

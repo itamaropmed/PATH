@@ -83,11 +83,13 @@ identify both versions. The 0.2.10/0.1.7 release adds the service and Python low
 without changing that full-SDK search kernel.
 
 
-## Interim whole-SDK observations (69 of 90 trials recorded)
+## Completed whole-SDK observations — 90 trials
 
-Only fully completed three-seed case/method groups are shown. Twelve seconds/four workers;
-minimize median makespan at cutoff. This table will be superseded by the completed study;
-it is not the six-case acceptance result.
+[Full compact evidence](evidence/jobshop-blocks-20261207.json) retains all 90 trial records, original
+input/source/binary hashes, traces, final-solution hashes and independent replay results. Every final
+schedule passed original coverage, precedence, capacity, makespan and input-hash checks. All trials
+completed without recorded errors. The six cases use three seeds, twelve seconds and four declared
+workers per method. Scores are median makespans at cutoff; late observations remain separate.
 
 | Case | Default PATH | Legacy native PATH | Block native PATH | CP-SAT | Structured Hexaly |
 |---|---:|---:|---:|---:|---:|
@@ -95,12 +97,16 @@ it is not the six-case acceptance result.
 | ft20 | 1173 | 1554 | 1173 | 1165 | 1175 |
 | la36 | 1296 | 1334 | 1297 | 1268 | 1291 |
 | la09 | 951 | 951 | 951 | 951 | 951 |
+| la06 | 926 | 926 | 926 | 926 | 926 |
+| orb05 | 887 | 904 | 891 | 887 | 898 |
 
-Block search improves the old native policy on the three difficult completed cases, but CP-SAT
-still wins all three; on la36 it is also worse than both default PATH and Hexaly. All methods
-tie on la09. No default-policy promotion is justified by these observations.
+Block search improves the old native policy on four cases and ties on two. Against Hexaly it has
+three wins, two ties and one loss; against CP-SAT it has four losses and two ties. Against default
+PATH it has one win, three ties and two losses. These are six-case development observations, not
+significance tests, vendor benchmark reproductions or whole-family certification. The new policy
+remains experimental; the default portfolio is preserved. No seed/error/late outcome is dropped.
 
-The simple bound-attaining cases also expose a public API speed gap: normal scheduling solves
-still spend their full budget after reaching that bound. The kernel's internal early exit does
-not terminate the SDK's full-budget loop. The next bounded experiment is documented in
-[the roadmap](ROADMAP.md#next-measured-scheduling-speed-gap-2026-12-07); it is not delivered here.
+The simple bound-attaining cases exposed a public API speed gap: scheduling continued spending
+its full budget after reaching an independent original bound. The kernel's internal early exit did
+not terminate the SDK loop. SDK 0.2.11 addresses that separately; see [normal and certified stopping](early-stopping.md).
+The 0.2.10 frozen sources and results above remain unchanged and are not pooled with that follow-up.
