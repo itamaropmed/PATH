@@ -176,3 +176,15 @@ Clippy, formatting, distribution builds and the runnable graph example pass.
 Integrated Claude routing/service history through `4205c33`, then hardened routing validation, proof scope, input readers and job isolation. Full local suite: **358 passed, 17 skipped** (licensed solver tests require explicit opt-in). Rust: **27 passed, one ignored**, Clippy with warnings denied, rustfmt, Python undefined/unused-name checks and format checks passed. Dependency lock check and wheel/source-distribution build passed offline. The broad optional Ruff style rules are not this repository's CI gate; its configured `--select F` gate passed.
 
 Routing tests cover fractional IDs, source buffer ownership, priced-subset proof scope, callback mutation, raw Solomon, ATSP sentinels and indexed rows. Service tests include actual POSIX native-descendant termination on cancellation and worker crash, slot release, owned incumbent snapshots and unsupported settings. The [dated extension report](claude-extension.md) retains the complete six-trial energy1 kernel screen, including its losing seed; it does not establish vendor superiority.
+
+
+## 0.2.9 native knapsack / four-family service (2026-12-07)
+
+33 Rust tests passed (one optional manual profile ignored). The full local Python suite passed
+432 tests with 17 licensed opt-in tests skipped; two subsequently added RCPSP bound/setup tests
+also passed in the affected 51-test suite. Cargo formatting/Clippy, Python F lint/format, the native
+knapsack example and wheel build passed. The wheel includes the new domain module.
+
+The [knapsack confirmation](knapsack-study-20261207.md) records 96 fresh matched trials plus
+96 discovery trials, public data/source hashes and independent replay of all final selections.
+No private production data or vendor implementation/license contents were committed.

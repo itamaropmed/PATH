@@ -78,3 +78,7 @@ Neither run establishes all-distribution performance for knapsack or all 76 cata
 Reproduce with `python -m examples.sdk.hexaly_study.knapsack_campaign manifest.json results.json`.
 The manifest supplies `paths`, `seeds`, `seconds`, `workers` and optional `methods`.
 Set `HX_LICENSE_PATH` to a valid server-local license path when including Hexaly.
+
+## Recorded results
+
+See [the December 7 confirmation](knapsack-study-20261207.md) and its full compact evidence.
