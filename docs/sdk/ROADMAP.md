@@ -78,3 +78,20 @@ algorithmic experiments and the representative paired-ablation gate.
 Optional native flow search reuses per-worker insertion workspaces and local buffers, with bounded-work
 deadline polling. Exact recurrence and move-sequence regression checks accompany the change. Performance
 claims remain scoped to measured cases; the 76-template audit does not become all-template solver support.
+
+
+## Next measured scheduling speed gap (2026-12-07)
+
+The job-shop acceptance study reaches instances whose makespan equals an independent machine-work
+lower bound, while `ModeScheduleModel.solve(full_budget=True)` still consumes the whole budget and
+returns bank-scoped proof. Native block search already stops its internal loop at that bound, so
+faster kernel search alone cannot fix the public API's unnecessary remaining time.
+
+Next experiment: a budgeted, owned-snapshot **normal early-stop predicate** in the engine, distinct
+from cancellation/failure and carrying no proof authority itself. Built-in scheduling wrappers can
+supply original precedence/resource-energy lower bounds, independently validate the retained whole
+solution, and promote global proof only on equality. User predicates may terminate search but must
+never create proof claims. Include seed/checkpoint incumbents, asynchronous master cleanup, caller
+cancellation precedence, invalid/mutating callbacks and unchanged multi-phase/global objective semantics
+in the gate. Preserve the frozen 0.2.10 study as its baseline; do not patch a running campaign or pool
+post-upgrade best outcomes. This is planned work, not a delivered API in 0.2.10.
