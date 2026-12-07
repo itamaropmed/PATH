@@ -204,3 +204,8 @@ HTTP tests check both strict JSON and Taillard input, original solution reconstr
 attainment, unknown strategies and refusal of flexible variants. Formatting/F lint/Clippy pass.
 The full matched 90-trial performance study is separate and does not gate this optional policy
 into a default. See [job-shop policy and study scope](jobshop-search.md).
+
+GitHub CI for job-shop/service implementation `4b4fc3c` passed all integration steps:
+[verified run](https://github.com/itamaropmed/PATH/actions/runs/47805872189), including
+440 Python tests (17 licensed skips), 36 Rust tests (one manual profile ignored), examples,
+lint/format/Clippy, wheel build and template listing.

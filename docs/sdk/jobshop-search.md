@@ -81,3 +81,26 @@ The pilot snapshot identifies as SDK 0.2.9/native 0.1.6 development code. The fu
 also adds bound-based native stopping and out-of-timer license queuing; frozen source hashes
 identify both versions. The 0.2.10/0.1.7 release adds the service and Python lower-bound helper
 without changing that full-SDK search kernel.
+
+
+## Interim whole-SDK observations (69 of 90 trials recorded)
+
+Only fully completed three-seed case/method groups are shown. Twelve seconds/four workers;
+minimize median makespan at cutoff. This table will be superseded by the completed study;
+it is not the six-case acceptance result.
+
+| Case | Default PATH | Legacy native PATH | Block native PATH | CP-SAT | Structured Hexaly |
+|---|---:|---:|---:|---:|---:|
+| ft10 | 940 | 984 | 939 | 930 | 940 |
+| ft20 | 1173 | 1554 | 1173 | 1165 | 1175 |
+| la36 | 1296 | 1334 | 1297 | 1268 | 1291 |
+| la09 | 951 | 951 | 951 | 951 | 951 |
+
+Block search improves the old native policy on the three difficult completed cases, but CP-SAT
+still wins all three; on la36 it is also worse than both default PATH and Hexaly. All methods
+tie on la09. No default-policy promotion is justified by these observations.
+
+The simple bound-attaining cases also expose a public API speed gap: normal scheduling solves
+still spend their full budget after reaching that bound. The kernel's internal early exit does
+not terminate the SDK's full-budget loop. The next bounded experiment is documented in
+[the roadmap](ROADMAP.md#next-measured-scheduling-speed-gap-2026-12-07); it is not delivered here.
