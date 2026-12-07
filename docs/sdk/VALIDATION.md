@@ -188,3 +188,8 @@ knapsack example and wheel build passed. The wheel includes the new domain modul
 The [knapsack confirmation](knapsack-study-20261207.md) records 96 fresh matched trials plus
 96 discovery trials, public data/source hashes and independent replay of all final selections.
 No private production data or vendor implementation/license contents were committed.
+
+GitHub CI for implementation `be19fa5` subsequently passed the complete suite: **434 Python
+passed, 17 licensed skips; 33 Rust passed, one manual profile ignored**, plus formatting, Clippy,
+all runnable CI examples (including knapsack), wheel creation and template listing.
+[Verified run](https://github.com/itamaropmed/PATH/actions/runs/47802139318).
