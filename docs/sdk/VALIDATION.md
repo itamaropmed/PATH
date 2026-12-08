@@ -262,3 +262,11 @@ with exact release-critical source hashes, no recorded errors and 54 independent
 schedule replays. PATH CP-only and CP-SAT both certified all eighteen optima. Quality outcomes
 repeat; ft20 timing reverses and near ties are explicitly retained. Combined corrected phases
 contain 162 replayed final schedules, not 162 distinct instances or pooled statistical trials.
+
+
+Release commit `bf4cbcb` passed both push and pull-request CI runs. The complete final suite
+passed **490 Python tests (17 licensed opt-in skips), 36 Rust tests (one manual profile ignored)**,
+Ruff, rustfmt, Clippy, all configured runnable examples (including the new cooperative example),
+and installation/wheel checks. [Push CI](https://github.com/itamaropmed/PATH/actions/runs/47990082299),
+[PR CI](https://github.com/itamaropmed/PATH/actions/runs/47990077053). No production or native
+search code changed after that gate; subsequent commits record evidence and validation only.
