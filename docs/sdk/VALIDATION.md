@@ -344,7 +344,8 @@ This validates the standalone package; it does not establish production BL/Reuth
 
 ## 0.2.15 seven discrete public-data adapters
 
-The full local suite passes **601 Python tests**, with 17 licensed opt-in skips; lint and format
+Before the final checkpoint/asynchronous additions, the full local suite passed **601 Python tests**,
+with 17 licensed opt-in skips; lint and format
 checks pass. Exhaustive domain oracles and original-rule validation cover all seven additions,
 including exact lookup compilation, cross-block hypergraph dependencies and neutral retention.
 All 318 public input files parse; fourteen preselected public models compile and agree on seed
@@ -357,3 +358,17 @@ certificate. Wheel SHA-256:
 `9a1d9387d49ca11b4cdfc71ac421d065213c4d8e561ff9c2bc9a1d69cfed5a8c`.
 Native Rust source is unchanged. The matched server screen and CI gate are reported separately
 in [the seven-family report](discrete-coverage.md); coverage does not imply 25 performance wins.
+
+
+Final source commit `3263968` passes both GitHub workflows: **603 Python tests (17 licensed opt-in
+skips), 36 Rust tests (one manual profile ignored)**, lint/format/Clippy, configured examples and
+installation/wheel checks. [Push CI](https://github.com/itamaropmed/PATH/actions/runs/48087327777),
+[PR CI](https://github.com/itamaropmed/PATH/actions/runs/48087311840). Additional tests exercise
+lookup checkpoint/resume, incompatible backend-policy rejection and actual asynchronous selection.
+
+All **126 final comparison trials** complete without errors; every final solution passes local
+original-input replay with matching input hashes. Fourteen selected cases yield nine joint quality
+ties and zero strict joint quality wins. Failed preliminary trials remain in the provenance record.
+The final screen explicitly disables CP-SAT presolve for both CP methods after observed OR-Tools
+9.15 inconsistencies; independent objective checks remain mandatory.
+[Full comparison evidence](evidence/discrete-screen-20261208.json).

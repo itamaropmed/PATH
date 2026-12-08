@@ -126,7 +126,43 @@ setting, not omission of constraints or objective checks. Known upstream reports
 These reports do not by themselves prove the cause of every observed failure. Every final trial
 still requires independent original feasibility and objective agreement.
 
-Results and final validation gates are recorded below once the corrected screen completes.
+## Completed screen — 126 independently validated trials
+
+All 126 final solutions replay against the original local inputs and their SHA-256 hashes agree.
+No final-screen errors occurred. Median objectives at the five-second cutoff:
+
+| Family / public input | PATH | CP-SAT | Hexaly |
+|---|---:|---:|---:|
+| flp / pmed1.in | 7,406 | 5,819 | 5,819 |
+| flp / pmed2.in | 6,518 | 4,105 | 4,093 |
+| cflp / cap61 | 932,615.75 | 932,615.75 | 932,615.75 |
+| cflp / cap62 | 977,799.4 | 977,799.4 | 977,799.4 |
+| qap / esc32e.dat | 2 | 2 | 2 |
+| qap / esc32g.dat | 6 | 6 | 6 |
+| car / 41_66.in | 130 | 248 | 0 |
+| car / carseq_100_8_20_19.in | 218 | 348 | 7 |
+| salbp / instance_n20_1.alb | 3 | 3 | 3 |
+| salbp / instance_n20_17.alb | 10 | 10 | 10 |
+| steel / 12orderproblem.in | 0 | 0 | 0 |
+| steel / 13orderproblem.in | 0 | 0 | 0 |
+| social / c_4_3_3.in | 0 | 0 | 0 |
+| social / h_6_3_8.in | 63 | 68 | 3 |
+
+Across these fourteen selected cases, PATH has **nine joint quality ties and zero strict joint
+quality wins**. It beats the direct CP-SAT baseline on both car-sequencing cases and the larger social
+golfer case, loses to CP-SAT on both FLP cases, and ties CP-SAT on nine. Against this Hexaly model it
+ties nine and loses five. These are development-screen medians, not statistical family certifications.
+
+Important remaining gaps are FLP quality, car sequencing and larger social golfer quality against
+Hexaly, tighter domain-specific generation, stronger independent baseline formulations, and avoiding
+unnecessary full-budget orchestration after an original optimality certificate becomes available.
+CFLP/SALBP/steel/small-social return times favor the comparators; keeping PATH running for its configured
+budget is not a convergence-speed win. Full traces and return-time overruns remain in the evidence.
+
+[Final trials, original-input replay and superseded failures](evidence/discrete-screen-20261208.json).
+The frozen final source hashes match source commit `3263968`. Python 3.14.10, OR-Tools 9.15.6755 and
+licensed Hexaly versions are retained in the machine-readable environment record. No license content
+or vendor implementation is included.
 
 ## Operating boundaries
 
@@ -138,3 +174,12 @@ envelopes are bounded. Supported input limits differ from model expansion limits
 limits. Large-model construction and cooperative Python hooks can overrun a deadline; results retain
 elapsed time rather than claiming a hard real-time service guarantee. More specialized native/domain
 generators, representative held-out tuning and production integration remain follow-up work.
+
+
+## Release checks
+
+Source commit `3263968` passed both [push CI](https://github.com/itamaropmed/PATH/actions/runs/48087327777)
+and [PR CI](https://github.com/itamaropmed/PATH/actions/runs/48087311840): 603 Python tests, 17 explicit
+licensed skips, 36 Rust tests and one manual profile ignored, plus configured examples, lint, format,
+Clippy and package installation checks. The final wheel was independently imported and used for a
+validated safe-policy solve. Native source is unchanged; the production parity gates remain open.
