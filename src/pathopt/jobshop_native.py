@@ -101,7 +101,7 @@ def decode_orders(data, orders, budget=None):
 
 
 def native_jobshop(data, warm, budget, seed, *, executable=None, policy="adjacent"):
-    if policy not in ("adjacent", "critical_blocks"):
+    if policy not in ("adjacent", "critical_blocks", "critical_boundary"):
         raise ConfigurationError("unknown native job-shop search policy")
     resources, owners = structure(data)
     previous = data.evaluate(warm)
@@ -149,7 +149,7 @@ class JobShopNativeGenerator:
             or warmup_seconds <= 0
         ):
             raise ConfigurationError("warmup_seconds must be finite and positive")
-        if policy not in ("adjacent", "critical_blocks"):
+        if policy not in ("adjacent", "critical_blocks", "critical_boundary"):
             raise ConfigurationError("unknown native job-shop search policy")
         self.policy = policy
         self.executable = executable_path(executable)

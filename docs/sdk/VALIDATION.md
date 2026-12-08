@@ -231,3 +231,27 @@ timing-dependent ownership fixture and the subsequently fixed expired-slice hand
 in the [release-confirmation report](early-stopping.md); no failing run was silently relabelled.
 The final 54-trial confirmation independently replays every original schedule and matches six critical
 release-source hashes. Together with the earlier 90+54 studies, 198 final schedules were replayed.
+
+
+## 0.2.12 cooperative job-shop search and budget reuse
+
+A run-owned complete-model CP source can certify original fixed-machine makespan optima beyond
+the analytic bound. The normal PATH bank/master and independent reconstruction/validation remain
+in the loop. Checkpoint restores never restore proof authority; unsupported variants and extra
+rules fail. User-configurable checkpoint durations and same-tick reuse of a quick seed's unused
+generation allowance reduce repeated full-model restarts. CP-SAT is an explicit backend, not a
+claimed native-only improvement.
+
+[Job-shop report](jobshop-cooperative.md) and [108-trial evidence](evidence/jobshop-cooperative-20261208.json)
+retain all six public development cases, three seeds, twelve-second/four-worker limits, source/input
+hashes, traces, independent final schedule checks and the CP-only ablation. All 108 schedules passed
+replay; no corrected-phase errors occurred. The license configuration failure and its 22 partial
+records remain separately retained on Energy1; they are not wins.
+
+Rust boundary swaps and the compact mandatory-interval CP encoding remain opt-in because their
+separate local pilots have mixed results. Tiny exhaustive machine-order tests cross-check general
+and compact models with and without incumbents, feasibility/infeasibility and original objectives.
+The local full suite passed **486 Python tests, 17 licensed opt-in skips; 36 Rust tests, one manual
+profile ignored**. The subsequently added policy/configuration/service tests passed in a focused
+**54-test** run. Ruff, rustfmt, Clippy, the runnable cooperative example and wheel construction passed.
+The final CI run and frozen-source timing confirmation are recorded separately when complete.

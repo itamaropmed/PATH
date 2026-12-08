@@ -68,7 +68,7 @@ Job-shop uses original precedence/machine-work lower bounds; attaining the indep
   executables. Request bodies are limited to 64 MB.
 * Jobs and results are kept in memory for the lifetime of the server process (no persistence yet).
 
-Submission validates declared parameter names and types. Routing accepts `master` and `kind`; Max-Cut accepts `warmup_seconds`. RCPSP accepts `format` and `strategy` (`native`, `diversified`, `portfolio`, `python`); knapsack has no request parameters. Job-shop accepts `format` (`taillard`, `mode_json`) and `strategy` (`python`, `native`, `blocks`); the default is `python`, while `blocks` is experimental. All job-shop strategies refuse flexible/multimode variants. `/families` lists them. Unknown settings fail rather than being ignored. Deadline accounting starts before worker startup, using a monotonic clock. Worker slots remain charged until process cleanup, including silent crashes.
+Submission validates declared parameter names and types. Routing accepts `master` and `kind`; Max-Cut accepts `warmup_seconds`. RCPSP accepts `format` and `strategy` (`native`, `diversified`, `portfolio`, `python`); knapsack has no request parameters. Job-shop accepts `format` (`taillard`, `mode_json`) and `strategy` (`python`, `native`, `blocks`, `boundary`, `cooperative`); the default is `python`, while the additional search policies remain opt-in. All job-shop strategies refuse flexible/multimode variants. `/families` lists them. Unknown settings fail rather than being ignored. Deadline accounting starts before worker startup, using a monotonic clock. Worker slots remain charged until process cleanup, including silent crashes.
 
 The latest independently validated incumbent remains available after cancellation/failure with `solution_status="validated_incumbent"` and no proof claim. Returned snapshots own their data. The service remains a development API: no durable job store or platform-independent process-tree isolation is claimed.
 
@@ -83,3 +83,9 @@ print(result["best_objective"], result["solution"]["points"], result["proof_scop
 Each point is `[mode_index, start_time]` in returned `task_ids` order. A Taillard input has the literal
 `nb_jobs nb_machines` header, six dimension/reference fields, a `Times` matrix and a `Machines` matrix;
 reference objective fields are not constraints or proof certificates. See [job-shop scope](jobshop-search.md).
+
+
+SDK 0.2.12 adds `strategy="cooperative"` (server-owned Rust warm search plus complete CP-SAT
+generation and original-proof reporting) and `strategy="boundary"` (compact native critical-block
+neighborhood). Neither accepts a client-supplied executable. See [cooperative job-shop scope and
+comparison](jobshop-cooperative.md). Jobs remain in memory; this is not a durable hosted service.

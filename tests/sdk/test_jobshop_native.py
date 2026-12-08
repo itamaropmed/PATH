@@ -80,7 +80,7 @@ def test_native_response_is_independently_validated(binary, monkeypatch):
         native_jobshop(tiny(), warm, Budget.seconds(1), 0, executable=binary)
 
 
-@pytest.mark.parametrize("policy", ["adjacent", "critical_blocks"])
+@pytest.mark.parametrize("policy", ["adjacent", "critical_blocks", "critical_boundary"])
 def test_native_search_and_sdk_paths_reach_known_optimum(binary, policy):
     data = tiny()
     warm = [(0, 0), (0, 4), (0, 2), (0, 5)]

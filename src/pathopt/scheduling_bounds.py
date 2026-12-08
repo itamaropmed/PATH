@@ -6,22 +6,41 @@ from .errors import ValidationError
 from .models import Status
 
 
-def at_makespan_bound(model, adapter, problem, bound):
+def current_makespan_bound(bound, source, problem):
+    if source is None:
+        return bound
+    exact = source.certified_makespan(problem.fingerprint)
+    if exact is None:
+        return bound
+    if type(exact) is not int or exact < bound:
+        raise ValidationError("complete-model certificate contradicts original makespan bound")
+    return exact
+
+
+def at_makespan_bound(model, adapter, problem, bound, *, source=None):
     def reached(_elapsed, paths, report):
-        if report.raw.get("makespan") != bound:
+        current = current_makespan_bound(bound, source, problem)
+        if report.raw.get("makespan") != current:
             return False
         # A reporting plugin alone cannot establish the original schedule's value.
         actual = model.evaluate(adapter.reconstruct(problem, paths))
-        if actual < bound:
+        if actual < current:
             raise ValidationError("original makespan lower bound contradicts feasible schedule")
-        return actual == bound
+        return actual == current
 
     return reached
 
 
-def finish_makespan(result, model, adapter, problem, bound, started, *, cancel=None):
+def finish_makespan(result, model, adapter, problem, bound, started, *, cancel=None, source=None):
+    analytic = bound
+    bound = current_makespan_bound(bound, source, problem)
     diagnostics = dict(result.diagnostics)
+    if source is not None:
+        diagnostics["cooperative_jobshop"] = source.diagnostics
     diagnostics["original_makespan_bound"] = {"value": bound, "direction": "lower", "scope": "global"}
+    diagnostics["original_makespan_bound"]["provider"] = (
+        "cpsat_complete_improvement_model" if bound != analytic else "analytic"
+    )
     extra = {"diagnostics": diagnostics}
     if result.status == Status.FEASIBLE and not result.errors and result.selected:
         actual = model.evaluate(adapter.reconstruct(problem, result.selected))

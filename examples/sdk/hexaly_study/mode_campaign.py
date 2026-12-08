@@ -119,6 +119,9 @@ def _trial(template, path, method, seconds, workers, seed):
             "PATH jobshop blocks",
             "PATH jobshop blocks full budget",
             "PATH jobshop blocks checkpointed",
+            "PATH cooperative",
+            "PATH cooperative strict",
+            "PATH cooperative CP-only",
         ):
             adapter = ModeAdapter(data.model)
 
@@ -144,6 +147,16 @@ def _trial(template, path, method, seconds, workers, seed):
                                 "PATH jobshop blocks checkpointed",
                             )
                             else "adjacent"
+                        },
+                    ),
+                )
+            if method in ("PATH cooperative", "PATH cooperative strict", "PATH cooperative CP-only"):
+                options["generators"] = (
+                    PluginSpec(
+                        name="mode_schedule_jobshop_cooperative",
+                        parameters={
+                            "native_fraction": 0 if method == "PATH cooperative CP-only" else 0.2,
+                            "strict_improvement": method == "PATH cooperative strict",
                         },
                     ),
                 )
@@ -183,7 +196,13 @@ def _trial(template, path, method, seconds, workers, seed):
                 budget.remaining,
                 workers=workers,
                 seed=seed,
-                continuous=method != "PATH jobshop blocks checkpointed",
+                continuous=method
+                not in (
+                    "PATH jobshop blocks checkpointed",
+                    "PATH cooperative",
+                    "PATH cooperative strict",
+                    "PATH cooperative CP-only",
+                ),
                 initial=common,
                 on_incumbent=capture,
                 native_flow=method == "PATH native",
@@ -259,6 +278,9 @@ def main():
             "PATH jobshop blocks",
             "PATH jobshop blocks full budget",
             "PATH jobshop blocks checkpointed",
+            "PATH cooperative",
+            "PATH cooperative strict",
+            "PATH cooperative CP-only",
             "CP-SAT",
             "Hexaly",
             "Hexaly structured",

@@ -153,4 +153,5 @@ def test_finished_seed_no_longer_consumes_active_generator_allowance():
     )
     assert data.evaluate(result.solution) == 1
     assert len(allowances) >= 2
-    assert max(allowances[1:]) > 1.5 * allowances[0]
+    # Unused seed time is now returned within the first checkpoint as well.
+    assert min(allowances[:2]) > 0.5

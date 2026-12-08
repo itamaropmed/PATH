@@ -298,6 +298,9 @@ class ModeScheduleModel(Spec):
         from .jobshop_native import JobShopNativeGenerator
 
         registry.register("generator", "mode_schedule_jobshop_native", JobShopNativeGenerator)
+        from .jobshop_cooperative import JobShopCooperativeGenerator
+
+        registry.register("generator", "mode_schedule_jobshop_cooperative", JobShopCooperativeGenerator)
         problem = ProblemSpec(
             id=self.id,
             family="mode_schedule",
@@ -369,6 +372,8 @@ class ModeScheduleModel(Spec):
         native_flow=False,
         native_executable=None,
         stop_when_proven=True,
+        jobshop_cooperative=False,
+        checkpoint_interval_s=None,
     ):
         """Solve with the default portfolio or application-registered generation/selection plugins.
 
@@ -390,6 +395,10 @@ class ModeScheduleModel(Spec):
         from .engine import Optimizer
         from .registry import default_registry
 
+        if type(jobshop_cooperative) is not bool:
+            raise ConfigurationError("jobshop_cooperative must be boolean")
+        if jobshop_cooperative and (native_flow or generators is not None):
+            raise ConfigurationError("choose jobshop_cooperative or native_flow/explicit generators")
         registry = registry.fork() if registry is not None else default_registry()
         problem, certificate_adapter = certificate_model.problem(registry)
         from .flow_search import flow_structure
@@ -402,7 +411,18 @@ class ModeScheduleModel(Spec):
             from .flow_native import executable_path
 
             native_executable = executable_path(native_executable)
-        if generators is None:
+        certificate_source = None
+        if jobshop_cooperative:
+            from .jobshop_cooperative import JobShopCooperativeGenerator
+            from .jobshop_native import structure
+
+            structure(certificate_model)
+            certificate_source = JobShopCooperativeGenerator(executable=native_executable)
+            registry.register(
+                "generator", "mode_schedule_jobshop_cooperative_run", lambda: certificate_source
+            )
+            generation = [PluginSpec(name="mode_schedule_jobshop_cooperative_run")]
+        elif generators is None:
             if native_flow:
                 generation = [
                     PluginSpec(name="mode_schedule_flow_native", parameters={"executable": native_executable})
@@ -413,6 +433,22 @@ class ModeScheduleModel(Spec):
                     generation.insert(0, PluginSpec(name="mode_schedule_flow"))
         else:
             generation = list(generators)
+        if certificate_source is None:
+            cooperative_specs = [
+                spec for spec in generation if spec.name == "mode_schedule_jobshop_cooperative"
+            ]
+            if cooperative_specs:
+                if len(cooperative_specs) != 1 or cooperative_specs[0].execution == "process":
+                    raise ConfigurationError("one inline cooperative proof source is supported per solve")
+                from .jobshop_cooperative import JobShopCooperativeGenerator
+                from .jobshop_native import structure
+
+                structure(certificate_model)
+                spec = cooperative_specs[0]
+                certificate_source = JobShopCooperativeGenerator(**spec.parameters)
+                registry.replace(
+                    "generator", "mode_schedule_jobshop_cooperative", lambda **kwargs: certificate_source
+                )
         if initial is not None:
             self.evaluate(initial)
             owned = [[mode, start] for mode, start in initial]
@@ -420,12 +456,23 @@ class ModeScheduleModel(Spec):
         remaining = seconds - (monotonic() - started)
         if remaining <= 0:
             raise BudgetExpired("scheduling setup exhausted the solve budget")
+        if checkpoint_interval_s is not None and (
+            type(checkpoint_interval_s) not in (int, float)
+            or not math.isfinite(checkpoint_interval_s)
+            or checkpoint_interval_s <= 0
+        ):
+            raise ConfigurationError("checkpoint_interval_s must be finite and positive")
+        interval = (
+            checkpoint_interval_s
+            if checkpoint_interval_s is not None
+            else (min(12, seconds) if certificate_source is not None else min(8, max(1, seconds / 4)))
+        )
         config = SolveConfig(
             time_limit_s=remaining,
             workers=workers,
             seed=seed,
             alpha=alpha if alpha is not None else 8 * len(problem.partitions),
-            checkpoint_interval_s=min(8, max(1, seconds / 4)),
+            checkpoint_interval_s=interval,
             selection_fraction=0.25,
             scheduler="asynchronous" if continuous else "checkpointed",
             capture_hypergraph=capture_hypergraph,
@@ -441,16 +488,89 @@ class ModeScheduleModel(Spec):
             full_budget=True,
             on_incumbent=on_incumbent,
             cancel=cancel,
-            stop_when=at_makespan_bound(certificate_model, certificate_adapter, problem, original_bound)
+            stop_when=at_makespan_bound(
+                certificate_model, certificate_adapter, problem, original_bound, source=certificate_source
+            )
             if stop_when_proven
             else None,
         )
         return finish_makespan(
-            result, certificate_model, certificate_adapter, problem, original_bound, started, cancel=cancel
+            result,
+            certificate_model,
+            certificate_adapter,
+            problem,
+            original_bound,
+            started,
+            cancel=cancel,
+            source=certificate_source,
         )
 
 
-def mode_cp_model(data, budget, warm=None):
+def fixed_jobshop_cp_model(data, budget, warm=None):
+    """Complete fixed-machine encoding with mandatory intervals and precedence windows.
+
+    A validated incumbent can cap the horizon because a makespan minimizer
+    never needs a worse schedule. No machine order or operation start is fixed.
+    """
+    from .jobshop_native import structure
+
+    resources, owners = structure(data)
+    predecessors, successors, order = data.indexed()
+    durations = [task.modes[0].duration for task in data.tasks]
+    horizon = min(data.horizon, data.evaluate(warm)) if warm is not None else data.horizon
+    head, tail = [0] * len(durations), [0] * len(durations)
+    for i in order:
+        budget.check()
+        head[i] = max((head[j] + durations[j] for j in predecessors[i]), default=0)
+    for i in reversed(order):
+        tail[i] = durations[i] + max((tail[j] for j in successors[i]), default=0)
+    model = cp_model.CpModel()
+    starts, ends, intervals = [], [], [[] for _ in resources]
+    for i, task in enumerate(data.tasks):
+        budget.check()
+        latest = horizon - tail[i]
+        if latest < head[i]:
+            model.add(False)
+        start = model.new_int_var(head[i], max(head[i], latest), "start_" + task.id)
+        end = model.new_int_var(
+            head[i] + durations[i], max(head[i] + durations[i], horizon), "end_" + task.id
+        )
+        intervals[owners[i]].append(model.new_interval_var(start, durations[i], end, "interval_" + task.id))
+        starts.append(start)
+        ends.append(end)
+    for i, row in enumerate(predecessors):
+        for j in row:
+            budget.check()
+            model.add(starts[i] >= ends[j])
+    load = [0] * len(resources)
+    for i, duration in enumerate(durations):
+        budget.check()
+        load[owners[i]] += duration
+    bound = max(max(load, default=0), max(tail, default=0))
+    for row in intervals:
+        budget.check()
+        model.add_no_overlap(row)
+    if bound > horizon:
+        model.add(False)
+    makespan = model.new_int_var(min(bound, horizon), horizon, "makespan")
+    model.add_max_equality(makespan, ends)
+    model.minimize(makespan)
+    zero = model.new_constant(0)
+    modes = [zero for _ in starts]
+    if warm is not None:
+        for i, (_, start) in enumerate(warm):
+            model.add_hint(starts[i], start)
+            model.add_hint(ends[i], start + durations[i])
+        model.add_hint(makespan, horizon)
+    return model, starts, modes, makespan
+
+
+def mode_cp_model(data, budget, warm=None, *, compact_jobshop=False):
+    if compact_jobshop:
+        try:
+            return fixed_jobshop_cp_model(data, budget, warm)
+        except UnsupportedFeature:
+            pass  # Other scheduling variants retain the complete general encoding.
     horizon = data.horizon
     model = cp_model.CpModel()
     starts = []

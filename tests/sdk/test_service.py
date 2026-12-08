@@ -352,7 +352,7 @@ def test_rcpsp_service_rejects_unregistered_strategy_before_queue(service):
             client.submit("rcpsp", "3 1", seconds=1, **kwargs)
 
 
-@pytest.mark.parametrize("strategy", ["python", "blocks"])
+@pytest.mark.parametrize("strategy", ["python", "blocks", "boundary"])
 @pytest.mark.parametrize("format", ["taillard", "mode_json"])
 def test_jobshop_service_validates_original_solution_and_scoped_bound(service, monkeypatch, strategy, format):
     from pathopt.jobshop_native import lower_bound
@@ -392,3 +392,30 @@ def test_jobshop_service_refuses_variants_and_client_executables(service):
     )
     assert job["status"] == "failed" and "one mode" in job["error"]
     assert job["best_objective"] is None and "proof_scope" not in job
+
+
+def test_cooperative_service_reports_complete_model_bound_beyond_machine_work_bound(service, monkeypatch):
+    from pathopt.schedule_templates import flexible_jobs
+    from pathopt.jobshop_native import lower_bound
+
+    root = Path(__file__).resolve().parents[2] / "native/pathopt-core/target/release"
+    monkeypatch.setenv("PATHOPT_JOBSHOP_BIN", str(root / "pathopt-jobshop"))
+    model = flexible_jobs([[[(0, 2)], [(1, 2)]], [[(0, 2)], [(1, 2)]]], 2)
+    assert lower_bound(model) == 4
+    url, _ = service
+    client = Client(url, token="secret")
+    result = client.wait(
+        client.submit(
+            "jobshop",
+            model.model_dump_json(),
+            seconds=3,
+            workers=2,
+            format="mode_json",
+            strategy="cooperative",
+        ),
+        timeout=30,
+    )
+    assert result["status"] == "completed", result
+    assert model.evaluate([tuple(p) for p in result["solution"]["points"]]) == 6
+    assert result["proof_scope"] == "global" and result["bound"] == 6
+    assert result["diagnostics"]["cooperative_jobshop"]["proof_backend"] == "cpsat_complete_improvement_model"

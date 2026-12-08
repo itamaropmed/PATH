@@ -19,6 +19,7 @@ enum Policy {
     #[default]
     Adjacent,
     CriticalBlocks,
+    CriticalBoundary,
 }
 #[derive(Serialize, Clone)]
 struct Improvement {
@@ -304,6 +305,44 @@ impl Workspace {
             .count();
         Some((cost, critical, self.head.iter().map(|&v| v as u128).sum()))
     }
+    // Compact boundary swaps across the entire critical graph. Exact DAG
+    // evaluation still decides feasibility and cost; no approximate score or
+    // single critical-path assumption can discard a feasible incumbent.
+    fn boundary_moves(&self, r: &Request, orders: &[Vec<usize>], cost: i64) -> Vec<Move> {
+        let mut moves = vec![];
+        for (m, order) in orders.iter().enumerate() {
+            let mut begin = 0;
+            while begin + 1 < order.len() {
+                let mut end = begin;
+                while end + 1 < order.len() {
+                    let (a, b) = (order[end], order[end + 1]);
+                    if self.head[a] + self.tail[a] != cost
+                        || self.head[b] + self.tail[b] != cost
+                        || self.head[a] + r.durations[a] != self.head[b]
+                    {
+                        break;
+                    }
+                    end += 1;
+                }
+                if end > begin {
+                    moves.push(Move {
+                        m,
+                        from: begin,
+                        to: begin + 1,
+                    });
+                    if end > begin + 1 {
+                        moves.push(Move {
+                            m,
+                            from: end - 1,
+                            to: end,
+                        });
+                    }
+                }
+                begin = end + 1;
+            }
+        }
+        moves
+    }
     fn moves(&self, r: &Request, orders: &[Vec<usize>], cost: i64, rng: &mut Rng) -> Vec<Move> {
         let mut moves = vec![];
         for (m, order) in orders.iter().enumerate() {
@@ -460,7 +499,11 @@ fn critical_blocks(r: Request) -> Result<Response, String> {
         iterations: 0,
         evaluations: 0,
         restarts: 0,
-        policy: "critical_blocks",
+        policy: if r.policy == Policy::CriticalBoundary {
+            "critical_boundary"
+        } else {
+            "critical_blocks"
+        },
     };
     let mut work = Workspace::new(&r);
     let mut rng = Rng(r.seed.wrapping_add(0x9e3779b97f4a7c15));
@@ -487,7 +530,12 @@ fn critical_blocks(r: Request) -> Result<Response, String> {
             elite.sort_by_key(|e| e.0);
             elite.truncate(8);
         }
-        let moves = work.moves(&r, &current, score.0, &mut rng);
+        let moves = if r.policy == Policy::CriticalBoundary && !output.iterations.is_multiple_of(32)
+        {
+            work.boundary_moves(&r, &current, score.0)
+        } else {
+            work.moves(&r, &current, score.0, &mut rng)
+        };
         let mut winner: Option<(Score, Move)> = None;
         let mut equal = 0;
         output.iterations += 1;
@@ -616,7 +664,7 @@ pub fn solve(r: Request) -> Result<Response, String> {
     if seen.iter().any(|v| !*v) {
         return Err("unassigned operation".into());
     }
-    if r.policy == Policy::CriticalBlocks {
+    if r.policy != Policy::Adjacent {
         critical_blocks(r)
     } else {
         legacy(r)
@@ -700,7 +748,8 @@ mod tests {
                 assert_eq!(work.evaluate(&r, &orders, deadline).map(|s| s.0), reference);
                 if let Some(cost) = reference {
                     assert!(work.head.iter().zip(&work.tail).all(|(h, t)| h + t <= cost));
-                    let moves = work.moves(&r, &orders, cost, &mut Rng(17));
+                    let mut moves = work.moves(&r, &orders, cost, &mut Rng(17));
+                    moves.extend(work.boundary_moves(&r, &orders, cost));
                     for movement in moves {
                         let old = orders.clone();
                         movement.apply(&mut orders);
@@ -717,36 +766,42 @@ mod tests {
     }
     #[test]
     fn restarts_and_returned_improvements_preserve_original_machine_and_precedence_rules() {
-        let r = example(Policy::CriticalBlocks);
-        let output = solve(r).unwrap();
-        let check = example(Policy::CriticalBlocks);
-        let mut previous = i64::MAX;
-        for event in output.improvements {
-            assert_eq!(oracle(&check, &event.orders), Some(event.objective));
-            assert!(event.objective <= previous);
-            previous = event.objective;
-            for (m, row) in event.orders.iter().enumerate() {
-                for i in row {
-                    assert!(check.orders[m].contains(i));
+        for policy in [Policy::CriticalBlocks, Policy::CriticalBoundary] {
+            let r = example(policy);
+            let output = solve(r).unwrap();
+            let check = example(Policy::CriticalBlocks);
+            let mut previous = i64::MAX;
+            for event in output.improvements {
+                assert_eq!(oracle(&check, &event.orders), Some(event.objective));
+                assert!(event.objective <= previous);
+                previous = event.objective;
+                for (m, row) in event.orders.iter().enumerate() {
+                    for i in row {
+                        assert!(check.orders[m].contains(i));
+                    }
                 }
             }
-        }
-        assert_eq!(previous, 3);
-        let mut work = Workspace::new(&check);
-        let owner = vec![0, 1, 1, 0];
-        let mut rng = Rng(19);
-        let deadline = Instant::now() + Duration::from_secs(3);
-        for _ in 0..50 {
-            let orders = construct(&check, &owner, &work, &mut rng, deadline).unwrap();
-            assert_eq!(
-                work.evaluate(&check, &orders, deadline).map(|s| s.0),
-                oracle(&check, &orders)
-            );
+            assert_eq!(previous, 3);
+            let mut work = Workspace::new(&check);
+            let owner = vec![0, 1, 1, 0];
+            let mut rng = Rng(19);
+            let deadline = Instant::now() + Duration::from_secs(3);
+            for _ in 0..50 {
+                let orders = construct(&check, &owner, &work, &mut rng, deadline).unwrap();
+                assert_eq!(
+                    work.evaluate(&check, &orders, deadline).map(|s| s.0),
+                    oracle(&check, &orders)
+                );
+            }
         }
     }
     #[test]
     fn zero_budget_and_invalid_inputs_keep_the_contract() {
-        for policy in [Policy::Adjacent, Policy::CriticalBlocks] {
+        for policy in [
+            Policy::Adjacent,
+            Policy::CriticalBlocks,
+            Policy::CriticalBoundary,
+        ] {
             let mut r = example(policy);
             r.time_limit_ms = 0;
             let out = solve(r).unwrap();

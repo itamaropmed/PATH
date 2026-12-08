@@ -208,12 +208,17 @@ def _jobshop(text, params, seconds, workers, seed, report):
 
     strategy = params.get("strategy", "python")
     options = {}
-    if strategy != "python":
+    if strategy == "cooperative":
+        options["jobshop_cooperative"] = True
+        options["native_executable"] = params.get("executable")
+    elif strategy != "python":
         options["generators"] = (
             PluginSpec(
                 name="mode_schedule_jobshop_native",
                 parameters={
-                    "policy": "critical_blocks" if strategy == "blocks" else "adjacent",
+                    "policy": {"blocks": "critical_blocks", "boundary": "critical_boundary"}.get(
+                        strategy, "adjacent"
+                    ),
                     "executable": params.get("executable"),
                 },
             ),
@@ -226,6 +231,7 @@ def _jobshop(text, params, seconds, workers, seed, report):
         raise RuntimeError("job-shop optimization failed: " + "; ".join(result.errors))
     points = adapter.reconstruct(None, result.selected) if result.selected else None
     objective = model.evaluate(points) if points is not None else None
+    bound = max(bound, result.diagnostics.get("original_makespan_bound", {}).get("value", bound))
     return {
         "objective": objective,
         "solution": {"points": points, "task_ids": [t.id for t in model.tasks]}
@@ -444,7 +450,13 @@ class JobManager:
         if set(params) - set(FAMILIES[family].parameters):
             raise ValueError("unknown parameters for " + family)
         if family == "jobshop":
-            if params.get("strategy", "python") not in ("python", "native", "blocks"):
+            if params.get("strategy", "python") not in (
+                "python",
+                "native",
+                "blocks",
+                "boundary",
+                "cooperative",
+            ):
                 raise ValueError("unknown job-shop strategy")
             if params.get("format", "taillard") not in ("taillard", "mode_json"):
                 raise ValueError("unsupported job-shop format")

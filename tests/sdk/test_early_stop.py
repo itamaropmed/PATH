@@ -358,3 +358,43 @@ def test_all_already_buffered_partitions_are_admitted_after_slice_expiry(knapsac
     assert not result.errors and len(result.selected) == 3 and result.objective.value == 9
     assert result.bank_counts["active"] == 6 and result.proof_scope == "bank"
     assert result.stop_reason == "generator_exhausted"
+
+
+def test_fast_seed_returns_unused_generation_allowance_in_the_same_checkpoint(tmp_path, monkeypatch):
+    import time
+
+    clock = [1000.0]
+    observed = []
+    problem, registry, config = setup(tmp_path)
+
+    class Seed:
+        cooperative = True
+        exhausted = True
+
+        def generate(self, ctx, budget):
+            observed.append(("seed", budget.remaining))
+            clock[0] += 2.0
+            yield SolutionProposal(paths=(next(iter(ctx.adapter.catalog(ctx.problem))),))
+
+    class Probe:
+        cooperative = True
+        exhausted = True
+
+        def generate(self, ctx, budget):
+            observed.append(("probe", budget.remaining))
+            return iter(())
+
+    registry.register("generator", "fast_seed", Seed)
+    registry.register("generator", "remaining_probe", Probe)
+    config = config.model_copy(
+        update={
+            "time_limit_s": 100,
+            "checkpoint_interval_s": 20,
+            "selection_fraction": 0.25,
+            "generators": (PluginSpec(name="fast_seed"), PluginSpec(name="remaining_probe")),
+        }
+    )
+    monkeypatch.setattr(time, "monotonic", lambda: clock[0])
+    result = Optimizer(registry).solve(problem, config)
+    assert not result.errors and result.selected and result.stop_reason == "generator_exhausted"
+    assert observed == [("seed", 7.5), ("probe", 13.0)]

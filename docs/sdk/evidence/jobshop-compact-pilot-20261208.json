@@ -1,0 +1,73 @@
+{
+  "scope": "Local single-seed development probe only",
+  "trials": [
+    {
+      "instance": "ft10",
+      "compact": false,
+      "variables": 401,
+      "constraints": 613,
+      "build_s": 0.005666667013429105,
+      "elapsed_s": 1.3488720000023022,
+      "objective": 930,
+      "status": "OPTIMAL",
+      "input_sha256": "83c2158b2ac80ce8545deba9827afa7a6cd97a0a497d72135c5632afbc69d7c3"
+    },
+    {
+      "instance": "ft10",
+      "compact": true,
+      "variables": 202,
+      "constraints": 201,
+      "build_s": 0.0020729999523609877,
+      "elapsed_s": 1.380111207952723,
+      "objective": 930,
+      "status": "OPTIMAL",
+      "input_sha256": "83c2158b2ac80ce8545deba9827afa7a6cd97a0a497d72135c5632afbc69d7c3"
+    },
+    {
+      "instance": "ft20",
+      "compact": false,
+      "variables": 401,
+      "constraints": 593,
+      "build_s": 0.0034319160040467978,
+      "elapsed_s": 0.9279495410155505,
+      "objective": 1165,
+      "status": "OPTIMAL",
+      "input_sha256": "e1b1762714f2eabd89a6a44db0f29ef58044eaffe07ef3229f1adee78f33a3b2"
+    },
+    {
+      "instance": "ft20",
+      "compact": true,
+      "variables": 202,
+      "constraints": 186,
+      "build_s": 0.0016412499826401472,
+      "elapsed_s": 1.1258133340161294,
+      "objective": 1165,
+      "status": "OPTIMAL",
+      "input_sha256": "e1b1762714f2eabd89a6a44db0f29ef58044eaffe07ef3229f1adee78f33a3b2"
+    },
+    {
+      "instance": "la36",
+      "compact": false,
+      "variables": 901,
+      "constraints": 1368,
+      "build_s": 0.008147333050146699,
+      "elapsed_s": 1.4670130830490962,
+      "objective": 1268,
+      "status": "OPTIMAL",
+      "input_sha256": "6273e479ae2f24bdcdcb0ea32f25f256cff45721c666fa2f34a3ed41422187d6"
+    },
+    {
+      "instance": "la36",
+      "compact": true,
+      "variables": 452,
+      "constraints": 451,
+      "build_s": 0.003470042021945119,
+      "elapsed_s": 1.6934728340711445,
+      "objective": 1268,
+      "status": "OPTIMAL",
+      "input_sha256": "6273e479ae2f24bdcdcb0ea32f25f256cff45721c666fa2f34a3ed41422187d6"
+    }
+  ],
+  "source_sha256": "6850476ef2e31d9f569c1769a4bdc6ec87bab9246c2258d88e2395cf376929eb",
+  "note": "The pilot explicitly selected compact=False/True; the default was subsequently left False. Search times are single-seed local observations."
+}

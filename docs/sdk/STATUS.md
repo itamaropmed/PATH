@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.11 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.12 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -240,3 +240,12 @@ masters are reaped before return. [Semantics and targeted ablation](early-stoppi
 The completed [90-trial job-shop comparison](jobshop-search.md) retains its CP-SAT losses and
 tradeoffs against default PATH. Neither that study nor early stopping establishes all-family
 competitiveness. Catalogue runner coverage remains 16/76; the HTTP service supports five families.
+
+
+## 0.2.12 cooperative job-shop search
+
+Run-owned complete-model CP certificates, reusable within-checkpoint generation time, configurable
+checkpoint intervals, opt-in Rust boundary moves and a compact original job-shop encoding are
+implemented. [Job-shop usage, evidence and limitations](jobshop-cooperative.md) retain the CP-only
+ablation and mixed native/compact outcomes. Existing defaults are preserved. This does not change
+the sixteen-runner catalogue coverage or close the sixty implementation gaps.

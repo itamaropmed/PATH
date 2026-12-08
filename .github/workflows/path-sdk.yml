@@ -32,6 +32,7 @@ jobs:
       - run: python examples/sdk/blackbox.py
       - run: python examples/sdk/client_onboarding.py
       - run: python examples/sdk/mode_schedule.py
+      - run: python examples/sdk/jobshop_cooperative.py
       - run: python examples/sdk/project_model.py
       - run: python examples/sdk/project_model.py --custom
       - run: python examples/sdk/algebraic_model.py

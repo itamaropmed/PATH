@@ -318,15 +318,17 @@ class Optimizer:
                     raise ValidationError("plugin mutated the running problem")
                 tick = search_budget.child(config.checkpoint_interval_s)
                 generation_seconds = tick.remaining * (1 - config.selection_fraction)
+                generation_deadline = time.monotonic() + generation_seconds
                 active_generators = [
                     (gi, generator)
                     for gi, generator in enumerate(generators)
                     if gi not in attempted_generators or getattr(generator, "exhausted", False) is not True
                 ]
-                for gi, generator in active_generators:
-                    if tick.expired:
+                for position, (gi, generator) in enumerate(active_generators):
+                    remaining_generation = max(0.0, generation_deadline - time.monotonic())
+                    if tick.expired or remaining_generation <= 0:
                         break
-                    child = tick.child(generation_seconds / len(active_generators))
+                    child = tick.child(remaining_generation / (len(active_generators) - position))
                     child.workers = generation_workers
                     attempted_generators.add(gi)
                     state = dict(context.state)
@@ -387,6 +389,7 @@ class Optimizer:
                 state_check = getattr(adapter, "validate_search_state", None)
                 if callable(state_check):
                     state_check(problem)
+                check_target()  # A complete-model proof can arrive without a new incumbent value.
                 if binder:
                     binder(budget)
                 context = replace(context, incumbent=snapshot(incumbent), bank=bank.candidates)
