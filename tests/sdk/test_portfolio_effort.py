@@ -201,3 +201,21 @@ def test_legacy_checkpoint_remains_supported_for_legacy_reward_modes(context, mo
         legacy.pop(key)
     g.restore_state(legacy)
     assert g.trials == [1] and g.worker_seconds == g.elapsed
+
+
+def test_huge_numeric_configuration_and_checkpoint_counts_fail_clearly(context, monkeypatch):
+    huge = 10**1000
+    for kwargs in (
+        {"exploration": huge},
+        {"effort_floor_s": huge},
+        {"reward_mode": "improvement_rate", "phase_scales": [huge]},
+    ):
+        with pytest.raises(ConfigurationError):
+            PortfolioGenerator(**kwargs)
+    g, ctx, _, _, _, budget = setup(context, monkeypatch)
+    list(g.generate(ctx, budget))
+    before = g.checkpoint_state()
+    for patch in ({"trials": [huge]}, {"rewards": [huge]}, {"feedback_events": huge}):
+        with pytest.raises(CheckpointError):
+            g.restore_state({**deepcopy(before), **patch})
+        assert g.checkpoint_state() == before

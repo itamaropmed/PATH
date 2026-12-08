@@ -11,6 +11,15 @@ from .errors import CheckpointError, ConfigurationError, UnsupportedFeature, Val
 from .models import PathCandidate, PluginSpec, SolutionProposal
 
 
+def _finite_number(value):
+    if type(value) not in (int, float):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def require_operators(adapter, *names):
     missing = [n for n in names if not callable(getattr(adapter, n, None))]
     if missing:
@@ -157,12 +166,12 @@ class PortfolioGenerator:
     ):
         if (
             type(exploration) not in (int, float)
-            or not math.isfinite(exploration)
+            or not _finite_number(exploration)
             or exploration < 0
             or type(recent_limit) is not int
             or recent_limit < 1
             or type(effort_floor_s) not in (int, float)
-            or not math.isfinite(effort_floor_s)
+            or not _finite_number(effort_floor_s)
             or effort_floor_s <= 0
         ):
             raise ConfigurationError("invalid portfolio configuration")
@@ -171,7 +180,7 @@ class PortfolioGenerator:
         if phase_scales is not None and (
             not isinstance(phase_scales, (list, tuple))
             or not phase_scales
-            or any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0 for v in phase_scales)
+            or any(not _finite_number(v) or v <= 0 for v in phase_scales)
         ):
             raise ConfigurationError("phase_scales must contain finite positive values")
         if (reward_mode == "improvement_rate") != (phase_scales is not None):
@@ -256,11 +265,9 @@ class PortfolioGenerator:
         if (
             not isinstance(trials, list)
             or len(trials) != n
-            or any(type(v) is not int or v < 0 for v in trials)
+            or any(type(v) is not int or not 0 <= v < 2**63 for v in trials)
             or any(
-                not isinstance(row, list)
-                or len(row) != n
-                or any(type(v) not in (int, float) or not math.isfinite(v) or v < 0 for v in row)
+                not isinstance(row, list) or len(row) != n or any(not _finite_number(v) or v < 0 for v in row)
                 for row in (rewards, elapsed, effort)
             )
             or not isinstance(recent, list)
@@ -275,7 +282,7 @@ class PortfolioGenerator:
             or (not children and any(trials))
             or type(events) is not int
             or type(credited) is not int
-            or not 0 <= credited <= events
+            or not 0 <= credited <= events < 2**63
         ):
             raise CheckpointError("invalid portfolio accounting or child state")
         # Commit only after all outer state has passed validation. Children are
@@ -385,7 +392,7 @@ class PortfolioGenerator:
                 and len(feedback.previous_phase_values) != len(feedback.phase_values)
             )
             or any(
-                type(v) not in (int, float) or not math.isfinite(v)
+                not _finite_number(v)
                 for row in (feedback.phase_values, feedback.previous_phase_values)
                 for v in row
             )
