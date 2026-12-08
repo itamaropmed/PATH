@@ -454,7 +454,7 @@ class JobManager:
         if not isinstance(body, dict) or self.stopped.is_set():
             raise ValueError("service is closed or submission is not an object")
         family = body.get("family")
-        if family not in FAMILIES:
+        if not isinstance(family, str) or family not in FAMILIES:
             raise ValueError(f"unknown family {family!r}; available: {sorted(FAMILIES)}")
         text = body.get("instance")
         if not isinstance(text, str) or not text.strip():

@@ -243,3 +243,14 @@ def test_malformed_content_length_gets_a_json_error(tmp_path):
         server.shutdown()
         manager.close()
         server.server_close()
+
+
+@pytest.mark.parametrize("family", [[], {}, 42, None])
+def test_malformed_family_is_a_validation_error(family):
+    manager = JobManager(max_workers=1)
+    try:
+        with pytest.raises(ValueError, match="unknown family"):
+            manager.submit({"family": family, "instance": "not admitted"})
+        assert not manager.jobs
+    finally:
+        manager.close()

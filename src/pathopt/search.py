@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import sys
 import time
 from collections import Counter, defaultdict, deque
 from copy import deepcopy
@@ -169,7 +170,7 @@ class PortfolioGenerator:
             or not _finite_number(exploration)
             or exploration < 0
             or type(recent_limit) is not int
-            or recent_limit < 1
+            or not 1 <= recent_limit <= sys.maxsize
             or type(effort_floor_s) not in (int, float)
             or not _finite_number(effort_floor_s)
             or effort_floor_s <= 0

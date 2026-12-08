@@ -206,6 +206,7 @@ def test_legacy_checkpoint_remains_supported_for_legacy_reward_modes(context, mo
 def test_huge_numeric_configuration_and_checkpoint_counts_fail_clearly(context, monkeypatch):
     huge = 10**1000
     for kwargs in (
+        {"recent_limit": huge},
         {"exploration": huge},
         {"effort_floor_s": huge},
         {"reward_mode": "improvement_rate", "phase_scales": [huge]},
