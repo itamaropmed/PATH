@@ -300,3 +300,17 @@ engine-owned copied selector snapshot in the existing executor thread. All origi
 validation and actual-eviction/reinsertion assertions remain. Real spawned-process overlap, isolation
 and cleanup are covered separately. No solver code or benchmark scores were changed by this test fix.
 The original failure is not reclassified as a passing result.
+
+
+Final release-validation commit `6f07996` passed both workflows: **524 Python tests (17 licensed
+opt-in skips), 36 Rust tests (one manual profile ignored)**, lint/format/Clippy, every configured
+example including durable HTTP recovery and effort allocation, and clean installation/wheel checks.
+[Push CI](https://github.com/itamaropmed/PATH/actions/runs/48001033541),
+[PR CI](https://github.com/itamaropmed/PATH/actions/runs/48001023822). The failed intermediate
+run remains linked above. All 45 allocation-study final schedules passed original-input replay.
+
+A local Python 3.14 wheel was built from the final production source and loaded independently of
+the editable checkout. Its new portfolio/checkpoint and journal APIs passed smoke checks. Wheel
+SHA-256: `b9e63310a36e53d6ac3b7faf5e5cc171d53af81d1bb54e300deb277d07674858`.
+Native executables remain separately built optional backends. No production deployment, private
+BL/Reuth parity, general dual pricing or all-76 superiority is established by this release.
