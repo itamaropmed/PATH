@@ -34,6 +34,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .job_store import JobStoreError, SQLiteJobStore
+
 API_VERSION = "v1"
 MAX_BODY = 64 * 1024 * 1024
 
@@ -354,6 +356,7 @@ class Job:
     result: dict | None = None
     incumbent: dict | None = None
     error: str | None = None
+    recovery: dict | None = None
     process: object = None
     group_ready: object = None
     group_stopped: bool = False
@@ -366,6 +369,7 @@ class Job:
         out = {
             "id": self.id,
             "family": self.family,
+            "parameters": deepcopy(self.params),
             "status": self.status,
             "seconds": self.seconds,
             "workers": self.workers,
@@ -377,6 +381,8 @@ class Job:
             "trace": deepcopy(self.trace),
             "error": self.error,
         }
+        if self.recovery is not None:
+            out["recovery"] = deepcopy(self.recovery)
         if self.result:
             out["proof_scope"] = self.result.get("proof_scope", "none")
             out["diagnostics"] = deepcopy(self.result.get("diagnostics", {}))
@@ -393,7 +399,7 @@ class Job:
 
 
 class JobManager:
-    def __init__(self, max_workers=None, max_seconds=3600.0, grace_seconds=5.0):
+    def __init__(self, max_workers=None, max_seconds=3600.0, grace_seconds=5.0, job_store=None):
         self.max_workers = (os.cpu_count() or 1) if max_workers is None else max_workers
         if type(self.max_workers) is not int or self.max_workers < 1:
             raise ValueError("max_workers must be a positive integer")
@@ -418,11 +424,33 @@ class JobManager:
         self.lock = threading.Lock()
         self.ctx = mp.get_context("spawn")
         self.stopped = threading.Event()
+        self.storage_error = None
+        self.store = SQLiteJobStore(job_store) if job_store is not None else None
+        if self.store is not None:
+            try:
+                for record in self.store.load():
+                    if record.family not in FAMILIES:
+                        raise JobStoreError("stored job family is not supported")
+                    fields = record.model_dump(exclude={"schema_version", "sdk_version"})
+                    job = Job(text="", **fields)
+                    job.recovery = {"stored_sdk_version": record.sdk_version, "revalidated": False}
+                    self.jobs[job.id] = job
+                # Validate every record before changing any recovered snapshot.
+                for job in self.jobs.values():
+                    if job.status in ("queued", "running"):
+                        job.status, job.finished = "failed", time.time()
+                        job.error = "service restart interrupted this job; automatic resume is disabled"
+                        self.store.save(job)
+            except Exception:
+                self.store.close()
+                raise
         self.thread = threading.Thread(target=self._loop, daemon=True)
         self.thread.start()
 
     # -- API
     def submit(self, body):
+        if self.storage_error is not None:
+            raise JobStoreError("job store unavailable")
         if not isinstance(body, dict) or self.stopped.is_set():
             raise ValueError("service is closed or submission is not an object")
         family = body.get("family")
@@ -480,6 +508,9 @@ class JobManager:
                 raise ValueError("warmup_seconds must be finite and positive")
         job = Job(uuid.uuid4().hex, family, text, dict(params), float(seconds), workers, seed)
         with self.lock:
+            if self.stopped.is_set():
+                raise ValueError("service is closed")
+            self._persist(job)  # Acknowledge admission only after the queued snapshot commits.
             self.jobs[job.id] = job
             self.pending.append(job.id)
         return job
@@ -493,13 +524,42 @@ class JobManager:
             job = self.jobs.get(job_id)
             if job is None:
                 return None
+            changed = job.status in ("queued", "running")
             if job.status == "queued":
                 self.pending.remove(job_id)
                 job.status, job.finished = "cancelled", time.time()
             elif job.status == "running":
                 self._stop_job(job)
                 job.status, job.finished = "cancelled", time.time()
+            if changed:
+                self._persist(job)
             return job
+
+    def _persist(self, job):
+        if self.store is None:
+            return
+        try:
+            self.store.save(job)
+        except JobStoreError as exc:
+            self.storage_error = str(exc)
+            self.stopped.set()
+            if job.status == "completed":
+                if job.result and job.result.get("solution") is not None:
+                    job.incumbent = deepcopy(job.result["solution"])
+                    if job.result.get("objective") is not None:
+                        job.trace.append(
+                            {"seconds": job.result.get("seconds", 0), "objective": job.result["objective"]}
+                        )
+                job.result = None
+                job.status, job.finished = "failed", time.time()
+                job.error = "validated result could not be persisted; job store failed"
+            for active in self.jobs.values():
+                self._stop_job(active)
+                if active.status in ("queued", "running"):
+                    active.status, active.finished = "failed", time.time()
+                    active.error = "job store failed; service stopped accepting work"
+            self.pending.clear()
+            raise
 
     @staticmethod
     def _stop_job(job):
@@ -528,6 +588,11 @@ class JobManager:
                 self._stop_job(job)
                 if job.status in ("queued", "running"):
                     job.status, job.finished = "cancelled", time.time()
+                    if self.storage_error is None:
+                        try:
+                            self._persist(job)
+                        except JobStoreError:
+                            pass  # Cleanup must still reap workers after a disk failure.
             self.pending.clear()
         self.thread.join(timeout=2)
         for job in jobs:
@@ -543,6 +608,12 @@ class JobManager:
                             if job.events is not None:
                                 job.events.close()
 
+        if self.thread.is_alive():
+            raise JobStoreError("scheduler cleanup incomplete; job store remains owned")
+        if self.store is not None:
+            self.store.close()
+            self.store = None
+
     # -- scheduler
     def _running_workers(self):
         # A result or cancellation does not release CPU allowance until its worker exits.
@@ -553,6 +624,12 @@ class JobManager:
         )
 
     def _loop(self):
+        try:
+            self._schedule()
+        except JobStoreError:
+            pass  # _persist has already failed closed and stopped owned workers.
+
+    def _schedule(self):
         while not self.stopped.is_set():
             with self.lock:
                 while self.pending:
@@ -603,6 +680,7 @@ class JobManager:
             job.process = None
             job.text = ""
             job.events.close()
+        self._persist(job)
 
     def _drain(self, job):
         while job.status == "running":
@@ -622,6 +700,7 @@ class JobManager:
                 elif event["type"] == "error":
                     job.error = event["error"]
                     job.status, job.finished = "failed", time.time()
+                self._persist(job)
         with self.lock:
             overdue = (
                 job.status == "running"
@@ -631,6 +710,7 @@ class JobManager:
                 self._stop_job(job)
                 job.error = "job exceeded its time limit plus grace period and was stopped"
                 job.status, job.finished = "failed", time.time()
+                self._persist(job)
             process = job.process
             if process is None:
                 return
@@ -639,6 +719,7 @@ class JobManager:
                     self._stop_job(job)
                     job.status, job.finished = "failed", time.time()
                     job.error = "worker exited without reporting a result"
+                    self._persist(job)
                 process.join(timeout=0)
                 job.process = None
                 job.events.close()
@@ -683,7 +764,18 @@ def make_handler(manager, token=None):
                 return
             parts = self._parts()
             if parts == ["health"]:
-                return self._send(200, {"status": "ok", "max_workers": manager.max_workers})
+                return self._send(
+                    503 if manager.stopped.is_set() else 200,
+                    {
+                        "status": "storage_failed"
+                        if manager.storage_error
+                        else "closed"
+                        if manager.stopped.is_set()
+                        else "ok",
+                        "max_workers": manager.max_workers,
+                        "durable_jobs": manager.store is not None,
+                    },
+                )
             if parts == ["families"]:
                 return self._send(
                     200,
@@ -713,12 +805,17 @@ def make_handler(manager, token=None):
                 return
             if self._parts() != ["jobs"]:
                 return self._send(404, {"error": "not found"})
-            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                return self._send(400, {"error": "invalid Content-Length"})
             if length <= 0 or length > MAX_BODY:
                 return self._send(413, {"error": "request body missing or too large"})
             try:
                 body = json.loads(self.rfile.read(length))
                 job = manager.submit(body if isinstance(body, dict) else {})
+            except JobStoreError:
+                return self._send(503, {"error": "job store unavailable"})
             except ValueError as exc:
                 return self._send(400, {"error": str(exc)})
             return self._send(202, {"id": job.id, "status": job.status})
@@ -729,7 +826,10 @@ def make_handler(manager, token=None):
             parts = self._parts()
             if not parts or len(parts) != 2 or parts[0] != "jobs":
                 return self._send(404, {"error": "not found"})
-            job = manager.cancel(parts[1])
+            try:
+                job = manager.cancel(parts[1])
+            except JobStoreError:
+                return self._send(503, {"error": "job store unavailable"})
             if job is None:
                 return self._send(404, {"error": "no such job"})
             return self._send(200, {"id": job.id, "status": job.status})
@@ -737,11 +837,15 @@ def make_handler(manager, token=None):
     return Handler
 
 
-def serve(host="127.0.0.1", port=8765, max_workers=None, max_seconds=3600.0, token=None):
-    manager = JobManager(max_workers=max_workers, max_seconds=max_seconds)
-    server = ThreadingHTTPServer(
-        (host, port), make_handler(manager, token or os.environ.get("PATHOPT_SERVICE_TOKEN"))
-    )
+def serve(host="127.0.0.1", port=8765, max_workers=None, max_seconds=3600.0, token=None, job_store=None):
+    manager = JobManager(max_workers=max_workers, max_seconds=max_seconds, job_store=job_store)
+    try:
+        server = ThreadingHTTPServer(
+            (host, port), make_handler(manager, token or os.environ.get("PATHOPT_SERVICE_TOKEN"))
+        )
+    except BaseException:
+        manager.close()
+        raise
     return server, manager
 
 

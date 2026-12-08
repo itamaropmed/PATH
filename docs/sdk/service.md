@@ -66,11 +66,11 @@ Job-shop uses original precedence/machine-work lower bounds; attaining the indep
   behind TLS and an authenticating proxy before exposing it on a network.
 * Native executables are configured by the operator through environment variables; requests cannot name
   executables. Request bodies are limited to 64 MB.
-* Jobs and results are kept in memory for the lifetime of the server process (no persistence yet).
+* Jobs use memory by default. `--job-store /local/path/jobs.sqlite` opts into durable metadata, results and validated-incumbent recovery.
 
 Submission validates declared parameter names and types. Routing accepts `master` and `kind`; Max-Cut accepts `warmup_seconds`. RCPSP accepts `format` and `strategy` (`native`, `diversified`, `portfolio`, `python`); knapsack has no request parameters. Job-shop accepts `format` (`taillard`, `mode_json`) and `strategy` (`python`, `native`, `blocks`, `boundary`, `cooperative`); the default is `python`, while the additional search policies remain opt-in. All job-shop strategies refuse flexible/multimode variants. `/families` lists them. Unknown settings fail rather than being ignored. Deadline accounting starts before worker startup, using a monotonic clock. Worker slots remain charged until process cleanup, including silent crashes.
 
-The latest independently validated incumbent remains available after cancellation/failure with `solution_status="validated_incumbent"` and no proof claim. Returned snapshots own their data. The service remains a development API: no durable job store or platform-independent process-tree isolation is claimed.
+The latest independently validated incumbent remains available after cancellation/failure with `solution_status="validated_incumbent"` and no proof claim. Returned snapshots own their data. The service remains a release candidate: the opt-in journal recovers historical job state, while platform-independent process-tree isolation and distributed scheduling remain unimplemented.
 
 
 ```python
@@ -88,4 +88,38 @@ reference objective fields are not constraints or proof certificates. See [job-s
 SDK 0.2.12 adds `strategy="cooperative"` (server-owned Rust warm search plus complete CP-SAT
 generation and original-proof reporting) and `strategy="boundary"` (compact native critical-block
 neighborhood). Neither accepts a client-supplied executable. See [cooperative job-shop scope and
-comparison](jobshop-cooperative.md). Jobs remain in memory; this is not a durable hosted service.
+comparison](jobshop-cooperative.md). Memory remains the default; optional local journal recovery is described below. This is not a production hosted deployment.
+
+
+## Optional local job/result recovery — SDK 0.2.13
+
+```sh
+pathopt serve --max-workers 4 --job-store /local/path/path-jobs.sqlite
+```
+
+Python: `serve(..., job_store="/local/path/path-jobs.sqlite")` or
+`JobManager(..., job_store=...)`. The standard-library SQLite store uses FULL synchronous transactional
+snapshots and one exclusive owner per local database. A second live manager fails clearly. New database
+files use mode 0600. Schema/application identifiers, SQLite integrity checks, typed records and per-record
+checksums detect unsupported formats and accidental snapshot corruption; checksums do not authenticate
+against a malicious writer with filesystem access. Unrelated databases are refused rather than repurposed.
+
+Submission is acknowledged only after its queued snapshot commits. Running state, received validated
+incumbents, final results, failures and cancellations are committed on transition. A storage failure stops
+new admission, stops owned work and makes health return 503. A newly completed result that cannot be
+persisted is reported as failed, preserving its validated incumbent with no proof claim. The API never
+acknowledges a newly durable completion after that write fails. Existing committed terminal results remain
+available. HTTP startup failure releases the journal owner. Use `examples/sdk/service_recovery.py`.
+
+After restart, completed results remain queryable by job ID; `recovery.stored_sdk_version` identifies their
+source and `recovery.revalidated=false` means they were not recomputed or newly certified. Queued/running
+jobs become failed with an explicit interruption message; their last committed incumbent is retained
+without proof. No process handles, previous PIDs, raw instance text, solver state, license contents or server
+authentication tokens are stored. Accepted solver parameters and solution data are stored. This feature
+is historical recovery, not automatic solver resume or candidate-bank checkpointing.
+
+Use a local filesystem and one service owner. This is not a shared/distributed queue, encrypted storage,
+a retention/deletion service or a platform-independent orphan-worker watchdog. A deployment supervisor must
+stop descendants after a hard service-process crash; the journal never signals old PIDs that may have been
+reused. TLS, tenant isolation, quotas/retention, migration policy, backups and deployment lifecycle acceptance
+remain production gates. The existing POSIX cancellation/process-group tests apply to live-manager cleanup.

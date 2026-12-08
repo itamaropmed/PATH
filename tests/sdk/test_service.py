@@ -256,7 +256,9 @@ def test_close_tolerates_scheduler_reaping_during_join():
     manager.stopped = threading.Event()
     manager.lock = threading.RLock()
     manager.pending = []
-    manager.thread = SimpleNamespace(join=lambda **kwargs: None)
+    manager.thread = SimpleNamespace(join=lambda **kwargs: None, is_alive=lambda: False)
+    manager.store = None
+    manager.storage_error = None
     job = SimpleNamespace(status="completed", group_ready=None, process=None, events=None)
 
     class ReapedDuringJoin:

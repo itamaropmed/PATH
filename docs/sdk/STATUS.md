@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.12 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.13 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -249,3 +249,17 @@ checkpoint intervals, opt-in Rust boundary moves and a compact original job-shop
 implemented. [Job-shop usage, evidence and limitations](jobshop-cooperative.md) retain the CP-only
 ablation and mixed native/compact outcomes. Existing defaults are preserved. This does not change
 the sixteen-runner catalogue coverage or close the sixty implementation gaps.
+
+
+## 0.2.13 allocation lifecycle and durable service recovery
+
+Portfolio cleanup/accounting now survives early close/failure, excludes consumer suspension time and
+validates a versioned configuration-bound checkpoint. [Improvement-per-effort allocation](portfolio-effort.md)
+is opt-in; its frozen 45-trial ablation has mixed results against unit credit and does not supersede the
+stronger cooperative job-shop strategy. Forty-five independently replayed final schedules are retained.
+
+The service adds an optional local SQLite journal: completed results survive restart, interrupted jobs
+retain their last committed validated incumbent and are marked failed, and disk failures stop admission.
+[Recovery semantics and remaining deployment gates](service.md) explicitly distinguish historical result
+recovery from automatic solver resume. No production deployment, private bridge parity or all-76 coverage
+is claimed. The catalogue remains sixteen executable runners and sixty implementation gaps.

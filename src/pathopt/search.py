@@ -5,8 +5,9 @@ from __future__ import annotations
 import math
 import time
 from collections import Counter, defaultdict, deque
+from copy import deepcopy
 
-from .errors import CheckpointError, ConfigurationError, UnsupportedFeature
+from .errors import CheckpointError, ConfigurationError, UnsupportedFeature, ValidationError
 from .models import PathCandidate, PluginSpec, SolutionProposal
 
 
@@ -141,24 +142,47 @@ class TabuGenerator:
 
 
 class PortfolioGenerator:
-    """UCB allocation using candidate novelty or validated-incumbent credit; weights stay fixed."""
+    """Budgeted operator allocation; rewards never alter the business objective."""
 
     cooperative = True
 
-    def __init__(self, strategies=None, exploration=1.0, recent_limit=4096, reward_mode="novelty"):
+    def __init__(
+        self,
+        strategies=None,
+        exploration=1.0,
+        recent_limit=4096,
+        reward_mode="novelty",
+        phase_scales=None,
+        effort_floor_s=0.001,
+    ):
         if (
-            not math.isfinite(exploration)
+            type(exploration) not in (int, float)
+            or not math.isfinite(exploration)
             or exploration < 0
             or type(recent_limit) is not int
             or recent_limit < 1
+            or type(effort_floor_s) not in (int, float)
+            or not math.isfinite(effort_floor_s)
+            or effort_floor_s <= 0
         ):
             raise ConfigurationError("invalid portfolio configuration")
-        if reward_mode not in ("novelty", "incumbent"):
-            raise ConfigurationError("reward_mode must be novelty or incumbent")
+        if reward_mode not in ("novelty", "incumbent", "improvement_rate"):
+            raise ConfigurationError("reward_mode must be novelty, incumbent or improvement_rate")
+        if phase_scales is not None and (
+            not isinstance(phase_scales, (list, tuple))
+            or not phase_scales
+            or any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0 for v in phase_scales)
+        ):
+            raise ConfigurationError("phase_scales must contain finite positive values")
+        if (reward_mode == "improvement_rate") != (phase_scales is not None):
+            raise ConfigurationError(
+                "improvement_rate requires explicit phase_scales; other modes do not use them"
+            )
         self.reward_mode = reward_mode
+        self.phase_scales = tuple(phase_scales) if phase_scales is not None else None
+        self.effort_floor_s = effort_floor_s
         self.owners = {}
-        self.feedback_events = 0
-        self.credited_events = 0
+        self.feedback_events = self.credited_events = 0
         self.specs = tuple(
             PluginSpec.model_validate(s)
             for s in (
@@ -174,17 +198,31 @@ class PortfolioGenerator:
         self.trials = [0] * len(self.specs)
         self.rewards = [0.0] * len(self.specs)
         self.elapsed = [0.0] * len(self.specs)
+        self.worker_seconds = [0.0] * len(self.specs)
         self.recent = deque(maxlen=recent_limit)
         self._pending = None
 
-    def checkpoint_state(self):
-        states = []
-        for child in self.children or ():
-            dump = getattr(child, "checkpoint_state", None)
-            if dump is None and not getattr(child, "stateless", False):
-                raise CheckpointError("portfolio child needs checkpoint state or stateless declaration")
-            states.append(dump() if dump else None)
+    def _configuration(self):
         return {
+            "strategies": [s.model_dump(mode="json") for s in self.specs],
+            "exploration": self.exploration,
+            "recent_limit": self.recent_limit,
+            "phase_scales": list(self.phase_scales) if self.phase_scales is not None else None,
+            "effort_floor_s": self.effort_floor_s,
+        }
+
+    def checkpoint_state(self):
+        states = deepcopy(self._pending) if self._pending is not None else []
+        if self.children is not None:
+            states = []
+            for child in self.children:
+                dump = getattr(child, "checkpoint_state", None)
+                if dump is None and not getattr(child, "stateless", False):
+                    raise CheckpointError("portfolio child needs checkpoint state or stateless declaration")
+                states.append(deepcopy(dump()) if dump else None)
+        return {
+            "schema_version": 2,
+            "configuration": self._configuration(),
             "reward_mode": self.reward_mode,
             "owners": dict(self.owners),
             "feedback_events": self.feedback_events,
@@ -192,96 +230,182 @@ class PortfolioGenerator:
             "trials": list(self.trials),
             "rewards": list(self.rewards),
             "elapsed": list(self.elapsed),
+            "worker_seconds": list(self.worker_seconds),
             "recent": list(self.recent),
             "children": states,
         }
 
     def restore_state(self, state):
+        if not isinstance(state, dict):
+            raise CheckpointError("invalid portfolio checkpoint")
         if state.get("reward_mode", "novelty") != self.reward_mode:
             raise CheckpointError("portfolio reward policy changed")
-        if len(state["trials"]) != len(self.specs):
-            raise CheckpointError("portfolio strategy count changed")
-        self.trials, self.rewards = list(state["trials"]), list(state["rewards"])
-        self.elapsed, self.recent = list(state["elapsed"]), deque(state["recent"], maxlen=self.recent_limit)
-        self.owners = dict(state.get("owners", {}))
-        if any(type(i) is not int or not 0 <= i < len(self.specs) for i in self.owners.values()):
-            raise CheckpointError("invalid portfolio attribution state")
-        if set(self.owners) - set(self.recent):
-            raise CheckpointError("portfolio attribution exceeds bounded history")
-        self.feedback_events = state.get("feedback_events", 0)
-        self.credited_events = state.get("credited_events", 0)
-        self._pending = state["children"]
+        version = state.get("schema_version", 1)
+        if type(version) is not int or version not in (1, 2):
+            raise CheckpointError("unsupported portfolio checkpoint version")
+        if version == 2 and state.get("configuration") != self._configuration():
+            raise CheckpointError("portfolio search configuration changed")
+        if version == 1 and self.reward_mode == "improvement_rate":
+            raise CheckpointError("legacy checkpoint has no effort/scaling contract")
+        n = len(self.specs)
+        trials, rewards, elapsed = state.get("trials"), state.get("rewards"), state.get("elapsed")
+        effort = state.get("worker_seconds", elapsed if version == 1 else None)
+        recent, owners = state.get("recent"), state.get("owners", {})
+        children = state.get("children")
+        events, credited = state.get("feedback_events", 0), state.get("credited_events", 0)
+        if (
+            not isinstance(trials, list)
+            or len(trials) != n
+            or any(type(v) is not int or v < 0 for v in trials)
+            or any(
+                not isinstance(row, list)
+                or len(row) != n
+                or any(type(v) not in (int, float) or not math.isfinite(v) or v < 0 for v in row)
+                for row in (rewards, elapsed, effort)
+            )
+            or not isinstance(recent, list)
+            or len(recent) > self.recent_limit
+            or any(not isinstance(v, str) or not v for v in recent)
+            or len(set(recent)) != len(recent)
+            or not isinstance(owners, dict)
+            or any(not isinstance(k, str) or type(v) is not int or not 0 <= v < n for k, v in owners.items())
+            or set(owners) - set(recent)
+            or not isinstance(children, list)
+            or len(children) not in (0, n)
+            or (not children and any(trials))
+            or type(events) is not int
+            or type(credited) is not int
+            or not 0 <= credited <= events
+        ):
+            raise CheckpointError("invalid portfolio accounting or child state")
+        # Commit only after all outer state has passed validation. Children are
+        # freshly constructed and transactionally restored on the first call.
+        self.trials, self.rewards = list(trials), list(rewards)
+        self.elapsed, self.worker_seconds = list(elapsed), list(effort)
+        self.recent, self.owners = deque(recent, maxlen=self.recent_limit), dict(owners)
+        self.feedback_events, self.credited_events = events, credited
+        self.children = None
+        self._pending = deepcopy(children) if children else None
+
+    def _index(self, available):
+        total = sum(self.trials) + 1
+
+        def priority(i):
+            if not self.trials[i]:
+                return float("inf")
+            value = self.rewards[i] / self.trials[i]
+            if self.reward_mode == "improvement_rate":
+                value /= max(self.effort_floor_s, self.worker_seconds[i] / self.trials[i])
+            # Do not divide uncertainty by operator cost: otherwise a nearly
+            # free, unproductive operator can monopolize exploration forever.
+            return value + self.exploration * math.sqrt(math.log(total) / self.trials[i])
+
+        return max(available, key=priority)
 
     def generate(self, ctx, budget):
         from .isolation import isolated_call
 
+        if self.phase_scales is not None and len(self.phase_scales) != len(ctx.problem.objective.stages):
+            raise ConfigurationError("phase_scales must match the objective's ordered phases")
         if self.children is None:
-            self.children = [ctx.registry.create("generator", spec) for spec in self.specs]
+            children = [ctx.registry.create("generator", spec) for spec in self.specs]
             if self._pending is not None:
-                if len(self._pending) != len(self.children):
-                    raise CheckpointError("portfolio child-state count mismatch")
-                for child, state in zip(self.children, self._pending):
+                for child, state in zip(children, self._pending):
                     if state is not None:
                         restore = getattr(child, "restore_state", None)
                         if not callable(restore):
                             raise CheckpointError("portfolio child cannot restore state")
-                        restore(state)
-                self._pending = None
+                        restore(deepcopy(state))
+            self.children, self._pending = children, None
         available = [i for i, child in enumerate(self.children) if not getattr(child, "exhausted", False)]
         if not available or budget.expired:
             return
-        total = sum(self.trials) + 1
-        index = max(
-            available,
-            key=lambda i: (
-                float("inf")
-                if not self.trials[i]
-                else self.rewards[i] / self.trials[i]
-                + self.exploration * math.sqrt(math.log(total) / self.trials[i])
-            ),
-        )
+        index = self._index(available)
         child, spec = self.children[index], self.specs[index]
-        started = time.monotonic()
+        segment, active = time.monotonic(), 0.0
         seen = set(self.recent) | {p.id for p in ctx.bank}
         attempts = novel = 0
-        isolated = spec.execution == "process" or (
-            spec.execution == "auto" and not getattr(child, "cooperative", False)
-        )
-        if isolated:
-            self.children[index], batch = isolated_call(child, ctx, budget, "generator")
-        else:
-            batch = child.generate(ctx, budget)
-        for path in batch:
-            if budget.expired:
-                break
-            attempts += 1
-            paths = path.paths if isinstance(path, SolutionProposal) else (path,)
-            if all(ctx.valid(candidate) for candidate in paths):
-                for candidate in paths:
-                    if candidate.id not in seen:
-                        novel += 1 / len(paths)
-                        seen.add(candidate.id)
-                        if len(self.recent) == self.recent_limit:
-                            self.owners.pop(self.recent[0], None)
-                        self.recent.append(candidate.id)
-                        if self.reward_mode == "incumbent":
-                            self.owners[candidate.id] = index
-                yield path
-        self.trials[index] += 1
-        if self.reward_mode == "novelty":
-            self.rewards[index] += novel / max(1, attempts)
-        self.elapsed[index] += time.monotonic() - started
+        batch = None
+        try:
+            isolated = spec.execution == "process" or (
+                spec.execution == "auto" and not getattr(child, "cooperative", False)
+            )
+            if isolated:
+                self.children[index], batch = isolated_call(child, ctx, budget, "generator")
+            else:
+                batch = child.generate(ctx, budget)
+            iterator = iter(batch)
+            while not budget.expired:
+                try:
+                    path = next(iterator)
+                except StopIteration:
+                    break
+                attempts += 1
+                paths = path.paths if isinstance(path, SolutionProposal) else (path,)
+                if all(ctx.valid(candidate) for candidate in paths):
+                    for candidate in paths:
+                        if candidate.id not in seen:
+                            novel += 1 / len(paths)
+                            seen.add(candidate.id)
+                            if len(self.recent) == self.recent_limit:
+                                self.owners.pop(self.recent[0], None)
+                            self.recent.append(candidate.id)
+                            if self.reward_mode != "novelty":
+                                self.owners[candidate.id] = index
+                    active += time.monotonic() - segment
+                    segment = None
+                    yield path
+                    segment = time.monotonic()
+                # Retain an already-produced value even if its generation slice
+                # just expired. The engine still enforces the original deadline.
+                if budget.expired:
+                    break
+        finally:
+            if segment is not None:
+                active += time.monotonic() - segment
+            cleanup = time.monotonic()
+            try:
+                close = getattr(batch, "close", None)
+                if callable(close):
+                    close()
+            finally:
+                active += time.monotonic() - cleanup
+                self.trials[index] += 1
+                if self.reward_mode == "novelty":
+                    self.rewards[index] += novel / max(1, attempts)
+                self.elapsed[index] += active
+                # Charged allowance, not sampled OS process/thread CPU usage.
+                self.worker_seconds[index] += active * budget.workers
 
     def observe_incumbent(self, feedback):
-        """Split unit credit across origins of newly selected candidates, without changing KPIs."""
+        if (
+            not feedback.phase_values
+            or (
+                feedback.previous_phase_values
+                and len(feedback.previous_phase_values) != len(feedback.phase_values)
+            )
+            or any(
+                type(v) not in (int, float) or not math.isfinite(v)
+                for row in (feedback.phase_values, feedback.previous_phase_values)
+                for v in row
+            )
+            or self.phase_scales is not None
+            and len(self.phase_scales) != len(feedback.phase_values)
+        ):
+            raise ValidationError("invalid portfolio feedback phase values")
         self.feedback_events += 1
-        if self.reward_mode == "incumbent":
+        if self.reward_mode != "novelty":
+            gain = 1.0  # First independently feasible incumbent receives bootstrap credit.
             if feedback.previous_phase_values:
-                # Match evaluation.better: tiny numerical differences do not change phase priority.
-                for new, old in zip(feedback.phase_values, feedback.previous_phase_values):
+                for phase, (new, old) in enumerate(
+                    zip(feedback.phase_values, feedback.previous_phase_values)
+                ):
                     if abs(new - old) > 1e-8:
                         if new < old:
                             return
+                        if self.reward_mode == "improvement_rate":
+                            delta = new - old
+                            gain = 1.0 / (1.0 + self.phase_scales[phase] / delta)
                         break
                 else:
                     return
@@ -290,7 +414,7 @@ class PortfolioGenerator:
             if contributors:
                 self.credited_events += 1
                 for index in contributors:
-                    self.rewards[index] += 1.0 / len(contributors)
+                    self.rewards[index] += gain / len(contributors)
         for child in self.children or ():
             observe = getattr(child, "observe_incumbent", None)
             if callable(observe):
@@ -300,9 +424,11 @@ class PortfolioGenerator:
     def diagnostics(self):
         return {
             "reward_mode": self.reward_mode,
+            "phase_scales": self.phase_scales,
             "trials": list(self.trials),
             "rewards": list(self.rewards),
             "elapsed_s": list(self.elapsed),
+            "charged_worker_seconds": list(self.worker_seconds),
             "feedback_events": self.feedback_events,
             "credited_events": self.credited_events,
             "attribution_entries": len(self.owners),

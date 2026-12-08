@@ -29,6 +29,8 @@ jobs:
       - run: python examples/sdk/custom_optimizer.py
       - run: python examples/sdk/service_isolation.py
       - run: python examples/sdk/portfolio_feedback.py
+      - run: python examples/sdk/portfolio_effort.py
+      - run: python examples/sdk/service_recovery.py
       - run: python examples/sdk/blackbox.py
       - run: python examples/sdk/client_onboarding.py
       - run: python examples/sdk/mode_schedule.py

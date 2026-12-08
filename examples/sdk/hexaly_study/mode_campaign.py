@@ -111,6 +111,7 @@ def _trial(template, path, method, seconds, workers, seed):
             "PATH native",
             "PATH novelty",
             "PATH feedback",
+            "PATH efficiency",
             "PATH adaptive",
             "PATH movable times",
             "PATH critical",
@@ -177,7 +178,7 @@ def _trial(template, path, method, seconds, workers, seed):
                         },
                     ),
                 )
-            if method in ("PATH novelty", "PATH feedback"):
+            if method in ("PATH novelty", "PATH feedback", "PATH efficiency"):
                 strategies = (
                     [{"name": "mode_schedule_flow_native"}, {"name": "mode_schedule_cp"}]
                     if flow_structure(data.model) is not None
@@ -187,7 +188,11 @@ def _trial(template, path, method, seconds, workers, seed):
                     PluginSpec(
                         name="portfolio",
                         parameters={
-                            "reward_mode": "incumbent" if method == "PATH feedback" else "novelty",
+                            "reward_mode": {
+                                "PATH feedback": "incumbent",
+                                "PATH efficiency": "improvement_rate",
+                            }.get(method, "novelty"),
+                            **({"phase_scales": [100.0]} if method == "PATH efficiency" else {}),
                             "strategies": strategies,
                         },
                     ),
@@ -270,6 +275,7 @@ def main():
             "PATH native",
             "PATH novelty",
             "PATH feedback",
+            "PATH efficiency",
             "PATH adaptive",
             "PATH movable times",
             "PATH critical",

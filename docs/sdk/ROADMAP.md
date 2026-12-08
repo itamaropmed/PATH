@@ -1,6 +1,6 @@
 # PATH SDK development roadmap
 
-The current artifact is 0.2.7, a standalone release candidate. Each step below has an acceptance gate; broad
+The current artifact is 0.2.13, a standalone release candidate. Each step below has an acceptance gate; broad
 problem coverage will come from independently verified adapters, not a claim that one decomposition fits all.
 
 ## 1. Execution isolation and checkpoint compatibility
@@ -95,3 +95,19 @@ never create proof claims. Include seed/checkpoint incumbents, asynchronous mast
 cancellation precedence, invalid/mutating callbacks and unchanged multi-phase/global objective semantics
 in the gate. Preserve the frozen 0.2.10 study as its baseline; do not patch a running campaign or pool
 post-upgrade best outcomes. This was planned in 0.2.10 and is implemented/tested in 0.2.11; see [normal targets and certified scheduling termination](early-stopping.md).
+
+
+## Delivered in 0.2.13 and next acceptance gates
+
+Closed: portfolio iterator cleanup/accounting on early stop, pending-state checkpoint round trips, strict
+portfolio-state/configuration validation, and opt-in local service job/result recovery. Added improvement
+magnitude/charged-effort allocation; mixed development evidence keeps it opt-in.
+
+Next algorithmic work: master coverage/resource pressure signals; persistent native workers with bounded
+state; exact incremental neighborhood evaluation; representative held-out paired comparisons. LP pricing
+requires an explicit relaxation/pricing contract and must not inherit original-problem proof claims from
+a heuristic pricing run or a restricted-bank optimum.
+
+Next service delivery gates: deployment supervisor/orphan cleanup, retention/quotas/deletion, schema
+migrations/backups and authenticated tenant isolation. Production BL/Reuth bridge parity remains unverified.
+The job journal does not close those gates or add benchmark-family coverage.

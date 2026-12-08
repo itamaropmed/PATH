@@ -270,3 +270,23 @@ Ruff, rustfmt, Clippy, all configured runnable examples (including the new coope
 and installation/wheel checks. [Push CI](https://github.com/itamaropmed/PATH/actions/runs/47990082299),
 [PR CI](https://github.com/itamaropmed/PATH/actions/runs/47990077053). No production or native
 search code changed after that gate; subsequent commits record evidence and validation only.
+
+
+## 0.2.13 portfolio lifecycle and local journal recovery
+
+Deterministic clocks check active-turn versus suspended-consumer time, charged worker allowances, first
+phase improvement magnitude, exploration/cost selection, early-close/failure cleanup and already-produced
+slice-expiry handling. Corrupt/mismatched portfolio checkpoints are rejected; pre-first-turn and repeated
+restores, owned pending state and legacy modes are covered.
+
+The [45-trial allocation ablation](evidence/portfolio-effort-20261208.json) retains all scores, timings,
+traces, source/data hashes and independent final original-input schedule replays. No recorded errors;
+rate allocation wins/ties/loses one case each versus unit credit and remains opt-in. This is not a
+new native-only result, a speed win, a held-out evaluation or an all-family claim.
+
+Journal tests cover exclusive live ownership, private new-file permissions, abrupt owner exit, completed
+HTTP recovery, interrupted jobs, checksum/schema corruption, unrelated databases, write failure, no-solution
+responses, failed-bind cleanup and malformed HTTP lengths. Original input text/server tokens are not
+persisted. Restored results carry their original SDK provenance and explicit no-revalidation metadata.
+The earlier complete suite passed 514 Python tests (17 licensed skips); final additional tests and CI
+results are recorded after the release gate completes.

@@ -27,6 +27,7 @@ def main(argv=None):
     service.add_argument("--port", type=int, default=8765)
     service.add_argument("--max-workers", type=int)
     service.add_argument("--max-seconds", type=float, default=3600.0)
+    service.add_argument("--job-store", help="optional local SQLite job/result journal")
     templates = sub.add_parser("templates")
     templates.add_argument("id", nargs="?")
     templates.add_argument("--implemented", action="store_true")
@@ -34,7 +35,9 @@ def main(argv=None):
     if args.command == "serve":
         from .service import serve
 
-        server, manager = serve(args.host, args.port, args.max_workers, args.max_seconds)
+        server, manager = serve(
+            args.host, args.port, args.max_workers, args.max_seconds, job_store=args.job_store
+        )
         print(
             json.dumps(
                 {
