@@ -9,6 +9,7 @@ import hashlib
 from pathlib import Path
 
 from pathopt.schedule_templates import READERS
+from pathopt.packing_templates import PACKING_VARIANTS
 from pathopt.templates import catalog
 
 RUNNERS = {name: "mode" for name in READERS}
@@ -26,6 +27,8 @@ RUNNERS.update(
         "knapsack-problem": "knapsack",
     }
 )
+
+RUNNERS.update({name: "packing:" + family for name, family in PACKING_VARIANTS.items()})
 
 
 def plan(root, *, instances=2):
@@ -108,7 +111,11 @@ def execute(row, method, seconds, workers, seed):
     if runner and runner.startswith("packing:"):
         from .packing import trial
 
-        chosen = "PATH native" if method == "PATH" else "CP-SAT assignment" if method == "CP-SAT" else method
+        chosen = (
+            "PATH native"
+            if method == "PATH"
+            else ("CP-SAT assignment" if runner == "packing:bpp" and method == "CP-SAT" else method)
+        )
         return trial(path, runner.split(":")[1], chosen, seconds, workers, seed)
     if runner == "advertising":
         from .run import run_one

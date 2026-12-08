@@ -6,7 +6,7 @@
   "reference_url": "https://www.hexaly.com/templates/bin-packing-problem-with-conflicts-bppc",
   "status": "reference",
   "builder": "bin_packing",
-  "scope": "Bounded finite reference; not a large-instance performance claim",
+  "scope": "Public-file adapter with independent original-rule validation and PATH pattern-bank solving; representative performance certification remains pending; finite bin_packing reference builder is separate",
   "suggested_decomposition": "feasible packing pattern",
   "extension_points": [
     "ProblemAdapter",
@@ -14,5 +14,7 @@
     "BankSelector",
     "KPIPlugin",
     "ConstraintPlugin"
-  ]
+  ],
+  "public_reader": "pathopt.read_conflict_packing",
+  "comparison_runner": "packing:bppc"
 }

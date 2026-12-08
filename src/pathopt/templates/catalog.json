@@ -51,8 +51,18 @@
       "reference_url": "https://www.hexaly.com/templates/bin-packing-problem-with-conflicts-bppc",
       "status": "reference",
       "builder": "bin_packing",
-      "scope": "Bounded finite reference; not a large-instance performance claim",
-      "suggested_decomposition": "feasible packing pattern"
+      "scope": "Public-file adapter with independent original-rule validation and PATH pattern-bank solving; representative performance certification remains pending; finite bin_packing reference builder is separate",
+      "suggested_decomposition": "feasible packing pattern",
+      "schema_version": "1.0",
+      "extension_points": [
+        "ProblemAdapter",
+        "PathGenerator",
+        "BankSelector",
+        "KPIPlugin",
+        "ConstraintPlugin"
+      ],
+      "public_reader": "pathopt.read_conflict_packing",
+      "comparison_runner": "packing:bppc"
     },
     {
       "id": "branin-function",
@@ -149,10 +159,20 @@
       "title": "Colored Bin Packing Problem (CBPP)",
       "category": "Packing",
       "reference_url": "https://www.hexaly.com/templates/colored-bin-packing-problem-cbpp",
-      "status": "planned",
+      "status": "adapter",
       "builder": null,
-      "scope": "Extension blueprint; no solver implementation claimed",
-      "suggested_decomposition": "feasible packing pattern"
+      "scope": "Public-file adapter with independent original-rule validation and PATH pattern-bank solving; representative performance certification remains pending",
+      "suggested_decomposition": "feasible packing pattern",
+      "schema_version": "1.0",
+      "extension_points": [
+        "ProblemAdapter",
+        "PathGenerator",
+        "BankSelector",
+        "KPIPlugin",
+        "ConstraintPlugin"
+      ],
+      "public_reader": "pathopt.read_colored_packing",
+      "comparison_runner": "packing:cbpp"
     },
     {
       "id": "constrained-pit-limit-cpit",

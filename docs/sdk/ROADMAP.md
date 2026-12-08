@@ -1,6 +1,6 @@
 # PATH SDK development roadmap
 
-The current artifact is 0.2.13, a standalone release candidate. Each step below has an acceptance gate; broad
+The current artifact is 0.2.14, a standalone release candidate. Each step below has an acceptance gate; broad
 problem coverage will come from independently verified adapters, not a claim that one decomposition fits all.
 
 ## 1. Execution isolation and checkpoint compatibility
@@ -111,3 +111,14 @@ a heuristic pricing run or a restricted-bank optimum.
 Next service delivery gates: deployment supervisor/orphan cleanup, retention/quotas/deletion, schema
 migrations/backups and authenticated tenant isolation. Production BL/Reuth bridge parity remains unverified.
 The job journal does not close those gates or add benchmark-family coverage.
+
+
+## Delivered in 0.2.14: two public packing adapters
+
+Executable comparison coverage is 18/76 (58 gaps), separate from sixteen bounded finite builder IDs.
+BPPC/CBPP public records have independent validators and matching PATH/CP-SAT/Hexaly dispatch.
+The two-color CBPP special case is solved exactly and independently cross-checked on all supplied
+inputs; the general multi-color problem retains the general model and pending performance gates.
+Cutting stock remains pending because the supplied catalogue entry is a two-dimensional band model.
+Next batches must similarly preserve actual template semantics rather than inflate coverage with
+loosely related scalar/reference models.

@@ -117,3 +117,7 @@ __all__ += ["MaxCutModel", "read_maxcut"]
 from .knapsack import KnapsackModel, read_knapsack
 
 __all__ += ["KnapsackModel", "read_knapsack"]
+
+from .packing_templates import PackingInstance, read_conflict_packing, read_colored_packing
+
+__all__ += ["PackingInstance", "read_conflict_packing", "read_colored_packing"]

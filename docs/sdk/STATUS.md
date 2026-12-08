@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.13 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.14 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -13,7 +13,7 @@ and every hard rule with the production response/evaluator, then record the veri
 No production deployment, real-patient benchmark run or Greatmix write is performed by this SDK task.
 
 Template status is explicit: 16 built-in builder ids currently cover bounded examples across multiple families;
-76 versioned coverage blueprints index the requested catalogue. `planned` entries do not solve that problem yet.
+76 versioned catalogue entries index the requested problems; public-adapter and finite-reference metadata are separate. `planned` entries do not solve that problem yet.
 Complex variants (routing breaks, stochastic scheduling, nonlinear blending, specialized simulation, etc.) need
 their own exact adapters/operators and acceptance tests. A generic plugin interface does not establish their
 correctness or performance. Rust bank selection and optional packing, renewable-project and permutation-flow generators are implemented; full native orchestration and the remaining domain generators are pending.
@@ -263,3 +263,15 @@ retain their last committed validated incumbent and are marked failed, and disk 
 [Recovery semantics and remaining deployment gates](service.md) explicitly distinguish historical result
 recovery from automatic solver resume. No production deployment, private bridge parity or all-76 coverage
 is claimed. The catalogue remains sixteen executable runners and sixty implementation gaps.
+
+
+## 0.2.14 executable coverage: 18/76
+
+BPPC and CBPP now have strict public-input adapters, independent original-rule validation, catalogue
+comparison runners and a runnable SDK example. [Packing expansion](packing-variants.md) separates
+160 parsed public files, 150 exact two-color SDK optima, and a mixed 48-trial solver screen. The
+catalogue has **18 executable comparison entries and 58 implementation gaps**. The sixteen bounded
+finite builder IDs remain a separate counter. Two-color matching is a proved special case; general
+colored packing and other missing variants do not inherit its guarantees. Seed preservation and
+original-bound early stopping also improve the existing packing wrapper. No all-template win or
+production deployment is claimed.

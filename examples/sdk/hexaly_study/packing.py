@@ -19,11 +19,15 @@ from pathopt.budget import Budget
 from pathopt.errors import BudgetExpired, UnsupportedFeature
 from pathopt.packing import packing_cp_model, packing_assignment_model
 
-from .hexaly_backend import solve_hexaly
+from .hexaly_backend import solve_hexaly, license_token
 from .models import Trace
 
 
 def load_packing(path, family):
+    if family in ("bppc", "cbpp"):
+        from pathopt.packing_templates import read_packing_instance
+
+        return read_packing_instance(path, family).to_model()
     values = [int(t) for t in Path(path).read_text().split()]
     if family == "bpp":
         n, capacity, *items = values
@@ -52,21 +56,42 @@ class PackingData:
     packing: PackingModel
     upper: int
     family: str = "packing"
+    original: object = None
 
     def evaluate(self, bins):
-        return self.packing.evaluate(bins)
+        value = self.packing.evaluate(bins)
+        if self.original is not None and self.original.evaluate(bins) != value:
+            raise ValueError("original packing rules disagree with backend encoding")
+        return value
 
 
 def trial(path, family, method, seconds, workers, seed):
+    queued = time.monotonic()
+    with license_token(Budget.seconds(120, workers)):
+        waited = time.monotonic() - queued
+        result = _trial(path, family, method, seconds, workers, seed)
+    result["license_wait_s"] = waited
+    return result
+
+
+def _trial(path, family, method, seconds, workers, seed):
+    original = None
+    if family in ("bppc", "cbpp"):
+        from pathopt.packing_templates import read_packing_instance
+
+        original = read_packing_instance(path, family)
     packing = load_packing(path, family)
     started = time.monotonic()
     budget = Budget.seconds(seconds, workers)
-    trace = Trace(PackingData(packing, 0), started)
+    trace = Trace(PackingData(packing, 0, original=original), started)
     status, proof, bound = "UNKNOWN", "none", packing.lower_bound()
     errors, diagnostics, counts = [], {}, {}
     proof_time = None
     try:
-        common = packing.first_fit(budget=budget)
+        common = packing.first_fit(
+            priorities=[-w for w in original.weights] if original is not None else None,
+            budget=budget,
+        )
         trace.data.upper = len(common)
         trace.record(common, "common_seed")
         if method == "Hexaly":
@@ -110,7 +135,7 @@ def trial(path, family, method, seconds, workers, seed):
                 bins = [p.payload["items"] for p in selected]
                 trace.record(bins, "path_validated_incumbent")
 
-            result = packing.solve(
+            result = (original if original is not None else packing).solve(
                 budget.remaining,
                 workers=workers,
                 seed=seed,
@@ -123,9 +148,11 @@ def trial(path, family, method, seconds, workers, seed):
             diagnostics, counts, errors = result.diagnostics, result.bank_counts, list(result.errors)
             if result.selected:
                 trace.record([p.payload["items"] for p in result.selected], "path_final")
+            if proof == "global" and not errors:
+                bound = trace.best
         else:
             raise ValueError("unsupported solver")
-        if trace.best == packing.lower_bound():
+        if not errors and trace.best == packing.lower_bound():
             proof = "global_analytic_bound"
         if proof in {"global", "global_analytic_bound"}:
             proof_time = time.monotonic() - started
@@ -138,7 +165,7 @@ def trial(path, family, method, seconds, workers, seed):
         status = "ERROR"
         errors.append(type(exc).__name__ + ": " + str(exc))
     if trace.solution is not None:
-        packing.evaluate(trace.solution)
+        trace.data.evaluate(trace.solution)
     within_budget = [event for event in trace.events if event["seconds"] <= seconds]
     return dict(
         objective_at_budget=min((event["objective"] for event in within_budget), default=None),

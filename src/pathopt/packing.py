@@ -121,6 +121,7 @@ class PackingModel(Spec):
         adapter = PackingAdapter(self, upper, seed)
         registry.register("adapter", "packing", adapter)
         registry.register("constraint", "packing_rules", PackingRules(adapter))
+        registry.register("generator", "packing_seed", PackingSeedGenerator)
         registry.register("generator", "packing_patterns", PackingGenerator)
         registry.register("generator", "packing_lns", PackingCPGenerator)
         from .packing_native import PackingNativeGenerator
@@ -148,11 +149,14 @@ class PackingModel(Spec):
         native=False,
         native_executable=None,
         initial=None,
+        stop_when_proven=True,
     ):
         from .engine import Optimizer
         from .registry import default_registry
 
         started = time.monotonic()
+        if type(stop_when_proven) is not bool:
+            raise ConfigurationError("stop_when_proven must be boolean")
         SolveConfig(
             time_limit_s=seconds,
             workers=workers,
@@ -206,10 +210,61 @@ class PackingModel(Spec):
             selection_fraction=0.2,
             scheduler="asynchronous" if continuous else "checkpointed",
             selector=PluginSpec(name="hypergraph"),
-            generators=generator_specs,
+            generators=(PluginSpec(name="packing_seed"), *generator_specs),
         )
-        result = Optimizer(registry).solve(problem, config, full_budget=not native, on_incumbent=on_incumbent)
-        return result.model_copy(update={"elapsed_s": time.monotonic() - started})
+        original_bound = self.lower_bound()
+
+        def reached(elapsed, paths, report):
+            if report.raw.get("bins") != original_bound:
+                return False
+            return self.evaluate(p.payload["items"] for p in paths) == original_bound
+
+        result = Optimizer(registry).solve(
+            problem,
+            config,
+            full_budget=not native,
+            on_incumbent=on_incumbent,
+            stop_when=reached if stop_when_proven else None,
+        )
+        update = {"elapsed_s": time.monotonic() - started}
+        if result.selected and result.status == Status.FEASIBLE and not result.errors:
+            actual = self.evaluate(p.payload["items"] for p in result.selected)
+            if (
+                result.objective is None
+                or result.objective.raw != {"bins": actual}
+                or result.objective.value != -actual
+            ):
+                raise ValidationError("original packing score disagrees with SDK objective")
+            if actual == original_bound:
+                update.update(proof_scope="global", bound=-float(actual), phase_optimal=(True,))
+                if result.stop_reason == "target_reached":
+                    update["stop_reason"] = "global_bound"
+        return result.model_copy(update=update)
+
+
+class PackingSeedGenerator:
+    cooperative = True
+
+    def __init__(self):
+        self.exhausted = False
+
+    def checkpoint_state(self):
+        return {"exhausted": self.exhausted}
+
+    def restore_state(self, state):
+        from .errors import CheckpointError
+
+        if not isinstance(state, dict) or type(state.get("exhausted")) is not bool:
+            raise CheckpointError("invalid packing seed checkpoint")
+        self.exhausted = state["exhausted"]
+
+    def generate(self, ctx, budget):
+        if self.exhausted:
+            return
+        budget.check()
+        paths = ctx.adapter.split(ctx.adapter.seed)
+        self.exhausted = True
+        yield SolutionProposal(paths=paths)
 
 
 def packing_cp_model(data, upper, budget, warm=None):

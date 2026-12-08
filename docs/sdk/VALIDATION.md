@@ -314,3 +314,17 @@ the editable checkout. Its new portfolio/checkpoint and journal APIs passed smok
 SHA-256: `b9e63310a36e53d6ac3b7faf5e5cc171d53af81d1bb54e300deb277d07674858`.
 Native executables remain separately built optional backends. No production deployment, private
 BL/Reuth parity, general dual pricing or all-76 superiority is established by this release.
+
+
+## 0.2.14 BPPC/CBPP public adapters
+
+[Coverage report](packing-variants.md) records 18/76 executable comparison entries, 160 successfully
+parsed public files, exhaustive original-rule equivalence with both CP-SAT encodings, twenty tiny
+matching oracles, 150 independent max-flow checks and 150 complete SDK global optimum returns.
+The matched 48-trial Energy1 screen has no recorded errors; every final packing passed original-input
+replay. It retains a CP-SAT loss, one strict joint median quality win, and two already-optimal-seed
+colored ties. Return-time differences are not relabelled as discovery-speed wins.
+
+The full local suite passed 567 Python tests (17 licensed opt-in skips) before the final two wrapper
+checks; the final focused adapter/template tests passed 79 cases. The release CI gate is recorded
+separately when complete. Native Rust search source is unchanged from 0.1.8.

@@ -77,7 +77,7 @@ def test_native_limits_bad_request_and_cancellation(packing_binary):
 
 def test_native_generator_runs_through_hypergraph_bank(packing_binary):
     result = PackingModel(sizes=((6,), (4,), (5,), (5,)), capacities=(10,)).solve(
-        3, workers=4, native=True, native_executable=packing_binary
+        3, workers=4, native=True, native_executable=packing_binary, stop_when_proven=False
     )
     assert result.selected and not result.errors
     assert result.objective.raw["bins"] == 2

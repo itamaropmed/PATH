@@ -4,9 +4,9 @@
   "title": "Colored Bin Packing Problem (CBPP)",
   "category": "Packing",
   "reference_url": "https://www.hexaly.com/templates/colored-bin-packing-problem-cbpp",
-  "status": "planned",
+  "status": "adapter",
   "builder": null,
-  "scope": "Extension blueprint; no solver implementation claimed",
+  "scope": "Public-file adapter with independent original-rule validation and PATH pattern-bank solving; representative performance certification remains pending",
   "suggested_decomposition": "feasible packing pattern",
   "extension_points": [
     "ProblemAdapter",
@@ -14,5 +14,7 @@
     "BankSelector",
     "KPIPlugin",
     "ConstraintPlugin"
-  ]
+  ],
+  "public_reader": "pathopt.read_colored_packing",
+  "comparison_runner": "packing:cbpp"
 }

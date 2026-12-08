@@ -1,0 +1,2556 @@
+{
+  "scope": "Single-worker local correctness validation of all public two-color cases using the complete SDK; no vendor speed comparison",
+  "limit_s": 10,
+  "instances": [
+    {
+      "instance": "402_10000_DI_0.txt-Q2",
+      "sha256": "e4db39bd3bed85f86e49feb0ec2fb28a2b3233792873746afb6241249aa80659",
+      "objective": 203,
+      "elapsed_s": 0.02820395794697106,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 203,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 203,
+        "evicted": 0,
+        "active": 203,
+        "protected": 203
+      },
+      "solution_sha256": "39d139e16a179d03863663d696c2f0e3b3aa58b9cb28db736ace084da04ecfbd"
+    },
+    {
+      "instance": "201_2500_DI_26.txt-Q2",
+      "sha256": "de40d10715af5b1f0f71bb48096d5a2d830f799f18c242f6179d83d929aa258c",
+      "objective": 103,
+      "elapsed_s": 0.008865832816809416,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 103,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 103,
+        "evicted": 0,
+        "active": 103,
+        "protected": 103
+      },
+      "solution_sha256": "7052b4b770e04f39ac8660759fd2a067afd5325b23abc8064e7e78290c7db838"
+    },
+    {
+      "instance": "201_2500_DI_47.txt-Q2",
+      "sha256": "0b4fa77091c51a32f81dee036d0915ede6f2e746454b25a04dc7b4758c927d06",
+      "objective": 101,
+      "elapsed_s": 0.008612124947831035,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 101,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 101,
+        "evicted": 0,
+        "active": 101,
+        "protected": 101
+      },
+      "solution_sha256": "757ff38d8b84893c5c606003ee7bbb4ca3ef42ee95afad00127c6fa8ce997b60"
+    },
+    {
+      "instance": "402_10000_DI_29.txt-Q2",
+      "sha256": "599bc1bfd4792c5081c2ca823cbc20f47aa522f7623ade81c60837aecd132171",
+      "objective": 209,
+      "elapsed_s": 0.019118667114526033,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 209,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 209,
+        "evicted": 0,
+        "active": 209,
+        "protected": 209
+      },
+      "solution_sha256": "8568d4e5f23f4b6bc053337eaa9ab3987ce0cb47c3204b4b0548d7ba22c78428"
+    },
+    {
+      "instance": "600_20000_DI_30.txt-Q2",
+      "sha256": "d3c1b45fc1001a271a056b03e809e6f1af1df8ac265c39551b215cb5343a6de4",
+      "objective": 304,
+      "elapsed_s": 0.02989383414387703,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 304,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 304,
+        "evicted": 0,
+        "active": 304,
+        "protected": 304
+      },
+      "solution_sha256": "7ae4431e5807e931c29d6a968a5671cd9061b892148946b0df675bd0f230cc12"
+    },
+    {
+      "instance": "201_2500_DI_20.txt-Q2",
+      "sha256": "cbe37e38399b7cb49458743e61d5aff03aafcb5d688054e4211b106012fddb19",
+      "objective": 101,
+      "elapsed_s": 0.00887483381666243,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 101,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 101,
+        "evicted": 0,
+        "active": 101,
+        "protected": 101
+      },
+      "solution_sha256": "a6d6dec18d279e88986ae74db8c8f99efd7737ac3d574e68a1e50bd5905d0f3b"
+    },
+    {
+      "instance": "402_10000_DI_33.txt-Q2",
+      "sha256": "dbdd5f31ab1f2a5988e240c74dab41b6dac2c30f47400cc4ee2bc97f9be8c062",
+      "objective": 203,
+      "elapsed_s": 0.018054124899208546,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 203,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 203,
+        "evicted": 0,
+        "active": 203,
+        "protected": 203
+      },
+      "solution_sha256": "ff1f94f393b10883a361e1da72169d5be70e48daa2e798f04b5815a69fb38a75"
+    },
+    {
+      "instance": "201_2500_DI_7.txt-Q2",
+      "sha256": "f2f97299205340b14c72e7199bf3bb979c458cd5adef084cc188ff1893de25fe",
+      "objective": 110,
+      "elapsed_s": 0.00932454108260572,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 110,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 110,
+        "evicted": 0,
+        "active": 110,
+        "protected": 110
+      },
+      "solution_sha256": "15a21c18896b3a45791fb3a581c0a8f3632532eaaaf90f88bb5db2309d69771e"
+    },
+    {
+      "instance": "402_10000_DI_6.txt-Q2",
+      "sha256": "f38e3cbdee9cfe45363d0bca9ddf388f26aef74eb07ad48cf62dba1381de77d3",
+      "objective": 206,
+      "elapsed_s": 0.018550708889961243,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 206,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 206,
+        "evicted": 0,
+        "active": 206,
+        "protected": 206
+      },
+      "solution_sha256": "72a36edc802ce5c64cdd38873644c5a3fd18f9e44e80fa0ff9f1dfcdd4181dfe"
+    },
+    {
+      "instance": "402_10000_DI_42.txt-Q2",
+      "sha256": "b33d9b39afb350a9b8f51c5337f7bc098634ec03dfa280f46163c020d82297ca",
+      "objective": 202,
+      "elapsed_s": 0.017845584079623222,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 202,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 202,
+        "evicted": 0,
+        "active": 202,
+        "protected": 202
+      },
+      "solution_sha256": "b24e9ebca447f6f1def1c435809cb478dab92dac78a02c69d0c38e17ec47f14a"
+    },
+    {
+      "instance": "600_20000_DI_19.txt-Q2",
+      "sha256": "dad336b133fd87521825ac855f9d9f9f1ac8d6c0d5d387eeb38111d806e88aa4",
+      "objective": 302,
+      "elapsed_s": 0.0289601250551641,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 302,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 302,
+        "evicted": 0,
+        "active": 302,
+        "protected": 302
+      },
+      "solution_sha256": "0ccb7ad6d9279d941d3dfa5532e8697241b9545ef165317b31fada9c34f067e7"
+    },
+    {
+      "instance": "201_2500_DI_0.txt-Q2",
+      "sha256": "c1b6c14919ff17ad5670c158d880d21b9f780475cd54344b8e428730554f47ef",
+      "objective": 103,
+      "elapsed_s": 0.008645583875477314,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 103,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 103,
+        "evicted": 0,
+        "active": 103,
+        "protected": 103
+      },
+      "solution_sha256": "efdec63d6e01090a08bacbb16078d9183b632e8934c1b758a847582a2dcd61da"
+    },
+    {
+      "instance": "402_10000_DI_45.txt-Q2",
+      "sha256": "967647117da60076a6843f5250a96f871f7f3c6e4aaf2e8b14165d59694602ba",
+      "objective": 205,
+      "elapsed_s": 0.029173375107347965,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "c535ef343684cdd41435dd85a45e744da72d188b072cb71aca32f12f1ace5908"
+    },
+    {
+      "instance": "402_10000_DI_15.txt-Q2",
+      "sha256": "96d624119bf9cc71dfbb1a4d92941643796275a0afe46ae40c160c26fb3fbb69",
+      "objective": 206,
+      "elapsed_s": 0.018606208031997085,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 206,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 206,
+        "evicted": 0,
+        "active": 206,
+        "protected": 206
+      },
+      "solution_sha256": "bd706424fa62d9affa49affd2ebc0692aaa861587c3f78a1ad0940532e72aa65"
+    },
+    {
+      "instance": "600_20000_DI_22.txt-Q2",
+      "sha256": "c6b6fed121802582e7d51a173070e969508fc7956bf703aad846cd142ab689ca",
+      "objective": 302,
+      "elapsed_s": 0.029492750065401196,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 302,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 302,
+        "evicted": 0,
+        "active": 302,
+        "protected": 302
+      },
+      "solution_sha256": "d6ae5b60dc9b04ed9e7701665b58fa132f99b2ad90ef9384e397b87b14cf71d2"
+    },
+    {
+      "instance": "402_10000_DI_38.txt-Q2",
+      "sha256": "42bb51a5c505f28fa8d10740cb5dcfc651c08e35b3047b67ff6989320ef58e38",
+      "objective": 207,
+      "elapsed_s": 0.01891900016926229,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 207,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 207,
+        "evicted": 0,
+        "active": 207,
+        "protected": 207
+      },
+      "solution_sha256": "32eda73c4a84b3c510287f72380078c5ef897e17f16a1114cd3b8ddc2641f468"
+    },
+    {
+      "instance": "600_20000_DI_16.txt-Q2",
+      "sha256": "87f2f347fc96fae8c232fc08ba17fefe1050952b4d2d7681cad570321be85118",
+      "objective": 302,
+      "elapsed_s": 0.029021125053986907,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 302,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 302,
+        "evicted": 0,
+        "active": 302,
+        "protected": 302
+      },
+      "solution_sha256": "44efa360980652f4fbf9ea22213dad6163ebfc1edcafa1496385b7990caecb12"
+    },
+    {
+      "instance": "402_10000_DI_32.txt-Q2",
+      "sha256": "7265a3242e2ce99913bf00162bbebdb860fee0653caae039561ed2fd3032b0ab",
+      "objective": 203,
+      "elapsed_s": 0.01858262508176267,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 203,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 203,
+        "evicted": 0,
+        "active": 203,
+        "protected": 203
+      },
+      "solution_sha256": "652e02bd88b5350e31f20be774023c27cd653cb7f69a2d8ce32de1a96c6919d6"
+    },
+    {
+      "instance": "201_2500_DI_41.txt-Q2",
+      "sha256": "0c4e690f0411b39c5f28db7c6ebf82754dcfaeed139036fe1e028aee6446cc11",
+      "objective": 102,
+      "elapsed_s": 0.008730707922950387,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 102,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 102,
+        "evicted": 0,
+        "active": 102,
+        "protected": 102
+      },
+      "solution_sha256": "a024b065cf07d05a9dc3ac7f242bf5c86c374ad594fb0f7b849598dc61cb064e"
+    },
+    {
+      "instance": "402_10000_DI_7.txt-Q2",
+      "sha256": "a0637d5eace17e021b757c210101043a85e160f2f2df0c96d4e0abd2bca62f0d",
+      "objective": 205,
+      "elapsed_s": 0.018584541976451874,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "9acb7d5e41e0317bec64526ce0d11899ca0c779a17cfb6f4010e795fa68abc43"
+    },
+    {
+      "instance": "402_10000_DI_8.txt-Q2",
+      "sha256": "432aceb44c508a647ca68eee89cd580373c8001c31e3338ffdc9dac025f9c854",
+      "objective": 208,
+      "elapsed_s": 0.01895312499254942,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 208,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 208,
+        "evicted": 0,
+        "active": 208,
+        "protected": 208
+      },
+      "solution_sha256": "470d865246a50fd04c315a54ea143c024287335e1fc3106aabffced275f16f43"
+    },
+    {
+      "instance": "201_2500_DI_8.txt-Q2",
+      "sha256": "58ccd7a0f4e4595bb95e3f7df462a286932aeec7455fc39c7b60b2154627015e",
+      "objective": 102,
+      "elapsed_s": 0.008776291972026229,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 102,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 102,
+        "evicted": 0,
+        "active": 102,
+        "protected": 102
+      },
+      "solution_sha256": "3202aee73854313d84c2b36e5be691bc2b9b2e9bbd4d0dfd681cdd844f402ca1"
+    },
+    {
+      "instance": "402_10000_DI_23.txt-Q2",
+      "sha256": "47418f3b0df115c18c3ae2947e8d9fd892a807dd55927186dcf1eba4c632132a",
+      "objective": 209,
+      "elapsed_s": 0.018734415993094444,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 209,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 209,
+        "evicted": 0,
+        "active": 209,
+        "protected": 209
+      },
+      "solution_sha256": "3015b2772d4d9dc17bace49a7a5c566ca4976adb9f734ba18513f752894c87d2"
+    },
+    {
+      "instance": "402_10000_DI_20.txt-Q2",
+      "sha256": "fc83af6d210de6e9dafa65106ba68041a4b1c115fdd9e25e3f2c04ddbd3919e0",
+      "objective": 204,
+      "elapsed_s": 0.018514666007831693,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 204,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 204,
+        "evicted": 0,
+        "active": 204,
+        "protected": 204
+      },
+      "solution_sha256": "9815e5fe7f017c48f3a2f7d66ef80935c1a744c06a8ebb159883aff05a88ff8c"
+    },
+    {
+      "instance": "600_20000_DI_45.txt-Q2",
+      "sha256": "c69a65e1ad5578aa0eed95a40afa68a00c523e533c846543c96ea7ac32933bd7",
+      "objective": 317,
+      "elapsed_s": 0.03072933410294354,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 317,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 317,
+        "evicted": 0,
+        "active": 317,
+        "protected": 317
+      },
+      "solution_sha256": "c52d03714e73b15e5c634f050e253ed5351de5ed37ec286d98b7900d77544f20"
+    },
+    {
+      "instance": "201_2500_DI_42.txt-Q2",
+      "sha256": "aaa843b2a65a2d06a5fd71b7ffcb2a1891ebc8b46f6af3670a84ed4aae022693",
+      "objective": 105,
+      "elapsed_s": 0.008837458910420537,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 105,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 105,
+        "evicted": 0,
+        "active": 105,
+        "protected": 105
+      },
+      "solution_sha256": "504bd49026de28bd370d7d78f0df2c2a6193b9c63088df26e409ffccab1cdd3c"
+    },
+    {
+      "instance": "201_2500_DI_46.txt-Q2",
+      "sha256": "9d9dabb89dbcc3002e96ff4426c60c9daf650c0f250db6d7b98338aa9679c31a",
+      "objective": 103,
+      "elapsed_s": 0.009442542213946581,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 103,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 103,
+        "evicted": 0,
+        "active": 103,
+        "protected": 103
+      },
+      "solution_sha256": "f23dc7d00379cde573898f06da52e21debb8ed3fa32da8943d6f48fdb4fe7fb9"
+    },
+    {
+      "instance": "201_2500_DI_13.txt-Q2",
+      "sha256": "aba36a493c5ff1cfcb47a75f4200adb2d3711ce5a9ac54eaf215b1fcb0c38788",
+      "objective": 106,
+      "elapsed_s": 0.008948415983468294,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 106,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 106,
+        "evicted": 0,
+        "active": 106,
+        "protected": 106
+      },
+      "solution_sha256": "048d599f6ffb96444934c2aeef548e72ffac77a2e15c21ffdbf3a87057859f95"
+    },
+    {
+      "instance": "402_10000_DI_26.txt-Q2",
+      "sha256": "f13fe588f322426d63c5f4c6121db4a83f090b1ab0d3640265571c0d5e740962",
+      "objective": 216,
+      "elapsed_s": 0.019272416830062866,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 216,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 216,
+        "evicted": 0,
+        "active": 216,
+        "protected": 216
+      },
+      "solution_sha256": "a31fa8234a718c4e9a280faea8f24302eb1041b62b7223e7048cad1fd19bb85a"
+    },
+    {
+      "instance": "201_2500_DI_34.txt-Q2",
+      "sha256": "e10a8d7787cacc9313b2711a9d6052dca8c51f9590d8c4f5e5981c64398a96a2",
+      "objective": 101,
+      "elapsed_s": 0.00874087493866682,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 101,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 101,
+        "evicted": 0,
+        "active": 101,
+        "protected": 101
+      },
+      "solution_sha256": "cbd7cd7a1710a1a1c10749b26a1289def5d069e27dbe5891f2697fb49d6fade9"
+    },
+    {
+      "instance": "402_10000_DI_13.txt-Q2",
+      "sha256": "3de4d66ea3b8dc9dce9b9c8179c07a5700f2bb9808c9dcdd33df94c08eaedeb8",
+      "objective": 212,
+      "elapsed_s": 0.019358749967068434,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 212,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 212,
+        "evicted": 0,
+        "active": 212,
+        "protected": 212
+      },
+      "solution_sha256": "760af0c3c1767e2056c639d91215d28a1adeae82621acccf238f4352dd20050c"
+    },
+    {
+      "instance": "201_2500_DI_18.txt-Q2",
+      "sha256": "333b935d38afc559b1de00881e5603f538981dd417d0a0a1f0dbda555ad1a0ee",
+      "objective": 102,
+      "elapsed_s": 0.008483707904815674,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 102,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 102,
+        "evicted": 0,
+        "active": 102,
+        "protected": 102
+      },
+      "solution_sha256": "4e685b70d9b0946a2ddcf195b47e5c347758c53ba7de9116825a07816e1e127b"
+    },
+    {
+      "instance": "402_10000_DI_41.txt-Q2",
+      "sha256": "1012ec0060926f48a010f2e0628fc10f5f13332c89964692ca001ff0a23781ca",
+      "objective": 204,
+      "elapsed_s": 0.01906175003387034,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 204,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 204,
+        "evicted": 0,
+        "active": 204,
+        "protected": 204
+      },
+      "solution_sha256": "5d05868a6c217630d6ca86911a7770d658eefdfe0b48ec8a5df1ffa215e48a30"
+    },
+    {
+      "instance": "600_20000_DI_0.txt-Q2",
+      "sha256": "b0d33fc4d6ab5d7e611dbabd19171954dcac74bf26d160476907e6d5e542ac53",
+      "objective": 314,
+      "elapsed_s": 0.03342879191040993,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 314,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 314,
+        "evicted": 0,
+        "active": 314,
+        "protected": 314
+      },
+      "solution_sha256": "b85e4354b2572ea66686cf196559589d8cdae775fa0679a6dda359082e5e88ca"
+    },
+    {
+      "instance": "600_20000_DI_13.txt-Q2",
+      "sha256": "fe0375753eb33a005f8374d3e6bcdbbc894a8db9873662b70d7da4a7893f69e9",
+      "objective": 304,
+      "elapsed_s": 0.02965741604566574,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 304,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 304,
+        "evicted": 0,
+        "active": 304,
+        "protected": 304
+      },
+      "solution_sha256": "3394a7bd8ab23b9b6392082f1bce334e72131b1d6cbcf3e3051c88093e802d41"
+    },
+    {
+      "instance": "402_10000_DI_12.txt-Q2",
+      "sha256": "c77f1f99b9a01a2be17e64bd6b2d06a52704672a741e8945279f131d30102de9",
+      "objective": 209,
+      "elapsed_s": 0.019373459042981267,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 209,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 209,
+        "evicted": 0,
+        "active": 209,
+        "protected": 209
+      },
+      "solution_sha256": "a986076cc1b56c7f3dfd9b044dd84fd090b5d01fd85e33c9bf83c5b58ec761e6"
+    },
+    {
+      "instance": "600_20000_DI_44.txt-Q2",
+      "sha256": "671ac789769e88081f69df1dc324bb07434e43f56e9c01d9f3390480d408f3c6",
+      "objective": 302,
+      "elapsed_s": 0.029830834129825234,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 302,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 302,
+        "evicted": 0,
+        "active": 302,
+        "protected": 302
+      },
+      "solution_sha256": "c7b5c60ee455272a5cc1a3eb22b976c1d34629ad2f423e432b3031bc0e68a73f"
+    },
+    {
+      "instance": "600_20000_DI_14.txt-Q2",
+      "sha256": "520bc99365b32f957bdb0999c356a215b3b81f1448014da42cd92e0889b7396e",
+      "objective": 302,
+      "elapsed_s": 0.0395711250603199,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 302,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 302,
+        "evicted": 0,
+        "active": 302,
+        "protected": 302
+      },
+      "solution_sha256": "a75e6065c0547af89f0adf65cdc8b88f8ba67b84f583fabed3a2d0570eab121d"
+    },
+    {
+      "instance": "600_20000_DI_47.txt-Q2",
+      "sha256": "9e0596cf03d6ec33d0ae66e901f18f5fbba81a2404e42ec8559436c41ca05a78",
+      "objective": 307,
+      "elapsed_s": 0.029677791986614466,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 307,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 307,
+        "evicted": 0,
+        "active": 307,
+        "protected": 307
+      },
+      "solution_sha256": "4a379970e3d64dab4076173191bf3cf269ec6ee1b0bd6f5b9c3f7f7c531f89e9"
+    },
+    {
+      "instance": "201_2500_DI_14.txt-Q2",
+      "sha256": "0821b062d080dab2030a51bd804ec4dc013aa4f80486d017e09d003895cc9fdb",
+      "objective": 105,
+      "elapsed_s": 0.009211166994646192,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 105,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 105,
+        "evicted": 0,
+        "active": 105,
+        "protected": 105
+      },
+      "solution_sha256": "984a2b4726ce323e3ce97d88eb178d80438747c1dafaf05baf7bbfd146424022"
+    },
+    {
+      "instance": "600_20000_DI_15.txt-Q2",
+      "sha256": "2ef9f5551cf9092599d226af9d54779b240e70d1d966cff52f2ef0acacdfd7ac",
+      "objective": 303,
+      "elapsed_s": 0.029551084153354168,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 303,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 303,
+        "evicted": 0,
+        "active": 303,
+        "protected": 303
+      },
+      "solution_sha256": "03c5407a8fa3142d391b21eb9602eed289a895c1bd7e35480e2669d19869ba51"
+    },
+    {
+      "instance": "600_20000_DI_38.txt-Q2",
+      "sha256": "c5bec8a254d203be28bbe61e4b2009afe6ab997d63793542d9e07a1197f1e487",
+      "objective": 303,
+      "elapsed_s": 0.029299791902303696,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 303,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 303,
+        "evicted": 0,
+        "active": 303,
+        "protected": 303
+      },
+      "solution_sha256": "c03f75daad4682668dd4f260a6da20b969073228946459fbf6bcb08fe3d497f5"
+    },
+    {
+      "instance": "600_20000_DI_4.txt-Q2",
+      "sha256": "2ebbcbfddbde9eac1ea21e8494ecc82cdbeea5b090cea75fb6abe87f46ba1786",
+      "objective": 301,
+      "elapsed_s": 0.029134791111573577,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 301,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 301,
+        "evicted": 0,
+        "active": 301,
+        "protected": 301
+      },
+      "solution_sha256": "2eea69eb6e8d92a05307b1f590d6350c0c971991925e702a8deb7d59d132c3ef"
+    },
+    {
+      "instance": "600_20000_DI_6.txt-Q2",
+      "sha256": "c276cfbab1946db48990bcc84ceb4c65b2ab18f4cc28df18f27812716c138765",
+      "objective": 305,
+      "elapsed_s": 0.02971666702069342,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 305,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 305,
+        "evicted": 0,
+        "active": 305,
+        "protected": 305
+      },
+      "solution_sha256": "94aff050020b2f0163c9ead23d75045b5077ccef5a45556c44935dd94f581abb"
+    },
+    {
+      "instance": "201_2500_DI_28.txt-Q2",
+      "sha256": "16bae72d5c7c1141e4350525d1dbc540a7ec4c3f126fea4652ddd8a6a71c3eff",
+      "objective": 102,
+      "elapsed_s": 0.008841834031045437,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 102,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 102,
+        "evicted": 0,
+        "active": 102,
+        "protected": 102
+      },
+      "solution_sha256": "95c57a3504127b7965629936159e7e312a25d6eec7a40223c6bf19a83e3d0f4a"
+    },
+    {
+      "instance": "600_20000_DI_41.txt-Q2",
+      "sha256": "4a034e5dcc8a5294d79731027f83e755e231d6a802f826f729750390b1125410",
+      "objective": 304,
+      "elapsed_s": 0.03031766600906849,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 304,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 304,
+        "evicted": 0,
+        "active": 304,
+        "protected": 304
+      },
+      "solution_sha256": "5c97f8e6bcd0202c9c6c890c0fe70d57ca788d7d4605fb274dc06722040f638f"
+    },
+    {
+      "instance": "600_20000_DI_12.txt-Q2",
+      "sha256": "2a96487e6754d1fe218854920f48e6ad8ad39c57f0ebaf4bc2777d488c23bb6f",
+      "objective": 301,
+      "elapsed_s": 0.02906020893715322,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 301,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 301,
+        "evicted": 0,
+        "active": 301,
+        "protected": 301
+      },
+      "solution_sha256": "45e3496cf7c5a3f2db3946083372517ed01a8ce4f0a7be6418d4041c4213f6fa"
+    },
+    {
+      "instance": "402_10000_DI_3.txt-Q2",
+      "sha256": "5a325c29b5780446daead31c0dcbbc2ec3d83784d28daa1729a6990614c255e9",
+      "objective": 206,
+      "elapsed_s": 0.019009708892554045,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 206,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 206,
+        "evicted": 0,
+        "active": 206,
+        "protected": 206
+      },
+      "solution_sha256": "75d6f7126e142a83d3e478485be94a6d96098c20527c6be2639d880b9de4c2ca"
+    },
+    {
+      "instance": "600_20000_DI_35.txt-Q2",
+      "sha256": "022c5fc5e736dbf877c470fcf460b12d7aff4fa4365a4734fb4068d081917dba",
+      "objective": 306,
+      "elapsed_s": 0.03023025020956993,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 306,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 306,
+        "evicted": 0,
+        "active": 306,
+        "protected": 306
+      },
+      "solution_sha256": "f60055a7e6fe78f390542e63ee799d525808420bb2892751c79437be289f32d0"
+    },
+    {
+      "instance": "201_2500_DI_6.txt-Q2",
+      "sha256": "f6a8f07d619f837eda5f5c90eca492468f47455dbb5aa2e0692a7e4a195b3abd",
+      "objective": 104,
+      "elapsed_s": 0.008965458022430539,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 104,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 104,
+        "evicted": 0,
+        "active": 104,
+        "protected": 104
+      },
+      "solution_sha256": "1b901a5248aeacd8f9d3df2fc19c230148d43ddc9e3e0a8c87d21bf9cb453242"
+    },
+    {
+      "instance": "402_10000_DI_34.txt-Q2",
+      "sha256": "18be7ed3ea61ee7e64ff08f4e6bb19af3c97e551086b5d843b35af4ae8f17d8c",
+      "objective": 206,
+      "elapsed_s": 0.019009999930858612,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 206,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 206,
+        "evicted": 0,
+        "active": 206,
+        "protected": 206
+      },
+      "solution_sha256": "a7db10c80fcab401a7f5117116df837b81e48b61ccbfe02d800a5c2606d848eb"
+    },
+    {
+      "instance": "402_10000_DI_18.txt-Q2",
+      "sha256": "e51235e6b6ca7e7003ec098657124de9836f0fbce062300d4eae10596b044a2c",
+      "objective": 205,
+      "elapsed_s": 0.018888124963268638,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "8b862fccc5f2943729b4dc6d092544d08928bfd52182d0dcffb1804e7498a2f9"
+    },
+    {
+      "instance": "600_20000_DI_46.txt-Q2",
+      "sha256": "152bf5adba07ed3876d5b0a3f8a413789804097d775712cfa952f5f8b438bc3f",
+      "objective": 315,
+      "elapsed_s": 0.031269459053874016,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 315,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 315,
+        "evicted": 0,
+        "active": 315,
+        "protected": 315
+      },
+      "solution_sha256": "8a4a0911abf0676e7d90fe3497db269084029d891e6baea247cea4866ad635b1"
+    },
+    {
+      "instance": "402_10000_DI_35.txt-Q2",
+      "sha256": "7866991692f28dcbfeadf651ea04ae89b7563d3aeeeec490bd4a82ddde6627fa",
+      "objective": 207,
+      "elapsed_s": 0.018787582870572805,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 207,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 207,
+        "evicted": 0,
+        "active": 207,
+        "protected": 207
+      },
+      "solution_sha256": "e334d56e7da72fbeacd888502d6cd07646b596988ae06968b02e8f2eae074512"
+    },
+    {
+      "instance": "201_2500_DI_21.txt-Q2",
+      "sha256": "9e8c49ffab70f831ed73227d7b1024355735a40df4571ace44d3658bc08066b9",
+      "objective": 103,
+      "elapsed_s": 0.008749583037570119,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 103,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 103,
+        "evicted": 0,
+        "active": 103,
+        "protected": 103
+      },
+      "solution_sha256": "ab64dbbe2cc93bafc7f243bcd2ea30bbd4950ef17e97540f11d62276a471690f"
+    },
+    {
+      "instance": "402_10000_DI_43.txt-Q2",
+      "sha256": "0840b0151ee4e17ba451a9bcf3d553a15282b58adac25f905bb06da934de09e3",
+      "objective": 205,
+      "elapsed_s": 0.028538665967062116,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "59f87f36915b62427ab1c3719ba07e4e1f5d0adb81b3791885ffb2872e945426"
+    },
+    {
+      "instance": "402_10000_DI_4.txt-Q2",
+      "sha256": "8433908fdd05ae1dfe3259dd4e28672687fcc2414b7fbf40f524aa21b655a905",
+      "objective": 205,
+      "elapsed_s": 0.018592790933325887,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "530c152e6015528f1ae4a930d85f098abcc4b5aee6bc3d2658d86a785cad7aeb"
+    },
+    {
+      "instance": "201_2500_DI_43.txt-Q2",
+      "sha256": "20ef8e2ab630e4b89c8c4be1db64b1f7b98a951048ec0e215b0d5ffe9909e615",
+      "objective": 104,
+      "elapsed_s": 0.008811166975647211,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 104,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 104,
+        "evicted": 0,
+        "active": 104,
+        "protected": 104
+      },
+      "solution_sha256": "232a275ffb01d1663da75f9b0514821f6232978b9fe384323033c3b34288f0c6"
+    },
+    {
+      "instance": "402_10000_DI_39.txt-Q2",
+      "sha256": "fb87ddba600d78a226f1d8f146dc023d0f29bb20d80d75bf1e3a61ee8651f72e",
+      "objective": 208,
+      "elapsed_s": 0.019174042157828808,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 208,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 208,
+        "evicted": 0,
+        "active": 208,
+        "protected": 208
+      },
+      "solution_sha256": "27e69ab27a1d3a7e6cb7b56508ff8383b0a23c89cb049ae885744120db548301"
+    },
+    {
+      "instance": "600_20000_DI_28.txt-Q2",
+      "sha256": "2312aa9b2600c7abad0411ce0cc3528ec1175be4e10bac6bb33a8848b620a248",
+      "objective": 305,
+      "elapsed_s": 0.029311500024050474,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 305,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 305,
+        "evicted": 0,
+        "active": 305,
+        "protected": 305
+      },
+      "solution_sha256": "cf158f70702047922456e9a3fca378f5b96db2a73e10d4c18986d39c87c795b6"
+    },
+    {
+      "instance": "201_2500_DI_35.txt-Q2",
+      "sha256": "6a4d2dc11601a17a7becd8fc64f55add14f1e1be9ab6f403b737e6d282c53d30",
+      "objective": 102,
+      "elapsed_s": 0.009017917094752192,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 102,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 102,
+        "evicted": 0,
+        "active": 102,
+        "protected": 102
+      },
+      "solution_sha256": "b0e010ac2b11e7ba8a91c57196d5c7965145cfbb18de2054a321481d8ec583ad"
+    },
+    {
+      "instance": "201_2500_DI_48.txt-Q2",
+      "sha256": "867cb87acb200e86312cbf5d0b6fa899521ee7d79e877d9df2ca0041852b6ab4",
+      "objective": 108,
+      "elapsed_s": 0.009196375031024218,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 108,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 108,
+        "evicted": 0,
+        "active": 108,
+        "protected": 108
+      },
+      "solution_sha256": "ba6d67681fee5448e7b59c503dc598cf7c9d6a9572896a8bc3df4e060dbe8f2a"
+    },
+    {
+      "instance": "201_2500_DI_12.txt-Q2",
+      "sha256": "bbb9992bc866b2ee0a41e0fdf73552164da1a9a7365804781480d2b947b48e63",
+      "objective": 103,
+      "elapsed_s": 0.00868283398449421,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 103,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 103,
+        "evicted": 0,
+        "active": 103,
+        "protected": 103
+      },
+      "solution_sha256": "030afd0efe43dba621afe72183e2e5f91ed0b741efbc5eae52fce684e7ae73df"
+    },
+    {
+      "instance": "600_20000_DI_7.txt-Q2",
+      "sha256": "a961c171e0103585fd51f08abda803fa52c618f7c7b85947b35fa12eaec12ba9",
+      "objective": 307,
+      "elapsed_s": 0.03129933401942253,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 307,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 307,
+        "evicted": 0,
+        "active": 307,
+        "protected": 307
+      },
+      "solution_sha256": "7cf040f30d4ee0541a0d4884d4fc747873b8589c1a5e17bc2c7b7d247b1151ec"
+    },
+    {
+      "instance": "600_20000_DI_3.txt-Q2",
+      "sha256": "7d834a9bbf8de1a65e1a2c4d0211ec1ac18d42e689b6f32c7e3801aea9f981ea",
+      "objective": 304,
+      "elapsed_s": 0.029939333209767938,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 304,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 304,
+        "evicted": 0,
+        "active": 304,
+        "protected": 304
+      },
+      "solution_sha256": "cfe3c6c789e74887b266e92154961a54682c89cf1f140718c3b042dd3c517772"
+    },
+    {
+      "instance": "201_2500_DI_40.txt-Q2",
+      "sha256": "1b4e11dc8c8b2c6cd628b5a98550401c9d739685f6859bb47ee02720d9c74c80",
+      "objective": 106,
+      "elapsed_s": 0.00918237492442131,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 106,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 106,
+        "evicted": 0,
+        "active": 106,
+        "protected": 106
+      },
+      "solution_sha256": "3defc1b9d0d011e675101817f7878dee9b8e6dc17047c93c2790366ef59c45cc"
+    },
+    {
+      "instance": "600_20000_DI_18.txt-Q2",
+      "sha256": "819dc5a74c4d3243eea7e3e73ebccb3bbfc4a7b9266d285889336cb98da72c30",
+      "objective": 305,
+      "elapsed_s": 0.029658333165571094,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 305,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 305,
+        "evicted": 0,
+        "active": 305,
+        "protected": 305
+      },
+      "solution_sha256": "09c10d0ab01a14b345653c8893dfbd24ffb42f059b3a60bb862948239654a655"
+    },
+    {
+      "instance": "600_20000_DI_33.txt-Q2",
+      "sha256": "c13b6fd32d46523dc5830a29ed09737a7206f61ee168789f4f5b1f54f09ae3df",
+      "objective": 302,
+      "elapsed_s": 0.029234291054308414,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 302,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 302,
+        "evicted": 0,
+        "active": 302,
+        "protected": 302
+      },
+      "solution_sha256": "ce48cc7c9b5d21c3be61aa2ff9bff771b17b7b30c8760d51a8b16348768e3e4a"
+    },
+    {
+      "instance": "600_20000_DI_49.txt-Q2",
+      "sha256": "0685682f8a72f8aae1d537db81896807c4a7e969302fb943d83d55f80cd257cf",
+      "objective": 308,
+      "elapsed_s": 0.029796374961733818,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 308,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 308,
+        "evicted": 0,
+        "active": 308,
+        "protected": 308
+      },
+      "solution_sha256": "8c3d70ecdac69eb35896172a62cb912150171721d72adb1958a27cbcdf6cea6b"
+    },
+    {
+      "instance": "600_20000_DI_29.txt-Q2",
+      "sha256": "55bbbd77b34cebcb2c85b2eed84dc47451d2fbfcc50ed3c1a5f2a86cd4d744b0",
+      "objective": 302,
+      "elapsed_s": 0.03012945898808539,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 302,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 302,
+        "evicted": 0,
+        "active": 302,
+        "protected": 302
+      },
+      "solution_sha256": "ffa8728224892ed32ead4b21b4ace82eb6b9b65c3ed7619b093d43e5237021d7"
+    },
+    {
+      "instance": "201_2500_DI_25.txt-Q2",
+      "sha256": "a761aa5e41953d39339c6913d4040dbe1ff085f7ce150666a2b44790e6389786",
+      "objective": 105,
+      "elapsed_s": 0.009673374937847257,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 105,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 105,
+        "evicted": 0,
+        "active": 105,
+        "protected": 105
+      },
+      "solution_sha256": "c370233625fcabc1839997e1a9fc57f2f9ca63f714f71a818425e53cee98abd2"
+    },
+    {
+      "instance": "201_2500_DI_4.txt-Q2",
+      "sha256": "cec9d9727db84aea12e149bed8326e8b5284f857d367b1c8bb648ec5084188f7",
+      "objective": 105,
+      "elapsed_s": 0.010729500092566013,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 105,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 105,
+        "evicted": 0,
+        "active": 105,
+        "protected": 105
+      },
+      "solution_sha256": "964acd7fab852c96cce73d62ae2ada63141e6551ace7446d9291c109d0de4b72"
+    },
+    {
+      "instance": "201_2500_DI_37.txt-Q2",
+      "sha256": "dbfc5f091d11d3bd6af6d0ca6c1fd275561b4b456912942bacad3544c99a744e",
+      "objective": 104,
+      "elapsed_s": 0.009641290875151753,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 104,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 104,
+        "evicted": 0,
+        "active": 104,
+        "protected": 104
+      },
+      "solution_sha256": "c9d5ab871423392e29c46b5e226bf04b0b85555eb3600393510de3e860da8744"
+    },
+    {
+      "instance": "201_2500_DI_24.txt-Q2",
+      "sha256": "6636694f827cd8ba1d6b1a5bfc6acec822b839ee7f1efc7189f2887c58375d7d",
+      "objective": 103,
+      "elapsed_s": 0.009779042098671198,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 103,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 103,
+        "evicted": 0,
+        "active": 103,
+        "protected": 103
+      },
+      "solution_sha256": "39ee80d3cb601ed97839a45885b9a405e393ac4fcabeb4adf5131388e20cfb0b"
+    },
+    {
+      "instance": "201_2500_DI_19.txt-Q2",
+      "sha256": "3d34a98f4beecae1c1397576cb2d36d72f1e4a64ceb60a6bfdf1895b225452f3",
+      "objective": 102,
+      "elapsed_s": 0.009774999925866723,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 102,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 102,
+        "evicted": 0,
+        "active": 102,
+        "protected": 102
+      },
+      "solution_sha256": "2e0a8a9f198b55949fba38ccfaac9089860d893c5837cd973a7c23f7775231af"
+    },
+    {
+      "instance": "600_20000_DI_5.txt-Q2",
+      "sha256": "136ebe374803c78a429ccedf89f8608ac9cf4293923d0eac33c9947c57cff45a",
+      "objective": 301,
+      "elapsed_s": 0.030174917075783014,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 301,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 301,
+        "evicted": 0,
+        "active": 301,
+        "protected": 301
+      },
+      "solution_sha256": "66472c3db24debaa9fb23b1229c0ff5a9cd8645f4b8d6e1b26716a75c63e01c6"
+    },
+    {
+      "instance": "402_10000_DI_37.txt-Q2",
+      "sha256": "c3b5f8ede12b7de4a075d83658df484553c06f6ba4cc691ad67de4b77f865944",
+      "objective": 205,
+      "elapsed_s": 0.01880687498487532,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "2291f544936f4da35141fae72380fcc444c8b1bca60cb233bc048f7b54fd001d"
+    },
+    {
+      "instance": "201_2500_DI_15.txt-Q2",
+      "sha256": "6ac1dcb1797e747807b7d517dffc30adb40aaea8d003144841c092747b796407",
+      "objective": 103,
+      "elapsed_s": 0.008834375068545341,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 103,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 103,
+        "evicted": 0,
+        "active": 103,
+        "protected": 103
+      },
+      "solution_sha256": "496e1c809d93f55c82466dbdfd0060b5f8fab4ec745dfc366bdc5fdbd1c6d22f"
+    },
+    {
+      "instance": "402_10000_DI_19.txt-Q2",
+      "sha256": "3a04a68749f66a478efb949e3946987feba0b83523b645893ce95a981bb5bfb8",
+      "objective": 203,
+      "elapsed_s": 0.01956529193557799,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 203,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 203,
+        "evicted": 0,
+        "active": 203,
+        "protected": 203
+      },
+      "solution_sha256": "86663cde780e6949535649412ee20c6385fbfd6dd2ca2a99187338e093827415"
+    },
+    {
+      "instance": "402_10000_DI_49.txt-Q2",
+      "sha256": "6d36956ee7b75ff6fa3bdfc7cce573058301c9a4afa7a518a8e5f800df614850",
+      "objective": 205,
+      "elapsed_s": 0.020774499978870153,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "2f5bde4a12d1e9343286c6edd673a7154c11771fe872c8c71d2cea19c147806d"
+    },
+    {
+      "instance": "600_20000_DI_23.txt-Q2",
+      "sha256": "b30d45a664a7fecc7cea095ae448609f0af8c74c2b2234d8487b4ba3b88d8f8b",
+      "objective": 305,
+      "elapsed_s": 0.04263300006277859,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 305,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 305,
+        "evicted": 0,
+        "active": 305,
+        "protected": 305
+      },
+      "solution_sha256": "1a6f3e2c121b96794461fd4bba785668517d0ee064c81d5025260f8fd4417669"
+    },
+    {
+      "instance": "600_20000_DI_20.txt-Q2",
+      "sha256": "b0b388aebcdbe47580288eeb9ec6cde770a676c213a3291116b79d7904523188",
+      "objective": 307,
+      "elapsed_s": 0.03122712508775294,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 307,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 307,
+        "evicted": 0,
+        "active": 307,
+        "protected": 307
+      },
+      "solution_sha256": "4fef99afe078cb8fa7c1d2349e766fb1d7d63c71034e4acd29185841ff0a4b73"
+    },
+    {
+      "instance": "201_2500_DI_10.txt-Q2",
+      "sha256": "5b78101841f7101d21bf57bcdee0c2a6f2f565d8796bbce09eba7375977960ac",
+      "objective": 103,
+      "elapsed_s": 0.008981416933238506,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 103,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 103,
+        "evicted": 0,
+        "active": 103,
+        "protected": 103
+      },
+      "solution_sha256": "043e31fac2e35dd53a9c5e1163d1ac3bc6545b68b8ee81915be6bced93b66520"
+    },
+    {
+      "instance": "402_10000_DI_11.txt-Q2",
+      "sha256": "e6d5afe2f961e53acf28f5b9669f03552a8e1fcc01b7940950ced8a064ae124c",
+      "objective": 214,
+      "elapsed_s": 0.019300874788314104,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 214,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 214,
+        "evicted": 0,
+        "active": 214,
+        "protected": 214
+      },
+      "solution_sha256": "5a2d7344b3398dd10a70ba6b1039780978a861f6df1ebf2f1df0ab7c42365540"
+    },
+    {
+      "instance": "402_10000_DI_10.txt-Q2",
+      "sha256": "46aa15a9df77c5d74ad163c2c8f7ef18c2dfa7b648863e0c94842997381a3895",
+      "objective": 202,
+      "elapsed_s": 0.0184642078820616,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 202,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 202,
+        "evicted": 0,
+        "active": 202,
+        "protected": 202
+      },
+      "solution_sha256": "52b5585d1464abd42ecb32eff681d306973f1535188d22b7ff1bfef0e92e8a1d"
+    },
+    {
+      "instance": "402_10000_DI_5.txt-Q2",
+      "sha256": "a199b86ef09f0e6da57478b86c8f9f5e784438a3ac688d72cf5550bd21ef4030",
+      "objective": 205,
+      "elapsed_s": 0.018459999933838844,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "e1d3d4a041c2aeb94adfd87b8c98c2fe517864cc81e2967515b41e2523214872"
+    },
+    {
+      "instance": "600_20000_DI_36.txt-Q2",
+      "sha256": "737067655cc6c1ca2fb65b0ee8b5ba7fca3811fd7604b3b8d05e59a02668be9c",
+      "objective": 303,
+      "elapsed_s": 0.029420499922707677,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 303,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 303,
+        "evicted": 0,
+        "active": 303,
+        "protected": 303
+      },
+      "solution_sha256": "b4a86209b84befd8ea7c301cbb9d0af9d06c1c8f541c4b74f42908a1fe26e799"
+    },
+    {
+      "instance": "600_20000_DI_26.txt-Q2",
+      "sha256": "95dcdcae82455a20cb3c1f9f29e212663bb3a313022e58129f5d208466584c5a",
+      "objective": 301,
+      "elapsed_s": 0.029415665892884135,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 301,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 301,
+        "evicted": 0,
+        "active": 301,
+        "protected": 301
+      },
+      "solution_sha256": "0fd2d6db4a060119e1e2680b82551a352c8d3ebc7e13a4fa574ad7513acde124"
+    },
+    {
+      "instance": "201_2500_DI_16.txt-Q2",
+      "sha256": "306733b46181699d5d0df84ebd1bb7e7646c8d960e639354df70877667b5251a",
+      "objective": 108,
+      "elapsed_s": 0.01059691607952118,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 108,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 108,
+        "evicted": 0,
+        "active": 108,
+        "protected": 108
+      },
+      "solution_sha256": "08ccc685218b77a7271c0bb7a2c0f4f53d5c049625a73ab3cf33db470392d138"
+    },
+    {
+      "instance": "402_10000_DI_46.txt-Q2",
+      "sha256": "684a99c838ee629a1a93567481f0db77fc39082e06f222066577aebaf6dd73ff",
+      "objective": 206,
+      "elapsed_s": 0.018849584041163325,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 206,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 206,
+        "evicted": 0,
+        "active": 206,
+        "protected": 206
+      },
+      "solution_sha256": "8f1674888f4ae84b62a9b58f21ca7c51a2a9170e59159a0503979523db8ffedc"
+    },
+    {
+      "instance": "402_10000_DI_24.txt-Q2",
+      "sha256": "e5200875109835373566aca009df9aa673387bf191efc9c1ad29888fb3e1a65c",
+      "objective": 212,
+      "elapsed_s": 0.020227584056556225,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 212,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 212,
+        "evicted": 0,
+        "active": 212,
+        "protected": 212
+      },
+      "solution_sha256": "c0243dcb8bc96abd05efd2dda3feb3b618cdc6a6446b234b15cc8ea8d7cc79a4"
+    },
+    {
+      "instance": "402_10000_DI_25.txt-Q2",
+      "sha256": "c199a0faef8aea527615cac83dc7ea3c19a702e9aa444f794b96b0858b04aeae",
+      "objective": 203,
+      "elapsed_s": 0.01863729185424745,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 203,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 203,
+        "evicted": 0,
+        "active": 203,
+        "protected": 203
+      },
+      "solution_sha256": "b9d18647af7d650abe7322810fc2d9a70284504f8db89b65b21c02af1cfad63a"
+    },
+    {
+      "instance": "201_2500_DI_22.txt-Q2",
+      "sha256": "f1dbf1fd9fe108b01de7b74719ef6f24f059eebe98f7f36eb15efd52575a642b",
+      "objective": 103,
+      "elapsed_s": 0.008747917134314775,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 103,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 103,
+        "evicted": 0,
+        "active": 103,
+        "protected": 103
+      },
+      "solution_sha256": "ab339f3d8d7f4041b747345c60c701a5438377860d215a0504d34953a920d598"
+    },
+    {
+      "instance": "402_10000_DI_28.txt-Q2",
+      "sha256": "8f8d778a730967f5c60c25b116ebfa81c28906b5b15008a8afd4250b4f1cccda",
+      "objective": 204,
+      "elapsed_s": 0.01860520802438259,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 204,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 204,
+        "evicted": 0,
+        "active": 204,
+        "protected": 204
+      },
+      "solution_sha256": "9afa39cb01b8aaa298e10f09283514bb7fbf3fc31fd5f81da59f10a04682ff99"
+    },
+    {
+      "instance": "201_2500_DI_38.txt-Q2",
+      "sha256": "a4a8282463d95e60d86f82228f8ed7025c2a92593e7cf8addc02a3e572aa0faf",
+      "objective": 108,
+      "elapsed_s": 0.009551666909828782,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 108,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 108,
+        "evicted": 0,
+        "active": 108,
+        "protected": 108
+      },
+      "solution_sha256": "428942ef3c045ab7b078ea2a0676be3fe3dc94e0efb0b2b8cb4312901132d990"
+    },
+    {
+      "instance": "600_20000_DI_48.txt-Q2",
+      "sha256": "b3284ae2cca45a1860dab862e82c117c4ef59f9ee3e4a69fc5e27a0cef7478cb",
+      "objective": 307,
+      "elapsed_s": 0.030773625010624528,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 307,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 307,
+        "evicted": 0,
+        "active": 307,
+        "protected": 307
+      },
+      "solution_sha256": "450b6d156e0d3b1b7c17c198d26b45772526297e547909496fa436134887edf8"
+    },
+    {
+      "instance": "201_2500_DI_44.txt-Q2",
+      "sha256": "9601566527d3d9c3799c7a44827582642da18d2e8922502f9ba4bfc31a16c023",
+      "objective": 101,
+      "elapsed_s": 0.009204041911289096,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 101,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 101,
+        "evicted": 0,
+        "active": 101,
+        "protected": 101
+      },
+      "solution_sha256": "c33ddc5fb3a70e9f0c997202c7fff0e2f95b7953fc68c3e9bfd007173ffd4f97"
+    },
+    {
+      "instance": "402_10000_DI_48.txt-Q2",
+      "sha256": "d522047fc662e1f95604f23b796cbe1f32dd5c1242752f7e66365d0b78630207",
+      "objective": 206,
+      "elapsed_s": 0.01954729203134775,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 206,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 206,
+        "evicted": 0,
+        "active": 206,
+        "protected": 206
+      },
+      "solution_sha256": "dff575a5767ed9d2abde817e9606227ca48f6a3ebdc8856f68c0d33db64c92ec"
+    },
+    {
+      "instance": "201_2500_DI_45.txt-Q2",
+      "sha256": "43ab90ec496c62fe8f07e53f29265dc748661baa154970757fcefedc5a3f3d74",
+      "objective": 104,
+      "elapsed_s": 0.009152124868705869,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 104,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 104,
+        "evicted": 0,
+        "active": 104,
+        "protected": 104
+      },
+      "solution_sha256": "69bff73bf82af650f760a46274f390da0c9bff4f1555c8e2602f98f9db35cf97"
+    },
+    {
+      "instance": "201_2500_DI_23.txt-Q2",
+      "sha256": "2ef70140a3c5d709de4eb3a0945a9875f6ce0ec871751195b326f6ccea4dd3e8",
+      "objective": 103,
+      "elapsed_s": 0.008646792033687234,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 103,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 103,
+        "evicted": 0,
+        "active": 103,
+        "protected": 103
+      },
+      "solution_sha256": "7a744bbc474cf0bef8f6c9b45e3be1e7444cf4b18feecf488fcd0496e464ead1"
+    },
+    {
+      "instance": "402_10000_DI_14.txt-Q2",
+      "sha256": "f691bf998ebe4ccc63ca7a772a82dd3650588721366471d1b043b4353a585128",
+      "objective": 205,
+      "elapsed_s": 0.018625790951773524,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "90e3b5d54343416eb3195d68afa0bb4162e4fdb42fe0d48e22a87e5f8aae713e"
+    },
+    {
+      "instance": "600_20000_DI_43.txt-Q2",
+      "sha256": "168437f3e85faad6055d81125ad91f3a670df7775b2796d67ef38459c8a59c46",
+      "objective": 316,
+      "elapsed_s": 0.03226595907472074,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 316,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 316,
+        "evicted": 0,
+        "active": 316,
+        "protected": 316
+      },
+      "solution_sha256": "bcd9958e91427d39c071c7dfc6d43214c85dda17fde098bc29f3b649d6b6e25c"
+    },
+    {
+      "instance": "600_20000_DI_34.txt-Q2",
+      "sha256": "f577d7d3b1b70fc0c882ebb59a1d3a2d9b90c69a326a1c29cd0b907cdb62778f",
+      "objective": 304,
+      "elapsed_s": 0.03054091683588922,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 304,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 304,
+        "evicted": 0,
+        "active": 304,
+        "protected": 304
+      },
+      "solution_sha256": "24b2a8210306056a5ee44995e5401d2ce6a352cf4b2005e0b154d098f1fbfffd"
+    },
+    {
+      "instance": "201_2500_DI_3.txt-Q2",
+      "sha256": "057a069b86a0876453440cf1e6f5eb252d559a784af6206e47fcfc33c511e1d4",
+      "objective": 103,
+      "elapsed_s": 0.010294958017766476,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 103,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 103,
+        "evicted": 0,
+        "active": 103,
+        "protected": 103
+      },
+      "solution_sha256": "3752c43f10181389ab53ce5a7dfc7f9642b65650ff612118123b2090d8c0cb19"
+    },
+    {
+      "instance": "402_10000_DI_47.txt-Q2",
+      "sha256": "6472dcce170babe28967bd9cb572dc12174b5cbd4cb4494fabdbbf0263ab479f",
+      "objective": 205,
+      "elapsed_s": 0.019929040921851993,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "f9660e996f587e224a147b0c6868a13db85a0c2e067a09dd298cae745cf0af9b"
+    },
+    {
+      "instance": "201_2500_DI_27.txt-Q2",
+      "sha256": "76958846b0bbec22d2fae18a228274825a9ad83dc39e09d47430aa48c1ac89d4",
+      "objective": 102,
+      "elapsed_s": 0.019934708019718528,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 102,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 102,
+        "evicted": 0,
+        "active": 102,
+        "protected": 102
+      },
+      "solution_sha256": "8210c26021b0713bf852058800c811cee6146236fd1c45258031cf03903d9f10"
+    },
+    {
+      "instance": "600_20000_DI_21.txt-Q2",
+      "sha256": "31be0f25e0d1f8709bfdbac64f85c0fc50f435927763f68d4c6d811c37ed9a60",
+      "objective": 309,
+      "elapsed_s": 0.03140004095621407,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 309,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 309,
+        "evicted": 0,
+        "active": 309,
+        "protected": 309
+      },
+      "solution_sha256": "032d7d8143cf7eda03138a4d942e1b855ac45e58e980336e93d015f1f4aed4f1"
+    },
+    {
+      "instance": "201_2500_DI_2.txt-Q2",
+      "sha256": "652593267437e08bed3c49d31a15d6d3e755246e6df1276732e803ffb804e0bf",
+      "objective": 106,
+      "elapsed_s": 0.009035291150212288,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 106,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 106,
+        "evicted": 0,
+        "active": 106,
+        "protected": 106
+      },
+      "solution_sha256": "6e88a6d89339d4bba46f349421bd4d8e7be5e4f84223532444e6707266b84946"
+    },
+    {
+      "instance": "201_2500_DI_33.txt-Q2",
+      "sha256": "49ac8f1797fdd8de60863cc76cb5fb1c4456b84d794946ce65912d3c1bc0e476",
+      "objective": 102,
+      "elapsed_s": 0.009989624843001366,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 102,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 102,
+        "evicted": 0,
+        "active": 102,
+        "protected": 102
+      },
+      "solution_sha256": "3a1b09d1c24df2a89888f3d03ba8241cd642dc2718bf623b67f3810ac5f9a083"
+    },
+    {
+      "instance": "600_20000_DI_11.txt-Q2",
+      "sha256": "339dae230d3a7fa5e06c24f99a793bc6e2ea9371f6cc3c02b92e1bc88c5a8e35",
+      "objective": 301,
+      "elapsed_s": 0.030999124981462955,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 301,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 301,
+        "evicted": 0,
+        "active": 301,
+        "protected": 301
+      },
+      "solution_sha256": "08193c76898f057dc036f6e71c365f45f4c1c5b488d49e9b54793bc506d331c9"
+    },
+    {
+      "instance": "600_20000_DI_17.txt-Q2",
+      "sha256": "159fc34937203fc9af7a81d1852773e6dd3f46d4878b268805a1a66d54a36072",
+      "objective": 307,
+      "elapsed_s": 0.032485167030245066,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 307,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 307,
+        "evicted": 0,
+        "active": 307,
+        "protected": 307
+      },
+      "solution_sha256": "b938f1a6a8f6c58965be7cf8ce90c2d3784e50a0b199b84977e50fb23187267b"
+    },
+    {
+      "instance": "600_20000_DI_9.txt-Q2",
+      "sha256": "4768952fc3d00f106d8f0d15daff087ce5847300220179cd99fee21984371815",
+      "objective": 302,
+      "elapsed_s": 0.029672208009287715,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 302,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 302,
+        "evicted": 0,
+        "active": 302,
+        "protected": 302
+      },
+      "solution_sha256": "4b7ab03fb0dd20c33dba706787610b5c874b403daf57331d09847d1fc0aca4fc"
+    },
+    {
+      "instance": "402_10000_DI_40.txt-Q2",
+      "sha256": "8d2efeeac3ca9633a3977e2701be03c5668815ca11f473a349051831da22ffec",
+      "objective": 203,
+      "elapsed_s": 0.01865883287973702,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 203,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 203,
+        "evicted": 0,
+        "active": 203,
+        "protected": 203
+      },
+      "solution_sha256": "d3844d5930474ee9fa07713bb296b824ec7a5a5569b82b0bf36dc5934f7e2647"
+    },
+    {
+      "instance": "600_20000_DI_27.txt-Q2",
+      "sha256": "a95aefa0210a5f9c0ffb4fe4f5e50bb168e19d3c24f18c2a6a330f6c9d7beb9f",
+      "objective": 304,
+      "elapsed_s": 0.031471624970436096,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 304,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 304,
+        "evicted": 0,
+        "active": 304,
+        "protected": 304
+      },
+      "solution_sha256": "a221cc1625a661ad513a473ad512a15c48cc819276b8c1766ba7848256779567"
+    },
+    {
+      "instance": "600_20000_DI_31.txt-Q2",
+      "sha256": "ad3c65a9015e747588e66d3ecca67363a5a215d58c233e93d286ca747ef08f3f",
+      "objective": 302,
+      "elapsed_s": 0.029887292068451643,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 302,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 302,
+        "evicted": 0,
+        "active": 302,
+        "protected": 302
+      },
+      "solution_sha256": "21e17b765725fb598756cbb47f99308b445592c74350919ff9171a6a2e61ab04"
+    },
+    {
+      "instance": "402_10000_DI_2.txt-Q2",
+      "sha256": "417298273c8697acb5de9933d39c035a77a9f95c3d211e5c405f01ffdd06b116",
+      "objective": 204,
+      "elapsed_s": 0.018954457947984338,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 204,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 204,
+        "evicted": 0,
+        "active": 204,
+        "protected": 204
+      },
+      "solution_sha256": "a58a8a55c2e88fe224a310bd7e07b535180d85e205d2e8f5bdea8e162fe3b285"
+    },
+    {
+      "instance": "402_10000_DI_21.txt-Q2",
+      "sha256": "1e22e8aba1095c3030bd5dc8da96b249b3149d00cd139b2477cae95e529fc0fa",
+      "objective": 203,
+      "elapsed_s": 0.01931887515820563,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 203,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 203,
+        "evicted": 0,
+        "active": 203,
+        "protected": 203
+      },
+      "solution_sha256": "50f81478f77e33d7d37822c7696e9f8149f2cbe57b5527a62d8617504cbea4a2"
+    },
+    {
+      "instance": "402_10000_DI_1.txt-Q2",
+      "sha256": "7473792102eb74d58acaaee58ed45aaaf264652605e73f6108a7d4c5819edbe1",
+      "objective": 205,
+      "elapsed_s": 0.019990541972219944,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "797e088b36ef0fb243c7323a9d78ee71b7dbd5ab5341d55a7eb26e20389aaee0"
+    },
+    {
+      "instance": "600_20000_DI_40.txt-Q2",
+      "sha256": "44567b567afad10a95f61382674a0b7d662e5b31f32e0e57b61c41153e236818",
+      "objective": 314,
+      "elapsed_s": 0.031461582984775305,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 314,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 314,
+        "evicted": 0,
+        "active": 314,
+        "protected": 314
+      },
+      "solution_sha256": "2bf2dac7da361f4aae1ce59b3e27c56bebce9e483eda554cf188727c4bfb14df"
+    },
+    {
+      "instance": "201_2500_DI_39.txt-Q2",
+      "sha256": "6ffd1187eddb99b1ed3837ef844e8d61305c0169156f1743f1207e9964db54b6",
+      "objective": 103,
+      "elapsed_s": 0.008803874952718616,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 103,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 103,
+        "evicted": 0,
+        "active": 103,
+        "protected": 103
+      },
+      "solution_sha256": "961d0abc15bbf70af4ea6af91a8f57d75c311cc7d81b77765d911a514213989c"
+    },
+    {
+      "instance": "600_20000_DI_42.txt-Q2",
+      "sha256": "5f6f7c07c596326c9a8dd1ab1e5b2a3c5ce0073013e4c428b2d8f9ade3248a65",
+      "objective": 301,
+      "elapsed_s": 0.030369499931111932,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 301,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 301,
+        "evicted": 0,
+        "active": 301,
+        "protected": 301
+      },
+      "solution_sha256": "59b54c399a8be81f9f17169ea3354dad03f615a238b7db6ef2d749637a62a290"
+    },
+    {
+      "instance": "402_10000_DI_36.txt-Q2",
+      "sha256": "1464c9e63a85cac047855ab488f42ab9d4c875ecf28843d22e370769d642e029",
+      "objective": 214,
+      "elapsed_s": 0.02149566705338657,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 214,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 214,
+        "evicted": 0,
+        "active": 214,
+        "protected": 214
+      },
+      "solution_sha256": "84a6f7bb309a0eb1d861684af655636fff2016e734ca9e0e8d3f07e6af09b9fe"
+    },
+    {
+      "instance": "600_20000_DI_37.txt-Q2",
+      "sha256": "2fc7b249ff81428498fdf5ed55f35c8513d39fa27876c25382c725b93bdf66ac",
+      "objective": 301,
+      "elapsed_s": 0.03017841698601842,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 301,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 301,
+        "evicted": 0,
+        "active": 301,
+        "protected": 301
+      },
+      "solution_sha256": "9cfac28715edcdc9fed699cc1635a0817230c42fbfe23e85fba7bc5281d13776"
+    },
+    {
+      "instance": "201_2500_DI_5.txt-Q2",
+      "sha256": "e922c127f604b58d5d0e38029832dc17171c5a9647574c44f17642168de1f16f",
+      "objective": 105,
+      "elapsed_s": 0.009804584085941315,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 105,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 105,
+        "evicted": 0,
+        "active": 105,
+        "protected": 105
+      },
+      "solution_sha256": "e6ce04d27d3e1e49b6560356d7efc42c6a4a1b115a7dbd5edf1026d5bd879b44"
+    },
+    {
+      "instance": "201_2500_DI_1.txt-Q2",
+      "sha256": "0839fd31de75a7bac0e2d3d508cb981b50ff8312e53ca6d9a0b13d811b31f0dd",
+      "objective": 105,
+      "elapsed_s": 0.009219917003065348,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 105,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 105,
+        "evicted": 0,
+        "active": 105,
+        "protected": 105
+      },
+      "solution_sha256": "5b342856c72f14142b8ef5863268c58d64605ab8639f60200f489dc3196ee716"
+    },
+    {
+      "instance": "600_20000_DI_24.txt-Q2",
+      "sha256": "cb0b9eb780b8491a75fe50116ad6c48e066f0f1acb2852389f028c556c8d8c30",
+      "objective": 303,
+      "elapsed_s": 0.04069787496700883,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 303,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 303,
+        "evicted": 0,
+        "active": 303,
+        "protected": 303
+      },
+      "solution_sha256": "8fdb2796c1527fc38cdabd55e57a8208e0e769be8bfd69abd1ba8ff0701bd4d3"
+    },
+    {
+      "instance": "201_2500_DI_29.txt-Q2",
+      "sha256": "2deec3481ed1a17e0f98058cf1ad72843e4cccc617690428d0cd2e4c915a8fd6",
+      "objective": 101,
+      "elapsed_s": 0.009020458906888962,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 101,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 101,
+        "evicted": 0,
+        "active": 101,
+        "protected": 101
+      },
+      "solution_sha256": "a3c7807efb5802d27c38b43f08ba950108b6c53efe88fd892c77e8231f82ed99"
+    },
+    {
+      "instance": "201_2500_DI_31.txt-Q2",
+      "sha256": "8e4cebc86382631a1f12aa84a49c0076c947962ab9eba1c5e71dba62ce6ad927",
+      "objective": 102,
+      "elapsed_s": 0.009782625129446387,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 102,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 102,
+        "evicted": 0,
+        "active": 102,
+        "protected": 102
+      },
+      "solution_sha256": "f14d3ccefd342c3f32349e3ca85c494724e321d75b4743e026c16cc7e9cad737"
+    },
+    {
+      "instance": "201_2500_DI_32.txt-Q2",
+      "sha256": "483c690cc42a8117dabaeaa5500f4616aa92aa4541720e0ba1d221191f4a99cb",
+      "objective": 107,
+      "elapsed_s": 0.009458792163059115,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 107,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 107,
+        "evicted": 0,
+        "active": 107,
+        "protected": 107
+      },
+      "solution_sha256": "9c9daf6e48e7ca0bbd14ac1304aca262abfc6f6cb02519b02bc6967757a9fd97"
+    },
+    {
+      "instance": "402_10000_DI_9.txt-Q2",
+      "sha256": "766a0e9c2ae7de686cbed87349d5fd11842746324a9511e219a4def68ea569d3",
+      "objective": 202,
+      "elapsed_s": 0.01872474979609251,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 202,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 202,
+        "evicted": 0,
+        "active": 202,
+        "protected": 202
+      },
+      "solution_sha256": "54e7982e026a5a8b3cf433074bb0f54b928ab3e532bb208e678c21610695eb67"
+    },
+    {
+      "instance": "201_2500_DI_9.txt-Q2",
+      "sha256": "ed89686d17b1bca4f23642817cc990a3d67b5fc994d2629dba47af9b205c2fd8",
+      "objective": 105,
+      "elapsed_s": 0.009531333111226559,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 105,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 105,
+        "evicted": 0,
+        "active": 105,
+        "protected": 105
+      },
+      "solution_sha256": "c4ef0af3011d1e0a312eb74a3dfa939374ef6a333b28f1a6fc891f8f09d17b9d"
+    },
+    {
+      "instance": "201_2500_DI_49.txt-Q2",
+      "sha256": "78f58d9d838acefa940ecb95ae5200da534ad4f3ff88735f92e66b46b54397ad",
+      "objective": 102,
+      "elapsed_s": 0.009064000099897385,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 102,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 102,
+        "evicted": 0,
+        "active": 102,
+        "protected": 102
+      },
+      "solution_sha256": "d9a3185023017f7517333c5d8d30c40f916deb658b2f12d9afa88aea06d83659"
+    },
+    {
+      "instance": "600_20000_DI_8.txt-Q2",
+      "sha256": "59f16055728a5714316b85b5cc741591bc2b8ad83aa86dc4aced284bb2b633b8",
+      "objective": 305,
+      "elapsed_s": 0.030309292022138834,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 305,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 305,
+        "evicted": 0,
+        "active": 305,
+        "protected": 305
+      },
+      "solution_sha256": "e5c1f1bb1b6e599da598efa9dbe417c7570e67641415ba45796818c3345ec27d"
+    },
+    {
+      "instance": "201_2500_DI_17.txt-Q2",
+      "sha256": "05fed080a96784545dfcf51100a2d94dea2c7192350c7142ef10891fde7628d1",
+      "objective": 104,
+      "elapsed_s": 0.009039917029440403,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 104,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 104,
+        "evicted": 0,
+        "active": 104,
+        "protected": 104
+      },
+      "solution_sha256": "70ec5ea5b60b083be4a24caa817e77a3514ddfdefa38cca7caafec5678f30a9a"
+    },
+    {
+      "instance": "201_2500_DI_30.txt-Q2",
+      "sha256": "892d6311c6ca3132872f62a24f545716b436cf426d6f28617eaa9b3fd48b0e1b",
+      "objective": 101,
+      "elapsed_s": 0.008606958901509643,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 101,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 101,
+        "evicted": 0,
+        "active": 101,
+        "protected": 101
+      },
+      "solution_sha256": "f1090c17edd18cb92ac519a1002904c4e287a0c9dd4e73121edbec31764e4ab1"
+    },
+    {
+      "instance": "201_2500_DI_36.txt-Q2",
+      "sha256": "317664627e388321e69a4cb1eb1a7ce9390f6ce4b4e17bf01c4d791e47e0db2f",
+      "objective": 104,
+      "elapsed_s": 0.009008083026856184,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 104,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 104,
+        "evicted": 0,
+        "active": 104,
+        "protected": 104
+      },
+      "solution_sha256": "1100711e94fff59262b74abd913900423bba5c468b9bda7c9d62e2076aee0d93"
+    },
+    {
+      "instance": "402_10000_DI_31.txt-Q2",
+      "sha256": "02fd3f4df2ab08165b5892068566254badebf7b20499cf538e52631c4eb82ec2",
+      "objective": 205,
+      "elapsed_s": 0.01898162509314716,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "fbe3b5cba9af814f9aeb57ff8f891c66fa4ee3d9806cae9c0be05effbd3962c9"
+    },
+    {
+      "instance": "201_2500_DI_11.txt-Q2",
+      "sha256": "bf1cf4721abde654c044e8da2a95590499b3a9ee1bd9659c1bcf962b890e49b0",
+      "objective": 105,
+      "elapsed_s": 0.009087374899536371,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 105,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 105,
+        "evicted": 0,
+        "active": 105,
+        "protected": 105
+      },
+      "solution_sha256": "d31b78762e0057a9326e52b288c45b5e2c4926f3bdaf9fe6d59436d6438592fe"
+    },
+    {
+      "instance": "402_10000_DI_22.txt-Q2",
+      "sha256": "6b76405194d2bacd7bc97370edccddbbe9ce4bdc01fcfa45f6287470e8449935",
+      "objective": 206,
+      "elapsed_s": 0.019189040875062346,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 206,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 206,
+        "evicted": 0,
+        "active": 206,
+        "protected": 206
+      },
+      "solution_sha256": "6f0d09814521b601c6af2b41812c7601b298e367f07ebec22051de30f8df3ba9"
+    },
+    {
+      "instance": "402_10000_DI_27.txt-Q2",
+      "sha256": "fdd8bc8354c0c579445858bc5e5a019f3f7daf7af5c4926490d8667127591459",
+      "objective": 209,
+      "elapsed_s": 0.01913620880804956,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 209,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 209,
+        "evicted": 0,
+        "active": 209,
+        "protected": 209
+      },
+      "solution_sha256": "4295e41a6dba122d1d899f03b455cfd6506cbc5c69588c8811f4e62ff81111dc"
+    },
+    {
+      "instance": "402_10000_DI_17.txt-Q2",
+      "sha256": "0c02d667597700a73f5edc1896a0734d1b1073bea8347fa4c414b0589e80e6b4",
+      "objective": 206,
+      "elapsed_s": 0.0189561250153929,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 206,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 206,
+        "evicted": 0,
+        "active": 206,
+        "protected": 206
+      },
+      "solution_sha256": "51315f15dc793b877691891721da7676f8292dcb4f06b478143cde6ce32549ae"
+    },
+    {
+      "instance": "600_20000_DI_1.txt-Q2",
+      "sha256": "19e645d18003a940ddd0b68d23c40305b33d99a32d66bc40345619fe5c4a68c9",
+      "objective": 303,
+      "elapsed_s": 0.030011666007339954,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 303,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 303,
+        "evicted": 0,
+        "active": 303,
+        "protected": 303
+      },
+      "solution_sha256": "58a6dce1b3790db3f8ba6f8ec5fae65ba1d6cb330185fdee270642fe6dc27b1a"
+    },
+    {
+      "instance": "600_20000_DI_25.txt-Q2",
+      "sha256": "474db9b09a597b68faaeb8a80b9ec914eb398f91ba8ba042d7d15f44d46e7262",
+      "objective": 307,
+      "elapsed_s": 0.03029399993829429,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 307,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 307,
+        "evicted": 0,
+        "active": 307,
+        "protected": 307
+      },
+      "solution_sha256": "8aba63e322240e1db2aed633c55d495b49c338d5734d947e85a5ec3cb13f279c"
+    },
+    {
+      "instance": "600_20000_DI_10.txt-Q2",
+      "sha256": "72d65c552bcd55e06241122cd7b944db9f3863da5549b4a809f277de0a03a655",
+      "objective": 305,
+      "elapsed_s": 0.03277504094876349,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 305,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 305,
+        "evicted": 0,
+        "active": 305,
+        "protected": 305
+      },
+      "solution_sha256": "efac91d5e11b8f1c3ae1068cf27b05e43e9409624b64a0c5fb59f102eda0e494"
+    },
+    {
+      "instance": "402_10000_DI_30.txt-Q2",
+      "sha256": "82446078803c8478e014d1a3ac5223f4444efa9b91abb63ed8b5c7ebf7d897bb",
+      "objective": 205,
+      "elapsed_s": 0.019361749989911914,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 205,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 205,
+        "evicted": 0,
+        "active": 205,
+        "protected": 205
+      },
+      "solution_sha256": "a68b1de473cfafdc0f94d61e2591932fffc7a3feac25e3c5104af1d1d918a0a9"
+    },
+    {
+      "instance": "600_20000_DI_2.txt-Q2",
+      "sha256": "a54c25c36870bd5167bcb5d358985c6cac834d66853378a09c73965c2c047743",
+      "objective": 302,
+      "elapsed_s": 0.030010208021849394,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 302,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 302,
+        "evicted": 0,
+        "active": 302,
+        "protected": 302
+      },
+      "solution_sha256": "175514d080ef7e41195ecb7b1bada663c25851ed86d1a61d1e7a9a32fc9fca1b"
+    },
+    {
+      "instance": "402_10000_DI_44.txt-Q2",
+      "sha256": "cf940a1128dc5311a1e3194625f6325124d0862af6cc23b1bb6b9edee02b5ad7",
+      "objective": 208,
+      "elapsed_s": 0.019529999932274222,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 208,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 208,
+        "evicted": 0,
+        "active": 208,
+        "protected": 208
+      },
+      "solution_sha256": "63ab31750ab5a5d9e0dbf78e903aa7a0cbd2726ca1867b04a91ec059f388facf"
+    },
+    {
+      "instance": "402_10000_DI_16.txt-Q2",
+      "sha256": "9ed4e23d42b80a6a9edf4c85c278b35f7f746183626e501bc6c8732dfe21a8f4",
+      "objective": 204,
+      "elapsed_s": 0.01825475017540157,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 204,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 204,
+        "evicted": 0,
+        "active": 204,
+        "protected": 204
+      },
+      "solution_sha256": "16173befe910f20f56be345c95121dedc3e57f72b7a5ea1b63c55fa7b3d0d862"
+    },
+    {
+      "instance": "600_20000_DI_32.txt-Q2",
+      "sha256": "30a8de67d27322b4a4e342840916c097468882382a2ba4c61e2e5562da9f54ed",
+      "objective": 302,
+      "elapsed_s": 0.02966800006106496,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 302,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 302,
+        "evicted": 0,
+        "active": 302,
+        "protected": 302
+      },
+      "solution_sha256": "5852a5bdfaec0bb7b2e7ef90da4913e29caf9221fb734e94f2752fbcfd520ae6"
+    },
+    {
+      "instance": "600_20000_DI_39.txt-Q2",
+      "sha256": "fb9a571951edc278f3f4c8f7b66ba11669ec1951d59915dc7016762cff2b5588",
+      "objective": 311,
+      "elapsed_s": 0.041335000190883875,
+      "proof_scope": "global",
+      "bank_counts": {
+        "generated": 311,
+        "rejected": 0,
+        "duplicate": 0,
+        "admitted": 311,
+        "evicted": 0,
+        "active": 311,
+        "protected": 311
+      },
+      "solution_sha256": "cd17e8db4f6808e446091607d3ce4fb3baf4596fa74801669564f68d0b10d8ac"
+    }
+  ]
+}
