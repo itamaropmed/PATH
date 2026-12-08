@@ -131,3 +131,36 @@ therefore remains opt-in and is not used to strengthen only PATH's comparator mo
 
 The catalogue remains sixteen executable runners and sixty implementation gaps. This work improves
 one supported problem family; production bridge parity and service durability remain separate gates.
+
+
+## Final-source release confirmation — 54 further trials
+
+[Release evidence](evidence/jobshop-cooperative-release-20261208.json) repeats the six cases with
+three seeds, twelve-second limits and four-worker ceilings, using PATH CP-only, standalone CP-SAT
+and structured Hexaly. All critical Python/Rust/runner source hashes exactly match release commit
+`bf4cbcb`. The optional compact model and native boundary policy are not used. All 54 final schedules
+passed independent local replay, every input hash matched, there were no recorded errors, and the
+Energy1 study process finished. This is a separate confirmation, not pooled with the earlier phase.
+
+All eighteen PATH runs and all eighteen standalone CP-SAT runs returned global optimum certificates.
+Hexaly's medians remain 940, 1175, 1291, 951, 926 and 898 on ft10, ft20, la36, la09, la06 and orb05
+respectively; PATH's corresponding medians remain 930, 1165, 1268, 951, 926 and 887. Thus the same
+four quality wins/two ties against this Hexaly model, and six quality ties against CP-SAT, repeat.
+
+Median public-API seconds (including setup, cleanup and final validation):
+
+| Case | PATH CP-only | Standalone CP-SAT | Structured Hexaly |
+|---|---:|---:|---:|
+| ft10 | 4.0065 | 5.3021 | 12.0189 |
+| ft20 | 3.5914 | 2.6279 | 12.0193 |
+| la36 | 4.2679 | 4.3228 | 12.0144 |
+| la09 | 0.0782 | 0.0415 | 0.1957 |
+| la06 | 0.0731 | 0.0282 | 0.1951 |
+| orb05 | 1.7749 | 1.8021 | 12.0214 |
+
+The ft10 median is about 24% lower than standalone CP-SAT. CP-SAT is faster on ft20 and the two
+easy cases; la36/orb05 differences are small and should be treated as near ties on this shared
+server. In particular, ft20 reverses the first phase's timing ordering. These observations do not
+establish a universal speed win, an independent Rust advantage, or all-family superiority. Across
+the two corrected phases, 162 final schedules passed original replay; the aborted launch remains
+separate. The existing default PATH portfolio is not automatically replaced with the best variant.

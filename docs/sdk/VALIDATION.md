@@ -255,3 +255,10 @@ The local full suite passed **486 Python tests, 17 licensed opt-in skips; 36 Rus
 profile ignored**. The subsequently added policy/configuration/service tests passed in a focused
 **54-test** run. Ruff, rustfmt, Clippy, the runnable cooperative example and wheel construction passed.
 The final CI run and frozen-source timing confirmation are recorded separately when complete.
+
+
+The [54-trial final-source confirmation](evidence/jobshop-cooperative-release-20261208.json) completed
+with exact release-critical source hashes, no recorded errors and 54 independent original-input
+schedule replays. PATH CP-only and CP-SAT both certified all eighteen optima. Quality outcomes
+repeat; ft20 timing reverses and near ties are explicitly retained. Combined corrected phases
+contain 162 replayed final schedules, not 162 distinct instances or pooled statistical trials.
