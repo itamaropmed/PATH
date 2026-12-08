@@ -131,7 +131,11 @@ def test_variants_are_real_catalogue_runners_and_large_color_encodings_fail_clea
     rows = {r["id"]: r for r in plan(tmp_path)["templates"]}
     assert all(rows[name]["status"] == "ready_to_attempt" for name in PACKING_VARIANTS)
     original = PackingInstance(
-        family="cbpp", capacity=10, weights=(1,) * 1500, colors=tuple(range(1500)), color_count=1500
+        family="cbpp",
+        capacity=10,
+        weights=(1,) * 3000,
+        colors=tuple(i for i in range(1500) for _ in range(2)),
+        color_count=1500,
     )
     with pytest.raises(UnsupportedFeature, match="resource cells"):
         original.to_model()
