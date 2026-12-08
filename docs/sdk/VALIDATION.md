@@ -290,3 +290,13 @@ responses, failed-bind cleanup and malformed HTTP lengths. Original input text/s
 persisted. Restored results carry their original SDK provenance and explicit no-revalidation metadata.
 The earlier complete suite passed 514 Python tests (17 licensed skips); final additional tests and CI
 results are recorded after the release gate completes.
+
+
+A numeric-hardening CI run retained a failure in the existing stale-master reinsertion test:
+[failed run](https://github.com/itamaropmed/PATH/actions/runs/47999959587). Its test generator permanently
+left the waiting stage after slice expiry, and the test depended on two process startups completing
+inside that slice. The protocol fixture now resumes that waiting stage across slices and runs the
+engine-owned copied selector snapshot in the existing executor thread. All original objective, full
+validation and actual-eviction/reinsertion assertions remain. Real spawned-process overlap, isolation
+and cleanup are covered separately. No solver code or benchmark scores were changed by this test fix.
+The original failure is not reclassified as a passing result.

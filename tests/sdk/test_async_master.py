@@ -121,6 +121,7 @@ class StaleGenerator:
                 return
             self.stage = 2
             yield paths[1]
+        if self.stage == 2:
             while not budget.expired:
                 try:
                     ready = json.loads(Path(self.marker).read_text()) >= 2
@@ -152,7 +153,17 @@ class StaleSelector(EnumeratingSelector):
         return super().solve(ctx, bank, budget, warm_start)
 
 
-def test_stale_master_solution_is_revalidated_and_reinserted_after_eviction(tmp_path):
+def test_stale_master_solution_is_revalidated_and_reinserted_after_eviction(tmp_path, monkeypatch):
+    import pathopt.engine as engine
+
+    def solve_owned_snapshot(selector, context, budget, kind, bank=(), warm=()):
+        assert kind == "selector"
+        return selector, selector.solve(context, bank, budget, warm)
+
+    # This test concerns stale snapshot admission, not spawn latency. The engine
+    # still deep-copies each submitted selector/context and runs it concurrently.
+    # Real process isolation/startup is exercised by the overlap/isolation tests.
+    monkeypatch.setattr(engine, "isolated_call", solve_owned_snapshot)
     p, _ = problem()
     registry = default_registry()
     marker = str(tmp_path / "stale")
@@ -170,6 +181,7 @@ def test_stale_master_solution_is_revalidated_and_reinserted_after_eviction(tmp_
             selector=PluginSpec(name="stale_sel", parameters={"marker": marker}),
         ),
         full_budget=True,
+        stop_when=lambda elapsed, paths, report: report.value >= 5,
     )
     assert not result.errors, result.errors
     assert result.selected and result.objective.value >= 5
