@@ -325,6 +325,18 @@ The matched 48-trial Energy1 screen has no recorded errors; every final packing 
 replay. It retains a CP-SAT loss, one strict joint median quality win, and two already-optimal-seed
 colored ties. Return-time differences are not relabelled as discovery-speed wins.
 
-The full local suite passed 567 Python tests (17 licensed opt-in skips) before the final two wrapper
-checks; the final focused adapter/template tests passed 79 cases. The release CI gate is recorded
-separately when complete. Native Rust search source is unchanged from 0.1.8.
+Final source commit `9c74fb9` passed both workflows: **570 Python tests (17 licensed opt-in skips),
+36 Rust tests (one manual profile ignored)**, plus the configured lint, format, installation and example
+checks. [Push CI](https://github.com/itamaropmed/PATH/actions/runs/48005643976),
+[PR CI](https://github.com/itamaropmed/PATH/actions/runs/48005634386).
+Native Rust search source is unchanged from 0.1.8.
+
+An intermediate fixture still expected singleton colors to consume capacity dimensions after the
+redundant-color presolve removed them. The corrected limit fixture repeats each color and checks the
+same two-million-cell guard. The initial failed test is not counted as a successful release gate.
+
+The final Python 3.14 wheel was built locally, imported directly from its archive independently of
+the editable checkout, and used to solve and independently validate a two-color packing with global
+proof scope. Both default public-adapter examples passed. Wheel SHA-256:
+`3fb3cbd56c8eddc98b8efe548a2f0094969ea05cc9d205a44095c72fb7e202e7`.
+This validates the standalone package; it does not establish production BL/Reuth parity or all-76 wins.
