@@ -121,7 +121,7 @@ def test_color_encoding_ignores_unused_labels_and_original_validator_detects_tam
 def test_variants_are_real_catalogue_runners_and_large_color_encodings_fail_clearly(tmp_path):
     from examples.sdk.hexaly_study.catalogue_campaign import RUNNERS, plan
 
-    assert len(RUNNERS) == 18
+    assert len(RUNNERS) == 25
     for name, family in PACKING_VARIANTS.items():
         folder = tmp_path / name
         folder.mkdir()

@@ -6,7 +6,7 @@
   "reference_url": "https://www.hexaly.com/templates/capacitated-facility-location-problem-cflp",
   "status": "reference",
   "builder": "facility_location",
-  "scope": "Bounded finite reference; not a large-instance performance claim",
+  "scope": "Public-data algebraic adapter with independent original-rule validation; explicit model size limits, not a performance-win claim",
   "suggested_decomposition": "facility assignment/configuration",
   "extension_points": [
     "ProblemAdapter",
@@ -14,5 +14,7 @@
     "BankSelector",
     "KPIPlugin",
     "ConstraintPlugin"
-  ]
+  ],
+  "public_reader": "pathopt.read_discrete",
+  "comparison_runner": "examples.sdk.hexaly_study.discrete_campaign"
 }

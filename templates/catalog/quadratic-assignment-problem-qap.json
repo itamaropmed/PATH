@@ -4,9 +4,9 @@
   "title": "Quadratic\u00a0Assignment Problem (QAP)",
   "category": "Location",
   "reference_url": "https://www.hexaly.com/templates/quadratic-assignment-problem-qap",
-  "status": "planned",
+  "status": "adapter",
   "builder": null,
-  "scope": "Extension blueprint; no solver implementation claimed",
+  "scope": "Public-data algebraic adapter with independent original-rule validation; explicit model size limits, not a performance-win claim",
   "suggested_decomposition": "facility assignment/configuration",
   "extension_points": [
     "ProblemAdapter",
@@ -14,5 +14,7 @@
     "BankSelector",
     "KPIPlugin",
     "ConstraintPlugin"
-  ]
+  ],
+  "public_reader": "pathopt.read_discrete",
+  "comparison_runner": "examples.sdk.hexaly_study.discrete_campaign"
 }

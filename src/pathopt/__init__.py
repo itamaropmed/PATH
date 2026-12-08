@@ -121,3 +121,25 @@ __all__ += ["KnapsackModel", "read_knapsack"]
 from .packing_templates import PackingInstance, read_conflict_packing, read_colored_packing
 
 __all__ += ["PackingInstance", "read_conflict_packing", "read_colored_packing"]
+
+from .discrete_templates import (
+    FacilityLocation,
+    CapacitatedFacilityLocation,
+    QuadraticAssignment,
+    CarSequencing,
+    AssemblyLineBalancing,
+    SteelSlab,
+    SocialGolfer,
+    read_discrete,
+)
+
+__all__ += [
+    "FacilityLocation",
+    "CapacitatedFacilityLocation",
+    "QuadraticAssignment",
+    "CarSequencing",
+    "AssemblyLineBalancing",
+    "SteelSlab",
+    "SocialGolfer",
+    "read_discrete",
+]

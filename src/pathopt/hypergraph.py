@@ -239,6 +239,8 @@ def expression_dependencies(node):
         return {node["index"]}
     if node["op"] == "constant":
         return set()
+    if node["op"] == "element":
+        return expression_dependencies(node["index"])
     if "args" in node:
         return set().union(*(expression_dependencies(n) for n in node["args"]))
     return expression_dependencies(node["arg"])

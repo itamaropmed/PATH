@@ -101,8 +101,10 @@
       "reference_url": "https://www.hexaly.com/templates/capacitated-facility-location-problem-cflp",
       "status": "reference",
       "builder": "facility_location",
-      "scope": "Bounded finite reference; not a large-instance performance claim",
-      "suggested_decomposition": "facility assignment/configuration"
+      "scope": "Public-data algebraic adapter with independent original-rule validation; explicit model size limits, not a performance-win claim",
+      "suggested_decomposition": "facility assignment/configuration",
+      "public_reader": "pathopt.read_discrete",
+      "comparison_runner": "examples.sdk.hexaly_study.discrete_campaign"
     },
     {
       "id": "capacitated-vehicle-routing-problem-cvrp",
@@ -129,10 +131,12 @@
       "title": "Car Sequencing Problem",
       "category": "Scheduling",
       "reference_url": "https://www.hexaly.com/templates/car-sequencing",
-      "status": "planned",
+      "status": "adapter",
       "builder": null,
-      "scope": "Extension blueprint; no solver implementation claimed",
-      "suggested_decomposition": "job, machine schedule, or activity group"
+      "scope": "Public-data algebraic adapter with independent original-rule validation; explicit model size limits, not a performance-win claim",
+      "suggested_decomposition": "job, machine schedule, or activity group",
+      "public_reader": "pathopt.read_discrete",
+      "comparison_runner": "examples.sdk.hexaly_study.discrete_campaign"
     },
     {
       "id": "car-sequencing-problem-with-colors",
@@ -221,8 +225,10 @@
       "reference_url": "https://www.hexaly.com/templates/facility-location-problem-flp",
       "status": "reference",
       "builder": "facility_location",
-      "scope": "Bounded finite reference; not a large-instance performance claim",
-      "suggested_decomposition": "facility assignment/configuration"
+      "scope": "Public-data algebraic adapter with independent original-rule validation; explicit model size limits, not a performance-win claim",
+      "suggested_decomposition": "facility assignment/configuration",
+      "public_reader": "pathopt.read_discrete",
+      "comparison_runner": "examples.sdk.hexaly_study.discrete_campaign"
     },
     {
       "id": "flexible-job-shop-problem-fjsp",
@@ -539,10 +545,12 @@
       "title": "Quadratic\u00a0Assignment Problem (QAP)",
       "category": "Location",
       "reference_url": "https://www.hexaly.com/templates/quadratic-assignment-problem-qap",
-      "status": "planned",
+      "status": "adapter",
       "builder": null,
-      "scope": "Extension blueprint; no solver implementation claimed",
-      "suggested_decomposition": "facility assignment/configuration"
+      "scope": "Public-data algebraic adapter with independent original-rule validation; explicit model size limits, not a performance-win claim",
+      "suggested_decomposition": "facility assignment/configuration",
+      "public_reader": "pathopt.read_discrete",
+      "comparison_runner": "examples.sdk.hexaly_study.discrete_campaign"
     },
     {
       "id": "resource-availability-cost-problem-racp",
@@ -599,10 +607,12 @@
       "title": "Simple Assembly Line Balancing Problem (SALBP)",
       "category": "Scheduling",
       "reference_url": "https://www.hexaly.com/templates/simple-assembly-line-balancing-problem-salbp",
-      "status": "planned",
+      "status": "adapter",
       "builder": null,
-      "scope": "Extension blueprint; no solver implementation claimed",
-      "suggested_decomposition": "job, machine schedule, or activity group"
+      "scope": "Public-data algebraic adapter with independent original-rule validation; explicit model size limits, not a performance-win claim",
+      "suggested_decomposition": "job, machine schedule, or activity group",
+      "public_reader": "pathopt.read_discrete",
+      "comparison_runner": "examples.sdk.hexaly_study.discrete_campaign"
     },
     {
       "id": "smallest-circle-problem",
@@ -619,10 +629,12 @@
       "title": "Social Golfer Problem",
       "category": "Scheduling",
       "reference_url": "https://www.hexaly.com/templates/social-golfer-problem",
-      "status": "planned",
+      "status": "adapter",
       "builder": null,
-      "scope": "Extension blueprint; no solver implementation claimed",
-      "suggested_decomposition": "job, machine schedule, or activity group"
+      "scope": "Public-data algebraic adapter with independent original-rule validation; explicit model size limits, not a performance-win claim",
+      "suggested_decomposition": "job, machine schedule, or activity group",
+      "public_reader": "pathopt.read_discrete",
+      "comparison_runner": "examples.sdk.hexaly_study.discrete_campaign"
     },
     {
       "id": "split-delivery-vehicle-routing-sdvrp",
@@ -639,10 +651,12 @@
       "title": "Steel Mill Slab Design Problem",
       "category": "Packing",
       "reference_url": "https://www.hexaly.com/templates/steel-mill-slab-design-problem",
-      "status": "planned",
+      "status": "adapter",
       "builder": null,
-      "scope": "Extension blueprint; no solver implementation claimed",
-      "suggested_decomposition": "feasible packing pattern"
+      "scope": "Public-data algebraic adapter with independent original-rule validation; explicit model size limits, not a performance-win claim",
+      "suggested_decomposition": "feasible packing pattern",
+      "public_reader": "pathopt.read_discrete",
+      "comparison_runner": "examples.sdk.hexaly_study.discrete_campaign"
     },
     {
       "id": "stochastic-job-shop-scheduling-problem",

@@ -44,5 +44,6 @@ jobs:
       - run: python examples/sdk/maxcut.py
       - run: python examples/sdk/knapsack.py
       - run: python examples/sdk/packing_variants.py
+      - run: python examples/sdk/discrete_problem.py
       - run: python -m pip wheel --no-deps . -w dist
       - run: pathopt templates --implemented

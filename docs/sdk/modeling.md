@@ -157,3 +157,22 @@ with `Optimizer(registry)`, generator `algebraic_cpsat_lns` and selector `algebr
 separately budgeted and can be inconclusive; the facade does not silently tune business weights or alpha.
 
 Run `examples/sdk/algebraic_model.py`, or add `--parallel --seconds 8`, for the complete scheduling example.
+
+
+## Integer lookup and explicit retention/backend policies (0.2.15)
+
+`model.element([5, 2, 9, 7], 2*x+y)` looks up an integer constant table at a bounded integer
+expression. Composite indices are supported; fractional or possibly out-of-range indices are
+rejected at compilation. The Python evaluator and hypergraph dependency extraction implement the
+same semantics. Table constants must be integers; arbitrary executable functions are not compiled.
+
+`Model(candidate_ranking="neutral")` skips expensive counterfactual global-KPI evaluations when
+ranking partial bank nodes. The selector, whole-solution evaluation and incumbent comparison still
+use the exact declared objective. Existing models default to `candidate_ranking="objective"`.
+Neutral ranking is a retention policy and may change search quality; it is not objective rescaling.
+
+`Model(cp_presolve=False)` explicitly disables CP-SAT presolve in the algebraic generator and
+generalized master. Existing clients default to `True`. The new public discrete adapters choose
+`False` to avoid observed OR-Tools 9.15 presolve/linear-maximum inconsistencies; their direct CP
+comparison baseline uses the same policy. Neither declaration changes the original mathematical
+constraints or objective. Both policies are part of model data/checkpoint compatibility.

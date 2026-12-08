@@ -10,6 +10,7 @@ from pathlib import Path
 
 from pathopt.schedule_templates import READERS
 from pathopt.packing_templates import PACKING_VARIANTS
+from pathopt.discrete_templates import DISCRETE_TEMPLATES
 from pathopt.templates import catalog
 
 RUNNERS = {name: "mode" for name in READERS}
@@ -29,6 +30,7 @@ RUNNERS.update(
 )
 
 RUNNERS.update({name: "packing:" + family for name, family in PACKING_VARIANTS.items()})
+RUNNERS.update({name: "discrete:" + family for name, family in DISCRETE_TEMPLATES.items()})
 
 
 def plan(root, *, instances=2):
@@ -117,6 +119,10 @@ def execute(row, method, seconds, workers, seed):
             else ("CP-SAT assignment" if runner == "packing:bpp" and method == "CP-SAT" else method)
         )
         return trial(path, runner.split(":")[1], chosen, seconds, workers, seed)
+    if runner and runner.startswith("discrete:"):
+        from .discrete_campaign import trial
+
+        return trial(path, runner.split(":")[1], method, seconds, workers, seed)
     if runner == "advertising":
         from .run import run_one
         from .data import load

@@ -340,3 +340,20 @@ the editable checkout, and used to solve and independently validate a two-color 
 proof scope. Both default public-adapter examples passed. Wheel SHA-256:
 `3fb3cbd56c8eddc98b8efe548a2f0094969ea05cc9d205a44095c72fb7e202e7`.
 This validates the standalone package; it does not establish production BL/Reuth parity or all-76 wins.
+
+
+## 0.2.15 seven discrete public-data adapters
+
+The full local suite passes **601 Python tests**, with 17 licensed opt-in skips; lint and format
+checks pass. Exhaustive domain oracles and original-rule validation cover all seven additions,
+including exact lookup compilation, cross-block hypergraph dependencies and neutral retention.
+All 318 public input files parse; fourteen preselected public models compile and agree on seed
+feasibility and objective. The initial full suite retained one stale 18-runner count assertion;
+it was updated to the implemented 25-runner count, and the complete suite then passed.
+
+The Python 3.14 wheel imports directly from its archive independently of the editable checkout,
+and a validated social-golfer solve reaches zero objective with a valid original lower-bound
+certificate. Wheel SHA-256:
+`9a1d9387d49ca11b4cdfc71ac421d065213c4d8e561ff9c2bc9a1d69cfed5a8c`.
+Native Rust source is unchanged. The matched server screen and CI gate are reported separately
+in [the seven-family report](discrete-coverage.md); coverage does not imply 25 performance wins.

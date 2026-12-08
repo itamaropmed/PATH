@@ -65,6 +65,11 @@ def evaluate_node(node, values):
         return max(evaluate_node(x, values) for x in node["args"])
     if op == "abs":
         return abs(evaluate_node(node["arg"], values))
+    if op == "element":
+        index = evaluate_node(node["index"], values)
+        if index.denominator != 1 or not 0 <= index < len(node["values"]):
+            raise ValidationError("lookup index outside its table")
+        return Fraction(node["values"][int(index)])
     raise UnsupportedFeature("unknown expression operator: " + str(op))
 
 
@@ -196,7 +201,13 @@ class ModelResult:
 class Model:
     """Declare decisions, constraints, objectives and path decomposition explicitly."""
 
-    def __init__(self, name="model"):
+    def __init__(self, name="model", *, candidate_ranking="objective", cp_presolve=True):
+        if candidate_ranking not in {"objective", "neutral"}:
+            raise ConfigurationError("candidate_ranking must be objective or neutral")
+        if type(cp_presolve) is not bool:
+            raise ConfigurationError("cp_presolve must be boolean")
+        self.cp_presolve = cp_presolve
+        self.candidate_ranking = candidate_ranking
         self.name = name
         self._variables, self._rules, self._soft, self._blocks = [], [], {}, []
         self._objective = None
@@ -243,6 +254,18 @@ class Model:
 
     def min(self, expressions):
         return -self.max([-self._expression(x) for x in expressions])
+
+    def element(self, values, index):
+        """Exact integer constant-table lookup with an integer index in range.
+
+        Bounds are checked during compilation; out-of-range values never wrap.
+        """
+        values = tuple(values)
+        if not values or len(values) > 1_000_000 or any(type(v) is not int or abs(v) > LIMIT for v in values):
+            raise ConfigurationError("lookup requires 1..1,000,000 bounded integer constants")
+        return Expression(
+            self, {"op": "element", "values": list(values), "index": self._expression(index)._node}
+        )
 
     def constraint(self, relation, *, name=None):
         if not isinstance(relation, Relation):
@@ -349,6 +372,8 @@ class Model:
         return copy.deepcopy(
             {
                 "ir_version": "1.0",
+                **({"cp_presolve": False} if not self.cp_presolve else {}),
+                **({"candidate_ranking": "neutral"} if self.candidate_ranking == "neutral" else {}),
                 "variables": self._variables,
                 "rules": self._rules,
                 "soft": self._soft,
@@ -633,6 +658,25 @@ class Compiler:
                 variable = self.model.new_int_var(bound(lower), bound(upper), "maximum")
                 self.model.add_max_equality(variable, expressions)
                 result = Compiled(variable, scale, lower, upper)
+        elif op == "element":
+            values = node["values"]
+            if (
+                not values
+                or len(values) > 1_000_000
+                or any(type(v) is not int or abs(v) > LIMIT for v in values)
+            ):
+                raise ConfigurationError("invalid integer lookup table")
+            index = self.expression(node["index"])
+            if index.scale != 1 or index.lower < 0 or index.upper >= len(values):
+                raise ConfigurationError("lookup index must have integer bounds within its table")
+            # CP-SAT's element index accepts an affine single-variable expression.
+            # Materialize composite indices (for example n*x+y) explicitly.
+            position = self.model.new_int_var(index.lower, index.upper, "lookup_index")
+            self.model.add(position == index.expression)
+            lower, upper = min(values), max(values)
+            variable = self.model.new_int_var(lower, upper, "lookup_value")
+            self.model.add_element(position, values, variable)
+            result = Compiled(variable, 1, lower, upper)
         elif op == "abs":
             arg = self.expression(node["arg"])
             upper = max(abs(arg.lower), abs(arg.upper))
@@ -704,6 +748,10 @@ class Compiler:
 def compile_model(data, bank=None, warm=None, budget=None):
     if data.get("ir_version") != "1.0":
         raise UnsupportedFeature("unsupported algebraic intermediate-representation version")
+    if data.get("candidate_ranking", "objective") not in {"objective", "neutral"}:
+        raise ConfigurationError("unknown algebraic candidate ranking")
+    if type(data.get("cp_presolve", True)) is not bool:
+        raise ConfigurationError("invalid CP presolve policy")
     compiler = Compiler(data, budget)
     compiler.rules()
     m = compiler.model
@@ -793,6 +841,12 @@ class ModelAdapter:
         )
 
     def candidate_score(self, problem, path):
+        if self.data.get("candidate_ranking") == "neutral":
+            # Ranking is a retention heuristic, not the objective. In coupled
+            # models, a partial block's counterfactual score can be misleading
+            # and require evaluating the entire objective once per bank node.
+            # The selector and full-solution evaluator still use the exact KPI.
+            return 0
         values = [v["lower"] for v in self.data["variables"]]
         for i, value in zip(self.blocks[path.partition], path.payload["values"]):
             values[i] = value
@@ -907,6 +961,7 @@ class ModelSelector:
             compiler.model.add_hint(choices[p.id], int(p.id in {q.id for q in warm_start}))
         budget.check()
         solver = cp_model.CpSolver()
+        solver.parameters.cp_model_presolve = data.get("cp_presolve", True)
         solver.parameters.max_time_in_seconds = budget.remaining
         solver.parameters.num_search_workers = budget.workers
         solver.parameters.random_seed = ctx.rng.randrange(2**30)
@@ -965,6 +1020,7 @@ class ModelCPGenerator:
                         for i in block["indices"]:
                             compiler.model.add(compiler.variables[i] == warm[i])
             solver = cp_model.CpSolver()
+            solver.parameters.cp_model_presolve = data.get("cp_presolve", True)
             solver.parameters.max_time_in_seconds = work.remaining
             solver.parameters.num_search_workers = work.workers
             solver.parameters.random_seed = ctx.rng.randrange(2**30)

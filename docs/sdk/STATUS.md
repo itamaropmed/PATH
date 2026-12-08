@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.14 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.15 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -275,3 +275,16 @@ finite builder IDs remain a separate counter. Two-color matching is a proved spe
 colored packing and other missing variants do not inherit its guarantees. Seed preservation and
 original-bound early stopping also improve the existing packing wrapper. No all-template win or
 production deployment is claimed.
+
+
+## 0.2.15 — seven discrete public-data adapters
+
+Executable catalogue comparison coverage reaches **25/76**, with **51 gaps**. Added strict public-data
+FLP, CFLP, QAP, car sequencing, SALBP, steel slabs and social golfer adapters; independent original-rule
+validation; domain-seed/swap plus CP-LNS generation; and CP-SAT/licensed Hexaly comparison dispatch.
+All 318 supplied files parse, and fourteen preselected public inputs pass model/seed equivalence preflight.
+Exact integer lookup expressions retain global hypergraph dependencies; opt-in neutral retention avoids
+repeated full-KPI ranking of partial paths. Existing default ranking is preserved.
+
+These are Python/CP-backed additions, not seven new Rust kernels or 25 wins. Service-family and private
+BL/Reuth parity gates remain unchanged. See [models, protocol and evidence](discrete-coverage.md).
