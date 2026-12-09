@@ -372,3 +372,8 @@ ties and zero strict joint quality wins. Failed preliminary trials remain in the
 The final screen explicitly disables CP-SAT presolve for both CP methods after observed OR-Tools
 9.15 inconsistencies; independent objective checks remain mandatory.
 [Full comparison evidence](evidence/discrete-screen-20261208.json).
+
+
+## 0.2.16 native discrete confirmation
+
+636 Python tests pass (17 licensed opt-in skips), with 42 Rust tests passing and one manual profile ignored. All 195 completed server trials pass local original-input replay, SHA verification, objective agreement and cutoff-trace checks. Six heldout inputs across three existing catalogue entries do not establish any new joint performance gate; two social heldouts pass strict score gates. See [full evidence and frozen-source qualifications](native-discrete-search.md).

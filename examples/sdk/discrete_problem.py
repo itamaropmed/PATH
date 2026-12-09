@@ -33,12 +33,25 @@ def main():
     parser.add_argument("--family", choices=["flp", "cflp", "qap", "car", "salbp", "steel", "social"])
     parser.add_argument("--seconds", type=float, default=1)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--generation", choices=["auto", "algebraic", "native", "hybrid"], default="auto")
+    parser.add_argument("--native-executable")
+    parser.add_argument("--keep-searching-after-proof", action="store_true")
     args = parser.parse_args()
     if args.input and not args.family:
         parser.error("--family is required for a public input")
-    instances = [read_discrete(args.input, args.family)] if args.input else synthetic()
+    instances = (
+        [read_discrete(args.input, args.family)]
+        if args.input
+        else [instance for instance in synthetic() if args.family is None or instance.family == args.family]
+    )
     for instance in instances:
-        result = instance.solve(args.seconds, workers=args.workers)
+        result = instance.solve(
+            args.seconds,
+            workers=args.workers,
+            generation=args.generation,
+            executable=args.native_executable,
+            stop_when_proven=not args.keep_searching_after_proof,
+        )
         if result.errors or result.solution is None:
             raise RuntimeError(result.errors or "No feasible solution found")
         assert instance.evaluate(result.solution) == result.objective

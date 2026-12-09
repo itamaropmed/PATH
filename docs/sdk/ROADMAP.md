@@ -132,3 +132,8 @@ opt-in cheap retention policy for coupled objectives. Readers and tiny exhaustiv
 from the matched public-data performance screen. Next gates are specialized domain/native generation,
 held-out quality and convergence tuning, remaining catalogue adapters and unchanged production parity.
 See [the seven-family report](discrete-coverage.md); no aggregate superiority claim follows from coverage.
+
+
+## Delivered in 0.2.16 / next performance gates
+
+Three optional native discrete proposal kernels, indicator expressions, compact social symmetry, original-bound stopping and auditable 76-entry competitive accounting are delivered. Coverage remains 25/76; the five-seed confirmation yields no new joint performance catalogue gate. Next priorities are setup/admission latency before native search, persistent bounded native car search, new heldouts and controlled-host convergence replication. Do not select configurations retrospectively from the confirmation seeds or conflate coverage with wins. See [native discrete study](native-discrete-search.md).

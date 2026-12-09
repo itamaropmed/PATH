@@ -65,6 +65,10 @@ def evaluate_node(node, values):
         return max(evaluate_node(x, values) for x in node["args"])
     if op == "abs":
         return abs(evaluate_node(node["arg"], values))
+    if op == "indicator":
+        a, b = evaluate_node(node["left"], values), evaluate_node(node["right"], values)
+        comparisons = {"le": a <= b, "ge": a >= b, "eq": a == b, "ne": a != b, "lt": a < b, "gt": a > b}
+        return Fraction(int(comparisons[node["operation"]]))
     if op == "element":
         index = evaluate_node(node["index"], values)
         if index.denominator != 1 or not 0 <= index < len(node["values"]):
@@ -267,6 +271,29 @@ class Model:
             self, {"op": "element", "values": list(values), "index": self._expression(index)._node}
         )
 
+    def indicator(self, relation):
+        """An exact 0/1 expression for a symbolic comparison."""
+        if not isinstance(relation, Relation) or relation.operation not in {
+            "le",
+            "ge",
+            "eq",
+            "ne",
+            "lt",
+            "gt",
+        }:
+            raise ConfigurationError("indicator requires a supported symbolic comparison")
+        self._expression(relation.left)
+        self._expression(relation.right)
+        return Expression(
+            self,
+            {
+                "op": "indicator",
+                "operation": relation.operation,
+                "left": relation.left._node,
+                "right": relation.right._node,
+            },
+        )
+
     def constraint(self, relation, *, name=None):
         if not isinstance(relation, Relation):
             raise ConfigurationError("constraint requires a symbolic relation")
@@ -443,11 +470,14 @@ class Model:
         cancel=None,
         on_progress=None,
         on_incumbent=None,
+        stop_when=None,
     ):
         from .engine import Optimizer
         from .registry import default_registry
 
         started = time.monotonic()
+        if stop_when is not None and not callable(stop_when):
+            raise ConfigurationError("stop_when must be callable or None")
         SolveConfig(time_limit_s=seconds, workers=workers, seed=seed)
         budget = Budget.seconds(seconds, workers, cancel)
         registry = registry or default_registry()
@@ -538,6 +568,14 @@ class Model:
                     float(evaluate_node(problem.data["objective"], point)),
                 )
 
+        def reached(elapsed, paths, report):
+            point = adapter.reconstruct(problem, paths)
+            return stop_when(
+                elapsed + preflight_seconds,
+                {v["name"]: point[i] for i, v in enumerate(problem.data["variables"])},
+                float(evaluate_node(problem.data["objective"], point)),
+            )
+
         def progress(event):
             if on_progress:
                 on_progress(event.model_copy(update={"elapsed_s": event.elapsed_s + preflight_seconds}))
@@ -546,6 +584,7 @@ class Model:
             problem,
             config,
             full_budget=True,
+            stop_when=reached if stop_when is not None else None,
             on_incumbent=observe,
             on_progress=progress,
             cancel=cancel,
@@ -658,6 +697,31 @@ class Compiler:
                 variable = self.model.new_int_var(bound(lower), bound(upper), "maximum")
                 self.model.add_max_equality(variable, expressions)
                 result = Compiled(variable, scale, lower, upper)
+        elif op == "indicator":
+            a, b = self.expression(node["left"]), self.expression(node["right"])
+            scale = math.lcm(a.scale, b.scale)
+            if scale > 1_000_000:
+                raise ConfigurationError("indicator comparison precision exceeds 1e-6")
+            left, right = a.expression * (scale // a.scale), b.expression * (scale // b.scale)
+            for arg in (a, b):
+                bound(arg.lower * (scale // arg.scale))
+                bound(arg.upper * (scale // arg.scale))
+            op_name = node["operation"]
+            conditions = {
+                "eq": (left == right, left != right),
+                "ne": (left != right, left == right),
+                "le": (left <= right, left > right),
+                "lt": (left < right, left >= right),
+                "ge": (left >= right, left < right),
+                "gt": (left > right, left <= right),
+            }
+            if op_name not in conditions:
+                raise UnsupportedFeature("unsupported indicator comparison")
+            yes, no = conditions[op_name]
+            variable = self.model.new_bool_var("indicator")
+            self.model.add(yes).only_enforce_if(variable)
+            self.model.add(no).only_enforce_if(variable.Not())
+            result = Compiled(variable, 1, 0, 1)
         elif op == "element":
             values = node["values"]
             if (

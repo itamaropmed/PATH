@@ -1,0 +1,8 @@
+{
+  "trials_replayed": 195,
+  "input_hashes_verified": true,
+  "final_objectives_verified": true,
+  "traces_monotone": true,
+  "cutoff_reconstruction_verified": true,
+  "results_sha256": "2bb7ab528e7509cdc6b626251488b4fe38a6207ce2b2ee1d6c61e6f7453e5d28"
+}

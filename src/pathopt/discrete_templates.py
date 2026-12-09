@@ -19,7 +19,7 @@ from pydantic import Field, StrictInt, model_validator
 from .budget import Budget
 from .errors import ConfigurationError, ValidationError
 from .modeling import Model
-from .models import SolutionProposal, Spec
+from .models import SolutionProposal, Spec, Status
 
 
 DISCRETE_TEMPLATES = {
@@ -88,7 +88,19 @@ class DiscreteInstance(Spec):
     family: ClassVar[str]
 
     def solve(
-        self, seconds=10, *, workers=1, seed=0, alpha=None, initial=None, on_incumbent=None, continuous=False
+        self,
+        seconds=10,
+        *,
+        workers=1,
+        seed=0,
+        alpha=None,
+        initial=None,
+        on_incumbent=None,
+        continuous=False,
+        generation="auto",
+        executable=None,
+        native_slice_s=0.15,
+        stop_when_proven=True,
     ):
         started = monotonic()
         if (
@@ -102,6 +114,19 @@ class DiscreteInstance(Spec):
         budget = Budget.seconds(seconds, workers)
         if type(seed) is not int or not 0 <= seed < 2**31 or type(continuous) is not bool:
             raise ConfigurationError("invalid seed or scheduler flag")
+        from .discrete_native import NativeDiscreteGenerator, find_discrete_native
+        from .registry import default_registry
+
+        if generation not in ("auto", "algebraic", "native", "hybrid") or type(stop_when_proven) is not bool:
+            raise ConfigurationError("invalid generation mode or stopping policy")
+        available = (
+            find_discrete_native(executable)
+            if self.family in ("flp", "car", "social") and generation != "algebraic"
+            else None
+        )
+        use_native = available is not None and generation != "algebraic"
+        if generation in ("native", "hybrid") and not use_native:
+            raise ConfigurationError("selected native generator is unavailable for this family")
         built = self.build(budget)
         common = self.initial() if initial is None else initial
         if common is not None:
@@ -119,7 +144,7 @@ class DiscreteInstance(Spec):
             encoded = built.encode(current)
             yield SolutionProposal(paths=ctx.adapter.split([encoded[n] for n in names]))
             # Cheap domain-preserving swaps feed additional columns before CP-LNS.
-            for _ in range(64):
+            for _ in range(0 if use_native else 64):
                 work.check()
                 trial = self.neighbor(current, ctx.rng)
                 try:
@@ -142,12 +167,31 @@ class DiscreteInstance(Spec):
                 on_incumbent(monotonic() - started, domain, actual)
 
         budget.check()
+        registry = default_registry()
+        strategies = ["domain_seed_swap"]
+        native_generator = None
+        if use_native:
+            native_generator = NativeDiscreteGenerator(self, built, common, available, slice_s=native_slice_s)
+
+            def factory():
+                return native_generator
+
+            factory.cooperative = True
+            registry.register("generator", "discrete_native", factory)
+            strategies.append("discrete_native")
+        if not use_native or generation == "hybrid":
+            strategies.append("cpsat_lns")
+        lower_bound = self.lower_bound()
         result = built.model.solve(
             seconds=budget.remaining,
             workers=workers,
             seed=seed,
             alpha=alpha,
-            generators=("domain_seed_swap", "cpsat_lns"),
+            generators=strategies,
+            registry=registry,
+            stop_when=(lambda elapsed, values, objective: objective == lower_bound)
+            if stop_when_proven
+            else None,
             checkpoint_interval_s=min(2, max(0.1, seconds / 4)),
             continuous=continuous,
             on_incumbent=observe,
@@ -156,12 +200,46 @@ class DiscreteInstance(Spec):
         actual = self.evaluate(solution) if solution is not None else None
         if actual is not None and not math.isclose(actual, result.objective, rel_tol=1e-12, abs_tol=1e-7):
             raise ValidationError("final domain objective mismatch")
-        raw = result.raw
-        # All seven objectives are nonnegative. Zero is an original lower bound;
-        # other algebraic selector proofs remain restricted to the candidate bank.
-        if actual == 0 and not raw.errors:
-            raw = raw.model_copy(update={"proof_scope": "global", "bound": 0.0, "phase_optimal": (True,)})
+        raw = result.raw.model_copy(
+            update={
+                "diagnostics": dict(
+                    result.raw.diagnostics,
+                    discrete_generation="native" if use_native else "algebraic",
+                    native_discrete=native_generator.diagnostics if native_generator is not None else None,
+                    original_lower_bound=lower_bound,
+                )
+            }
+        )
+        # Only independent original bounds can promote a bank result.
+        # Cancellation and plugin failures retain their original proof semantics.
+        if actual == lower_bound and not raw.errors and raw.status == Status.FEASIBLE:
+            raw = raw.model_copy(
+                update={"proof_scope": "global", "bound": -float(lower_bound), "phase_optimal": (True,)}
+            )
         return TemplateResult(raw, solution, actual, monotonic() - started)
+
+    def lower_bound(self):
+        """Independent original-problem bounds; no bank-optimality inference."""
+        if self.family == "flp":
+            return sum(min(row) for row in self.distance)
+        if self.family == "cflp":
+            return (
+                sum(min(row[i] for row in self.costs) for i in range(len(self.demand))) + min(self.opening)
+            ) / self.cost_scale
+        if self.family == "salbp":
+            return (sum(self.durations) + self.cycle - 1) // self.cycle
+        if self.family == "social":
+            n = self.groups * self.group_size
+            return max(0, self.weeks * n * (self.group_size - 1) // 2 - n * (n - 1) // 2)
+        if self.family == "car":
+            n = sum(self.counts)
+            result = 0
+            for o, (p, q) in enumerate(zip(self.limits, self.windows)):
+                total = sum(count * self.options[c][o] for c, count in enumerate(self.counts))
+                coverage = sorted(min(i, n - q) - max(0, i + 1 - q) + 1 for i in range(n))
+                result += max(0, sum(coverage[:total]) - p * (n - q + 1))
+            return result
+        return 0
 
     def neighbor(self, current, rng):
         result = list(current)
@@ -642,7 +720,7 @@ class SocialGolfer(DiscreteInstance):
         n = self.groups * self.group_size
         g = self.groups
         w = self.weeks
-        _size_guard(w * n * n * g * g)
+        _size_guard(w * n * n)
         m = Model("social_golfer", candidate_ranking="neutral", cp_presolve=False)
         x = []
         for week in range(w):
@@ -650,25 +728,31 @@ class SocialGolfer(DiscreteInstance):
                 budget.check()
             row = [m.int_var(0, g - 1, name=f"group_{week}_{i}") for i in range(n)]
             for group in range(g):
-                m.constraint(
-                    m.sum(m.element([int(j == group) for j in range(g)], v) for v in row) == self.group_size
-                )
+                m.constraint(m.sum(m.indicator(v == group) for v in row) == self.group_size)
             m.path_block(f"week_{week}", row)
             x.append(row)
-        equal = [int(a == b) for a in range(g) for b in range(g)]
+        for i in range(n):
+            m.constraint(x[0][i] == i // self.group_size)
         terms = []
         for a in range(n):
             if budget:
                 budget.check()
             for b in range(a + 1, n):
                 terms.append(
-                    m.max([0, m.sum(m.element(equal, g * x[week][a] + x[week][b]) for week in range(w)) - 1])
+                    m.max([0, m.sum(m.indicator(x[week][a] == x[week][b]) for week in range(w)) - 1])
                 )
         m.minimize(m.sum(terms))
+
+        def encode(schedule):
+            # Players are interchangeable in this exact three-parameter family.
+            # Relabel all weeks consistently to the canonical first week.
+            order = sorted(range(n), key=lambda i: (schedule[0][i], i))
+            return {f"group_{week}_{i}": schedule[week][order[i]] for week in range(w) for i in range(n)}
+
         return BuiltTemplate(
             m,
             lambda v: [[v[f"group_{week}_{i}"] for i in range(n)] for week in range(w)],
-            lambda s: {f"group_{week}_{i}": s[week][i] for week in range(w) for i in range(n)},
+            encode,
         )
 
 

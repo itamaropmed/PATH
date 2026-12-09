@@ -70,6 +70,7 @@ def test_original_objective_oracle_and_complete_cp_model(instance):
         except ValidationError:
             pass
     target = min(v for v, _ in feasible)
+    assert instance.lower_bound() <= target
     built = instance.build()
     data = built.model._data()
     compiler = compile_model(data)
@@ -99,7 +100,7 @@ def test_path_bank_end_to_end_validated_domain_solution(instance):
     assert instance.evaluate(result.solution) == pytest.approx(result.objective)
     assert result.objective <= instance.evaluate(instance.initial())
     assert result.raw.selected
-    if result.objective != 0:
+    if result.objective != instance.lower_bound():
         assert result.proof_scope != "global"
 
 
@@ -208,7 +209,7 @@ def test_invalid_data_and_model_expansion_limits():
     with pytest.raises(ValueError):
         parse_discrete("2 4 2 2 1 1 1 1", "steel")
     with pytest.raises(ConfigurationError):
-        SocialGolfer(groups=20, group_size=4, weeks=10).build()
+        SocialGolfer(groups=40, group_size=5, weeks=40).build()
     for kwargs in ({"seconds": float("nan")}, {"seed": True}, {"workers": 0}, {"continuous": 1}):
         with pytest.raises((ConfigurationError, ValueError)):
             examples()[0].solve(**kwargs)
@@ -292,7 +293,7 @@ def test_lookup_checkpoint_resume_and_backend_policy_compatibility(tmp_path):
 
 def test_discrete_async_selection_retains_valid_original_solution():
     instance = SocialGolfer(groups=2, group_size=2, weeks=2)
-    result = instance.solve(seconds=2, workers=4, continuous=True)
+    result = instance.solve(seconds=2, workers=4, continuous=True, stop_when_proven=False)
     assert result.solution is not None and not result.errors
     assert instance.evaluate(result.solution) == result.objective
     assert result.raw.diagnostics["scheduler"]["mode"] == "asynchronous"

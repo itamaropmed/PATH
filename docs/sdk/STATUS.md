@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.15 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.16 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -288,3 +288,8 @@ repeated full-KPI ranking of partial paths. Existing default ranking is preserve
 
 These are Python/CP-backed additions, not seven new Rust kernels or 25 wins. Service-family and private
 BL/Reuth parity gates remain unchanged. See [models, protocol and evidence](discrete-coverage.md).
+
+
+## 0.2.16 native discrete generation and competitive accounting
+
+Rust exact-delta proposal generators support facility location, car sequencing and social golfer, with independent Python validation, explicit indicator expressions, compact social models and original-bound stopping. Executable coverage remains **25/76**. A 195-trial five-seed confirmation yields strict score improvements on both social-golfer heldouts but **zero new joint speed/score catalogue gates** under the declared protocol. The 30/76 target remains open. See [implementation, complete results and limitations](native-discrete-search.md).

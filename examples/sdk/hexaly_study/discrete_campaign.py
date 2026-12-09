@@ -63,6 +63,23 @@ def hexaly_model(opt, data, budget):
             v = m.max([expr(n) for n in node["args"]])
         elif op == "abs":
             v = m.abs(expr(node["arg"]))
+        elif op == "indicator":
+            a, b = expr(node["left"]), expr(node["right"])
+            operation = node["operation"]
+            if operation == "eq":
+                v = a == b
+            elif operation == "ne":
+                v = a != b
+            elif operation == "le":
+                v = a <= b
+            elif operation == "ge":
+                v = a >= b
+            elif operation == "lt":
+                v = a < b
+            elif operation == "gt":
+                v = a > b
+            else:
+                raise ValueError("unsupported indicator comparison")
         elif op == "element":
             v = m.array(node["values"])[expr(node["index"])]
         else:
@@ -106,13 +123,45 @@ def solve_hexaly(built, budget, common, trace, seed):
     import hexaly.optimizer as hx
 
     with hx.HexalyOptimizer() as opt:
-        data = built.model._data()
-        variables, objective = hexaly_model(opt, data, budget)
-        opt.model.close()
-        if common is not None:
-            values = built.encode(common)
-            for v, spec in zip(variables, data["variables"]):
-                v.value = values[spec["name"]]
+        instance = trace.instance
+        if instance.family == "flp":
+            m = opt.model
+            sites = m.set(len(instance.distance))
+            m.constraint(m.count(sites) >= 1)
+            m.constraint(m.count(sites) <= instance.p)
+
+            def distance_function(array):
+                return m.lambda_function(lambda site: array[site])
+
+            costs = []
+            for row in instance.distance:
+                budget.check()
+                costs.append(m.min(sites, distance_function(m.array(list(row)))))
+            objective = m.sum(costs)
+            m.minimize(objective)
+
+            def decode():
+                return sorted(int(v) for v in sites.value)
+
+            opt.model.close()
+            if common is not None:
+                sites.value.clear()
+                for value in common:
+                    sites.value.add(value)
+        else:
+            data = built.model._data()
+            variables, objective = hexaly_model(opt, data, budget)
+
+            def decode():
+                return built.decode(
+                    {spec["name"]: int(v.value) for v, spec in zip(variables, data["variables"])}
+                )
+
+            opt.model.close()
+            if common is not None:
+                values = built.encode(common)
+                for v, spec in zip(variables, data["variables"]):
+                    v.value = values[spec["name"]]
         opt.param.nb_threads = budget.workers
         opt.param.seed = seed
         opt.param.verbosity = 0
@@ -122,9 +171,7 @@ def solve_hexaly(built, budget, common, trace, seed):
         opt.param.iteration_between_ticks = 100
 
         def record():
-            solution = built.decode(
-                {spec["name"]: int(v.value) for v, spec in zip(variables, data["variables"])}
-            )
+            solution = decode()
             actual = trace.instance.evaluate(solution)
             if not math.isclose(actual, float(objective.value), rel_tol=1e-12, abs_tol=1e-7):
                 raise ValueError("Hexaly/domain objective mismatch")
@@ -159,6 +206,86 @@ def solve_hexaly(built, budget, common, trace, seed):
         return status.name, proof
 
 
+def solve_cpsat(instance, budget, common, trace, seed, *, assignment=True):
+    scale = 1
+    use_assignment = instance.family == "flp" and assignment
+    if use_assignment:
+        n = len(instance.distance)
+        m = cp_model.CpModel()
+        opened = [m.new_bool_var(f"open_{j}") for j in range(n)]
+        m.add(sum(opened) >= 1)
+        m.add(sum(opened) <= instance.p)
+        terms = []
+        for i, row in enumerate(instance.distance):
+            budget.check()
+            x = [m.new_bool_var(f"client_{i}_{j}") for j in range(n)]
+            m.add_exactly_one(x)
+            for j, v in enumerate(x):
+                m.add(v <= opened[j])
+                terms.append(row[j] * v)
+            if common is not None:
+                closest = min(common, key=lambda j: row[j])
+                for j, v in enumerate(x):
+                    m.add_hint(v, int(j == closest))
+        if common is not None:
+            for j, v in enumerate(opened):
+                m.add_hint(v, int(j in common))
+        m.minimize(sum(terms))
+
+        def decode(value):
+            return [j for j, variable in enumerate(opened) if value(variable)]
+
+        exact_projection = False
+    else:
+        built = instance.build(budget)
+        data = built.model._data()
+        warm = built.encode(common) if common is not None else None
+        compiler = compile_model(
+            data, warm=[warm[v["name"]] for v in data["variables"]] if warm else None, budget=budget
+        )
+        m = compiler.model
+        scale = compiler.objective.scale
+
+        def decode(value):
+            return built.decode({v["name"]: value(x) for v, x in zip(data["variables"], compiler.variables)})
+
+        exact_projection = True
+    solver = cp_model.CpSolver()
+    solver.parameters.cp_model_presolve = use_assignment
+    solver.parameters.num_search_workers = budget.workers
+    solver.parameters.random_seed = seed
+    budget.check()
+    solver.parameters.max_time_in_seconds = budget.remaining
+
+    class Callback(cp_model.CpSolverSolutionCallback):
+        def on_solution_callback(self):
+            if budget.expired:
+                self.stop_search()
+                return
+            solution = decode(self.value)
+            actual = instance.evaluate(solution)
+            reported = self.objective_value / scale
+            # The assignment formulation can project a feasible incumbent to its
+            # nearest-open-site allocation. This original-rule repair cannot worsen cost.
+            if (
+                exact_projection and not math.isclose(actual, reported, rel_tol=1e-12, abs_tol=1e-7)
+            ) or actual > reported + 1e-7:
+                raise ValueError("CP-SAT/domain objective mismatch")
+            trace.record(solution, "cpsat_incumbent")
+
+    code = solver.solve(m, Callback())
+    proof = "none"
+    if code in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        final = decode(solver.value)
+        actual = instance.evaluate(final)
+        trace.record(final, "cpsat_final")
+        if code == cp_model.OPTIMAL:
+            if not math.isclose(actual, solver.best_objective_bound / scale, rel_tol=0, abs_tol=1e-7):
+                raise ValueError("CP-SAT optimum does not agree with original objective")
+            proof = "global"
+    return solver.status_name(code), proof
+
+
 def trial(path, family, method, seconds, workers, seed):
     path = Path(path)
     instance = read_discrete(path, family)
@@ -180,12 +307,18 @@ def trial(path, family, method, seconds, workers, seed):
             if common is not None:
                 trace.record(common, "common_seed")
             budget.check()
-            if method == "PATH":
+            if method in ("PATH", "PATH algebraic", "PATH native", "PATH hybrid"):
                 result = instance.solve(
                     budget.remaining,
                     workers=workers,
                     seed=seed,
                     initial=common,
+                    generation={
+                        "PATH": "auto",
+                        "PATH algebraic": "algebraic",
+                        "PATH native": "native",
+                        "PATH hybrid": "hybrid",
+                    }[method],
                     on_incumbent=lambda elapsed, sol, value: trace.record(sol, "path_validated_incumbent"),
                 )
                 status = str(result.status)
@@ -194,53 +327,20 @@ def trial(path, family, method, seconds, workers, seed):
                 diagnostics = result.raw.diagnostics
                 if result.solution is not None:
                     trace.record(result.solution, "path_final")
-            elif method == "CP-SAT":
-                built = instance.build(budget)
-                data = built.model._data()
-                warm = built.encode(common) if common is not None else None
-                compiler = compile_model(
-                    data, warm=[warm[v["name"]] for v in data["variables"]] if warm else None, budget=budget
+            elif method in ("CP-SAT", "CP-SAT IR"):
+                status, proof = solve_cpsat(
+                    instance, budget, common, trace, seed, assignment=method != "CP-SAT IR"
                 )
-                solver = cp_model.CpSolver()
-                solver.parameters.cp_model_presolve = data.get("cp_presolve", True)
-                solver.parameters.num_search_workers = workers
-                solver.parameters.random_seed = seed
-                budget.check()
-                solver.parameters.max_time_in_seconds = budget.remaining
-
-                def record(source):
-                    values = {
-                        v["name"]: solver.value(x) for v, x in zip(data["variables"], compiler.variables)
-                    }
-                    trace.record(built.decode(values), source)
-
-                class Callback(cp_model.CpSolverSolutionCallback):
-                    def on_solution_callback(self):
-                        if budget.expired:
-                            self.stop_search()
-                            return
-                        values = {
-                            v["name"]: self.value(x) for v, x in zip(data["variables"], compiler.variables)
-                        }
-                        solution = built.decode(values)
-                        actual = instance.evaluate(solution)
-                        if not math.isclose(
-                            actual,
-                            self.objective_value / compiler.objective.scale,
-                            rel_tol=1e-12,
-                            abs_tol=1e-7,
-                        ):
-                            raise ValueError("CP-SAT/domain objective mismatch")
-                        trace.record(solution, "cpsat_incumbent")
-
-                code = solver.solve(compiler.model, Callback())
-                status = solver.status_name(code)
-                if code in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-                    record("cpsat_final")
-                if code == cp_model.OPTIMAL:
-                    proof = "global"
+                diagnostics = {
+                    "encoding": "pmedian_assignment"
+                    if instance.family == "flp" and method == "CP-SAT"
+                    else "algebraic_ir",
+                    "cp_model_presolve": instance.family == "flp" and method == "CP-SAT",
+                }
             elif method == "Hexaly":
-                status, proof = solve_hexaly(instance.build(budget), budget, common, trace, seed)
+                status, proof = solve_hexaly(
+                    None if instance.family == "flp" else instance.build(budget), budget, common, trace, seed
+                )
             else:
                 raise ValueError("unknown comparison method")
         except BudgetExpired:
@@ -261,11 +361,13 @@ def trial(path, family, method, seconds, workers, seed):
             objective_at_budget=within[-1]["objective"] if within else None,
             status=status,
             proof_scope=proof,
+            proof_time_s=monotonic() - started if proof == "global" and not errors else None,
             elapsed_s=monotonic() - started,
             license_wait_s=waited,
             trace=trace.events,
             solution=trace.solution,
             errors=errors,
+            original_validated=trace.solution is not None and not errors,
             diagnostics=diagnostics,
             sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
         )
@@ -277,13 +379,42 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     config = json.loads(args.manifest.read_text())
+    allowed = {"PATH", "PATH algebraic", "PATH native", "PATH hybrid", "CP-SAT", "CP-SAT IR", "Hexaly"}
+    methods = config.get("methods", ["PATH", "CP-SAT", "Hexaly"])
+    if (
+        type(config.get("seconds")) not in (int, float)
+        or not math.isfinite(config["seconds"])
+        or config["seconds"] <= 0
+        or type(config.get("workers")) is not int
+        or not 1 <= config["workers"] <= 128
+        or not isinstance(methods, list)
+        or not methods
+        or len(set(methods)) != len(methods)
+        or any(m not in allowed for m in methods)
+        or not isinstance(config.get("seeds"), list)
+        or not config["seeds"]
+        or any(type(v) is not int or not 0 <= v < 2**31 for v in config["seeds"])
+        or len(set(config["seeds"])) != len(config["seeds"])
+        or not isinstance(config.get("cases"), list)
+        or not config["cases"]
+    ):
+        raise ValueError("invalid discrete comparison configuration")
     result = {"configuration": config, "trials": []}
-    for case in config["cases"]:
+    for case_index, case in enumerate(config["cases"]):
+        selected_methods = case.get("methods", methods)
+        if (
+            not isinstance(selected_methods, list)
+            or not selected_methods
+            or len(set(selected_methods)) != len(selected_methods)
+            or any(m not in allowed for m in selected_methods)
+        ):
+            raise ValueError("invalid per-case comparison methods")
         for seed in config["seeds"]:
-            methods = ["PATH", "CP-SAT", "Hexaly"]
-            k = seed % 3
-            for method in methods[k:] + methods[:k]:
+            k = (seed + case_index) % len(selected_methods)
+            for method in selected_methods[k:] + selected_methods[:k]:
                 row = trial(case["path"], case["family"], method, config["seconds"], config["workers"], seed)
+                row["catalogue_id"] = case.get("id")
+                row["case_role"] = case.get("role", "development")
                 result["trials"].append(row)
                 temporary = args.output.with_suffix(".tmp")
                 temporary.write_text(json.dumps(result, indent=2))
