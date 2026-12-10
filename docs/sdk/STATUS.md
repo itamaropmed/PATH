@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.18 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.19 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -303,3 +303,8 @@ A reusable exact `Model.min_selected` operator and cheaper compiler leaf keys re
 ## 0.2.18 rolling structure and richer search
 
 Added reusable exact rolling-window excess and global-cardinality primitives, compact car/social models, threshold-bitset swap deltas and exact relocation search. Budget-aware native slices retain a fast first observation. The CP-SAT car comparator now includes a separately validated direct one-hot model as well as the algebraic IR. Both frozen confirmation phases remain measured losses against Hexaly, with all 90 original solutions replayed successfully; phase two beats both CP-SAT formulations but adds no joint catalogue gate. Coverage stays 25/76 and 30/76 wins remain an open target. [Complete evidence and scope](rolling-search.md).
+
+
+## 0.2.19 independent search mechanisms
+
+Added a reusable feasibility-checked adaptive cycle generator for exact-count/all-different models; optional native car/social continuation with validated instance-bound checkpoints; faster original car validation; and public discrete checkpoint/resume/replan/cancel plumbing. Hexaly appears only in the isolated authorized comparison harness, with a runtime import-blocking test for PATH. Exposed development ablations keep continuation opt-in. [Research, behavioral probes, limitations and prospective results](search-mechanisms.md).

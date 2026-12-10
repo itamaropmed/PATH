@@ -510,6 +510,7 @@ class Model:
             ("metric", "algebraic_utility"),
             ("selector", "algebraic_master"),
             ("generator", "algebraic_cpsat_lns"),
+            ("generator", "algebraic_structured_cycles"),
             *[("generator", name) for name in self._custom],
         ]
         if any(name in registry.names(kind) for kind, name in registrations):
@@ -520,6 +521,9 @@ class Model:
         registry.register("metric", "algebraic_utility", ModelMetric(adapter))
         registry.register("selector", "algebraic_master", ModelSelector)
         registry.register("generator", "algebraic_cpsat_lns", ModelCPGenerator)
+        from .model_structured import StructuredCycleGenerator
+
+        registry.register("generator", "algebraic_structured_cycles", StructuredCycleGenerator)
         from .extensions import register_generator_function
 
         for name, (function, cooperative, stateless) in self._custom.items():
@@ -590,6 +594,8 @@ class Model:
             spec = PluginSpec(name=item) if isinstance(item, str) else PluginSpec.model_validate(item)
             if spec.name in {"cpsat", "cpsat_lns"}:
                 spec = spec.model_copy(update={"name": "algebraic_cpsat_lns"})
+            if spec.name in {"structured", "structured_cycles"}:
+                spec = spec.model_copy(update={"name": "algebraic_structured_cycles"})
             specs.append(spec)
         if not specs:
             raise ConfigurationError("choose at least one generator")

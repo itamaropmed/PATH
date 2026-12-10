@@ -192,3 +192,8 @@ Demands must have nonnegative integer bounds. Use the result as a weighted soft 
 to zero for a hard rule. `model.global_cardinality(variables, counts)` enforces exact label multiplicities,
 including zero-count labels. Both preserve global hypergraph dependencies, independent validation and
 checkpoint identity. See [semantics, examples, limits and comparative evidence](rolling-search.md).
+
+
+## Structured cycles (0.2.19)
+
+Add `"structured_cycles"` (alias `"structured"`) after a feasible seed/construction generator to rotate assignments within recognized direct-variable global-cardinality or all-different constraints. Every original hard rule and objective is still checked. `PluginSpec` accepts `max_cycle` (2..16) and an explicit objective-unit `temperature` (default zero). Problem-bound checkpoints retain adaptive move counters and the current feasible point. [Example, native continuation and scope](search-mechanisms.md).

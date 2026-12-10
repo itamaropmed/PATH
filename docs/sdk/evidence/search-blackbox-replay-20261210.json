@@ -1,0 +1,7 @@
+{
+  "trials": 32,
+  "original_final_and_snapshot_objectives_verified": true,
+  "input_hashes_verified": true,
+  "errors": 0,
+  "scope": "Best observed incumbents; no private or rejected moves observed"
+}

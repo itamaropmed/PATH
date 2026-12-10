@@ -4,7 +4,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-#[derive(Clone, Deserialize)]
+#[derive(Clone, Deserialize, Serialize, PartialEq)]
 #[serde(tag = "family", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Instance {
     Flp {
@@ -33,6 +33,8 @@ pub struct Request {
     pub seed: u64,
     pub time_limit_ms: u64,
     pub move_limit: u64,
+    #[serde(default)]
+    pub continuation: Option<Continuation>,
 }
 #[derive(Serialize)]
 pub struct Response {
@@ -45,6 +47,48 @@ pub struct Response {
     pub tie_updates: u64,
     pub elapsed_ms: u128,
     pub proof_scope: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub continuation: Option<Continuation>,
+}
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct WorkerContinuation {
+    pub solution: Vec<Vec<usize>>,
+    pub rng_state: u64,
+    pub stale: u64,
+    pub iterations: u64,
+    pub local_best: i64,
+}
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Continuation {
+    pub schema_version: u32,
+    pub instance: Instance,
+    pub workers: Vec<WorkerContinuation>,
+}
+impl Continuation {
+    fn validate(&self, instance: &Instance, workers: usize) -> Result<(), String> {
+        if self.schema_version != 1 || self.instance != *instance || self.workers.len() != workers {
+            return Err("continuation instance/worker mismatch".into());
+        }
+        let max_stale = match instance {
+            Instance::Car { .. } => 8000,
+            Instance::Social { .. } => 4000,
+            _ => return Err("continuation unsupported for family".into()),
+        };
+        for worker in &self.workers {
+            let objective = instance.score(&worker.solution)?;
+            if worker.rng_state == 0
+                || worker.stale > max_stale
+                || worker.iterations > 1_000_000_000_000
+                || worker.local_best < 0
+                || worker.local_best > objective
+            {
+                return Err("invalid continuation trajectory".into());
+            }
+        }
+        Ok(())
+    }
 }
 struct Rng(u64);
 impl Rng {
@@ -516,6 +560,21 @@ struct Search<'a> {
     restarts: u64,
 }
 impl Search<'_> {
+    fn snapshot(
+        &self,
+        solution: Vec<Vec<usize>>,
+        stale: u64,
+        iterations: u64,
+        local_best: i64,
+    ) -> WorkerContinuation {
+        WorkerContinuation {
+            solution,
+            rng_state: self.rng.0,
+            stale,
+            iterations,
+            local_best,
+        }
+    }
     fn active(&self) -> bool {
         self.moves < self.limit
             && Instant::now() < self.deadline
@@ -634,17 +693,18 @@ impl Search<'_> {
         options: &[Vec<i64>],
         limits: &[i64],
         windows: &[usize],
-    ) {
+        resume: Option<&WorkerContinuation>,
+    ) -> WorkerContinuation {
         let mut state = CarState::new(sequence, options, limits, windows);
         let n = state.sequence.len();
-        let mut stale = 0_u64;
-        let mut local = state.objective;
+        let mut stale = resume.map_or(0, |v| v.stale);
+        let mut local = resume.map_or(state.objective, |v| v.local_best);
         let mut bad_windows = Vec::<(usize, usize)>::new();
-        let mut iterations = 0_u64;
+        let mut iterations = resume.map_or(0, |v| v.iterations);
         if n < 2 {
-            return;
+            return self.snapshot(vec![state.sequence], stale, iterations, local);
         }
-        while self.active() {
+        'search: while self.active() {
             self.publish_row(state.objective, &state.sequence);
             if iterations.is_multiple_of(32) || bad_windows.is_empty() {
                 bad_windows.clear();
@@ -684,7 +744,7 @@ impl Search<'_> {
             let mut best_delta = i64::MAX;
             for _ in 0..32 {
                 if !self.active() {
-                    return;
+                    break 'search;
                 }
                 let b = self.rng.next(n);
                 if state.sequence[a] == state.sequence[b]
@@ -704,7 +764,7 @@ impl Search<'_> {
             if iterations.is_multiple_of(8) && stale > 64 {
                 for _ in 0..8 {
                     if !self.active() {
-                        return;
+                        break 'search;
                     }
                     let b = self.rng.next(n);
                     let delta = state.relocate_delta(a, b, options, limits, windows);
@@ -766,18 +826,23 @@ impl Search<'_> {
             }
         }
         self.publish_row(state.objective, &state.sequence);
+        self.snapshot(vec![state.sequence], stale, iterations, local)
     }
-    fn social(&mut self, rows: Vec<Vec<usize>>) {
+    fn social(
+        &mut self,
+        rows: Vec<Vec<usize>>,
+        resume: Option<&WorkerContinuation>,
+    ) -> WorkerContinuation {
         let mut state = SocialState::new(rows);
         let weeks = state.rows.len();
-        let mut stale = 0_u64;
-        let mut local = state.objective;
+        let mut stale = resume.map_or(0, |v| v.stale);
+        let mut local = resume.map_or(state.objective, |v| v.local_best);
         let mut bad_pairs = Vec::<(usize, usize)>::new();
-        let mut iterations = 0_u64;
+        let mut iterations = resume.map_or(0, |v| v.iterations);
         if weeks < 2 || state.n < 2 {
-            return;
+            return self.snapshot(state.rows, stale, iterations, local);
         }
-        while self.active() {
+        'search: while self.active() {
             self.publish(state.objective, &state.rows);
             if iterations.is_multiple_of(32) || bad_pairs.is_empty() {
                 bad_pairs.clear();
@@ -814,7 +879,7 @@ impl Search<'_> {
             let begin = self.rng.next(state.n);
             for offset in 0..state.n {
                 if !self.active() {
-                    return;
+                    break 'search;
                 }
                 let b = (begin + offset) % state.n;
                 if state.rows[w][a] == state.rows[w][b] {
@@ -852,11 +917,12 @@ impl Search<'_> {
             }
         }
         self.publish(state.objective, &state.rows);
+        self.snapshot(state.rows, stale, iterations, local)
     }
 }
 pub fn solve(r: Request) -> Result<Response, String> {
     let started = Instant::now();
-    if r.schema_version != 1
+    if !matches!(r.schema_version, 1 | 2)
         || r.workers == 0
         || r.workers > 128
         || r.time_limit_ms > 86_400_000
@@ -865,6 +931,17 @@ pub fn solve(r: Request) -> Result<Response, String> {
         || !r.instance.valid(r.workers)
     {
         return Err("unsupported discrete instance or budget".into());
+    }
+    if r.schema_version == 2
+        && !matches!(r.instance, Instance::Car { .. } | Instance::Social { .. })
+    {
+        return Err("protocol 2 continuation unsupported for family".into());
+    }
+    if let Some(saved) = &r.continuation {
+        if r.schema_version != 2 {
+            return Err("continuation requires protocol 2".into());
+        }
+        saved.validate(&r.instance, r.workers)?;
     }
     let objective = r.instance.score(&r.solution)?;
     let best = Arc::new(Mutex::new((objective, r.solution.clone())));
@@ -883,7 +960,18 @@ pub fn solve(r: Request) -> Result<Response, String> {
                 .seed
                 .wrapping_add((worker as u64 + 1).wrapping_mul(0x9e3779b97f4a7c15))
                 .max(1));
-            if worker > 0 {
+            let mut resume = r.continuation.as_ref().map(|c| c.workers[worker].clone());
+            if let Some(saved) = resume.as_mut() {
+                // Feed a better bank/master incumbent to one intensifying worker.
+                if worker == 0 && objective < saved.local_best {
+                    saved.solution = r.solution.clone();
+                    saved.local_best = objective;
+                    saved.stale = 0;
+                }
+                initial = saved.solution.clone();
+                rng = Rng(saved.rng_state);
+            }
+            if worker > 0 && resume.is_none() {
                 match instance {
                     Instance::Car { .. } => rng.shuffle(&mut initial[0]),
                     Instance::Social { .. } => {
@@ -906,17 +994,26 @@ pub fn solve(r: Request) -> Result<Response, String> {
                     moves: 0,
                     restarts: 0,
                 };
-                match instance {
-                    Instance::Flp { distance, p } => search.flp(initial.remove(0), distance, *p),
+                let continuation = match instance {
+                    Instance::Flp { distance, p } => {
+                        search.flp(initial.remove(0), distance, *p);
+                        None
+                    }
                     Instance::Car {
                         options,
                         limits,
                         windows,
                         ..
-                    } => search.car(initial.remove(0), options, limits, windows),
-                    Instance::Social { .. } => search.social(initial),
-                }
-                (search.moves, search.restarts)
+                    } => Some(search.car(
+                        initial.remove(0),
+                        options,
+                        limits,
+                        windows,
+                        resume.as_ref(),
+                    )),
+                    Instance::Social { .. } => Some(search.social(initial, resume.as_ref())),
+                };
+                (search.moves, search.restarts, continuation)
             }));
         }
         handles
@@ -927,12 +1024,26 @@ pub fn solve(r: Request) -> Result<Response, String> {
             })
             .collect::<Result<Vec<_>, _>>()
     })?;
+    let continuation = if r.schema_version == 2 {
+        let saved = Continuation {
+            schema_version: 1,
+            instance: r.instance.clone(),
+            workers: counts
+                .iter()
+                .map(|c| c.2.clone().expect("supported continuation family"))
+                .collect(),
+        };
+        saved.validate(&r.instance, r.workers)?;
+        Some(saved)
+    } else {
+        None
+    };
     let best = best.lock().map_err(|_| "native incumbent poisoned")?;
     if r.instance.score(&best.1)? != best.0 || best.0 > objective {
         return Err("native incumbent validation failed".into());
     }
     Ok(Response {
-        schema_version: 1,
+        schema_version: r.schema_version,
         solution: best.1.clone(),
         objective: best.0,
         workers: r.workers,
@@ -941,12 +1052,63 @@ pub fn solve(r: Request) -> Result<Response, String> {
         tie_updates: tie_updates.load(Ordering::Relaxed),
         elapsed_ms: started.elapsed().as_millis(),
         proof_scope: "none",
+        continuation,
     })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn continuation_request() -> Request {
+        serde_json::from_value(serde_json::json!({"schema_version":2,"instance":{"family":"car","counts":[2,2,2],"options":[[1,1,0],[0,1,1],[1,0,1]],"limits":[1,1,1],"windows":[3,3,3]},"solution":[[0,0,1,1,2,2]],"workers":1,"seed":19,"time_limit_ms":10,"move_limit":10000})).unwrap()
+    }
+    #[test]
+    fn continuation_roundtrip_preserves_zero_time_rng_and_history() {
+        let first = solve(continuation_request()).unwrap();
+        let mut request = continuation_request();
+        request.solution = first.solution.clone();
+        request.continuation = first.continuation.clone();
+        request.time_limit_ms = 0;
+        let resumed = solve(request).unwrap();
+        assert_eq!(
+            serde_json::to_value(first.continuation).unwrap(),
+            serde_json::to_value(resumed.continuation).unwrap()
+        );
+        assert_eq!(resumed.moves, 0);
+        assert_eq!(resumed.proof_scope, "none");
+    }
+    #[test]
+    fn continuation_rejects_corrupt_history_and_instance_binding() {
+        let result = solve(continuation_request()).unwrap();
+        for mode in 0..5 {
+            let mut request = continuation_request();
+            let mut saved = result.continuation.clone().unwrap();
+            match mode {
+                0 => saved.workers[0].rng_state = 0,
+                1 => saved.workers[0].stale = 8001,
+                2 => saved.workers[0].local_best = -1,
+                3 => saved.workers.clear(),
+                _ => saved.workers[0].iterations = u64::MAX,
+            }
+            request.continuation = Some(saved);
+            assert!(solve(request).is_err());
+        }
+        let mut request = continuation_request();
+        request.continuation = result.continuation;
+        request.schema_version = 1;
+        assert!(solve(request).is_err());
+    }
+    #[test]
+    fn continuation_resumes_without_regressing_exported_best() {
+        let first = solve(continuation_request()).unwrap();
+        let mut request = continuation_request();
+        request.solution = first.solution.clone();
+        request.continuation = first.continuation;
+        let resumed = solve(request).unwrap();
+        assert!(resumed.objective <= first.objective);
+        assert_eq!(resumed.schema_version, 2);
+        assert!(resumed.continuation.is_some());
+    }
     #[test]
     fn car_deltas_match_full_scores_after_repeated_swaps() {
         let options = vec![vec![0, 1], vec![1, 0], vec![1, 1]];
@@ -1091,6 +1253,7 @@ mod tests {
     #[test]
     fn zero_time_keeps_seed_and_never_claims_proof() {
         let r = solve(Request {
+            continuation: None,
             schema_version: 1,
             instance: Instance::Flp {
                 distance: vec![vec![0, 2], vec![2, 0]],

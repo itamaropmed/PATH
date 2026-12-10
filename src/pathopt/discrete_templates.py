@@ -17,9 +17,9 @@ from typing import ClassVar
 from pydantic import Field, StrictInt, model_validator
 
 from .budget import Budget
-from .errors import ConfigurationError, ValidationError
+from .errors import BudgetExpired, ConfigurationError, ValidationError
 from .modeling import Model
-from .models import SolutionProposal, Spec, Status
+from .models import SolutionProposal, SolveResult, Spec, Status
 
 
 DISCRETE_TEMPLATES = {
@@ -100,6 +100,11 @@ class DiscreteInstance(Spec):
         generation="auto",
         executable=None,
         native_slice_s=None,
+        native_continuation=None,
+        checkpoint_path=None,
+        resume_from=None,
+        replan=False,
+        cancel=None,
         stop_when_proven=True,
     ):
         started = monotonic()
@@ -111,8 +116,13 @@ class DiscreteInstance(Spec):
             or not 1 <= workers <= 128
         ):
             raise ConfigurationError("positive finite seconds and 1..128 workers required")
-        budget = Budget.seconds(seconds, workers)
-        if type(seed) is not int or not 0 <= seed < 2**31 or type(continuous) is not bool:
+        budget = Budget.seconds(seconds, workers, cancel)
+        if (
+            type(seed) is not int
+            or not 0 <= seed < 2**31
+            or type(continuous) is not bool
+            or type(replan) is not bool
+        ):
             raise ConfigurationError("invalid seed or scheduler flag")
         from .discrete_native import NativeDiscreteGenerator, find_discrete_native
         from .registry import default_registry
@@ -127,7 +137,22 @@ class DiscreteInstance(Spec):
         use_native = available is not None and generation != "algebraic"
         if generation in ("native", "hybrid") and not use_native:
             raise ConfigurationError("selected native generator is unavailable for this family")
-        built = self.build(budget)
+
+        def exhausted():
+            elapsed = monotonic() - started
+            cancelled = budget.cancelled.is_set()
+            raw = SolveResult(
+                status=Status.CANCELLED if cancelled else Status.NO_FEASIBLE_SOLUTION,
+                elapsed_s=elapsed,
+                stop_reason="cancelled" if cancelled else "model_build_deadline",
+            )
+            return TemplateResult(raw, None, None, elapsed)
+
+        try:
+            budget.check()
+            built = self.build(budget)
+        except BudgetExpired:
+            return exhausted()
         common = self.initial() if initial is None else initial
         if common is not None:
             self.evaluate(common)
@@ -166,12 +191,17 @@ class DiscreteInstance(Spec):
             if on_incumbent:
                 on_incumbent(monotonic() - started, domain, actual)
 
-        budget.check()
+        try:
+            budget.check()
+        except BudgetExpired:
+            return exhausted()
         registry = default_registry()
         strategies = ["domain_seed_swap"]
         native_generator = None
         if use_native:
-            native_generator = NativeDiscreteGenerator(self, built, common, available, slice_s=native_slice_s)
+            native_generator = NativeDiscreteGenerator(
+                self, built, common, available, slice_s=native_slice_s, continuation=native_continuation
+            )
 
             def factory():
                 return native_generator
@@ -180,6 +210,8 @@ class DiscreteInstance(Spec):
             registry.register("generator", "discrete_native", factory)
             strategies.append("discrete_native")
         if not use_native or generation == "hybrid":
+            if self.family in ("car", "social", "qap"):
+                strategies.append("structured_cycles")
             strategies.append("cpsat_lns")
         lower_bound = self.lower_bound()
         result = built.model.solve(
@@ -194,6 +226,10 @@ class DiscreteInstance(Spec):
             else None,
             checkpoint_interval_s=min(2, max(0.1, seconds / 4)),
             continuous=continuous,
+            checkpoint_path=checkpoint_path,
+            resume_from=resume_from,
+            replan=replan,
+            cancel=cancel,
             on_incumbent=observe,
         )
         solution = built.decode(result.values) if result.values else None
@@ -468,11 +504,13 @@ class CarSequencing(DiscreteInstance):
             observed[c] += 1
         if tuple(observed) != self.counts:
             raise ValidationError("car class multiplicities changed")
-        return sum(
-            max(0, sum(self.options[c][o] for c in sequence[i : i + q]) - p)
-            for o, (p, q) in enumerate(zip(self.limits, self.windows))
-            for i in range(n - q + 1)
-        )
+        objective = 0
+        for o, (p, q) in enumerate(zip(self.limits, self.windows)):
+            prefix = [0]
+            for c in sequence:
+                prefix.append(prefix[-1] + self.options[c][o])
+            objective += sum(max(0, prefix[i + q] - prefix[i] - p) for i in range(n - q + 1))
+        return objective
 
     def initial(self):
         return [c for c, n in enumerate(self.counts) for _ in range(n)]

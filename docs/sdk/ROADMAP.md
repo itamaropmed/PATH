@@ -147,3 +147,8 @@ Compact selected-cost expressions remove a major startup bottleneck without drop
 ## Delivered in 0.2.18
 
 Reusable rolling penalties and exact label counts reduce model expansion; native car search has exact bitset swap deltas and relocation neighborhoods. Adaptive slices address underused generation budgets while keeping a short first observation. The benchmark harness includes a stronger direct one-hot CP-SAT comparator and retains its algebraic alternative. Both sets of fresh heldouts still favor Hexaly; the second phase includes stronger CP-SAT baselines and different inputs, so it cannot estimate a paired improvement from the budget change. No catalogue gate or family coverage is inferred from throughput or development improvement alone. Next gaps include persistent native worker state, richer coupled repair, additional exact domain adapters and private production parity. [Report](rolling-search.md).
+
+
+## Delivered in 0.2.19
+
+Structured cycle generation makes recognized feasibility-preserving assignment/count moves available to client models. Native continuation retains trajectories across car/social slices, with safe checkpoint and CPU-budget handling; mixed development results keep it opt-in. Isolated restart probes constrain what can be inferred about Hexaly; they do not disclose its private algorithm. Remaining work includes faster generic incremental objective evaluation, richer coupled repair/pricing, additional problem adapters and independently validated competitive gains. [Evidence](search-mechanisms.md).

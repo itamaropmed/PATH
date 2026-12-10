@@ -357,7 +357,14 @@ def trial(path, family, method, seconds, workers, seed):
             if common is not None:
                 trace.record(common, "common_seed")
             budget.check()
-            if method in ("PATH", "PATH algebraic", "PATH native", "PATH hybrid"):
+            if method in (
+                "PATH",
+                "PATH algebraic",
+                "PATH native",
+                "PATH hybrid",
+                "PATH reset",
+                "PATH continuation",
+            ):
                 result = instance.solve(
                     budget.remaining,
                     workers=workers,
@@ -368,7 +375,14 @@ def trial(path, family, method, seconds, workers, seed):
                         "PATH algebraic": "algebraic",
                         "PATH native": "native",
                         "PATH hybrid": "hybrid",
+                        "PATH reset": "native",
+                        "PATH continuation": "native",
                     }[method],
+                    native_continuation=True
+                    if method == "PATH continuation"
+                    else False
+                    if method == "PATH reset"
+                    else None,
                     on_incumbent=lambda elapsed, sol, value: trace.record(sol, "path_validated_incumbent"),
                 )
                 status = str(result.status)
@@ -431,7 +445,17 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     config = json.loads(args.manifest.read_text())
-    allowed = {"PATH", "PATH algebraic", "PATH native", "PATH hybrid", "CP-SAT", "CP-SAT IR", "Hexaly"}
+    allowed = {
+        "PATH",
+        "PATH algebraic",
+        "PATH native",
+        "PATH hybrid",
+        "PATH reset",
+        "PATH continuation",
+        "CP-SAT",
+        "CP-SAT IR",
+        "Hexaly",
+    }
     methods = config.get("methods", ["PATH", "CP-SAT", "Hexaly"])
     if (
         type(config.get("seconds")) not in (int, float)
