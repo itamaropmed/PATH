@@ -69,6 +69,17 @@ def evaluate_node(node, values):
         a, b = evaluate_node(node["left"], values), evaluate_node(node["right"], values)
         comparisons = {"le": a <= b, "ge": a >= b, "eq": a == b, "ne": a != b, "lt": a < b, "gt": a > b}
         return Fraction(int(comparisons[node["operation"]]))
+    if op == "window_excess":
+        demands = [evaluate_node(n, values) for n in node["args"]]
+        if any(v.denominator != 1 or v < 0 for v in demands):
+            raise ValidationError("rolling window demands must be nonnegative integers")
+        q, capacity = node["window"], node["capacity"]
+        load = sum(demands[:q], Fraction(0))
+        result = max(0, load - capacity)
+        for i in range(q, len(demands)):
+            load += demands[i] - demands[i - q]
+            result += max(0, load - capacity)
+        return Fraction(result)
     if op == "selected_min":
         chosen = [values[i] for i in node["indices"]]
         if any(type(v) is not int or v not in (0, 1) for v in chosen):
@@ -276,6 +287,28 @@ class Model:
             self, {"op": "element", "values": list(values), "index": self._expression(index)._node}
         )
 
+    def window_excess(self, demands, *, window, capacity):
+        """Sum excess over a fixed capacity in every contiguous full window.
+
+        Demands must compile to nonnegative integer expressions. Boundary windows
+        are not padded or wrapped. Weights can be applied to the resulting penalty.
+        """
+        nodes = [self._expression(x)._node for x in demands]
+        if (
+            not nodes
+            or len(nodes) > 1_000_000
+            or type(window) is not int
+            or not 1 <= window <= len(nodes)
+            or type(capacity) is not int
+            or not 0 <= capacity <= LIMIT
+        ):
+            raise ConfigurationError(
+                "rolling windows need nonempty demands, a valid integer window and capacity"
+            )
+        return Expression(
+            self, {"op": "window_excess", "args": nodes, "window": window, "capacity": capacity}
+        )
+
     def min_selected(self, values, selected, *, default=None):
         """Minimum integer cost among active Boolean decisions, or default if none.
 
@@ -363,6 +396,27 @@ class Model:
             violation = self.max([0, difference])
         self._soft[name] = violation._node
         return violation
+
+    def global_cardinality(self, variables, counts):
+        """Exact multiplicities for labels 0..len(counts)-1 over integer variables."""
+        args, counts = [self._expression(v)._node for v in variables], tuple(counts)
+        if (
+            not args
+            or not counts
+            or len(args) * len(counts) > 250_000
+            or any(type(c) is not int or c < 0 for c in counts)
+            or sum(counts) != len(args)
+        ):
+            raise ConfigurationError(
+                "global cardinality needs matching nonnegative counts within model limits"
+            )
+        for node in args:
+            if node["op"] != "variable":
+                raise ConfigurationError("global cardinality requires integer variables")
+            v = self._variables[node["index"]]
+            if not 0 <= v["lower"] <= v["upper"] < len(counts):
+                raise ConfigurationError("global cardinality variable bounds must fit the label range")
+        self._rules.append({"kind": "global_cardinality", "args": args, "counts": list(counts)})
 
     def cumulative(self, intervals, demands, capacity):
         intervals, demands = tuple(intervals), tuple(demands)
@@ -650,6 +704,15 @@ def check_schedule(data, point):
             ]
             if not valid:
                 return False
+        elif kind == "global_cardinality":
+            counts = [0] * len(rule["counts"])
+            for node in rule["args"]:
+                value = evaluate_node(node, point)
+                if value.denominator != 1 or not 0 <= value < len(counts):
+                    return False
+                counts[int(value)] += 1
+            if counts != rule["counts"]:
+                return False
         elif kind == "all_different":
             values = [evaluate_node(n, point) for n in rule["args"]]
             if len(set(values)) != len(values):
@@ -765,6 +828,42 @@ class Compiler:
             self.model.add(yes).only_enforce_if(variable)
             self.model.add(no).only_enforce_if(variable.Not())
             result = Compiled(variable, 1, 0, 1)
+        elif op == "window_excess":
+            nodes, q, capacity = node["args"], node["window"], node["capacity"]
+            if (
+                not nodes
+                or len(nodes) > 1_000_000
+                or type(q) is not int
+                or not 1 <= q <= len(nodes)
+                or type(capacity) is not int
+                or not 0 <= capacity <= LIMIT
+            ):
+                raise ConfigurationError("invalid rolling-window expression")
+            args = [self.expression(n) for n in nodes]
+            if any(a.scale != 1 or a.lower < 0 for a in args):
+                raise ConfigurationError("rolling window demands must have nonnegative integer bounds")
+            prefix, lower, upper = [0], 0, 0
+            for arg in args:
+                lower, upper = bound(lower + arg.lower), bound(upper + arg.upper)
+                nxt = self.model.new_int_var(lower, upper, "window_prefix")
+                self.model.add(nxt == prefix[-1] + arg.expression)
+                prefix.append(nxt)
+            lows = [a.lower for a in args]
+            highs = [a.upper for a in args]
+            lo_load, hi_load = sum(lows[:q]), sum(highs[:q])
+            terms, total_lo, total_hi = [], 0, 0
+            for i in range(len(args) - q + 1):
+                if self.budget:
+                    self.budget.check()
+                if i:
+                    lo_load += lows[i + q - 1] - lows[i - 1]
+                    hi_load += highs[i + q - 1] - highs[i - 1]
+                lo, hi = max(0, lo_load - capacity), max(0, hi_load - capacity)
+                excess = self.model.new_int_var(lo, hi, "window_excess")
+                self.model.add_max_equality(excess, [0, prefix[i + q] - prefix[i] - capacity])
+                terms.append(excess)
+                total_lo, total_hi = bound(total_lo + lo), bound(total_hi + hi)
+            result = Compiled(sum(terms), 1, total_lo, total_hi)
         elif op == "selected_min":
             values, indices, default = node["values"], node["indices"], node["default"]
             if (
@@ -849,6 +948,37 @@ class Compiler:
                     m.add(left > right)
                 else:
                     raise UnsupportedFeature("unknown comparison")
+            elif kind == "global_cardinality":
+                nodes, counts = rule["args"], rule["counts"]
+                if (
+                    not nodes
+                    or not counts
+                    or len(nodes) * len(counts) > 250_000
+                    or any(type(c) is not int or c < 0 for c in counts)
+                    or sum(counts) != len(nodes)
+                    or any(
+                        not isinstance(node, dict)
+                        or node.get("op") != "variable"
+                        or type(node.get("index")) is not int
+                        or not 0 <= node["index"] < len(self.variables)
+                        for node in nodes
+                    )
+                ):
+                    raise ConfigurationError("invalid global cardinality")
+                args = [self.expression(node) for node in nodes]
+                if any(a.scale != 1 or a.lower < 0 or a.upper >= len(counts) for a in args):
+                    raise ConfigurationError("global cardinality variable outside label range")
+                columns = [[] for _ in counts]
+                for arg in args:
+                    if self.budget:
+                        self.budget.check()
+                    row = [m.new_bool_var("label") for _ in counts]
+                    m.add_exactly_one(row)
+                    for label, flag in enumerate(row):
+                        m.add(arg.expression == label).only_enforce_if(flag)
+                        columns[label].append(flag)
+                for column, count in zip(columns, counts):
+                    m.add(sum(column) == count)
             elif kind == "all_different":
                 args = [self.expression(node) for node in rule["args"]]
                 scale = math.lcm(*(a.scale for a in args)) if args else 1

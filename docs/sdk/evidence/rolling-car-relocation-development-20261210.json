@@ -1,0 +1,98 @@
+[
+  {
+    "instance": "pb_300_05.in",
+    "seed": 0,
+    "version": "old",
+    "objective": 83,
+    "moves": 19388274,
+    "elapsed_ms": 500
+  },
+  {
+    "instance": "pb_300_05.in",
+    "seed": 0,
+    "version": "bitsets_relocation",
+    "objective": 78,
+    "moves": 16188169,
+    "elapsed_ms": 500
+  },
+  {
+    "instance": "pb_300_05.in",
+    "seed": 1,
+    "version": "old",
+    "objective": 82,
+    "moves": 18631093,
+    "elapsed_ms": 500
+  },
+  {
+    "instance": "pb_300_05.in",
+    "seed": 1,
+    "version": "bitsets_relocation",
+    "objective": 80,
+    "moves": 16234283,
+    "elapsed_ms": 500
+  },
+  {
+    "instance": "pb_300_05.in",
+    "seed": 2,
+    "version": "old",
+    "objective": 84,
+    "moves": 21019838,
+    "elapsed_ms": 500
+  },
+  {
+    "instance": "pb_300_05.in",
+    "seed": 2,
+    "version": "bitsets_relocation",
+    "objective": 80,
+    "moves": 15520605,
+    "elapsed_ms": 500
+  },
+  {
+    "instance": "carseq_300_8_20_40.in",
+    "seed": 0,
+    "version": "old",
+    "objective": 37,
+    "moves": 19124188,
+    "elapsed_ms": 500
+  },
+  {
+    "instance": "carseq_300_8_20_40.in",
+    "seed": 0,
+    "version": "bitsets_relocation",
+    "objective": 35,
+    "moves": 13407804,
+    "elapsed_ms": 500
+  },
+  {
+    "instance": "carseq_300_8_20_40.in",
+    "seed": 1,
+    "version": "old",
+    "objective": 38,
+    "moves": 19148609,
+    "elapsed_ms": 500
+  },
+  {
+    "instance": "carseq_300_8_20_40.in",
+    "seed": 1,
+    "version": "bitsets_relocation",
+    "objective": 36,
+    "moves": 13539629,
+    "elapsed_ms": 500
+  },
+  {
+    "instance": "carseq_300_8_20_40.in",
+    "seed": 2,
+    "version": "old",
+    "objective": 37,
+    "moves": 19504453,
+    "elapsed_ms": 500
+  },
+  {
+    "instance": "carseq_300_8_20_40.in",
+    "seed": 2,
+    "version": "bitsets_relocation",
+    "objective": 36,
+    "moves": 13278955,
+    "elapsed_ms": 500
+  }
+]

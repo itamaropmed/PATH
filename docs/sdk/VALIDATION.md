@@ -384,3 +384,8 @@ The final screen explicitly disables CP-SAT presolve for both CP methods after o
 The full local suite passes 641 tests with 17 licensed skips, followed by six passing focused tests including one added checkpoint-compatibility case. All 50 fresh server trials pass independent original-input replay, SHA matching and cutoff-trace verification. The separately imported wheel passes a selected-cost solve. Rust is unchanged. See [results, scope and verification](compact-models.md).
 
 Final code commit `98ebd55` passes both GitHub workflows: **642 Python tests, 17 licensed opt-in skips; 42 Rust tests, one manual profile ignored**, plus lint, formatting, Clippy, examples and wheel installation. [Push CI](https://github.com/itamaropmed/PATH/actions/runs/48512858498), [PR CI](https://github.com/itamaropmed/PATH/actions/runs/48512850280). The pmed5 median timing advantage does not pass the paired speed-confidence gate; all per-seed times and that uncertainty are retained in the report.
+
+
+## 0.2.18 rolling and cardinality validation
+
+The local full suite passes 663 cases (17 licensed opt-in skips), followed by 41 passing targeted tests including three new direct-CP exhaustive-oracle cases. The final Rust kernel passes 45 tests, with one manual profile ignored, including repeated swaps/relocations, threshold updates and machine-word boundaries. All 40 phase-one trial solutions pass independent original-domain replay and cutoff checks. The phase-two confirmation, final complete CI suite and rebuilt wheel are reported in [the rolling-search report](rolling-search.md).

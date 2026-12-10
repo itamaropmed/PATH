@@ -232,3 +232,25 @@ def test_native_car_overlapping_full_and_boundary_windows_match_original(window,
     )
     result = json.loads(out.stdout)
     assert instance.evaluate(result["solution"][0]) == result["objective"] <= instance.evaluate(warm)
+
+
+def test_adaptive_slices_preserve_budget_and_checkpoint_policy(discrete_binary):
+    i = CarSequencing(counts=(2, 2), options=((0,), (1,)), limits=(1,), windows=(2,))
+    adaptive = NativeDiscreteGenerator(i, i.build(), i.initial(), discrete_binary)
+    fixed = NativeDiscreteGenerator(i, i.build(), i.initial(), discrete_binary, slice_s=0.15)
+    assert adaptive.slice_milliseconds(0.8) == 150
+    adaptive.calls = 2
+    assert adaptive.slice_milliseconds(0.8) == 520
+    assert adaptive.slice_milliseconds(4) == 1000
+    assert fixed.slice_milliseconds(0.8) == 150
+    assert fixed.slice_milliseconds(0.1) == 65
+    state = adaptive.checkpoint_state()
+    adaptive.restore_state(state)
+    missing = dict(state)
+    missing.pop("slice_s")
+    for invalid in [missing, dict(state, schema_version=True), dict(state, slice_s=0.15)]:
+        with pytest.raises(ConfigurationError):
+            adaptive.restore_state(invalid)
+    with pytest.raises(ConfigurationError):
+        fixed.restore_state(state)
+    assert adaptive.diagnostics["slice_policy"] == "budget_fraction"

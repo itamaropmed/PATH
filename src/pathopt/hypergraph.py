@@ -274,7 +274,7 @@ def model_hypergraph(graph, problem, paths, *, budget=None, max_pair_checks=100_
             budget.check()
         nodes = (
             rule.get("args", [])
-            if rule["kind"] == "all_different"
+            if rule["kind"] in {"all_different", "global_cardinality"}
             else (
                 [rule["left"], rule["right"]]
                 if rule["kind"] == "relation"

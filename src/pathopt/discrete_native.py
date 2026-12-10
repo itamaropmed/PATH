@@ -26,11 +26,13 @@ def find_discrete_native(executable=None):
 class NativeDiscreteGenerator:
     cooperative = True
 
-    def __init__(self, instance, built, common, executable, *, slice_s=0.15):
+    def __init__(self, instance, built, common, executable, *, slice_s=None):
         if instance.family not in ("flp", "car", "social"):
             raise ConfigurationError("native discrete generation supports flp, car and social")
-        if type(slice_s) not in (int, float) or not math.isfinite(slice_s) or slice_s <= 0:
-            raise ConfigurationError("native slice must be finite and positive")
+        if slice_s is not None and (
+            type(slice_s) not in (int, float) or not math.isfinite(slice_s) or slice_s <= 0
+        ):
+            raise ConfigurationError("native slice must be None (budget-aware) or finite and positive")
         self.instance = instance.model_copy(deep=True)
         self.built, self.common = built, common
         self.executable = find_discrete_native(executable)
@@ -57,10 +59,12 @@ class NativeDiscreteGenerator:
 
     def restore_state(self, state):
         if (
-            state.get("schema_version") != 1
+            type(state.get("schema_version")) is not int
+            or state.get("schema_version") != 1
             or state.get("instance") != self.instance_fingerprint
             or state.get("binary") != self.binary_sha256
-            or state.get("slice_s") != self.slice_s
+            or "slice_s" not in state
+            or state["slice_s"] != self.slice_s
             or any(
                 type(state.get(k)) is not int or state[k] < 0
                 for k in ("calls", "moves", "restarts", "tie_updates")
@@ -85,7 +89,16 @@ class NativeDiscreteGenerator:
             tie_updates=self.tie_updates,
             best_native_objective=self.best_native_objective,
             binary_sha256=self.binary_sha256,
+            slice_policy="budget_fraction" if self.slice_s is None else "fixed_cap",
+            slice_s=self.slice_s,
         )
+
+    def slice_milliseconds(self, remaining):
+        # Retain 35% of the supplied child slice for exchange/validation/admission.
+        # First observe a short warm-start search; later slices can explore longer.
+        # The one-second cap keeps progress observations and cancellation bounded.
+        cap = (0.15 if self.calls <= 1 else 1.0) if self.slice_s is None else self.slice_s
+        return max(1, int(min(cap, remaining * 0.65) * 1000))
 
     def generate(self, ctx, budget):
         names = [v["name"] for v in ctx.adapter.data["variables"]]
@@ -107,7 +120,7 @@ class NativeDiscreteGenerator:
                 solution=supplied,
                 workers=budget.workers,
                 seed=ctx.rng.getrandbits(64),
-                time_limit_ms=max(1, int(min(self.slice_s, budget.remaining * 0.65) * 1000)),
+                time_limit_ms=self.slice_milliseconds(budget.remaining),
                 move_limit=100_000_000,
             ),
             budget,

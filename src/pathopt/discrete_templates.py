@@ -99,7 +99,7 @@ class DiscreteInstance(Spec):
         continuous=False,
         generation="auto",
         executable=None,
-        native_slice_s=0.15,
+        native_slice_s=None,
         stop_when_proven=True,
     ):
         started = monotonic()
@@ -480,18 +480,14 @@ class CarSequencing(DiscreteInstance):
     def build(self, budget=None):
         n = sum(self.counts)
         k = len(self.counts)
-        _size_guard(n * (k + len(self.windows)) * k)
+        _size_guard(n * k * (1 + len(self.windows)))
         m = Model("car_sequencing", candidate_ranking="neutral", cp_presolve=False)
         x = [m.int_var(0, k - 1, name=f"car_{i}") for i in range(n)]
-        for c, count in enumerate(self.counts):
-            if budget:
-                budget.check()
-            m.constraint(m.sum(m.element([int(j == c) for j in range(k)], v) for v in x) == count)
+        m.global_cardinality(x, self.counts)
         terms = []
         for o, (p, q) in enumerate(zip(self.limits, self.windows)):
             needs = [m.element([r[o] for r in self.options], v) for v in x]
-            for i in range(n - q + 1):
-                terms.append(m.max([0, m.sum(needs[i : i + q]) - p]))
+            terms.append(m.window_excess(needs, window=q, capacity=p))
         m.minimize(m.sum(terms))
         for i in range(0, n, 8):
             m.path_block(f"positions_{i}", x[i : i + 8])
@@ -726,8 +722,7 @@ class SocialGolfer(DiscreteInstance):
             if budget:
                 budget.check()
             row = [m.int_var(0, g - 1, name=f"group_{week}_{i}") for i in range(n)]
-            for group in range(g):
-                m.constraint(m.sum(m.indicator(v == group) for v in row) == self.group_size)
+            m.global_cardinality(row, [self.group_size] * g)
             m.path_block(f"week_{week}", row)
             x.append(row)
         for i in range(n):

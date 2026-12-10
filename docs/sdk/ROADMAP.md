@@ -142,3 +142,8 @@ Three optional native discrete proposal kernels, indicator expressions, compact 
 ## Delivered in 0.2.17
 
 Compact selected-cost expressions remove a major startup bottleneck without dropping original rules. One fresh FLP instance passes the existing strict-score/censored-speed gate; a second yields optimum ties and descriptive timing improvements, without passing the current all-comparator gate. The target remains 30/76 and executable coverage 25/76. Next work: additional verified structural traits, persistent bounded search state, richer repair neighborhoods and separately predeclared mixed-outcome competitive evaluation. [Evidence](compact-models.md).
+
+
+## Delivered in 0.2.18
+
+Reusable rolling penalties and exact label counts reduce model expansion; native car search has exact bitset swap deltas and relocation neighborhoods. Adaptive slices address underused generation budgets while keeping a short first observation. The benchmark harness includes a stronger direct one-hot CP-SAT comparator and retains its algebraic alternative. Initial heldouts still favor Hexaly, and a separate fresh phase evaluates the budget change. No catalogue gate or family coverage is inferred from throughput or development improvement alone. Next gaps include persistent native worker state, richer coupled repair, additional exact domain adapters and private production parity. [Report](rolling-search.md).

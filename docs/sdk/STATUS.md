@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.17 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.18 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -298,3 +298,8 @@ Rust exact-delta proposal generators support facility location, car sequencing a
 ## 0.2.17 compact model generalization
 
 A reusable exact `Model.min_selected` operator and cheaper compiler leaf keys reduce selected-cost representation overhead. Generic custom models retain hard/global rules, hypergraph dependencies, independent evaluation and checkpoint compatibility. Fifty fresh heldout comparisons yield one qualifying strict-score/censored-speed instance; the second ties Hexaly at the published optimum but does not meet the existing uniform gate. No new catalogue gate is claimed; coverage remains 25/76. See [the complete report](compact-models.md).
+
+
+## 0.2.18 rolling structure and richer search
+
+Added reusable exact rolling-window excess and global-cardinality primitives, compact car/social models, threshold-bitset swap deltas and exact relocation search. Budget-aware native slices retain a fast first observation. The CP-SAT car comparator now includes a separately validated direct one-hot model as well as the algebraic IR. Phase one remains a measured loss against Hexaly; fresh phase-two confirmation is separate. Coverage stays 25/76 and 30/76 wins remain an open target. [Complete evidence and scope](rolling-search.md).

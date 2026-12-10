@@ -184,3 +184,11 @@ active selectors, with an explicit empty-selection fallback at least as large as
 all selector dependencies in the hypergraph and supports global objective terms, JSON and checkpoints.
 It does not implicitly model assignment capacities. See [compact models and examples](compact-models.md)
 for exact semantics, scope, independent validation and performance evidence.
+
+## Rolling penalties and exact counts (0.2.18)
+
+`model.window_excess(demands, window=q, capacity=p)` sums overload across every contiguous full window.
+Demands must have nonnegative integer bounds. Use the result as a weighted soft penalty or constrain it
+to zero for a hard rule. `model.global_cardinality(variables, counts)` enforces exact label multiplicities,
+including zero-count labels. Both preserve global hypergraph dependencies, independent validation and
+checkpoint identity. See [semantics, examples, limits and comparative evidence](rolling-search.md).

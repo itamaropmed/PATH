@@ -225,10 +225,39 @@ impl Instance {
         }
     }
 }
+// Threshold bitsets turn repeated binary-window penalty deltas into popcounts.
+// Loads are still maintained exactly and independently rescored before export.
 struct CarState {
     sequence: Vec<usize>,
     loads: Vec<Vec<i64>>,
+    at_limit: Vec<Vec<u64>>,
+    over_limit: Vec<Vec<u64>>,
     objective: i64,
+}
+fn mark(bits: &mut [u64], i: usize, yes: bool) {
+    let bit = 1_u64 << (i % 64);
+    if yes {
+        bits[i / 64] |= bit;
+    } else {
+        bits[i / 64] &= !bit;
+    }
+}
+fn range_count(bits: &[u64], lo: usize, hi: usize) -> i64 {
+    if lo > hi {
+        return 0;
+    }
+    let (a, b) = (lo / 64, hi / 64);
+    let left = u64::MAX << (lo % 64);
+    let right = u64::MAX >> (63 - hi % 64);
+    if a == b {
+        return (bits[a] & left & right).count_ones() as i64;
+    }
+    (bits[a] & left).count_ones() as i64
+        + bits[a + 1..b]
+            .iter()
+            .map(|v| v.count_ones() as i64)
+            .sum::<i64>()
+        + (bits[b] & right).count_ones() as i64
 }
 impl CarState {
     fn new(sequence: Vec<usize>, options: &[Vec<i64>], limits: &[i64], windows: &[usize]) -> Self {
@@ -236,10 +265,14 @@ impl CarState {
             .iter()
             .enumerate()
             .map(|(o, &q)| {
-                sequence
-                    .windows(q)
-                    .map(|r| r.iter().map(|&c| options[c][o]).sum())
-                    .collect::<Vec<_>>()
+                let mut load: i64 = sequence[..q].iter().map(|&c| options[c][o]).sum();
+                let mut row = Vec::with_capacity(sequence.len() - q + 1);
+                row.push(load);
+                for i in q..sequence.len() {
+                    load += options[sequence[i]][o] - options[sequence[i - q]][o];
+                    row.push(load);
+                }
+                row
             })
             .collect::<Vec<_>>();
         let objective = loads
@@ -247,9 +280,23 @@ impl CarState {
             .zip(limits)
             .map(|(r, p)| r.iter().map(|v| (v - p).max(0)).sum::<i64>())
             .sum();
+        let mut at_limit = Vec::new();
+        let mut over_limit = Vec::new();
+        for (row, &p) in loads.iter().zip(limits) {
+            let mut ge = vec![0; row.len().div_ceil(64)];
+            let mut gt = ge.clone();
+            for (i, &load) in row.iter().enumerate() {
+                mark(&mut ge, i, load >= p);
+                mark(&mut gt, i, load > p);
+            }
+            at_limit.push(ge);
+            over_limit.push(gt);
+        }
         Self {
             sequence,
             loads,
+            at_limit,
+            over_limit,
             objective,
         }
     }
@@ -265,22 +312,84 @@ impl CarState {
         a: usize,
         b: usize,
         options: &[Vec<i64>],
-        limits: &[i64],
+        _limits: &[i64],
         windows: &[usize],
     ) -> i64 {
+        let n = self.sequence.len();
         let mut delta = 0;
-        for (o, (&p, &q)) in limits.iter().zip(windows).enumerate() {
+        for (o, &q) in windows.iter().enumerate() {
             let d = options[self.sequence[b]][o] - options[self.sequence[a]][o];
             if d == 0 {
                 continue;
             }
-            for s in Self::affected(a, b, self.sequence.len(), q) {
-                let change = d * (i64::from(s <= a && a < s + q) - i64::from(s <= b && b < s + q));
-                let old = self.loads[o][s];
+            let (la, ha) = ((a + 1).saturating_sub(q), a.min(n - q));
+            let (lb, hb) = ((b + 1).saturating_sub(q), b.min(n - q));
+            let (li, hi) = (la.max(lb), ha.min(hb));
+            let (positive, negative) = if d > 0 {
+                (&self.at_limit[o], &self.over_limit[o])
+            } else {
+                (&self.over_limit[o], &self.at_limit[o])
+            };
+            // Windows containing both positions cancel, including full-length windows.
+            let first = range_count(positive, la, ha) - range_count(positive, li, hi);
+            let second = range_count(negative, lb, hb) - range_count(negative, li, hi);
+            delta += d * (first - second);
+        }
+        delta
+    }
+    fn relocate_delta(
+        &self,
+        a: usize,
+        b: usize,
+        options: &[Vec<i64>],
+        limits: &[i64],
+        windows: &[usize],
+    ) -> i64 {
+        if a == b {
+            return 0;
+        }
+        let n = self.sequence.len();
+        let mut delta = 0;
+        for (o, (&p, &q)) in limits.iter().zip(windows).enumerate() {
+            let lo = (a.min(b) + 1).saturating_sub(q);
+            let hi = a.max(b).min(n - q);
+            for start in lo..=hi {
+                let end = start + q - 1;
+                let mut change = 0;
+                if a < b {
+                    let (left, right) = (start.max(a), end.min(b - 1));
+                    if left <= right {
+                        change +=
+                            options[self.sequence[right + 1]][o] - options[self.sequence[left]][o];
+                    }
+                } else {
+                    let (left, right) = (start.max(b + 1), end.min(a));
+                    if left <= right {
+                        change +=
+                            options[self.sequence[left - 1]][o] - options[self.sequence[right]][o];
+                    }
+                }
+                if start <= b && b <= end {
+                    change += options[self.sequence[a]][o] - options[self.sequence[b]][o];
+                }
+                let old = self.loads[o][start];
                 delta += (old + change - p).max(0) - (old - p).max(0);
             }
         }
         delta
+    }
+    fn relocate(
+        &mut self,
+        a: usize,
+        b: usize,
+        options: &[Vec<i64>],
+        limits: &[i64],
+        windows: &[usize],
+    ) {
+        let value = self.sequence.remove(a);
+        self.sequence.insert(b, value);
+        // Accepted shifts rebuild in O(options * positions), preserving the exact caches.
+        *self = Self::new(std::mem::take(&mut self.sequence), options, limits, windows);
     }
     fn apply(
         &mut self,
@@ -297,8 +406,13 @@ impl CarState {
                 continue;
             }
             for s in Self::affected(a, b, self.sequence.len(), q) {
-                self.loads[o][s] +=
-                    d * (i64::from(s <= a && a < s + q) - i64::from(s <= b && b < s + q));
+                let change = d * (i64::from(s <= a && a < s + q) - i64::from(s <= b && b < s + q));
+                if change == 0 {
+                    continue;
+                }
+                self.loads[o][s] += change;
+                mark(&mut self.at_limit[o], s, self.loads[o][s] >= limits[o]);
+                mark(&mut self.over_limit[o], s, self.loads[o][s] > limits[o]);
             }
         }
         self.sequence.swap(a, b);
@@ -582,7 +696,23 @@ impl Search<'_> {
                 self.moves += 1;
                 if delta < best_delta {
                     best_delta = delta;
-                    choice = Some(b);
+                    choice = Some((b, false));
+                }
+            }
+            // Relocations change a whole ordered segment, not only two endpoints.
+            // Sample them on plateaus to complement cheap critical-window swaps.
+            if iterations.is_multiple_of(8) && stale > 64 {
+                for _ in 0..8 {
+                    if !self.active() {
+                        return;
+                    }
+                    let b = self.rng.next(n);
+                    let delta = state.relocate_delta(a, b, options, limits, windows);
+                    self.moves += 1;
+                    if delta < best_delta {
+                        best_delta = delta;
+                        choice = Some((b, true));
+                    }
                 }
             }
             if iterations.is_multiple_of(128) && stale > 128 {
@@ -608,10 +738,14 @@ impl Search<'_> {
                 }
             }
             let temp = 0.2 + 2.0 * (1.0 - (stale % 4000) as f64 / 4000.0);
-            if let Some(b) = choice
+            if let Some((b, relocate)) = choice
                 && (best_delta <= 0 || self.rng.unit() < (-best_delta as f64 / temp).exp())
             {
-                state.apply(a, b, options, limits, windows);
+                if relocate {
+                    state.relocate(a, b, options, limits, windows);
+                } else {
+                    state.apply(a, b, options, limits, windows);
+                }
             }
             stale += 1;
             if state.objective < local {
@@ -838,6 +972,101 @@ mod tests {
             state.apply(a, b, &options, &limits, &windows);
             assert_eq!(state.objective, expected);
         }
+    }
+    #[test]
+    fn threshold_bitsets_match_full_scores_across_word_and_window_boundaries() {
+        let mut rng = Rng(17091);
+        for n in [1_usize, 2, 63, 64, 65, 130] {
+            let windows = [1, 2.min(n), (n / 2).max(1), n];
+            let limits = [
+                0,
+                windows[1] as i64,
+                (windows[2] / 2) as i64,
+                (n / 2) as i64,
+            ];
+            let options = vec![
+                vec![0, 0, 1, 1],
+                vec![1, 0, 0, 1],
+                vec![0, 1, 1, 0],
+                vec![1, 1, 0, 0],
+            ];
+            let sequence = (0..n).map(|i| i % 4).collect::<Vec<_>>();
+            let counts = (0..4)
+                .map(|c| sequence.iter().filter(|&&v| v == c).count())
+                .collect();
+            let instance = Instance::Car {
+                counts,
+                options: options.clone(),
+                limits: limits.to_vec(),
+                windows: windows.to_vec(),
+            };
+            let mut state = CarState::new(sequence, &options, &limits, &windows);
+            for _ in 0..300 {
+                let (a, b) = (rng.next(n), rng.next(n));
+                let mut trial = state.sequence.clone();
+                trial.swap(a, b);
+                let expected = instance.score(&[trial]).unwrap();
+                assert_eq!(
+                    state.objective + state.delta(a, b, &options, &limits, &windows),
+                    expected
+                );
+                state.apply(a, b, &options, &limits, &windows);
+                let rebuilt = CarState::new(state.sequence.clone(), &options, &limits, &windows);
+                assert_eq!(state.objective, expected);
+                assert_eq!(state.loads, rebuilt.loads);
+                assert_eq!(state.at_limit, rebuilt.at_limit);
+                assert_eq!(state.over_limit, rebuilt.over_limit);
+            }
+        }
+    }
+    #[test]
+    fn relocation_deltas_match_full_scores_both_directions_and_boundaries() {
+        let mut rng = Rng(76531);
+        for n in [1_usize, 2, 9, 65, 130] {
+            let windows = [1, n, 2.min(n), (n / 2).max(1)];
+            let limits = [0, (n / 2) as i64, 1, ((n / 2).max(1) / 2) as i64];
+            let options = vec![vec![1, 0, 1, 0], vec![0, 1, 1, 0], vec![1, 1, 0, 1]];
+            let sequence = (0..n).map(|i| i % 3).collect::<Vec<_>>();
+            let counts = (0..3)
+                .map(|c| sequence.iter().filter(|&&v| v == c).count())
+                .collect();
+            let instance = Instance::Car {
+                counts,
+                options: options.clone(),
+                limits: limits.to_vec(),
+                windows: windows.to_vec(),
+            };
+            let mut state = CarState::new(sequence, &options, &limits, &windows);
+            for _ in 0..250 {
+                let (a, b) = (rng.next(n), rng.next(n));
+                let mut trial = state.sequence.clone();
+                let item = trial.remove(a);
+                trial.insert(b, item);
+                let expected = instance.score(&[trial]).unwrap();
+                assert_eq!(
+                    state.objective + state.relocate_delta(a, b, &options, &limits, &windows),
+                    expected
+                );
+                state.relocate(a, b, &options, &limits, &windows);
+                assert_eq!(state.objective, expected);
+            }
+        }
+    }
+    #[test]
+    fn bitset_range_counts_are_exact() {
+        let mut bits = vec![0; 3];
+        for i in 0..130 {
+            mark(&mut bits, i, i % 3 == 0);
+        }
+        for lo in 0..130 {
+            for hi in lo..130 {
+                assert_eq!(
+                    range_count(&bits, lo, hi),
+                    (lo..=hi).filter(|i| i % 3 == 0).count() as i64
+                );
+            }
+        }
+        assert_eq!(range_count(&bits, 2, 1), 0);
     }
     #[test]
     fn social_deltas_match_full_scores_after_repeated_swaps() {

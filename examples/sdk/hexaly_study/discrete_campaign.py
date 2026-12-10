@@ -80,6 +80,10 @@ def hexaly_model(opt, data, budget):
                 v = a > b
             else:
                 raise ValueError("unsupported indicator comparison")
+        elif op == "window_excess":
+            demands = [expr(n) for n in node["args"]]
+            q, capacity = node["window"], node["capacity"]
+            v = m.sum([m.max(0, m.sum(demands[i : i + q]) - capacity) for i in range(len(demands) - q + 1)])
         elif op == "selected_min":
             v = m.min(
                 [
@@ -114,6 +118,10 @@ def hexaly_model(opt, data, budget):
             else:
                 raise ValueError("unsupported comparison relation")
             m.constraint(relation)
+        elif rule["kind"] == "global_cardinality":
+            args = [expr(n) for n in rule["args"]]
+            for label, count in enumerate(rule["counts"]):
+                m.constraint(m.sum([v == label for v in args]) == count)
         elif rule["kind"] == "all_different":
             args = [expr(n) for n in rule["args"]]
             for i in range(len(args)):
@@ -216,6 +224,7 @@ def solve_hexaly(built, budget, common, trace, seed):
 def solve_cpsat(instance, budget, common, trace, seed, *, assignment=True):
     scale = 1
     use_assignment = instance.family == "flp" and assignment
+    use_car_onehot = instance.family == "car" and assignment
     if use_assignment:
         n = len(instance.distance)
         m = cp_model.CpModel()
@@ -243,6 +252,40 @@ def solve_cpsat(instance, budget, common, trace, seed, *, assignment=True):
             return [j for j, variable in enumerate(opened) if value(variable)]
 
         exact_projection = False
+    elif use_car_onehot:
+        n, k = sum(instance.counts), len(instance.counts)
+        m = cp_model.CpModel()
+        rows = []
+        for i in range(n):
+            budget.check()
+            row = [m.new_bool_var(f"car_{i}_{c}") for c in range(k)]
+            m.add_exactly_one(row)
+            rows.append(row)
+            if common is not None:
+                for c, v in enumerate(row):
+                    m.add_hint(v, int(c == common[i]))
+        for c, count in enumerate(instance.counts):
+            budget.check()
+            m.add(sum(row[c] for row in rows) == count)
+        terms = []
+        for o, (capacity, q) in enumerate(zip(instance.limits, instance.windows)):
+            classes = [c for c in range(k) if instance.options[c][o]]
+            for start in range(n - q + 1):
+                budget.check()
+                excess = m.new_int_var(0, q - capacity, "overload")
+                m.add(excess >= sum(rows[i][c] for i in range(start, start + q) for c in classes) - capacity)
+                terms.append(excess)
+                if common is not None:
+                    load = sum(instance.options[c][o] for c in common[start : start + q])
+                    m.add_hint(excess, max(0, load - capacity))
+        m.minimize(sum(terms))
+
+        def decode(value):
+            return [next(c for c, v in enumerate(row) if value(v)) for row in rows]
+
+        # A feasible auxiliary overload may be slack; original evaluation projects
+        # it down to the exact same sequence's true cost, never to a worse score.
+        exact_projection = False
     else:
         built = instance.build(budget)
         data = built.model._data()
@@ -258,7 +301,7 @@ def solve_cpsat(instance, budget, common, trace, seed, *, assignment=True):
 
         exact_projection = True
     solver = cp_model.CpSolver()
-    solver.parameters.cp_model_presolve = use_assignment
+    solver.parameters.cp_model_presolve = use_assignment or use_car_onehot
     solver.parameters.num_search_workers = budget.workers
     solver.parameters.random_seed = seed
     budget.check()
@@ -341,8 +384,10 @@ def trial(path, family, method, seconds, workers, seed):
                 diagnostics = {
                     "encoding": "pmedian_assignment"
                     if instance.family == "flp" and method == "CP-SAT"
+                    else "car_onehot"
+                    if instance.family == "car" and method == "CP-SAT"
                     else "algebraic_ir",
-                    "cp_model_presolve": instance.family == "flp" and method == "CP-SAT",
+                    "cp_model_presolve": instance.family in ("flp", "car") and method == "CP-SAT",
                 }
             elif method == "Hexaly":
                 status, proof = solve_hexaly(
