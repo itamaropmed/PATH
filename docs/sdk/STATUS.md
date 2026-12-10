@@ -308,3 +308,5 @@ Added reusable exact rolling-window excess and global-cardinality primitives, co
 ## 0.2.19 independent search mechanisms
 
 Added a reusable feasibility-checked adaptive cycle generator for exact-count/all-different models; optional native car/social continuation with validated instance-bound checkpoints; faster original car validation; and public discrete checkpoint/resume/replan/cancel plumbing. Hexaly appears only in the isolated authorized comparison harness, with a runtime import-blocking test for PATH. Exposed development ablations keep continuation opt-in. [Research, behavioral probes, limitations and prospective results](search-mechanisms.md).
+
+The 0.2.19 confirmation completes 60 five-seed trials on two new inputs: default PATH beats both CP-SAT formulations but loses to Hexaly. Continuation ties/worsens the medians and remains opt-in. Structured algebraic generation is implemented and validated but not competitive with native search on these cases. No new catalogue gate is claimed. All 32 isolated black-box probes and every prospective solution/snapshot pass original replay.

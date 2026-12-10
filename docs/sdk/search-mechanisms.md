@@ -124,5 +124,50 @@ methods: default native PATH, explicit continuation, structured algebraic PATH, 
 algebraic CP-SAT IR and isolated Hexaly. No per-input best-of-mode selection is used for the catalogue
 scorecard. Coverage remains 25/76; the 30/76 target is separate from adding these mechanisms.
 
-Final results and CI verification follow after independent replay. Raw public inputs remain outside
-Git, and no private client records, license contents or proprietary source are included.
+All **60 prospective trials** finish without errors and pass local independent original-input replay,
+input SHA, final objective, monotone trace and budget-cutoff checks. All 109 frozen source/package
+file hashes match the release implementation. Five-seed median original costs (smaller is better):
+
+| Fresh heldout | Default native PATH | Opt-in continuation | Structured algebraic PATH | CP-SAT one-hot | CP-SAT IR | Hexaly |
+|---|---:|---:|---:|---:|---:|---:|
+| pb_300_08.in | 28 | 28 | 729 | 118 | 948 | **16** |
+| pb_200_06.in | 15 | 16 | 345 | 56 | 603 | **9** |
+
+Continuation ties one median and worsens the other; these results support retaining it as opt-in,
+not promoting it as a universal improvement. Default PATH beats both CP-SAT formulations here but
+still trails Hexaly. Generic cycle search remains far behind the specialized native kernel and the
+stronger CP-SAT comparator on these inputs. **No new joint catalogue gate qualifies.** Coverage stays
+25/76 and the 30/76 target remains open. No per-case best-of-mode result is substituted for the
+predeclared default candidate. These observations also do not establish general family superiority.
+
+[All confirmation trials](evidence/search-confirmation-trials-20261210.json),
+[76-entry scorecard](evidence/search-confirmation-scorecard-20261210.json),
+[independent replay](evidence/search-confirmation-replay-20261210.json),
+[frozen source](evidence/search-confirmation-source-20261210.json),
+[environment](evidence/search-confirmation-environment-20261210.json).
+
+The isolated probe's full snapshots are retained in a deterministic
+[gzip archive](evidence/search-blackbox-trials-20261210.json.gz), with decompressed-content SHA and
+all per-arm scores in the [readable summary](evidence/search-blackbox-summary-20261210.json).
+Compression removes pretty-printed checkout bulk, not observations; decompression reproduces the
+exact original bytes. [Snapshot replay](evidence/search-blackbox-replay-20261210.json) and
+[probe source hashes](evidence/search-blackbox-source-20261210.json) preserve the separate older
+probe implementation. No private client records, license contents or proprietary source are included.
+
+## Release verification and practical next steps
+
+The local final full suite passes 683 tests (17 licensed skips), followed by 11 passing continuation
+checks including one additional worker-allowance test. Native Rust passes 48 tests (one manual
+profile ignored), with Rustfmt/Clippy and Ruff checks passing. The wheel imports independently of the
+editable checkout and passes generic-cycle and native-continuation solves. Wheel SHA-256: `b9852a3d77f26e9737bf42d002274cf3dce2a562e82fba224885c045a19c58ac`.
+Code commit `3dc9fda` passes both GitHub workflows: **684 Python tests (17 licensed opt-in skips),
+48 Rust tests (one manual profile ignored)**, lint, formatting, Clippy, runnable examples and wheel
+installation. [Push CI](https://github.com/itamaropmed/PATH/actions/runs/48546202061),
+[PR CI](https://github.com/itamaropmed/PATH/actions/runs/48546214373). The final follow-up changes only
+documentation/evidence; frozen confirmation source hashes still match the tested implementation.
+
+The evidence favors investing in richer objective-directed moves and faster generic incremental
+evaluation rather than simply adding restarts or changing business weights. Neither the small
+black-box experiment nor the new generators disclose Hexaly's private algorithm. Further work needs
+new development hypotheses followed by new holdouts, keeping independent implementation and
+original-rule validation throughout.
