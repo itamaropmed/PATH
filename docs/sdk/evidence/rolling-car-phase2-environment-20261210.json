@@ -1,0 +1,23 @@
+{
+  "host": "energy1",
+  "cpu_count": 256,
+  "load_before": [
+    243.15,
+    242.93,
+    243.26
+  ],
+  "workers": 4,
+  "expected_trials": 50,
+  "binary_sha256": "6e9b9ac0a070aa51b364d942893ad8c39785c4b35d7dc0ef06cc78da09ec3341",
+  "scope": "Phase two: adaptive native slices and direct onehot CP-SAT; two different heldouts; five seeds; shared-host timing",
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "/home/math/zarniti/studies/path_scheduling_upgrade_20261129/.venv/bin/python",
+    "-m",
+    "examples.sdk.hexaly_study.discrete_campaign",
+    "/home/math/zarniti/studies/path_car_search_20261210/v2/manifest.json",
+    "/home/math/zarniti/studies/path_car_search_20261210/v2/results.json"
+  ]
+}

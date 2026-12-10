@@ -132,5 +132,51 @@ PATH native, PATH algebraic, CP-SAT one-hot, CP-SAT IR and Hexaly. Each method a
 order position across the five seeds. A qualifying case must beat both CP-SAT formulations and Hexaly.
 The earlier phase and its losses remain separately attributable to its source hashes and fixed slices.
 
-Phase-two results and final CI verification follow after completion and independent replay.
+## Completed phase-two result
 
+All 50 phase-two trials finish without errors. Independent local replay checks every original
+solution, input SHA, objective, monotone trace and budget-cutoff reconstruction. All 107 frozen
+source/package file hashes match the final release source. Five-seed median original costs:
+
+| Phase-two heldout | PATH native | PATH algebraic | CP-SAT one-hot | CP-SAT IR | Hexaly |
+|---|---:|---:|---:|---:|---:|
+| pb_300_10.in | 49 | 858 | 118 | 985 | **40** |
+| carseq_300_8_20_45.in | 27 | 1074 | 138 | 1178 | **25** |
+
+PATH beats both CP-SAT formulations on these inputs, but still trails Hexaly. The new direct CP-SAT
+formulation substantially improves that comparator and is retained; it is not discarded to make PATH
+look stronger. **Neither case qualifies for the joint win gate. No new catalogue win is established
+by either phase.** Coverage stays **25/76** and the **30/76 target remains open**.
+
+Phase one and phase two use different inputs and configurations. Their medians must not be treated
+as a paired estimate of the adaptive-slicing effect. The change is supported by its bounded-budget
+contract, unit checks and development observations, not by a claim of matched improvement between
+these two confirmation tables. The two-point median gap on one case and nine-point gap on the other
+remain concrete algorithmic targets. Persistent native worker state, richer chained repair and master
+feedback need separate implementation and fresh confirmation, not post-hoc seed/configuration selection.
+
+On already-exposed cross-family development inputs, one five-second seed per version retains final
+cost 1729 on pmed15 and cost 1 on h_8_4_8 for both 0.2.17 and 0.2.18. Those are compatibility/development
+observations, not new heldouts, generalization certification, or robust speed estimates.
+
+[Phase-two trials](evidence/rolling-car-phase2-trials-20261210.json),
+[full scorecard](evidence/rolling-car-phase2-scorecard-20261210.json),
+[original replay](evidence/rolling-car-phase2-replay-20261210.json),
+[source hashes](evidence/rolling-car-phase2-source-20261210.json),
+[environment](evidence/rolling-car-phase2-environment-20261210.json),
+[cross-family before](evidence/rolling-cross-family-before-20261210.json),
+[cross-family after](evidence/rolling-cross-family-after-20261210.json).
+
+The combined batch retains **90 trials**, all replayed successfully, including every loss. Raw public
+input files remain outside Git, consistent with the repository data policy. No private BL/Reuth patient
+data, vendor source, license contents or production repository changes are included.
+
+## Release verification
+
+The final 0.2.18 wheel imports independently of the editable checkout and passes both a rolling/count
+model solve and a native car solve. SHA-256: `b2761ccb9ab10f170b70d9dc77136f4ea2e5afdafce45d6755fbb238dd822188`.
+Code commit `fb67539` passes both GitHub workflows: **666 Python tests (17 licensed opt-in skips),
+45 Rust tests (one manual profile ignored)**, Ruff lint/format, Rustfmt, Clippy, examples and wheel
+installation. [Push CI](https://github.com/itamaropmed/PATH/actions/runs/48539035518),
+[PR CI](https://github.com/itamaropmed/PATH/actions/runs/48539047053). The final follow-up changes only
+reporting/evidence; all final-phase frozen source/package hashes match the tested implementation.
