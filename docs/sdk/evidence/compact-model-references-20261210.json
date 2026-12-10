@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "scope": "Analysis-only published reference optima; no target values passed to any optimizer",
+  "conversion": "Sequential last-edge overwrite followed by Floyd-Warshall, exactly as specified by OR-Library",
+  "info_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/pmedinfo.html",
+  "references": [
+    {
+      "instance": "pmed15.in",
+      "input_sha256": "676ab7fda8344a437895df14c84609e0490bb1ff75daf46bc2f45edb695fcb25",
+      "value": 1729,
+      "verified_mapping": true,
+      "status": "publisher_reports_optimal",
+      "source_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmedopt.txt",
+      "source_sha256": "ad5a13a266bf932a551b7fd323f8c5e831b855cdc532b092657d24ee9d0c315c",
+      "original_graph_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmed15.txt",
+      "original_graph_sha256": "18d7deeabe27d0ec9246283379ac01654b3419136d59bf0dcdc2b016d4e96724",
+      "matrix_sha256": "556208308b9f538f5e44f14fdfc958f750e1c48c0fd2122a89e5341663438e15"
+    },
+    {
+      "instance": "pmed5.in",
+      "input_sha256": "a7d11a3c4564ce1da790d8f221e35e20cf08a1c4b9c971540342538f75b15f02",
+      "value": 1355,
+      "verified_mapping": true,
+      "status": "publisher_reports_optimal",
+      "source_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmedopt.txt",
+      "source_sha256": "ad5a13a266bf932a551b7fd323f8c5e831b855cdc532b092657d24ee9d0c315c",
+      "original_graph_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmed5.txt",
+      "original_graph_sha256": "e97fb7dca5f9cff2662746f7931f99a1ae1dc59b74d622019eaef61ff644fc2d",
+      "matrix_sha256": "a74ee4dc5cfd404c97141138e4001ca383e06b9e246ae1a300c405c34ea77e88"
+    }
+  ]
+}

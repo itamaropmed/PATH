@@ -137,3 +137,8 @@ See [the seven-family report](discrete-coverage.md); no aggregate superiority cl
 ## Delivered in 0.2.16 / next performance gates
 
 Three optional native discrete proposal kernels, indicator expressions, compact social symmetry, original-bound stopping and auditable 76-entry competitive accounting are delivered. Coverage remains 25/76; the five-seed confirmation yields no new joint performance catalogue gate. Next priorities are setup/admission latency before native search, persistent bounded native car search, new heldouts and controlled-host convergence replication. Do not select configurations retrospectively from the confirmation seeds or conflate coverage with wins. See [native discrete study](native-discrete-search.md).
+
+
+## Delivered in 0.2.17
+
+Compact selected-cost expressions remove a major startup bottleneck without dropping original rules. One fresh FLP instance passes the existing strict-score/censored-speed gate; a second yields optimum ties and descriptive timing improvements, without passing the current all-comparator gate. The target remains 30/76 and executable coverage 25/76. Next work: additional verified structural traits, persistent bounded search state, richer repair neighborhoods and separately predeclared mixed-outcome competitive evaluation. [Evidence](compact-models.md).

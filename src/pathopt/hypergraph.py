@@ -237,6 +237,8 @@ def partition_edges(problem, paths):
 def expression_dependencies(node):
     if node["op"] == "variable":
         return {node["index"]}
+    if node["op"] == "selected_min":
+        return set(node["indices"])
     if node["op"] == "constant":
         return set()
     if node["op"] == "indicator":

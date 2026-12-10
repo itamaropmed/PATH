@@ -69,6 +69,11 @@ def evaluate_node(node, values):
         a, b = evaluate_node(node["left"], values), evaluate_node(node["right"], values)
         comparisons = {"le": a <= b, "ge": a >= b, "eq": a == b, "ne": a != b, "lt": a < b, "gt": a > b}
         return Fraction(int(comparisons[node["operation"]]))
+    if op == "selected_min":
+        chosen = [values[i] for i in node["indices"]]
+        if any(type(v) is not int or v not in (0, 1) for v in chosen):
+            raise ValidationError("selected minimum requires Boolean decisions")
+        return Fraction(min((c for c, yes in zip(node["values"], chosen) if yes), default=node["default"]))
     if op == "element":
         index = evaluate_node(node["index"], values)
         if index.denominator != 1 or not 0 <= index < len(node["values"]):
@@ -269,6 +274,38 @@ class Model:
             raise ConfigurationError("lookup requires 1..1,000,000 bounded integer constants")
         return Expression(
             self, {"op": "element", "values": list(values), "index": self._expression(index)._node}
+        )
+
+    def min_selected(self, values, selected, *, default=None):
+        """Minimum integer cost among active Boolean decisions, or default if none.
+
+        The explicit default must be at least every cost. This compact operator
+        retains all selector dependencies and has an exact CP-SAT encoding.
+        """
+        values, selected = tuple(values), tuple(selected)
+        if (
+            not values
+            or len(values) != len(selected)
+            or len(values) > 1_000_000
+            or any(type(v) is not int or abs(v) > LIMIT for v in values)
+        ):
+            raise ConfigurationError("selected minimum needs matching bounded integer costs and selectors")
+        default = max(values) if default is None else default
+        if type(default) is not int or not max(values) <= default <= LIMIT:
+            raise ConfigurationError("selected minimum default must be bounded and at least every cost")
+        bound(default - min(values))
+        indices = []
+        for item in selected:
+            node = self._expression(item)._node
+            if node["op"] != "variable":
+                raise ConfigurationError("selected minimum selectors must be Boolean variables")
+            i = node["index"]
+            v = self._variables[i]
+            if not 0 <= v["lower"] <= v["upper"] <= 1:
+                raise ConfigurationError("selected minimum selectors must have Boolean bounds")
+            indices.append(i)
+        return Expression(
+            self, {"op": "selected_min", "values": list(values), "indices": indices, "default": default}
         )
 
     def indicator(self, relation):
@@ -669,7 +706,13 @@ class Compiler:
             self.budget.check()
         from .models import canonical
 
-        key = canonical(node)
+        # Leaf keys avoid repeatedly serializing the most frequent tiny nodes.
+        op = node["op"]
+        key = (
+            (op, node["index"])
+            if op == "variable"
+            else ((op, node["numerator"], node["denominator"]) if op == "constant" else canonical(node))
+        )
         if key in self.cache:
             return self.cache[key]
         op = node["op"]
@@ -722,6 +765,29 @@ class Compiler:
             self.model.add(yes).only_enforce_if(variable)
             self.model.add(no).only_enforce_if(variable.Not())
             result = Compiled(variable, 1, 0, 1)
+        elif op == "selected_min":
+            values, indices, default = node["values"], node["indices"], node["default"]
+            if (
+                not values
+                or len(values) != len(indices)
+                or len(values) > 1_000_000
+                or any(type(v) is not int or abs(v) > LIMIT for v in values)
+                or type(default) is not int
+                or not max(values) <= default <= LIMIT
+                or any(type(i) is not int or not 0 <= i < len(self.variables) for i in indices)
+                or any(
+                    not 0 <= self.data["variables"][i]["lower"] <= self.data["variables"][i]["upper"] <= 1
+                    for i in indices
+                )
+            ):
+                raise ConfigurationError("invalid selected-minimum expression")
+            lower = min(values)
+            bound(default - lower)
+            variable = self.model.new_int_var(lower, default, "selected_minimum")
+            self.model.add_min_equality(
+                variable, [default + (v - default) * self.variables[i] for v, i in zip(values, indices)]
+            )
+            result = Compiled(variable, 1, lower, default)
         elif op == "element":
             values = node["values"]
             if (

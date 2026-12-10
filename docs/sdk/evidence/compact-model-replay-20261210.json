@@ -1,0 +1,7 @@
+{
+  "trials_replayed": 50,
+  "input_hashes_verified": true,
+  "original_objectives_verified": true,
+  "cutoff_trace_verified": true,
+  "results_sha256": "456e1a98d4485f50f1337610a9ad638c3d80afc59c6e273450a0ff99ab400bb5"
+}

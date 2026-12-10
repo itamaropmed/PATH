@@ -176,3 +176,11 @@ generalized master. Existing clients default to `True`. The new public discrete 
 `False` to avoid observed OR-Tools 9.15 presolve/linear-maximum inconsistencies; their direct CP
 comparison baseline uses the same policy. Neither declaration changes the original mathematical
 constraints or objective. Both policies are part of model data/checkpoint compatibility.
+
+## Compact selected costs (0.2.17)
+
+`model.min_selected(integer_costs, boolean_variables, default=None)` expresses the minimum cost among
+active selectors, with an explicit empty-selection fallback at least as large as every cost. It preserves
+all selector dependencies in the hypergraph and supports global objective terms, JSON and checkpoints.
+It does not implicitly model assignment capacities. See [compact models and examples](compact-models.md)
+for exact semantics, scope, independent validation and performance evidence.

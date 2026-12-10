@@ -291,8 +291,7 @@ class FacilityLocation(DiscreteInstance):
         for i, row in enumerate(self.distance):
             if budget:
                 budget.check()
-            penalty = max(row) + 1
-            terms.append(m.min([row[j] + penalty * (1 - x[j]) for j in range(n)]))
+            terms.append(m.min_selected(row, x, default=max(row) + 1))
         m.minimize(m.sum(terms))
         for j, v in enumerate(x):
             m.path_block(f"site_{j}", [v])

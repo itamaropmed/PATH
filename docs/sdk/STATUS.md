@@ -1,6 +1,6 @@
 # Release gates and remaining coverage
 
-This is SDK 0.2.16 **release-candidate implementation**, not authorization to replace a production scheduler.
+This is SDK 0.2.17 **release-candidate implementation**, not authorization to replace a production scheduler.
 
 Implemented and automatically tested: standalone engine, objective/constraint primitives, CP-SAT/GA/SA, custom
 optimizer isolation, candidate-bank invariants, deterministic small exhaustive comparisons, checkpoint replan,
@@ -293,3 +293,8 @@ BL/Reuth parity gates remain unchanged. See [models, protocol and evidence](disc
 ## 0.2.16 native discrete generation and competitive accounting
 
 Rust exact-delta proposal generators support facility location, car sequencing and social golfer, with independent Python validation, explicit indicator expressions, compact social models and original-bound stopping. Executable coverage remains **25/76**. A 195-trial five-seed confirmation yields strict score improvements on both social-golfer heldouts but **zero new joint speed/score catalogue gates** under the declared protocol. The 30/76 target remains open. See [implementation, complete results and limitations](native-discrete-search.md).
+
+
+## 0.2.17 compact model generalization
+
+A reusable exact `Model.min_selected` operator and cheaper compiler leaf keys reduce selected-cost representation overhead. Generic custom models retain hard/global rules, hypergraph dependencies, independent evaluation and checkpoint compatibility. Fifty fresh heldout comparisons yield one qualifying strict-score/censored-speed instance; the second ties Hexaly at the published optimum but does not meet the existing uniform gate. No new catalogue gate is claimed; coverage remains 25/76. See [the complete report](compact-models.md).

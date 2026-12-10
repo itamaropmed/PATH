@@ -1,0 +1,1 @@
+{"version": "0.2.16", "instance": "pmed14.in", "model_build_s": 0.38489429210312665, "ir_bytes": 30360787, "objective": null, "elapsed_s": 9.092087416909635, "events": [], "native": {"calls": 0, "moves": 0, "restarts": 0, "tie_updates": 0, "best_native_objective": null, "binary_sha256": "7f36c6b60a4dbbcc554e2983ff491d036d17a42e4d6842f19a1659a42ee70c20"}, "errors": []}

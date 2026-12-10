@@ -80,6 +80,13 @@ def hexaly_model(opt, data, budget):
                 v = a > b
             else:
                 raise ValueError("unsupported indicator comparison")
+        elif op == "selected_min":
+            v = m.min(
+                [
+                    node["default"] + (cost - node["default"]) * variables[i]
+                    for cost, i in zip(node["values"], node["indices"])
+                ]
+            )
         elif op == "element":
             v = m.array(node["values"])[expr(node["index"])]
         else:

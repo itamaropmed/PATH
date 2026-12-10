@@ -377,3 +377,8 @@ The final screen explicitly disables CP-SAT presolve for both CP methods after o
 ## 0.2.16 native discrete confirmation
 
 636 Python tests pass (17 licensed opt-in skips), with 42 Rust tests passing and one manual profile ignored. All 195 completed server trials pass local original-input replay, SHA verification, objective agreement and cutoff-trace checks. Six heldout inputs across three existing catalogue entries do not establish any new joint performance gate; two social heldouts pass strict score gates. See [full evidence and frozen-source qualifications](native-discrete-search.md).
+
+
+## 0.2.17 compact models
+
+The full local suite passes 641 tests with 17 licensed skips, followed by six passing focused tests including one added checkpoint-compatibility case. All 50 fresh server trials pass independent original-input replay, SHA matching and cutoff-trace verification. The separately imported wheel passes a selected-cost solve. Rust is unchanged. See [results, scope and verification](compact-models.md).
