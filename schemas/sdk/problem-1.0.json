@@ -1,0 +1,270 @@
+{
+  "$defs": {
+    "ConstraintSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "plugin": {
+          "title": "Plugin",
+          "type": "string"
+        },
+        "kind": {
+          "default": "hard",
+          "enum": [
+            "hard",
+            "soft"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "scope": {
+          "default": "global",
+          "enum": [
+            "path",
+            "global"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "metric": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metric"
+        },
+        "version": {
+          "default": "1",
+          "title": "Version",
+          "type": "string"
+        },
+        "parameterization": {
+          "default": "policy",
+          "enum": [
+            "policy",
+            "instance"
+          ],
+          "title": "Parameterization",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "plugin"
+      ],
+      "title": "ConstraintSpec",
+      "type": "object"
+    },
+    "KPISpec": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "role": {
+          "default": "gain",
+          "enum": [
+            "gain",
+            "penalty",
+            "report"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "unit": {
+          "default": "units",
+          "title": "Unit",
+          "type": "string"
+        },
+        "scale": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "scope": {
+          "default": "path",
+          "enum": [
+            "path",
+            "global"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "plugin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plugin"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "KPISpec",
+      "type": "object"
+    },
+    "ObjectivePhase": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "weights": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Weights",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "weights"
+      ],
+      "title": "ObjectivePhase",
+      "type": "object"
+    },
+    "ObjectiveSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "kpis": {
+          "items": {
+            "$ref": "#/$defs/KPISpec"
+          },
+          "title": "Kpis",
+          "type": "array"
+        },
+        "weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights"
+        },
+        "phases": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ObjectivePhase"
+          },
+          "title": "Phases",
+          "type": "array"
+        },
+        "constant": {
+          "default": 0,
+          "title": "Constant",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kpis"
+      ],
+      "title": "ObjectiveSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "family": {
+      "title": "Family",
+      "type": "string"
+    },
+    "adapter": {
+      "default": "finite",
+      "title": "Adapter",
+      "type": "string"
+    },
+    "adapter_version": {
+      "default": "1",
+      "title": "Adapter Version",
+      "type": "string"
+    },
+    "partitions": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Partitions",
+      "type": "array"
+    },
+    "objective": {
+      "$ref": "#/$defs/ObjectiveSpec"
+    },
+    "constraints": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ConstraintSpec"
+      },
+      "title": "Constraints",
+      "type": "array"
+    },
+    "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+    },
+    "features": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Features",
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "family",
+    "partitions",
+    "objective"
+  ],
+  "title": "ProblemSpec",
+  "type": "object"
+}

@@ -1,0 +1,22 @@
+{
+  "customers": [
+    {
+      "id": "a",
+      "position": [
+        1,
+        0
+      ],
+      "demand": 1
+    },
+    {
+      "id": "b",
+      "position": [
+        0,
+        1
+      ],
+      "demand": 1
+    }
+  ],
+  "vehicles": 2,
+  "capacity": 1
+}

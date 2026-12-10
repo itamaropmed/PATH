@@ -1,0 +1,50 @@
+name: PATH SDK
+on:
+  push:
+    branches: [main, codex/path-sdk]
+    paths: ['src/**', 'native/**', 'tests/sdk/**', 'examples/sdk/**', 'pyproject.toml', 'uv.lock', '.github/workflows/path-sdk.yml']
+  pull_request:
+    paths: ['src/**', 'native/**', 'tests/sdk/**', 'examples/sdk/**', 'pyproject.toml', 'uv.lock', '.github/workflows/path-sdk.yml']
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14'
+      - run: rustup update stable --no-self-update
+      - run: rustup component add rustfmt clippy
+      - run: cargo fmt --manifest-path native/pathopt-core/Cargo.toml --check
+      - run: cargo test --locked --manifest-path native/pathopt-core/Cargo.toml
+      - run: cargo clippy --locked --manifest-path native/pathopt-core/Cargo.toml --all-targets -- -D warnings
+      - run: cargo build --release --locked --manifest-path native/pathopt-core/Cargo.toml
+      - run: python -m pip install -e '.[dev]'
+      - run: ruff check src/pathopt tests/sdk examples/sdk --select F
+      - run: ruff format --check src/pathopt tests/sdk examples/sdk
+      - run: python -m pytest tests/sdk
+      - run: python examples/sdk/scheduling.py
+      - run: python examples/sdk/custom_optimizer.py
+      - run: python examples/sdk/service_isolation.py
+      - run: python examples/sdk/portfolio_feedback.py
+      - run: python examples/sdk/portfolio_effort.py
+      - run: python examples/sdk/service_recovery.py
+      - run: python examples/sdk/blackbox.py
+      - run: python examples/sdk/client_onboarding.py
+      - run: python examples/sdk/mode_schedule.py
+      - run: python examples/sdk/jobshop_cooperative.py
+      - run: python examples/sdk/project_model.py
+      - run: python examples/sdk/project_model.py --custom
+      - run: python examples/sdk/algebraic_model.py
+      - run: python examples/sdk/algebraic_model.py --parallel --seconds 8
+      - run: python examples/sdk/hypergraph_model.py
+      - run: python examples/sdk/native_search.py
+      - run: python examples/sdk/maxcut.py
+      - run: python examples/sdk/knapsack.py
+      - run: python examples/sdk/packing_variants.py
+      - run: python examples/sdk/discrete_problem.py
+      - run: python examples/sdk/discrete_problem.py --family social --generation native --native-executable native/pathopt-core/target/release/pathopt-discrete
+      - run: python -m pip wheel --no-deps . -w dist
+      - run: pathopt templates --implemented

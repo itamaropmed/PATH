@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "group-seat-reservation-knapsack-problem-gsr-kp",
+  "title": "Group Seat Reservation Knapsack Problem (GSR-KP)",
+  "category": "Packing",
+  "reference_url": "https://www.hexaly.com/templates/group-seat-reservation-knapsack-problem-gsr-kp",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "feasible packing pattern",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

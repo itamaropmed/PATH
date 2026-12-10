@@ -1,0 +1,254 @@
+{
+  "scope": "Separate nine-trial .15s first-batch timing ablation; unchanged inputs, seeds, ten-second budgets and eight-worker ceilings. Shared-host development screen, not statistically certified speedup. Original records retained.",
+  "rows": [
+    {
+      "instance": "g05_60.0",
+      "target": 536,
+      "target_scope": "observed target, no native global optimality proof",
+      "methods": {
+        "PATH": {
+          "median_score": 536,
+          "scores": [
+            536,
+            536,
+            536
+          ],
+          "target_times_s": [
+            1.5154067520052195,
+            1.9282388109713793,
+            1.8433958967216313
+          ],
+          "median_target_time_s": 1.8433958967216313,
+          "errors": [
+            [],
+            [],
+            []
+          ]
+        },
+        "PATH burst": {
+          "median_score": 536,
+          "scores": [
+            536,
+            536,
+            536
+          ],
+          "target_times_s": [
+            0.21169909369200468,
+            0.885946071241051,
+            0.4568248721770942
+          ],
+          "median_target_time_s": 0.4568248721770942,
+          "errors": [
+            [],
+            [],
+            []
+          ]
+        },
+        "CP-SAT": {
+          "median_score": 526,
+          "scores": [
+            522,
+            535,
+            526
+          ],
+          "target_times_s": [
+            null,
+            null,
+            null
+          ],
+          "median_target_time_s": null,
+          "errors": [
+            [],
+            [],
+            []
+          ]
+        },
+        "Hexaly": {
+          "median_score": 536,
+          "scores": [
+            536,
+            536,
+            536
+          ],
+          "target_times_s": [
+            1.2524263910017908,
+            0.09344083396717906,
+            0.6085337651893497
+          ],
+          "median_target_time_s": 0.6085337651893497,
+          "errors": [
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "instance": "g05_100.0",
+      "target": 1430,
+      "target_scope": "observed target, no native global optimality proof",
+      "methods": {
+        "PATH": {
+          "median_score": 1430,
+          "scores": [
+            1430,
+            1430,
+            1430
+          ],
+          "target_times_s": [
+            2.180868990253657,
+            2.1406917758286,
+            2.126204105094075
+          ],
+          "median_target_time_s": 2.1406917758286,
+          "errors": [
+            [],
+            [],
+            []
+          ]
+        },
+        "PATH burst": {
+          "median_score": 1430,
+          "scores": [
+            1430,
+            1430,
+            1430
+          ],
+          "target_times_s": [
+            0.26173594314605,
+            0.22332929400727153,
+            1.06101546715945
+          ],
+          "median_target_time_s": 0.26173594314605,
+          "errors": [
+            [],
+            [],
+            []
+          ]
+        },
+        "CP-SAT": {
+          "median_score": 1386,
+          "scores": [
+            1388,
+            1386,
+            1379
+          ],
+          "target_times_s": [
+            null,
+            null,
+            null
+          ],
+          "median_target_time_s": null,
+          "errors": [
+            [],
+            [],
+            []
+          ]
+        },
+        "Hexaly": {
+          "median_score": 1428,
+          "scores": [
+            1430,
+            1428,
+            1423
+          ],
+          "target_times_s": [
+            8.102097149007022,
+            null,
+            null
+          ],
+          "median_target_time_s": null,
+          "errors": [
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "instance": "t3g5_7777",
+      "target": 11552046,
+      "target_scope": "observed target, no native global optimality proof",
+      "methods": {
+        "PATH": {
+          "median_score": 11552046,
+          "scores": [
+            11552046,
+            11552046,
+            11552046
+          ],
+          "target_times_s": [
+            2.1632234728895128,
+            2.2917367122136056,
+            1.55791244097054
+          ],
+          "median_target_time_s": 2.1632234728895128,
+          "errors": [
+            [],
+            [],
+            []
+          ]
+        },
+        "PATH burst": {
+          "median_score": 11552046,
+          "scores": [
+            11552046,
+            11552046,
+            11552046
+          ],
+          "target_times_s": [
+            0.9676563898101449,
+            0.23301999969407916,
+            3.9702300122007728
+          ],
+          "median_target_time_s": 0.9676563898101449,
+          "errors": [
+            [],
+            [],
+            []
+          ]
+        },
+        "CP-SAT": {
+          "median_score": 11363709,
+          "scores": [
+            11363709,
+            11363709,
+            11475517
+          ],
+          "target_times_s": [
+            null,
+            null,
+            null
+          ],
+          "median_target_time_s": null,
+          "errors": [
+            [],
+            [],
+            []
+          ]
+        },
+        "Hexaly": {
+          "median_score": 11543850,
+          "scores": [
+            11543850,
+            11351095,
+            11552046
+          ],
+          "target_times_s": [
+            null,
+            null,
+            9.011085045989603
+          ],
+          "median_target_time_s": null,
+          "errors": [
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    }
+  ]
+}

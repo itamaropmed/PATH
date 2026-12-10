@@ -1,0 +1,2323 @@
+{
+  "date": "2026-12-02",
+  "scope": "Website example checks on synthetic fixtures; not benchmark performance or native language APIs.",
+  "model_checks": [
+    {
+      "id": "advertising-campaign-problem",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "solution": [
+          0,
+          1,
+          0
+        ],
+        "objective": 118.0,
+        "proof_scope": "none"
+      },
+      "error": ""
+    },
+    {
+      "id": "aircraft-landing-problem-2",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "landing_times": [
+          3,
+          5,
+          8
+        ],
+        "penalty": 0.0,
+        "proof_scope": "bank"
+      },
+      "error": ""
+    },
+    {
+      "id": "batch-scheduling-problem",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "solution": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2
+            ]
+          ]
+        ],
+        "objective": 5,
+        "proof_scope": "bank"
+      },
+      "error": ""
+    },
+    {
+      "id": "bin-packing-problem-bpp",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": 2,
+        "proof_scope": "bank",
+        "solution": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "bin-packing-problem-with-conflicts-bppc",
+      "kind": "bounded_teaching_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": {
+          "bins": 2.0
+        },
+        "proof_scope": "bank",
+        "solution": {
+          "bin:1": {
+            "items": []
+          },
+          "bin:0": {
+            "items": [
+              "b",
+              "c"
+            ]
+          },
+          "bin:2": {
+            "items": [
+              "a"
+            ]
+          }
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "branin-function",
+      "kind": "bounded_teaching_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": {
+          "cost": 0.39962527033874196
+        },
+        "proof_scope": "bank",
+        "solution": {
+          "point": [
+            3.1227841366076934,
+            2.2960017399966617
+          ]
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "cantilevered-beam-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "cantilevered-beam-problem",
+          "decision_variables": [
+            "H,h1,b1,b2 > 0: cross-section dimensions"
+          ],
+          "objective": "min L\u00b7[2h1b1+(H\u22122h1)b2]",
+          "hard_rules_to_encode": [
+            "Respect bending-stress and tip-deflection limits",
+            "Keep geometric dimensions valid",
+            "Apply declared material and load parameters"
+          ],
+          "input_fields_to_map": "beam length, load, elastic modulus, dimension bounds, stress and deflection tolerances",
+          "candidate_definition": "One complete geometry evaluated by the structural function",
+          "semantic_check": "An external simulator and its failure policy must be explicit; a surrogate's prediction is not final feasibility validation."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "capacitated-arc-routing-problem-carp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "capacitated-arc-routing-problem-carp",
+          "decision_variables": [
+            "route[v]: ordered oriented service edges",
+            "load[v] \u2265 0: served demand"
+          ],
+          "objective": "min total service and deadheading travel cost",
+          "hard_rules_to_encode": [
+            "Serve each required edge once",
+            "Start and finish at the depot",
+            "Respect vehicle capacity"
+          ],
+          "input_fields_to_map": "road graph, required/non-required edges, edge demand and cost, depot, fleet",
+          "candidate_definition": "A depot-to-depot serviced-edge sequence with orientation and load",
+          "semantic_check": "Customer-based CVRP readers do not encode edge-service obligations or deadheading automatically."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "capacitated-facility-location-problem-cflp",
+      "kind": "bounded_teaching_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": {
+          "transport": 3.0,
+          "opening": 3.0
+        },
+        "proof_scope": "bank",
+        "solution": {
+          "a": {
+            "facility": "f1"
+          },
+          "b": {
+            "facility": "f1"
+          }
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-cvrp",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "objective": 13.0,
+        "routes": [
+          [
+            3,
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        "proof_scope": "none"
+      },
+      "error": ""
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-with-time-windows-and-regular-breaks",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "capacitated-vehicle-routing-problem-with-time-windows-and-regular-breaks",
+          "decision_variables": [
+            "route[v]: customer sequence",
+            "arrival[i] \u2265 0",
+            "break_start[v,k] \u2265 0"
+          ],
+          "objective": "Lexicographically minimize fleet use and travel after feasibility is satisfied",
+          "hard_rules_to_encode": [
+            "Visit customers within windows",
+            "Enforce load capacity",
+            "Insert required breaks before driving limits are exceeded"
+          ],
+          "input_fields_to_map": "travel/service times, demands, windows, break duration and driving limits",
+          "candidate_definition": "One complete legal driver route including explicit breaks",
+          "semantic_check": "The basic VRPTW runner has no break-state model. Treating breaks as ordinary waiting silently changes the problem."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "car-sequencing",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "car-sequencing",
+          "decision_variables": [
+            "\u03c0: permutation of car IDs",
+            "load[o,k]: option-o count in window k"
+          ],
+          "objective": "min declared option-capacity violations, with full production coverage",
+          "hard_rules_to_encode": [
+            "Produce every required car",
+            "Preserve option-class demand counts",
+            "Evaluate each option's rolling p-of-q limit"
+          ],
+          "input_fields_to_map": "car class counts, option incidence, p/q capacity ratios",
+          "candidate_definition": "A sequence segment carrying option counts at its boundaries",
+          "semantic_check": "Window constraints cross segment boundaries. Class counts alone do not determine line feasibility."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "car-sequencing-problem-with-colors",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "car-sequencing-problem-with-colors",
+          "decision_variables": [
+            "\u03c0: car order",
+            "color_run[k]: consecutive paint run"
+          ],
+          "objective": "Use the declared lexicographic option-violation and paint-change objectives",
+          "hard_rules_to_encode": [
+            "Preserve all car-class quantities",
+            "Evaluate high- and low-priority option windows",
+            "Enforce or price paint-cleaning and batch limits as specified"
+          ],
+          "input_fields_to_map": "option matrices, priorities, colors, batch/cleaning limits",
+          "candidate_definition": "A color-aware sequence segment with boundary option and run state",
+          "semantic_check": "Priority levels and paint limits must be taken from the selected instance; one weighted sum is not automatically equivalent."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "clustered-vehicle-routing-cluvrp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "clustered-vehicle-routing-cluvrp",
+          "decision_variables": [
+            "route[v]: cluster order",
+            "\u03c0[g]: order inside cluster g"
+          ],
+          "objective": "min total travel distance",
+          "hard_rules_to_encode": [
+            "Serve each customer once",
+            "Keep every cluster contiguous",
+            "Respect route capacity and depot return"
+          ],
+          "input_fields_to_map": "cluster memberships, customer demand, distances, vehicle capacity",
+          "candidate_definition": "A complete route with explicit cluster-contiguous service",
+          "semantic_check": "Serving a cluster on separate visits is infeasible even if every customer is covered."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "colored-bin-packing-problem-cbpp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "colored-bin-packing-problem-cbpp",
+          "decision_variables": [
+            "x[i,b] \u2208 {0,1}",
+            "y[b] \u2208 {0,1}"
+          ],
+          "objective": "min number of used bins",
+          "hard_rules_to_encode": [
+            "Cover every item once",
+            "Respect bin weight",
+            "Allow no repeated color inside a bin"
+          ],
+          "input_fields_to_map": "item sizes, color labels, common capacity",
+          "candidate_definition": "One weight-feasible and color-distinct bin pattern",
+          "semantic_check": "This catalogue's color rule is distinct colors within a bin, not grouping all items of one color together."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "constrained-pit-limit-cpit",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "constrained-pit-limit-cpit",
+          "decision_variables": [
+            "period[b] \u2208 periods \u222a {unselected}",
+            "take[b] \u2208 {0,1}"
+          ],
+          "objective": "max total period-dependent extraction profit",
+          "hard_rules_to_encode": [
+            "Extract a chosen block only with its required predecessors",
+            "Respect predecessor period ordering",
+            "Respect every period resource limit"
+          ],
+          "input_fields_to_map": "block precedence graph, period profits, resource consumption and period capacities",
+          "candidate_definition": "A predecessor-closed extraction choice for a period or block group",
+          "semantic_check": "Profit and resource consumption must be charged in the actual extraction period."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "curve-fitting-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "curve-fitting-problem",
+          "decision_variables": [
+            "a,b,c,d \u2208 bounded reals: curve parameters"
+          ],
+          "objective": "min \u03a3_i(a\u00b7sin(b\u2212x[i])+c\u00b7x[i]\u00b2+d\u2212y[i])\u00b2",
+          "hard_rules_to_encode": [
+            "Respect parameter bounds",
+            "Evaluate residuals on fixed observations",
+            "Preserve any declared curve restrictions"
+          ],
+          "input_fields_to_map": "observed x/y pairs, parameter bounds, residual weighting policy",
+          "candidate_definition": "One complete parameter vector evaluated on the dataset",
+          "semantic_check": "Changing the function family or residual loss changes the benchmark; an arbitrary regression fit is not the same model."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "cutting-stock-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "cutting-stock-problem",
+          "decision_variables": [
+            "band[i]: item's band",
+            "roll[k]: band's roll"
+          ],
+          "objective": "min number of used rolls",
+          "hard_rules_to_encode": [
+            "Items in one band share width",
+            "Sum of item heights fits the band length",
+            "Sum of band widths fits each roll"
+          ],
+          "input_fields_to_map": "item widths/heights, roll width and length, allowed rotation policy",
+          "candidate_definition": "A feasible complete roll pattern containing valid bands",
+          "semantic_check": "This reference is two-dimensional two-level cutting, not the usual one-dimensional cutting-stock formulation."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "dial-a-ride-problem-darp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "dial-a-ride-problem-darp",
+          "decision_variables": [
+            "route[v]: ordered pickup/dropoff events",
+            "arrival[e] \u2265 0"
+          ],
+          "objective": "min lateness and travel using declared priority",
+          "hard_rules_to_encode": [
+            "Pickup precedes its paired dropoff in one vehicle",
+            "Load remains within capacity",
+            "Respect ride-time limits and declared window policy"
+          ],
+          "input_fields_to_map": "paired requests, time windows, service times, capacity, maximum ride times",
+          "candidate_definition": "One passenger-feasible vehicle route including its schedule",
+          "semantic_check": "Record whether time windows are hard or priced lateness; a simple delivery route is not equivalent."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "kind": "bounded_teaching_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "facilities": [
+          0,
+          2
+        ],
+        "cost": 2,
+        "proof_scope": "bank"
+      },
+      "error": ""
+    },
+    {
+      "id": "flexible-job-shop-problem-fjsp",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": 4,
+        "proof_scope": "bank",
+        "solution": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "flexible-job-shop-problem-with-machine-changeover-times",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "flexible-job-shop-problem-with-machine-changeover-times",
+          "decision_variables": [
+            "machine[o] \u2208 eligible[o]",
+            "start[o] \u2265 0"
+          ],
+          "objective": "min Cmax",
+          "hard_rules_to_encode": [
+            "Respect eligible machines and unary capacity",
+            "Preserve each job's order",
+            "Add the machine-to-machine changeover between consecutive job operations"
+          ],
+          "input_fields_to_map": "machine-dependent durations, compatibility, changeover matrix",
+          "candidate_definition": "One job's machine route with operation starts",
+          "semantic_check": "This is a transfer/changeover between operations of a job, not setup between consecutive operations on one machine."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "flexible-job-shop-problem-with-setup-times-fjsp-sdst",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "flexible-job-shop-problem-with-setup-times-fjsp-sdst",
+          "decision_variables": [
+            "machine[o] \u2208 eligible[o]",
+            "order[m]: operation sequence",
+            "start[o] \u2265 0"
+          ],
+          "objective": "min Cmax",
+          "hard_rules_to_encode": [
+            "Preserve job precedence",
+            "Select one compatible machine",
+            "Include predecessor-dependent setups in machine non-overlap"
+          ],
+          "input_fields_to_map": "operation alternatives, durations and machine-specific setup matrices",
+          "candidate_definition": "One machine schedule with explicit predecessor and setup state",
+          "semantic_check": "Pairwise non-overlap without the correct immediate-predecessor setup encoding is insufficient."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "flexible-resource-constrained-project-scheduling-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "flexible-resource-constrained-project-scheduling-problem",
+          "decision_variables": [
+            "resource[i] \u2208 eligible[i]",
+            "start[i] \u2265 0"
+          ],
+          "objective": "min Cmax",
+          "hard_rules_to_encode": [
+            "Select one resource option per task",
+            "Respect all precedence arcs",
+            "Sum simultaneous demand within each resource capacity"
+          ],
+          "input_fields_to_map": "resource alternatives, durations, demands, capacities, precedence graph",
+          "candidate_definition": "An activity-group schedule including resource choices",
+          "semantic_check": "Resource capacity can exceed one; this is not a unary machine assignment problem."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "flexible-resource-constrained-project-scheduling-problem-with-states-frcpsps",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "flexible-resource-constrained-project-scheduling-problem-with-states-frcpsps",
+          "decision_variables": [
+            "resource[i], start[i], state[r,t]"
+          ],
+          "objective": "min Cmax",
+          "hard_rules_to_encode": [
+            "Respect resource capacity",
+            "Match task and resource states while active",
+            "Allow required waiting during a state change"
+          ],
+          "input_fields_to_map": "task demands and states, compatible resources, transition waiting times",
+          "candidate_definition": "A state-consistent resource schedule",
+          "semantic_check": "Capacity feasibility alone does not establish state feasibility or account for transitions."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "flow-shop-problem",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": 18,
+        "proof_scope": "bank",
+        "solution": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "group-seat-reservation-knapsack-problem-gsr-kp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "group-seat-reservation-knapsack-problem-gsr-kp",
+          "decision_variables": [
+            "accept[g] \u2208 {0,1}",
+            "first_seat[g] \u2208 integers"
+          ],
+          "objective": "max total reserved seat-segment utilization",
+          "hard_rules_to_encode": [
+            "Allocate contiguous seats to every accepted group",
+            "Prevent seat overlap on shared travel segments",
+            "Respect train seat count"
+          ],
+          "input_fields_to_map": "group sizes, origin/destination stations, train capacity",
+          "candidate_definition": "A group's seat interval across its travel segment",
+          "semantic_check": "Aggregate passenger capacity alone does not guarantee adjacent seats for a group."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "hosaki-function",
+      "kind": "bounded_teaching_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": {
+          "utility": 2.3456968884846616
+        },
+        "proof_scope": "bank",
+        "solution": {
+          "point": [
+            3.9919244036913764,
+            1.9960308011115613
+          ]
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "inventory-routing-problem-irp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "inventory-routing-problem-irp",
+          "decision_variables": [
+            "delivery[i,t] \u2265 0",
+            "inventory[i,t] \u2265 0",
+            "route[v,t]"
+          ],
+          "objective": "min declared routing and inventory-holding cost",
+          "hard_rules_to_encode": [
+            "Balance inventory between periods",
+            "Prevent stockouts and inventory overflow",
+            "Respect vehicle capacities and customer delivery rules"
+          ],
+          "input_fields_to_map": "initial stocks, consumption, storage limits, holding costs, travel costs, planning horizon",
+          "candidate_definition": "A period route with quantities and inventory effects",
+          "semantic_check": "A collection of independent CVRPs omits inter-period stock constraints and holding costs."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "job-shop-scheduling-problem-jssp",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": 5,
+        "proof_scope": "none",
+        "solution": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "job-shop-scheduling-problem-with-intensity",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "job-shop-scheduling-problem-with-intensity",
+          "decision_variables": [
+            "start[o], finish[o] \u2265 0",
+            "order[m]"
+          ],
+          "objective": "min Cmax",
+          "hard_rules_to_encode": [
+            "Accumulate sufficient processing work from intensity over time",
+            "Respect operation precedence",
+            "Prevent machine overlap"
+          ],
+          "input_fields_to_map": "operation work requirements and machine intensity calendars",
+          "candidate_definition": "A job or machine schedule with intensity-aware completion times",
+          "semantic_check": "Fixed wall-clock duration cannot replace integrated processing intensity."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "k-means-clustering-problem-mssc",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "k-means-clustering-problem-mssc",
+          "decision_variables": [
+            "cluster[i] \u2208 {1,\u2026,k}",
+            "center[k,d] \u2208 reals"
+          ],
+          "objective": "min \u03a3_i \u2016point[i]\u2212center[cluster[i]]\u2016\u00b2",
+          "hard_rules_to_encode": [
+            "Assign every observation once",
+            "Use a consistent policy for empty clusters",
+            "Recompute centroids from assigned observations"
+          ],
+          "input_fields_to_map": "point-coordinate matrix and requested cluster count",
+          "candidate_definition": "One cluster's point set with centroid and sum-of-squares statistics",
+          "semantic_check": "A centroid's cost depends on the complete assigned set, not independent point-to-fixed-center scores."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "knapsack-problem",
+      "kind": "bounded_teaching_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": {
+          "value": 9.0
+        },
+        "proof_scope": "bank",
+        "solution": {
+          "a": {
+            "take": true
+          },
+          "b": {
+            "take": true
+          },
+          "c": {
+            "take": false
+          }
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "location-routing-problem-lrp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "location-routing-problem-lrp",
+          "decision_variables": [
+            "open[d] \u2208 {0,1}",
+            "depot[v]",
+            "route[v]"
+          ],
+          "objective": "min route distance plus depot and route opening costs",
+          "hard_rules_to_encode": [
+            "Serve each customer once",
+            "Each route returns to its chosen depot",
+            "Respect vehicle and aggregate depot capacities"
+          ],
+          "input_fields_to_map": "candidate depots, opening costs, capacities, customer demands and distances",
+          "candidate_definition": "A depot-based route with a shared depot-activation contribution",
+          "semantic_check": "Depot opening costs are charged once globally, not once per generated route."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "max-cut-problem",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "sides": [
+          0,
+          1,
+          0
+        ],
+        "cut": 7,
+        "proof_scope": "bank"
+      },
+      "error": ""
+    },
+    {
+      "id": "movie-shoot-scheduling-problem-2",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "movie-shoot-scheduling-problem-2",
+          "decision_variables": [
+            "\u03c0: scene order",
+            "first[a],last[a]: actor presence span"
+          ],
+          "objective": "min actor idle-presence cost plus repeated-location cost",
+          "hard_rules_to_encode": [
+            "Respect scene precedences",
+            "Include every scene exactly once",
+            "Compute actor spans and location returns from the full order"
+          ],
+          "input_fields_to_map": "scene duration/location/cast, actor daily costs, location costs and precedences",
+          "candidate_definition": "A scene-order segment with boundary cast and location state",
+          "semantic_check": "Costs for an actor spanning multiple segments must be evaluated globally."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "multi-depot-vehicle-routing-problem-mdvrp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "multi-depot-vehicle-routing-problem-mdvrp",
+          "decision_variables": [
+            "depot[v]",
+            "route[v]: customer order"
+          ],
+          "objective": "min total travel distance",
+          "hard_rules_to_encode": [
+            "Serve customers once",
+            "Preserve each vehicle's depot",
+            "Respect depot fleet bounds, vehicle capacity and route duration"
+          ],
+          "input_fields_to_map": "depot coordinates/fleets, customer demands/service times, travel costs and duration limits",
+          "candidate_definition": "A complete route tagged with its depot",
+          "semantic_check": "This variant chooses vehicle/customer assignments among existing depots; it does not automatically optimize depot opening."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "multi-mode-resource-constrained-project-scheduling-mrcpsp",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": 4,
+        "proof_scope": "bank",
+        "solution": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "multi-trip-capacitated-vehicle-routing-problem-mtcvrp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "multi-trip-capacitated-vehicle-routing-problem-mtcvrp",
+          "decision_variables": [
+            "route[v]: customers and unloading depots",
+            "load[v,k] \u2265 0"
+          ],
+          "objective": "min total travel distance",
+          "hard_rules_to_encode": [
+            "Serve each customer with one vehicle",
+            "Reset load only at legal unloading depots",
+            "Respect load and maximum-distance limits"
+          ],
+          "input_fields_to_map": "customers, pickup demands, unloading depots, capacity, travel limits",
+          "candidate_definition": "One vehicle's complete multi-trip route with unload events",
+          "semantic_check": "Splitting a vehicle into independent unlimited routes would lose its shared distance and identity limits."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "open-shop-scheduling-problem-ossp",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": 5,
+        "proof_scope": "bank",
+        "solution": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "optimal-bucket-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "optimal-bucket-problem",
+          "decision_variables": [
+            "r,R,h \u2265 0: bottom radius, top radius and height"
+          ],
+          "objective": "max \u03c0h(r\u00b2+rR+R\u00b2)/3",
+          "hard_rules_to_encode": [
+            "Respect material surface allowance",
+            "Keep dimensions inside design bounds",
+            "Include the base and slanted side in material use"
+          ],
+          "input_fields_to_map": "material-area budget and dimension bounds",
+          "candidate_definition": "One complete geometry vector",
+          "semantic_check": "The bucket is open at the top; including a top disc changes the material constraint."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "order-batching-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "order-batching-problem",
+          "decision_variables": [
+            "batch[o]: assigned order batch"
+          ],
+          "objective": "min sum of S-shape batch travel distances",
+          "hard_rules_to_encode": [
+            "Assign each order to one batch",
+            "Respect item-count carrying capacity",
+            "Evaluate each batch under the same routing policy"
+          ],
+          "input_fields_to_map": "order item locations, aisle geometry, picker capacity, depot",
+          "candidate_definition": "One complete feasible batch with its S-shape route cost",
+          "semantic_check": "Replacing the routing policy with Euclidean distances changes the objective."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "order-picking-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "order-picking-problem",
+          "decision_variables": [
+            "\u03c0: pick-location permutation"
+          ],
+          "objective": "min total warehouse-route length",
+          "hard_rules_to_encode": [
+            "Visit every required pick",
+            "Travel along legal aisles and cross aisles",
+            "Return to the depot"
+          ],
+          "input_fields_to_map": "pick coordinates, aisle layout, depot and warehouse distance policy",
+          "candidate_definition": "A legal complete picker route or aisle-aware segment",
+          "semantic_check": "Straight-line distance may cross shelving and underestimate the real warehouse path."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "oven-scheduling-problem-osp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "oven-scheduling-problem-osp",
+          "decision_variables": [
+            "oven[b]",
+            "jobs[b]",
+            "start[b]",
+            "duration[b]"
+          ],
+          "objective": "min weighted processing time, tardy-job count, setup cost and setup time",
+          "hard_rules_to_encode": [
+            "Batch jobs share the required attribute",
+            "Respect oven capacity and job processing-time intersections",
+            "Observe releases, availability and attribute-dependent setups"
+          ],
+          "input_fields_to_map": "job sizes/attributes/windows, oven capacities/calendars, processing ranges, setup tables, weights",
+          "candidate_definition": "One oven's complete attribute-aware batch schedule",
+          "semantic_check": "A generic batch scheduler without calendars, duration ranges and setup terms is not this oven benchmark."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "parallel-machine-scheduling-problem-pms",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": 5,
+        "proof_scope": "bank",
+        "solution": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "pickup-and-delivery-problem-with-time-windows-pdptw",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "pickup-and-delivery-problem-with-time-windows-pdptw",
+          "decision_variables": [
+            "route[v]",
+            "arrival[i]",
+            "load[v,k]"
+          ],
+          "objective": "Lexicographically minimize fleet use then travel under declared feasibility priorities",
+          "hard_rules_to_encode": [
+            "Visit each event once",
+            "Serve paired events on one vehicle with pickup first",
+            "Respect windows and load bounds along the route"
+          ],
+          "input_fields_to_map": "paired pickup/delivery IDs, signed demands, service times, travel matrix and windows",
+          "candidate_definition": "One paired-request-feasible route with timing and cumulative load",
+          "semantic_check": "A single sum of route demands can be zero while the peak in-route load exceeds capacity."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "pooling",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "pooling",
+          "decision_variables": [
+            "flow[a] \u2265 0",
+            "quality[p,k] \u2208 reals"
+          ],
+          "objective": "max product revenue minus source-material cost",
+          "hard_rules_to_encode": [
+            "Conserve flow at pools",
+            "Respect source, arc and product capacities",
+            "Meet product attribute tolerances"
+          ],
+          "input_fields_to_map": "network arcs, supplies, demand bounds, costs, revenues and source attributes",
+          "candidate_definition": "A pool/blend decision block with global mass and quality balance",
+          "semantic_check": "A linear flow model alone cannot represent variable pool concentration times flow exactly."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "portfolio-selection-optimization-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "portfolio-selection-optimization-problem",
+          "decision_variables": [
+            "w[i] \u2208 [0,1]: portfolio share"
+          ],
+          "objective": "min w\u1d40\u03a3w",
+          "hard_rules_to_encode": [
+            "Invest the full budget \u03a3w=1",
+            "Achieve the required expected return",
+            "Respect any declared position bounds"
+          ],
+          "input_fields_to_map": "asset expected returns, covariance matrix and return target",
+          "candidate_definition": "One complete weight vector or coupled asset block",
+          "semantic_check": "The covariance cross terms are global. Independent per-asset risk scores do not reproduce portfolio variance."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "preemptive-resource-constrained-project-scheduling-problem-prcpsp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "preemptive-resource-constrained-project-scheduling-problem-prcpsp",
+          "decision_variables": [
+            "segments[i]: ordered execution intervals"
+          ],
+          "objective": "min Cmax",
+          "hard_rules_to_encode": [
+            "Accumulate each activity's required processing work",
+            "Prevent invalid overlapping segments of one activity",
+            "Respect renewable capacity and completion-before-successor precedence"
+          ],
+          "input_fields_to_map": "activity work, demands, capacities, precedence and preemption rules",
+          "candidate_definition": "An activity's full segment schedule",
+          "semantic_check": "The nonpreemptive ProjectModel cannot substitute a single continuous interval for a preemptive activity."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "prize-collecting-vehicle-routing-problem-pcvrp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "prize-collecting-vehicle-routing-problem-pcvrp",
+          "decision_variables": [
+            "visit[i] \u2208 {0,1}",
+            "route[v]"
+          ],
+          "objective": "Declared priorities: minimize fleet, maximize prize, minimize distance",
+          "hard_rules_to_encode": [
+            "Visit selected customers at most once",
+            "Cover the minimum required demand",
+            "Respect vehicle capacities and depot return"
+          ],
+          "input_fields_to_map": "prizes, demands, minimum service threshold, distances and fleet",
+          "candidate_definition": "A prize-bearing route covering a customer subset",
+          "semantic_check": "Exact coverage of every customer would remove the optional-service decision and change the problem."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "project-scheduling-with-production-and-consumption-of-resources",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "project-scheduling-with-production-and-consumption-of-resources",
+          "decision_variables": [
+            "start[i] \u2265 0",
+            "stock[r,t] \u2265 0"
+          ],
+          "objective": "min Cmax",
+          "hard_rules_to_encode": [
+            "Respect precedence",
+            "Respect renewable capacities",
+            "Maintain valid inventory after every production/consumption event"
+          ],
+          "input_fields_to_map": "durations, precedence, renewable demands, initial stocks, event-based inventory changes",
+          "candidate_definition": "An activity-group schedule with timed inventory events",
+          "semantic_check": "A project-wide total-material budget cannot prevent a temporary stockout before later production arrives."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "quadratic-assignment-problem-qap",
+          "decision_variables": [
+            "\u03c0: bijection from facilities to locations"
+          ],
+          "objective": "min \u03a3_i\u03a3_j flow[i,j]\u00b7distance[\u03c0(i),\u03c0(j)]",
+          "hard_rules_to_encode": [
+            "Use every facility and location exactly once",
+            "Preserve directed flow and distance conventions",
+            "Evaluate all pair interactions consistently"
+          ],
+          "input_fields_to_map": "flow matrix and location-distance matrix",
+          "candidate_definition": "A partial assignment block with global pair-interaction terms",
+          "semantic_check": "This is not linear assignment: a location's cost depends on where other facilities are placed."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "resource-availability-cost-problem-racp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "resource-availability-cost-problem-racp",
+          "decision_variables": [
+            "capacity[r] \u2208 bounded integers",
+            "start[i] \u2265 0"
+          ],
+          "objective": "min \u03a3 unit_cost[r]\u00b7capacity[r]",
+          "hard_rules_to_encode": [
+            "Complete the project before its deadline",
+            "Preserve activity precedences",
+            "Keep simultaneous load within chosen capacity"
+          ],
+          "input_fields_to_map": "durations, demands, precedence, capacity unit costs and deadline",
+          "candidate_definition": "A schedule candidate with its resource-capacity requirement",
+          "semantic_check": "Minimizing makespan at fixed capacity solves a different problem."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "resource-constrained-parallel-machine-scheduling",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "resource-constrained-parallel-machine-scheduling",
+          "decision_variables": [
+            "machine[i]",
+            "resource_units[i]",
+            "start[i]"
+          ],
+          "objective": "min Cmax",
+          "hard_rules_to_encode": [
+            "Each machine processes one task at a time",
+            "Shared simultaneous resource use stays within its limit",
+            "Respect sequence setups and resource-dependent duration"
+          ],
+          "input_fields_to_map": "resource allocation bounds, duration functions, setup times and machine count",
+          "candidate_definition": "A machine schedule including task allocations and durations",
+          "semantic_check": "Neither fixed-duration PMS nor unary machine capacity captures the nonlinear resource-duration tradeoff."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "resource-constrained-project-scheduling-problem-rcpsp",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": 7,
+        "proof_scope": "bank",
+        "solution": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "revenue-management-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "revenue-management-problem",
+          "decision_variables": [
+            "initial_stock \u2265 0",
+            "sales_policy[t] or booking_limit[t]"
+          ],
+          "objective": "max simulated expected net revenue",
+          "hard_rules_to_encode": [
+            "Do not sell more stock than available",
+            "Honor realized demand and policy rules",
+            "Evaluate decisions without future-demand clairvoyance"
+          ],
+          "input_fields_to_map": "purchase cost, period prices, demand distributions, horizon and simulation seeds",
+          "candidate_definition": "One inventory-and-sales policy evaluated across scenarios",
+          "semantic_check": "A policy may depend on observed history, not unseen future random demand. Keep random seeds and evaluation budgets explicit."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "shelf-packing-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "shelf-packing-problem",
+          "decision_variables": [
+            "bin[i]",
+            "shelf[b]",
+            "active_shelf[s]"
+          ],
+          "objective": "Lexicographically minimize shelves then bins",
+          "hard_rules_to_encode": [
+            "Place every item once",
+            "Respect bin and shelf weight limits",
+            "Respect shelf category-count limits"
+          ],
+          "input_fields_to_map": "item sizes/categories, bin capacity, shelf limits",
+          "candidate_definition": "A complete shelf pattern containing valid bins",
+          "semantic_check": "A flat bin-packing formulation loses the hierarchy and the primary shelf-count objective."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "simple-assembly-line-balancing-problem-salbp",
+          "decision_variables": [
+            "station[i] \u2208 ordered station IDs"
+          ],
+          "objective": "min number of workstations",
+          "hard_rules_to_encode": [
+            "Assign each task once",
+            "Respect station cycle-time limits",
+            "Put each predecessor in the same or an earlier station"
+          ],
+          "input_fields_to_map": "task durations, cycle time and precedence graph",
+          "candidate_definition": "One precedence-compatible station task set",
+          "semantic_check": "Precedence permits two related tasks in the same station; requiring strictly different stations is too restrictive."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "smallest-circle-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "smallest-circle-problem",
+          "decision_variables": [
+            "cx,cy \u2208 reals",
+            "radius \u2265 0"
+          ],
+          "objective": "min radius",
+          "hard_rules_to_encode": [
+            "Every point lies within the circle",
+            "Use one consistent Euclidean distance convention",
+            "Respect any explicit center bounds"
+          ],
+          "input_fields_to_map": "a fixed set of two-dimensional point coordinates",
+          "candidate_definition": "One center/radius vector evaluated against every point",
+          "semantic_check": "The enclosing radius is a maximum distance, not a sum-of-distance facility-location objective."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "social-golfer-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "social-golfer-problem",
+          "decision_variables": [
+            "group[player,week] \u2208 groups"
+          ],
+          "objective": "min repeated pair meetings according to the declared counting rule",
+          "hard_rules_to_encode": [
+            "Assign each player once per week",
+            "Keep group sizes fixed",
+            "Count cross-week repeated pairs globally"
+          ],
+          "input_fields_to_map": "number of groups, group size and number of weeks",
+          "candidate_definition": "One week's grouping or one group's membership, with shared pair history",
+          "semantic_check": "Decide whether repeats are forbidden or penalized. Infeasible zero-repeat instances still need an explicit objective policy."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "split-delivery-vehicle-routing-sdvrp",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "split-delivery-vehicle-routing-sdvrp",
+          "decision_variables": [
+            "route[v]",
+            "quantity[v,i] \u2265 0"
+          ],
+          "objective": "min total travel distance",
+          "hard_rules_to_encode": [
+            "Deliver at least each customer's demand",
+            "Respect every vehicle's capacity",
+            "Link positive deliveries to visits and depot-return routes"
+          ],
+          "input_fields_to_map": "customer demands, travel costs, vehicle capacities and fleet",
+          "candidate_definition": "A route with explicit per-customer delivered quantities",
+          "semantic_check": "A standard exact-one-visit coverage rule is wrong here because deliveries may be split."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "steel-mill-slab-design-problem",
+          "decision_variables": [
+            "slab[i]",
+            "capacity[b] \u2208 allowed sizes"
+          ],
+          "objective": "min \u03a3 selected_capacity[b]\u2212\u03a3 order_weight[i]",
+          "hard_rules_to_encode": [
+            "Assign every order once",
+            "Fit weight within its slab",
+            "Limit distinct colors per slab"
+          ],
+          "input_fields_to_map": "order weights/colors, allowed slab sizes and color limit",
+          "candidate_definition": "One feasible slab pattern with its smallest permitted capacity",
+          "semantic_check": "The objective is wasted steel, not necessarily the number of slabs."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "stochastic-job-shop-scheduling-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "stochastic-job-shop-scheduling-problem",
+          "decision_variables": [
+            "order[m]: common operation sequence",
+            "start[o,s] \u2265 0"
+          ],
+          "objective": "min max_s Cmax[s]",
+          "hard_rules_to_encode": [
+            "Use one sequence decision across scenarios",
+            "Respect job precedence in each scenario",
+            "Respect machine capacity in each scenario"
+          ],
+          "input_fields_to_map": "scenario processing-time arrays and common job-machine structure",
+          "candidate_definition": "A common sequence block evaluated under every scenario",
+          "semantic_check": "Allowing a different optimized order per scenario would give a clairvoyant lower bound, not the intended robust decision."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "stochastic-packing-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "stochastic-packing-problem",
+          "decision_variables": [
+            "bin[i] \u2208 bins",
+            "max_load[s] \u2265 0"
+          ],
+          "objective": "min 90th percentile of scenario maximum-bin loads",
+          "hard_rules_to_encode": [
+            "Assign every item once",
+            "Evaluate the same assignment across all scenarios",
+            "Use the specified percentile definition"
+          ],
+          "input_fields_to_map": "scenario item weights, bin count and percentile policy",
+          "candidate_definition": "One bin's item set with per-scenario load contributions",
+          "semantic_check": "This example has no hard bin capacity. Optimizing average or worst-case load changes its percentile objective."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "surgery-scheduling-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "surgery-scheduling-problem",
+          "decision_variables": [
+            "room[i]",
+            "start[i]",
+            "assigned_nurses[i]"
+          ],
+          "objective": "min Cmax",
+          "hard_rules_to_encode": [
+            "No room or nurse is double-booked",
+            "Cover each surgery's simultaneous nurse requirement",
+            "Respect shift bounds and maximum shift duration"
+          ],
+          "input_fields_to_map": "surgery durations, nurse requirements, room count and nurse shift rules",
+          "candidate_definition": "A room-day schedule with explicitly assigned nurse occupancy",
+          "semantic_check": "Anonymous aggregate nursing capacity may miss individual nurse shift-span and identity constraints."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "time-dependent-routing-problem-with-time-windows-tdcvrptw",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "time-dependent-routing-problem-with-time-windows-tdcvrptw",
+          "decision_variables": [
+            "route[v]",
+            "departure[i]",
+            "arrival[i]"
+          ],
+          "objective": "Declared fleet-first and travel objectives with explicit window feasibility",
+          "hard_rules_to_encode": [
+            "Choose each leg's travel time from its departure period",
+            "Respect customer coverage, capacity and windows",
+            "Return to the depot"
+          ],
+          "input_fields_to_map": "time-band travel matrices, demands, service times and opening windows",
+          "candidate_definition": "A complete route carrying recursively computed time-band arrivals",
+          "semantic_check": "A single average travel matrix is not an exact replacement for time-dependent travel."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "toy",
+      "kind": "bounded_teaching_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "FEASIBLE",
+        "objective": {
+          "value": 266.0
+        },
+        "proof_scope": "bank",
+        "solution": {
+          "0": {
+            "take": true
+          },
+          "4": {
+            "take": true
+          },
+          "5": {
+            "take": true
+          },
+          "6": {
+            "take": true
+          },
+          "7": {
+            "take": true
+          },
+          "1": {
+            "take": false
+          },
+          "2": {
+            "take": false
+          },
+          "3": {
+            "take": false
+          }
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "traveling-salesman-problem-tsp",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "objective": 10.0,
+        "routes": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "proof_scope": "none"
+      },
+      "error": ""
+    },
+    {
+      "id": "traveling-salesman-problem-with-draft-limits-tspdl",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "traveling-salesman-problem-with-draft-limits-tspdl",
+          "decision_variables": [
+            "\u03c0: port order",
+            "remaining_load[k] \u2265 0"
+          ],
+          "objective": "min total sailing distance",
+          "hard_rules_to_encode": [
+            "Visit every port once",
+            "Update remaining cargo after deliveries",
+            "Respect each visited port's draft limit"
+          ],
+          "input_fields_to_map": "directed port distances, delivery quantities and draft thresholds",
+          "candidate_definition": "A port-order segment with incoming and outgoing load state",
+          "semantic_check": "Draft feasibility depends on route position and remaining load, not just a route-wide capacity total."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "truck-loading-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "truck-loading-problem",
+          "decision_variables": [
+            "truck[i]",
+            "slot[i]",
+            "level[i] \u2208 {floor,upper}"
+          ],
+          "objective": "min used trucks",
+          "hard_rules_to_encode": [
+            "Respect truck weight capacity and slot exclusivity",
+            "Enforce all stacking-type rules",
+            "Use an upper level only with a full floor level"
+          ],
+          "input_fields_to_map": "item weights and stacking types, positions per level and truck capacity",
+          "candidate_definition": "A complete truck layout with both levels",
+          "semantic_check": "A weight-feasible set need not have a legal stacking layout or satisfy the full-floor prerequisite."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "vehicle-routing-with-backhauls-vrpb",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "vehicle-routing-with-backhauls-vrpb",
+          "decision_variables": [
+            "route[v]",
+            "load[v,k] \u2265 0"
+          ],
+          "objective": "Declared fleet-first then travel-distance objectives",
+          "hard_rules_to_encode": [
+            "Serve each customer once",
+            "Visit linehaul deliveries before backhaul pickups",
+            "Respect load throughout the tour"
+          ],
+          "input_fields_to_map": "delivery/pickup customer classes, quantities, depot, capacity and distances",
+          "candidate_definition": "A route with explicit delivery-to-pickup transition",
+          "semantic_check": "Do not mix pickup visits into the linehaul prefix just because total demand appears feasible."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "vehicle-routing-problem-with-time-windows-cvrptw",
+      "kind": "runnable_instance_example",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "objective": 13.0,
+        "routes": [
+          [
+            3,
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        "proof_scope": "none"
+      },
+      "error": ""
+    },
+    {
+      "id": "vehicle-routing-problem-with-transshipment-facilities-vrptf",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "vehicle-routing-problem-with-transshipment-facilities-vrptf",
+          "decision_variables": [
+            "serve_via[i] \u2208 direct \u222a facilities",
+            "route[v]"
+          ],
+          "objective": "min vehicle distance plus customer-facility assignment cost",
+          "hard_rules_to_encode": [
+            "Serve each customer once by one allowed mode",
+            "Account for transferred demand in vehicle load",
+            "Respect capacities and depot return"
+          ],
+          "input_fields_to_map": "customer demand, transfer facilities, assignment distances/costs and vehicle data",
+          "candidate_definition": "A route plus the customers it serves through each visited facility",
+          "semantic_check": "Counting only vehicle travel omits the transshipment assignment part of the objective."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "wind-farm-layout-optimization-problem-wflop",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "wind-farm-layout-optimization-problem-wflop",
+          "decision_variables": [
+            "site[turbine] \u2208 admissible grid positions"
+          ],
+          "objective": "max annual energy production",
+          "hard_rules_to_encode": [
+            "Keep turbines inside the allowed region",
+            "Respect pairwise separation",
+            "Place the requested number of distinct turbines"
+          ],
+          "input_fields_to_map": "admissible sites, wind distribution, turbine properties and wake evaluator",
+          "candidate_definition": "A complete layout or spatial block with global wake interactions",
+          "semantic_check": "Independent per-turbine energy scores ignore wake losses and cannot reproduce the joint evaluator."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "workforce-scheduling-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "workforce-scheduling-problem",
+          "decision_variables": [
+            "assignment[agent,task,time] \u2208 {0,1}"
+          ],
+          "objective": "Minimize the declared ordered staffing-gap objectives",
+          "hard_rules_to_encode": [
+            "Respect agent availability and qualifications",
+            "Prevent simultaneous agent assignments",
+            "Evaluate time-varying staffing requirements"
+          ],
+          "input_fields_to_map": "agent calendars/skills, task durations and demand by day/time/task",
+          "candidate_definition": "One agent's weekly assignment schedule with demand-coverage contributions",
+          "semantic_check": "The bounded workforce toy builder is not the full published weekly-demand model; preserve its multi-priority semantics."
+        }
+      },
+      "error": ""
+    },
+    {
+      "id": "workforce-shift-scheduling-problem",
+      "kind": "modeling_blueprint",
+      "ok": true,
+      "exit": 0,
+      "output": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "workforce-shift-scheduling-problem",
+          "decision_variables": [
+            "shift[agent,k]",
+            "assignment[activity,agent] \u2208 {0,1}"
+          ],
+          "objective": "Minimize understaffing, then total working time",
+          "hard_rules_to_encode": [
+            "Respect activity and agent availability",
+            "Limit shifts per agent per day",
+            "Enforce minimum rest between consecutive shifts"
+          ],
+          "input_fields_to_map": "activity durations/windows, agent calendars, daily shift limits and break rules",
+          "candidate_definition": "One agent's complete legal shift pattern",
+          "semantic_check": "Working span, paid time and activity processing time are different quantities and must be defined explicitly."
+        }
+      },
+      "error": ""
+    }
+  ],
+  "compiled_language_checks": [
+    {
+      "language": "C",
+      "case": "spaces",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "json": {
+        "status": "FEASIBLE",
+        "objective": {
+          "value": 9.0
+        },
+        "proof_scope": "bank",
+        "solution": {
+          "a": {
+            "take": true
+          },
+          "b": {
+            "take": true
+          },
+          "c": {
+            "take": false
+          }
+        }
+      }
+    },
+    {
+      "language": "C",
+      "case": "pmedian",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "json": {
+        "facilities": [
+          0,
+          2
+        ],
+        "cost": 2,
+        "proof_scope": "bank"
+      }
+    },
+    {
+      "language": "C",
+      "case": "blueprint-inspection",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "json": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "pooling",
+          "decision_variables": [
+            "flow[a] \u2265 0",
+            "quality[p,k] \u2208 reals"
+          ],
+          "objective": "max product revenue minus source-material cost",
+          "hard_rules_to_encode": [
+            "Conserve flow at pools",
+            "Respect source, arc and product capacities",
+            "Meet product attribute tolerances"
+          ],
+          "input_fields_to_map": "network arcs, supplies, demand bounds, costs, revenues and source attributes",
+          "candidate_definition": "A pool/blend decision block with global mass and quality balance",
+          "semantic_check": "A linear flow model alone cannot represent variable pool concentration times flow exactly."
+        }
+      }
+    },
+    {
+      "language": "C",
+      "case": "unsupported-solve",
+      "expected_exit": 4,
+      "exit": 4,
+      "passed": true
+    },
+    {
+      "language": "C",
+      "case": "missing-arguments",
+      "expected_exit": 64,
+      "exit": 64,
+      "passed": true
+    },
+    {
+      "language": "C",
+      "case": "missing-runtime",
+      "expected_exit": 70,
+      "exit": 70,
+      "passed": true
+    },
+    {
+      "language": "C++",
+      "case": "spaces",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "json": {
+        "status": "FEASIBLE",
+        "objective": {
+          "value": 9.0
+        },
+        "proof_scope": "bank",
+        "solution": {
+          "a": {
+            "take": true
+          },
+          "b": {
+            "take": true
+          },
+          "c": {
+            "take": false
+          }
+        }
+      }
+    },
+    {
+      "language": "C++",
+      "case": "pmedian",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "json": {
+        "facilities": [
+          0,
+          2
+        ],
+        "cost": 2,
+        "proof_scope": "bank"
+      }
+    },
+    {
+      "language": "C++",
+      "case": "blueprint-inspection",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "json": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "pooling",
+          "decision_variables": [
+            "flow[a] \u2265 0",
+            "quality[p,k] \u2208 reals"
+          ],
+          "objective": "max product revenue minus source-material cost",
+          "hard_rules_to_encode": [
+            "Conserve flow at pools",
+            "Respect source, arc and product capacities",
+            "Meet product attribute tolerances"
+          ],
+          "input_fields_to_map": "network arcs, supplies, demand bounds, costs, revenues and source attributes",
+          "candidate_definition": "A pool/blend decision block with global mass and quality balance",
+          "semantic_check": "A linear flow model alone cannot represent variable pool concentration times flow exactly."
+        }
+      }
+    },
+    {
+      "language": "C++",
+      "case": "unsupported-solve",
+      "expected_exit": 4,
+      "exit": 4,
+      "passed": true
+    },
+    {
+      "language": "C++",
+      "case": "missing-arguments",
+      "expected_exit": 64,
+      "exit": 64,
+      "passed": true
+    },
+    {
+      "language": "C++",
+      "case": "missing-runtime",
+      "expected_exit": 70,
+      "exit": 70,
+      "passed": true
+    },
+    {
+      "language": "Java",
+      "case": "spaces",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "json": {
+        "status": "FEASIBLE",
+        "objective": {
+          "value": 9.0
+        },
+        "proof_scope": "bank",
+        "solution": {
+          "a": {
+            "take": true
+          },
+          "b": {
+            "take": true
+          },
+          "c": {
+            "take": false
+          }
+        }
+      }
+    },
+    {
+      "language": "Java",
+      "case": "pmedian",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "json": {
+        "facilities": [
+          0,
+          2
+        ],
+        "cost": 2,
+        "proof_scope": "bank"
+      }
+    },
+    {
+      "language": "Java",
+      "case": "blueprint-inspection",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "json": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "pooling",
+          "decision_variables": [
+            "flow[a] \u2265 0",
+            "quality[p,k] \u2208 reals"
+          ],
+          "objective": "max product revenue minus source-material cost",
+          "hard_rules_to_encode": [
+            "Conserve flow at pools",
+            "Respect source, arc and product capacities",
+            "Meet product attribute tolerances"
+          ],
+          "input_fields_to_map": "network arcs, supplies, demand bounds, costs, revenues and source attributes",
+          "candidate_definition": "A pool/blend decision block with global mass and quality balance",
+          "semantic_check": "A linear flow model alone cannot represent variable pool concentration times flow exactly."
+        }
+      }
+    },
+    {
+      "language": "Java",
+      "case": "unsupported-solve",
+      "expected_exit": 4,
+      "exit": 4,
+      "passed": true
+    },
+    {
+      "language": "Java",
+      "case": "missing-arguments",
+      "expected_exit": 64,
+      "exit": 64,
+      "passed": true
+    },
+    {
+      "language": "Java",
+      "case": "missing-runtime",
+      "expected_exit": 70,
+      "exit": 70,
+      "passed": true
+    },
+    {
+      "language": "C#",
+      "case": "spaces",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "json": {
+        "status": "FEASIBLE",
+        "objective": {
+          "value": 9.0
+        },
+        "proof_scope": "bank",
+        "solution": {
+          "a": {
+            "take": true
+          },
+          "b": {
+            "take": true
+          },
+          "c": {
+            "take": false
+          }
+        }
+      }
+    },
+    {
+      "language": "C#",
+      "case": "pmedian",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "json": {
+        "facilities": [
+          0,
+          2
+        ],
+        "cost": 2,
+        "proof_scope": "bank"
+      }
+    },
+    {
+      "language": "C#",
+      "case": "blueprint-inspection",
+      "expected_exit": 0,
+      "exit": 0,
+      "passed": true,
+      "json": {
+        "status": "modeling_blueprint",
+        "formulation": {
+          "template_id": "pooling",
+          "decision_variables": [
+            "flow[a] \u2265 0",
+            "quality[p,k] \u2208 reals"
+          ],
+          "objective": "max product revenue minus source-material cost",
+          "hard_rules_to_encode": [
+            "Conserve flow at pools",
+            "Respect source, arc and product capacities",
+            "Meet product attribute tolerances"
+          ],
+          "input_fields_to_map": "network arcs, supplies, demand bounds, costs, revenues and source attributes",
+          "candidate_definition": "A pool/blend decision block with global mass and quality balance",
+          "semantic_check": "A linear flow model alone cannot represent variable pool concentration times flow exactly."
+        }
+      }
+    },
+    {
+      "language": "C#",
+      "case": "unsupported-solve",
+      "expected_exit": 4,
+      "exit": 4,
+      "passed": true
+    },
+    {
+      "language": "C#",
+      "case": "missing-arguments",
+      "expected_exit": 64,
+      "exit": 64,
+      "passed": true
+    },
+    {
+      "language": "C#",
+      "case": "missing-runtime",
+      "expected_exit": 70,
+      "exit": 70,
+      "passed": true
+    }
+  ],
+  "toolchains": [
+    "Apple clang (C11/C++17)",
+    "OpenJDK 21.0.2",
+    "official .NET 8 SDK"
+  ],
+  "notes": [
+    "All 76 model/blueprint inspection executions passed.",
+    "22 runnable tiny examples; 54 explicit non-solving blueprints.",
+    "24 compiled launcher checks passed; macOS execution only. Windows branches are provided but were not executed.",
+    "PATH benchmark runner coverage remains 15/76."
+  ]
+}

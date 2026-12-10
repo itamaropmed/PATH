@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "scope": "Analysis-only published reference optima; no target values passed to any optimizer",
+  "conversion": "Sequential last-edge overwrite followed by Floyd-Warshall, exactly as specified by OR-Library",
+  "info_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/pmedinfo.html",
+  "references": [
+    {
+      "instance": "pmed1.in",
+      "input_sha256": "97829dce3e4e3748724b5a96dcaf4e5a71619a9491ccecc975bfb9a8fac88a5d",
+      "value": 5819,
+      "verified_mapping": true,
+      "status": "publisher_reports_optimal",
+      "source_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmedopt.txt",
+      "source_sha256": "ad5a13a266bf932a551b7fd323f8c5e831b855cdc532b092657d24ee9d0c315c",
+      "original_graph_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmed1.txt",
+      "original_graph_sha256": "31d18cd12703580dad2429ab91ba640f6197e3af0fac366240884e76b33edf3a",
+      "matrix_sha256": "a750a124ae1f85e465ff638c2928194b1ea91554671d5f1f433ae997ee0f6261"
+    },
+    {
+      "instance": "pmed14.in",
+      "input_sha256": "4bc10f1359c39838e69b694811dd90536779e32a8200324e6b681e9a279c3b2a",
+      "value": 2968,
+      "verified_mapping": true,
+      "status": "publisher_reports_optimal",
+      "source_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmedopt.txt",
+      "source_sha256": "ad5a13a266bf932a551b7fd323f8c5e831b855cdc532b092657d24ee9d0c315c",
+      "original_graph_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmed14.txt",
+      "original_graph_sha256": "1b8555432c5358bde35fa1bb059993d83a8533807783481ac2ad0ae106fe2c63",
+      "matrix_sha256": "91856341ff05efd149affc6860fe8095180fc8210f6e6a6cb74a31df0d203d71"
+    },
+    {
+      "instance": "pmed3.in",
+      "input_sha256": "4ccde28d9289d6f6e9b1217e987789e1f343a4be94fa759d05c81a973b6adc33",
+      "value": 4250,
+      "verified_mapping": true,
+      "status": "publisher_reports_optimal",
+      "source_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmedopt.txt",
+      "source_sha256": "ad5a13a266bf932a551b7fd323f8c5e831b855cdc532b092657d24ee9d0c315c",
+      "original_graph_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmed3.txt",
+      "original_graph_sha256": "e2aaee0b5a9814baeee2946d4e52ca49f285fad1535e5b9b5b7f48876a5f2930",
+      "matrix_sha256": "843bce5731cbf44153d506feae6fe980b843f2f482a5cc97118e11813b9039b7"
+    }
+  ]
+}

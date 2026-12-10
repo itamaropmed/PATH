@@ -1,0 +1,23 @@
+{
+  "elements": [
+    "a",
+    "b"
+  ],
+  "sets": [
+    {
+      "id": "x",
+      "elements": [
+        "a"
+      ],
+      "cost": 1
+    },
+    {
+      "id": "y",
+      "elements": [
+        "a",
+        "b"
+      ],
+      "cost": 2
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "inventory-routing-problem-irp",
+  "title": "Inventory Routing Problem (IRP)",
+  "category": "Routing",
+  "reference_url": "https://www.hexaly.com/templates/inventory-routing-problem-irp",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "vehicle route",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

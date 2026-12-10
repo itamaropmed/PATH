@@ -1,0 +1,23 @@
+{
+  "host": "energy1",
+  "cpu_count": 256,
+  "load_before": [
+    231.11,
+    232.36,
+    232.36
+  ],
+  "workers": 4,
+  "expected_trials": 195,
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "/home/math/zarniti/studies/path_scheduling_upgrade_20261129/.venv/bin/python",
+    "-m",
+    "examples.sdk.hexaly_study.discrete_campaign",
+    "/home/math/zarniti/studies/path_discrete_native_20261209/v1/manifest.json",
+    "/home/math/zarniti/studies/path_discrete_native_20261209/v1/results.json"
+  ],
+  "binary_sha256": "84c958327e1fb2fd0a49f6e370b8c98a60b5340f59b248f24d80c1d1861fd296",
+  "scope": "Five-seed predeclared development/heldout study; shared-host timing observations"
+}

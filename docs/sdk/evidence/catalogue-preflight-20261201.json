@@ -1,0 +1,179 @@
+{
+  "scope": "Reader/model construction gate only; not a performance/feasibility certification",
+  "results": [
+    {
+      "id": "advertising-campaign-problem",
+      "file": "0-ad_campaign_100x200.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "advertising-campaign-problem",
+      "file": "1-ad_campaign_150x300.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "aircraft-landing-problem-2",
+      "file": "0-airland1.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "aircraft-landing-problem-2",
+      "file": "1-airland10.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "batch-scheduling-problem",
+      "file": "0-5_2-000.nfb",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "bin-packing-problem-bpp",
+      "file": "0-t120_00.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "bin-packing-problem-bpp",
+      "file": "1-t120_01.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "flexible-job-shop-problem-fjsp",
+      "file": "0-Mk01.fjs",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "flexible-job-shop-problem-fjsp",
+      "file": "1-Mk02.fjs",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "flow-shop-problem",
+      "file": "0-tai100_10.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "flow-shop-problem",
+      "file": "1-tai100_20.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "job-shop-scheduling-problem-jssp",
+      "file": "0-ft06.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "job-shop-scheduling-problem-jssp",
+      "file": "1-ft10.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "max-cut-problem",
+      "file": "0-g05_100.0",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "max-cut-problem",
+      "file": "1-g05_100.1",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "multi-mode-resource-constrained-project-scheduling-mrcpsp",
+      "file": "0-j3010_5.mm",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "multi-mode-resource-constrained-project-scheduling-mrcpsp",
+      "file": "1-j3011_4.mm",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "open-shop-scheduling-problem-ossp",
+      "file": "0-tai1010_0.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "open-shop-scheduling-problem-ossp",
+      "file": "1-tai1010_1.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "parallel-machine-scheduling-problem-pms",
+      "file": "0-p_cmax-n120-m3.txt",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "resource-constrained-project-scheduling-problem-rcpsp",
+      "file": "0-Pat1.rcp",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "resource-constrained-project-scheduling-problem-rcpsp",
+      "file": "1-Pat2.rcp",
+      "status": "parsed",
+      "error": null
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-cvrp",
+      "file": "0-A-n32-k5.vrp",
+      "status": "parsed",
+      "error": null,
+      "nodes": 32
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-cvrp",
+      "file": "1-A-n33-k5.vrp",
+      "status": "parsed",
+      "error": null,
+      "nodes": 33
+    },
+    {
+      "id": "traveling-salesman-problem-tsp",
+      "file": "0-br17.atsp",
+      "status": "parsed",
+      "error": null,
+      "nodes": 17
+    },
+    {
+      "id": "traveling-salesman-problem-tsp",
+      "file": "1-ft53.atsp",
+      "status": "parsed",
+      "error": null,
+      "nodes": 53
+    },
+    {
+      "id": "vehicle-routing-problem-with-time-windows-cvrptw",
+      "file": "0-C101.100.txt",
+      "status": "parsed",
+      "error": null,
+      "nodes": 101
+    },
+    {
+      "id": "vehicle-routing-problem-with-time-windows-cvrptw",
+      "file": "1-C101.25.txt",
+      "status": "parsed",
+      "error": null,
+      "nodes": 26
+    }
+  ]
+}

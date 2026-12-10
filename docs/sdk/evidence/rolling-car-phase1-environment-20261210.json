@@ -1,0 +1,20 @@
+{
+  "host": "energy1",
+  "cpu_count": 256,
+  "load_before": [
+    244.44,
+    243.85,
+    243.75
+  ],
+  "workers": 4,
+  "expected_trials": 40,
+  "binary_sha256": "6e9b9ac0a070aa51b364d942893ad8c39785c4b35d7dc0ef06cc78da09ec3341",
+  "scope": "Fresh heldout car search; shared-host timing; both baselines use improved exact model",
+  "command": [
+    "/home/math/zarniti/studies/path_scheduling_upgrade_20261129/.venv/bin/python",
+    "-m",
+    "examples.sdk.hexaly_study.discrete_campaign",
+    "/home/math/zarniti/studies/path_car_search_20261210/v1/manifest.json",
+    "/home/math/zarniti/studies/path_car_search_20261210/v1/results.json"
+  ]
+}

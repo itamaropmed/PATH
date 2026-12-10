@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "oven-scheduling-problem-osp",
+  "title": "Oven Scheduling Problem (OSP)",
+  "category": "Scheduling",
+  "reference_url": "https://www.hexaly.com/templates/oven-scheduling-problem-osp",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "job, machine schedule, or activity group",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

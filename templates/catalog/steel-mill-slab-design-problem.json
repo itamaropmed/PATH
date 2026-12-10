@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "id": "steel-mill-slab-design-problem",
+  "title": "Steel Mill Slab Design Problem",
+  "category": "Packing",
+  "reference_url": "https://www.hexaly.com/templates/steel-mill-slab-design-problem",
+  "status": "adapter",
+  "builder": null,
+  "scope": "Public-data algebraic adapter with independent original-rule validation; explicit model size limits, not a performance-win claim",
+  "suggested_decomposition": "feasible packing pattern",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ],
+  "public_reader": "pathopt.read_discrete",
+  "comparison_runner": "examples.sdk.hexaly_study.discrete_campaign"
+}

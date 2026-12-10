@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "hosaki-function",
+  "title": "Hosaki Function",
+  "category": "Simulation",
+  "reference_url": "https://www.hexaly.com/templates/hosaki-function",
+  "status": "reference",
+  "builder": "hosaki",
+  "scope": "Small original reference model; variant features require explicit adapter support",
+  "suggested_decomposition": "simulator decision block",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "traveling-salesman-problem-tsp",
+  "title": "Traveling Salesman Problem (TSP)",
+  "category": "Routing",
+  "reference_url": "https://www.hexaly.com/templates/traveling-salesman-problem-tsp",
+  "status": "reference",
+  "builder": "tsp",
+  "scope": "Bounded finite reference; not a large-instance performance claim",
+  "suggested_decomposition": "vehicle route",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

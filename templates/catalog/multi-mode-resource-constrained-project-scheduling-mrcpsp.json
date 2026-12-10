@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "multi-mode-resource-constrained-project-scheduling-mrcpsp",
+  "title": "Multi-Mode Resource-Constrained Project Scheduling (MRCPSP)",
+  "category": "Scheduling",
+  "reference_url": "https://www.hexaly.com/templates/multi-mode-resource-constrained-project-scheduling-mrcpsp",
+  "status": "reference",
+  "builder": "mrcpsp",
+  "scope": "Small original reference model; variant features require explicit adapter support",
+  "suggested_decomposition": "job, machine schedule, or activity group",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

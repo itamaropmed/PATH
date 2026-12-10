@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+const base=process.env.PATH_TEST_URL||'http://localhost:5173';
+const origin=new URL(base).origin;
+const signedIn=await fetch(base+'/signin-with-chatgpt?return_to=/',{redirect:'manual'});
+const owner={Cookie:signedIn.headers.get('set-cookie')?.split(';')[0]||''};
+assert.ok(owner.Cookie, 'Run with the local development platform sign-in mock.');
+const password='synthetic-'+randomUUID();
+const testId=randomUUID();
+async function call(path,body,{cookie='',headers={},method,...extra}={}){
+ const r=await fetch(base+'/api'+path,{method:method||(body===undefined?'GET':'POST'),headers:{Origin:origin,'CF-Connecting-IP':testId,...(body===undefined?{}:{'Content-Type':'application/json'}),...(cookie?{Cookie:cookie}:{}),...headers},...(body===undefined?{}:{body:JSON.stringify(body)}),...extra});
+ const text=await r.text();let data;try{data=JSON.parse(text)}catch{data=text}return {status:r.status,data,cookie:r.headers.get('set-cookie')?.split(';')[0]};
+}
+async function register(label){const r=await call('/auth/register',{email:`${label}-${testId}@example.invalid`,name:'Synthetic tester',organization:'Local test only',password});assert.equal(r.status,201,JSON.stringify(r));assert.ok(r.cookie);return r.cookie;}
+assert.equal((await call('/requests')).status,401);
+assert.equal((await call('/admin/requests')).status,403);
+const c1=await register('one'),c2=await register('two');
+assert.ok((await call('/me',undefined,{cookie:c1})).data.user);
+assert.equal((await call('/auth/login',{email:`one-${testId}@example.invalid`,password:'wrong-password'})).status,401);
+assert.equal((await call('/requests',{kind:'trial',useCase:'Synthetic scheduler',machine:'local-only'},{cookie:c1,headers:{Origin:'https://wrong.example'}})).status,403);
+const request=await call('/requests',{kind:'trial',useCase:'Synthetic scheduler',machine:'local-only'},{cookie:c1});assert.equal(request.status,201);
+assert.equal((await call('/requests',undefined,{cookie:c2})).data.requests.length,0);
+const id=request.data.id;
+const before=await call('/admin/requests',undefined,{headers:owner});assert.equal(before.status,200);assert.ok(before.data.requests.some(r=>r.id===id));
+assert.equal((await call(`/admin/requests/${id}/issue`,undefined,{cookie:c2,method:'POST',headers:{'Content-Type':'application/octet-stream','X-Filename':'test.dat'},body:'dummy'})).status,403);
+const bytes='SYNTHETIC LOCAL TEST FILE - NOT A REAL LICENSE';
+const issued=await call(`/admin/requests/${id}/issue`,undefined,{method:'POST',headers:{...owner,'Content-Type':'application/octet-stream','X-Filename':'test.dat'},body:bytes});assert.equal(issued.status,200,JSON.stringify(issued));
+const rows=(await call('/requests',undefined,{cookie:c1})).data.requests;
+const row=rows.find(r=>r.id===id);assert.equal(row.status,'approved');assert.ok(row.file_id);
+assert.equal((await call('/licenses/'+row.file_id,undefined,{cookie:c1})).data,bytes);
+assert.equal((await call('/licenses/'+row.file_id,undefined,{cookie:c2})).status,404);
+assert.equal((await call(`/admin/requests/${id}`,{status:'revoked',note:'Synthetic test complete'},{headers:owner})).status,200);
+assert.equal((await call('/licenses/'+row.file_id,undefined,{cookie:c1})).status,404);
+assert.equal((await call('/auth/recovery',{email:`one-${testId}@example.invalid`})).status,200);
+const recovery=(await call('/admin/requests',undefined,{headers:owner})).data.recovery.find(r=>r.email===`one-${testId}@example.invalid`);
+assert.ok(recovery);
+const reset=await call('/admin/reset',{userId:recovery.id},{headers:owner});assert.equal(reset.status,200);
+const resetToken=new URL(reset.data.url).searchParams.get('reset');
+const newPassword='new-synthetic-'+randomUUID();
+assert.equal((await call('/auth/reset',{token:resetToken,password:newPassword})).status,200);
+assert.equal((await call('/auth/reset',{token:resetToken,password:newPassword})).status,400);
+assert.equal((await call('/requests',undefined,{cookie:c1})).status,401);
+const login=await call('/auth/login',{email:`one-${testId}@example.invalid`,password:newPassword});assert.equal(login.status,200);
+assert.equal((await call('/auth/logout',{}, {cookie:login.cookie})).status,200);
+assert.equal((await call('/requests',undefined,{cookie:login.cookie})).status,401);
+console.log('PASS: registration, password login, origin rejection, owner authorization, request isolation, .dat issuance/download/revocation, one-use recovery, session invalidation, logout. Local synthetic records only.');

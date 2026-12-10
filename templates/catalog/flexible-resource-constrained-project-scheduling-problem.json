@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "flexible-resource-constrained-project-scheduling-problem",
+  "title": "Flexible Resource-Constrained Project Scheduling Problem",
+  "category": "Scheduling",
+  "reference_url": "https://www.hexaly.com/templates/flexible-resource-constrained-project-scheduling-problem",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "job, machine schedule, or activity group",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "knapsack-problem",
+  "title": "Knapsack Problem",
+  "category": "Packing",
+  "reference_url": "https://www.hexaly.com/templates/knapsack-problem",
+  "status": "reference",
+  "builder": "knapsack",
+  "scope": "Small original reference model; variant features require explicit adapter support",
+  "suggested_decomposition": "feasible packing pattern",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

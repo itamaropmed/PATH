@@ -1,0 +1,174 @@
+{
+  "$defs": {
+    "PluginSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "title": "Version",
+          "type": "string"
+        },
+        "execution": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "process",
+            "inline"
+          ],
+          "title": "Execution",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "PluginSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "time_limit_s": {
+      "default": 10,
+      "exclusiveMinimum": 0,
+      "title": "Time Limit S",
+      "type": "number"
+    },
+    "alpha": {
+      "default": 1000,
+      "exclusiveMinimum": 0,
+      "title": "Alpha",
+      "type": "integer"
+    },
+    "per_partition_limit": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Per Partition Limit"
+    },
+    "generators": {
+      "default": [
+        {
+          "name": "cpsat_lns",
+          "version": "1",
+          "execution": "auto",
+          "parameters": {}
+        }
+      ],
+      "items": {
+        "$ref": "#/$defs/PluginSpec"
+      },
+      "title": "Generators",
+      "type": "array"
+    },
+    "selector": {
+      "$ref": "#/$defs/PluginSpec",
+      "default": {
+        "name": "cpsat",
+        "version": "1",
+        "execution": "auto",
+        "parameters": {}
+      }
+    },
+    "checkpoint_interval_s": {
+      "default": 0.25,
+      "exclusiveMinimum": 0,
+      "title": "Checkpoint Interval S",
+      "type": "number"
+    },
+    "selection_fraction": {
+      "default": 0.3,
+      "exclusiveMaximum": 1,
+      "exclusiveMinimum": 0,
+      "title": "Selection Fraction",
+      "type": "number"
+    },
+    "validation_reserve_fraction": {
+      "default": 0.05,
+      "exclusiveMaximum": 0.5,
+      "minimum": 0,
+      "title": "Validation Reserve Fraction",
+      "type": "number"
+    },
+    "workers": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Workers",
+      "type": "integer"
+    },
+    "seed": {
+      "default": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "checkpoint_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Checkpoint Path"
+    },
+    "max_trace_events": {
+      "default": 10000,
+      "minimum": 1,
+      "title": "Max Trace Events",
+      "type": "integer"
+    },
+    "capture_hypergraph": {
+      "default": false,
+      "title": "Capture Hypergraph",
+      "type": "boolean"
+    },
+    "scheduler": {
+      "default": "checkpointed",
+      "enum": [
+        "checkpointed",
+        "asynchronous"
+      ],
+      "title": "Scheduler",
+      "type": "string"
+    },
+    "master_workers": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Master Workers"
+    }
+  },
+  "title": "SolveConfig",
+  "type": "object"
+}

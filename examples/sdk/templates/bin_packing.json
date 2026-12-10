@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "a",
+      "size": 2
+    },
+    {
+      "id": "b",
+      "size": 2
+    },
+    {
+      "id": "c",
+      "size": 1
+    }
+  ],
+  "bins": 2,
+  "capacity": 3
+}

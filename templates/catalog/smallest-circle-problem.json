@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "smallest-circle-problem",
+  "title": "Smallest Circle Problem",
+  "category": "Location",
+  "reference_url": "https://www.hexaly.com/templates/smallest-circle-problem",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "facility assignment/configuration",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

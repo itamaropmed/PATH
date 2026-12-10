@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "pickup-and-delivery-problem-with-time-windows-pdptw",
+  "title": "Pickup and Delivery Problem with Time Windows (PDPTW)",
+  "category": "Routing",
+  "reference_url": "https://www.hexaly.com/templates/pickup-and-delivery-problem-with-time-windows-pdptw",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "vehicle route",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

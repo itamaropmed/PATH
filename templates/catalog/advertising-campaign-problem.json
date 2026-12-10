@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "advertising-campaign-problem",
+  "title": "Advertising Campaign Problem",
+  "category": "Nonlinear",
+  "reference_url": "https://www.hexaly.com/templates/advertising-campaign-problem",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "decision-variable block",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

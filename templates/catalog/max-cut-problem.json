@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "max-cut-problem",
+  "title": "Max-Cut Problem",
+  "category": "Location",
+  "reference_url": "https://www.hexaly.com/templates/max-cut-problem",
+  "status": "reference",
+  "builder": "max_cut",
+  "scope": "Bounded finite reference; not a large-instance performance claim",
+  "suggested_decomposition": "facility assignment/configuration",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

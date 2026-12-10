@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "scope": "Isolated black-box development experiment, not PATH generation or private-state observations",
+  "raw_sha256": "71336623e7156a3dac62ea5130acee3fb0389633b6a30754b78b84ca600bb6c7",
+  "raw_bytes": 21826886,
+  "archive_sha256": "1885431b2b72b36c06b9580a0ba4d63744830021c2073d15cc0a935b2f994709",
+  "archive_file": "search-blackbox-trials-20261210.json.gz",
+  "trial_count": 32,
+  "arms": [
+    {
+      "instance": "carseq_300_8_20_78.in",
+      "arm": "continuous",
+      "scores": [
+        33,
+        34,
+        26,
+        30
+      ],
+      "median": 31.5,
+      "median_snapshot_hamming": 0.08333333333333333
+    },
+    {
+      "instance": "carseq_300_8_20_78.in",
+      "arm": "warm_same_seed",
+      "scores": [
+        30,
+        29,
+        31,
+        31
+      ],
+      "median": 30.5,
+      "median_snapshot_hamming": 0.08333333333333333
+    },
+    {
+      "instance": "carseq_300_8_20_78.in",
+      "arm": "warm_new_seed",
+      "scores": [
+        34,
+        31,
+        32,
+        34
+      ],
+      "median": 33.0,
+      "median_snapshot_hamming": 0.08333333333333333
+    },
+    {
+      "instance": "carseq_300_8_20_78.in",
+      "arm": "perturb_new_seed",
+      "scores": [
+        32,
+        31,
+        36,
+        34
+      ],
+      "median": 33.0,
+      "median_snapshot_hamming": 0.08333333333333333
+    },
+    {
+      "instance": "pb_300_09.in",
+      "arm": "continuous",
+      "scores": [
+        27,
+        29,
+        29,
+        28
+      ],
+      "median": 28.5,
+      "median_snapshot_hamming": 0.06
+    },
+    {
+      "instance": "pb_300_09.in",
+      "arm": "warm_same_seed",
+      "scores": [
+        27,
+        32,
+        25,
+        31
+      ],
+      "median": 29.0,
+      "median_snapshot_hamming": 0.06
+    },
+    {
+      "instance": "pb_300_09.in",
+      "arm": "warm_new_seed",
+      "scores": [
+        29,
+        30,
+        28,
+        29
+      ],
+      "median": 29.0,
+      "median_snapshot_hamming": 0.06
+    },
+    {
+      "instance": "pb_300_09.in",
+      "arm": "perturb_new_seed",
+      "scores": [
+        30,
+        29,
+        29,
+        29
+      ],
+      "median": 29.0,
+      "median_snapshot_hamming": 0.06
+    }
+  ]
+}

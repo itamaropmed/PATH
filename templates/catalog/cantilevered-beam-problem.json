@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "cantilevered-beam-problem",
+  "title": "Cantilevered Beam Problem",
+  "category": "Simulation",
+  "reference_url": "https://www.hexaly.com/templates/cantilevered-beam-problem",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "simulator decision block",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

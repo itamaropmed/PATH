@@ -1,0 +1,81 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "default": "1.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "family": {
+      "title": "Family",
+      "type": "string"
+    },
+    "semantics": {
+      "title": "Semantics",
+      "type": "string"
+    },
+    "search_fingerprint": {
+      "title": "Search Fingerprint",
+      "type": "string"
+    },
+    "paths_per_partition": {
+      "exclusiveMinimum": 0,
+      "title": "Paths Per Partition",
+      "type": "number"
+    },
+    "status": {
+      "default": "provisional",
+      "title": "Status",
+      "type": "string"
+    },
+    "observations": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Observations",
+      "type": "array"
+    },
+    "feature_ranges": {
+      "additionalProperties": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Feature Ranges",
+      "type": "object"
+    },
+    "python": {
+      "default": "3.14.9",
+      "title": "Python",
+      "type": "string"
+    },
+    "sdk_version": {
+      "default": "0.1.0",
+      "title": "Sdk Version",
+      "type": "string"
+    },
+    "solver_version": {
+      "default": "9.15.6755",
+      "title": "Solver Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "family",
+    "semantics",
+    "search_fingerprint",
+    "paths_per_partition"
+  ],
+  "title": "CalibrationProfile",
+  "type": "object"
+}

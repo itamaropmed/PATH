@@ -1,0 +1,708 @@
+{
+  "schema_version": "1",
+  "target": 30,
+  "total": 76,
+  "supported": 25,
+  "qualified_catalogue_wins": 0,
+  "criteria": {
+    "minimum_seeds": 5,
+    "minimum_heldout_cases": 2,
+    "speed_margin": 1.1,
+    "speed_interval": "descriptive paired bootstrap 95% lower bound; shared-host replication remains necessary"
+  },
+  "scope": "Catalogue benchmark gates on declared held-outs, not universal family superiority; coverage and individual-case wins are separate",
+  "entries": [
+    {
+      "id": "advertising-campaign-problem",
+      "title": "Advertising Campaign Problem",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "aircraft-landing-problem-2",
+      "title": "Aircraft Landing Problem",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "batch-scheduling-problem",
+      "title": "Batch Scheduling Problem",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "bin-packing-problem-bpp",
+      "title": "Bin Packing Problem (BPP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "bin-packing-problem-with-conflicts-bppc",
+      "title": "Bin Packing Problem with Conflicts (BPPC)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "branin-function",
+      "title": "Branin Function",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "cantilevered-beam-problem",
+      "title": "Cantilevered Beam Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "capacitated-arc-routing-problem-carp",
+      "title": "Capacitated Arc Routing Problem (CARP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "capacitated-facility-location-problem-cflp",
+      "title": "Capacitated Facility Location Problem (CFLP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-cvrp",
+      "title": "Capacitated Vehicle Routing Problem (CVRP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-with-time-windows-and-regular-breaks",
+      "title": "Capacitated Vehicle Routing Problem with Time Windows and Regular Breaks",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "car-sequencing",
+      "title": "Car Sequencing Problem",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "car-sequencing-problem-with-colors",
+      "title": "Car Sequencing Problem with Colors",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "clustered-vehicle-routing-cluvrp",
+      "title": "Clustered Vehicle Routing (cluVRP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "colored-bin-packing-problem-cbpp",
+      "title": "Colored Bin Packing Problem (CBPP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "constrained-pit-limit-cpit",
+      "title": "Constrained Pit Limit Problem (CPIT)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "curve-fitting-problem",
+      "title": "Curve Fitting Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "cutting-stock-problem",
+      "title": "Cutting Stock Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "dial-a-ride-problem-darp",
+      "title": "Dial-A-Ride Problem (DARP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "title": "Facility Location Problem (FLP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "supported_competitive_gate_pending",
+      "campaigns": [
+        {
+          "id": "compact-model-confirmation-20261210-v1",
+          "qualified": false,
+          "cases": [
+            {
+              "instance": "pmed15.in",
+              "role": "heldout",
+              "status": "joint_score_and_censored_speed",
+              "qualified": true,
+              "medians": {
+                "PATH native": 1730,
+                "CP-SAT": 3124,
+                "CP-SAT IR": 2447,
+                "Hexaly": 1761
+              },
+              "input_sha256": "676ab7fda8344a437895df14c84609e0490bb1ff75daf46bc2f45edb695fcb25",
+              "target": 1730,
+              "strict_joint_score_win": true,
+              "paired_score_improvement_ci_lower": {
+                "CP-SAT": 1394,
+                "CP-SAT IR": 649.6,
+                "Hexaly": 24.2
+              },
+              "median_target_time_s": {
+                "PATH native": 1.1353371120058,
+                "CP-SAT": null,
+                "CP-SAT IR": null,
+                "Hexaly": null
+              },
+              "published_reference": {
+                "instance": "pmed15.in",
+                "input_sha256": "676ab7fda8344a437895df14c84609e0490bb1ff75daf46bc2f45edb695fcb25",
+                "value": 1729,
+                "verified_mapping": true,
+                "status": "publisher_reports_optimal",
+                "source_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmedopt.txt",
+                "source_sha256": "ad5a13a266bf932a551b7fd323f8c5e831b855cdc532b092657d24ee9d0c315c",
+                "original_graph_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmed15.txt",
+                "original_graph_sha256": "18d7deeabe27d0ec9246283379ac01654b3419136d59bf0dcdc2b016d4e96724",
+                "matrix_sha256": "556208308b9f538f5e44f14fdfc958f750e1c48c0fd2122a89e5341663438e15"
+              },
+              "speed_evidence": "Both baseline target times exceed the cutoff; no exact speedup claimed"
+            },
+            {
+              "instance": "pmed5.in",
+              "role": "heldout",
+              "status": "no_joint_win",
+              "qualified": false,
+              "medians": {
+                "PATH native": 1355,
+                "CP-SAT": 1535,
+                "CP-SAT IR": 1460,
+                "Hexaly": 1355
+              },
+              "input_sha256": "a7d11a3c4564ce1da790d8f221e35e20cf08a1c4b9c971540342538f75b15f02",
+              "target": 1355,
+              "strict_joint_score_win": false,
+              "paired_score_improvement_ci_lower": {
+                "CP-SAT": 146.8,
+                "CP-SAT IR": 75,
+                "Hexaly": 0
+              },
+              "median_target_time_s": {
+                "PATH native": 0.31875837594270706,
+                "CP-SAT": null,
+                "CP-SAT IR": null,
+                "Hexaly": 0.48425778234377503
+              },
+              "published_reference": {
+                "instance": "pmed5.in",
+                "input_sha256": "a7d11a3c4564ce1da790d8f221e35e20cf08a1c4b9c971540342538f75b15f02",
+                "value": 1355,
+                "verified_mapping": true,
+                "status": "publisher_reports_optimal",
+                "source_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmedopt.txt",
+                "source_sha256": "ad5a13a266bf932a551b7fd323f8c5e831b855cdc532b092657d24ee9d0c315c",
+                "original_graph_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/pmed5.txt",
+                "original_graph_sha256": "e97fb7dca5f9cff2662746f7931f99a1ae1dc59b74d622019eaef61ff644fc2d",
+                "matrix_sha256": "a74ee4dc5cfd404c97141138e4001ca383e06b9e246ae1a300c405c34ea77e88"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flexible-job-shop-problem-fjsp",
+      "title": "Flexible Job Shop Problem (FJSP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "flexible-job-shop-problem-with-machine-changeover-times",
+      "title": "Flexible Job Shop Problem with Machine Changeover Times",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "flexible-job-shop-problem-with-setup-times-fjsp-sdst",
+      "title": "Flexible Job Shop Problem with Setup Times (FJSP-SDST)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "flexible-resource-constrained-project-scheduling-problem",
+      "title": "Flexible Resource-Constrained Project Scheduling Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "flexible-resource-constrained-project-scheduling-problem-with-states-frcpsps",
+      "title": "Flexible Resource-Constrained Project Scheduling Problem with States (FRCPSPS)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "flow-shop-problem",
+      "title": "Flow Shop Problem",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "group-seat-reservation-knapsack-problem-gsr-kp",
+      "title": "Group Seat Reservation Knapsack Problem (GSR-KP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "hosaki-function",
+      "title": "Hosaki Function",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "inventory-routing-problem-irp",
+      "title": "Inventory Routing Problem (IRP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "job-shop-scheduling-problem-jssp",
+      "title": "Job Shop Scheduling Problem (JSSP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "job-shop-scheduling-problem-with-intensity",
+      "title": "Job Shop Scheduling Problem with Intensity",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "k-means-clustering-problem-mssc",
+      "title": "K-Means Clustering Problem (MSSC)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "knapsack-problem",
+      "title": "Knapsack Problem",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "location-routing-problem-lrp",
+      "title": "Location Routing Problem (LRP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "max-cut-problem",
+      "title": "Max-Cut Problem",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "movie-shoot-scheduling-problem-2",
+      "title": "Movie Shoot Scheduling Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "multi-depot-vehicle-routing-problem-mdvrp",
+      "title": "Multi Depot Vehicle Routing Problem (MDVRP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "multi-mode-resource-constrained-project-scheduling-mrcpsp",
+      "title": "Multi-Mode Resource-Constrained Project Scheduling (MRCPSP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "multi-trip-capacitated-vehicle-routing-problem-mtcvrp",
+      "title": "Multi-Trip Capacitated Vehicle Routing Problem (MTCVRP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "open-shop-scheduling-problem-ossp",
+      "title": "Open Shop Scheduling Problem (OSSP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "optimal-bucket-problem",
+      "title": "Optimal Bucket Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "order-batching-problem",
+      "title": "Order Batching Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "order-picking-problem",
+      "title": "Order Picking Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "oven-scheduling-problem-osp",
+      "title": "Oven Scheduling Problem (OSP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "parallel-machine-scheduling-problem-pms",
+      "title": "Parallel Machine Scheduling Problem (PMS)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "pickup-and-delivery-problem-with-time-windows-pdptw",
+      "title": "Pickup and Delivery Problem with Time Windows (PDPTW)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "pooling",
+      "title": "Pooling Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "portfolio-selection-optimization-problem",
+      "title": "Portfolio Selection Optimization Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "preemptive-resource-constrained-project-scheduling-problem-prcpsp",
+      "title": "Preemptive Resource-Constrained Project Scheduling Problem (PRCPSP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "prize-collecting-vehicle-routing-problem-pcvrp",
+      "title": "Prize-Collecting Vehicle Routing Problem (PCVRP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "project-scheduling-with-production-and-consumption-of-resources",
+      "title": "Project Scheduling with Production and Consumption of Resources",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "title": "Quadratic\u00a0Assignment Problem (QAP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "resource-availability-cost-problem-racp",
+      "title": "Resource Availability Cost Problem (RACP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "resource-constrained-parallel-machine-scheduling",
+      "title": "Resource-Constrained Parallel Machine Scheduling Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "resource-constrained-project-scheduling-problem-rcpsp",
+      "title": "Resource-Constrained Project Scheduling Problem (RCPSP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "revenue-management-problem",
+      "title": "Revenue Management Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "shelf-packing-problem",
+      "title": "Shelf Packing Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "title": "Simple Assembly Line Balancing Problem (SALBP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "smallest-circle-problem",
+      "title": "Smallest Circle Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "social-golfer-problem",
+      "title": "Social Golfer Problem",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "split-delivery-vehicle-routing-sdvrp",
+      "title": "Split Delivery Vehicle Routing Problem (SDVRP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "title": "Steel Mill Slab Design Problem",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "stochastic-job-shop-scheduling-problem",
+      "title": "Stochastic Job Shop Scheduling Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "stochastic-packing-problem",
+      "title": "Stochastic Packing Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "surgery-scheduling-problem",
+      "title": "Surgery Scheduling Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "time-dependent-routing-problem-with-time-windows-tdcvrptw",
+      "title": "Time-Dependent Routing Problem with Time Windows (TDCVRPTW)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "toy",
+      "title": "Toy",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "traveling-salesman-problem-tsp",
+      "title": "Traveling Salesman Problem (TSP)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "traveling-salesman-problem-with-draft-limits-tspdl",
+      "title": "Traveling Salesman Problem with Draft Limits (TSPDL)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "truck-loading-problem",
+      "title": "Truck Loading Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "vehicle-routing-with-backhauls-vrpb",
+      "title": "Vehicle Routing Problem with Backhauls (VRPB)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "vehicle-routing-problem-with-time-windows-cvrptw",
+      "title": "Vehicle Routing Problem with Time Windows (CVRPTW)",
+      "supported": true,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "vehicle-routing-problem-with-transshipment-facilities-vrptf",
+      "title": "Vehicle Routing Problem with Transshipment Facilities (VRPTF)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "wind-farm-layout-optimization-problem-wflop",
+      "title": "Wind Farm Layout Optimization Problem (WFLOP)",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "workforce-scheduling-problem",
+      "title": "Workforce Scheduling Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    },
+    {
+      "id": "workforce-shift-scheduling-problem",
+      "title": "Workforce Shift Scheduling Problem",
+      "supported": false,
+      "qualified_win": false,
+      "status": "no_qualified_comparison",
+      "campaigns": []
+    }
+  ]
+}

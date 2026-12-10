@@ -6,3 +6,18 @@ runs/
 **/history_runs/
 !gui/example/**
 __pycache__/
+
+# SDK development
+.venv/
+.idea/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+.sdk-state/
+main.py
+
+# Native build artifacts and private solver licenses
+**/target/
+license.dat
+**/license.dat

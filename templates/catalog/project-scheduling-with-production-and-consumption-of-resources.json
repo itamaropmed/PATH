@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "project-scheduling-with-production-and-consumption-of-resources",
+  "title": "Project Scheduling with Production and Consumption of Resources",
+  "category": "Scheduling",
+  "reference_url": "https://www.hexaly.com/templates/project-scheduling-with-production-and-consumption-of-resources",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "job, machine schedule, or activity group",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

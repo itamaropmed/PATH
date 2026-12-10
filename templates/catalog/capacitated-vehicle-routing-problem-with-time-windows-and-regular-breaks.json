@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "capacitated-vehicle-routing-problem-with-time-windows-and-regular-breaks",
+  "title": "Capacitated Vehicle Routing Problem with Time Windows and Regular Breaks",
+  "category": "Routing",
+  "reference_url": "https://www.hexaly.com/templates/capacitated-vehicle-routing-problem-with-time-windows-and-regular-breaks",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "vehicle route",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

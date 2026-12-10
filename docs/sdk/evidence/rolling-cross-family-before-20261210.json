@@ -1,0 +1,60 @@
+[
+  {
+    "version": "0.2.17",
+    "instance": "pmed15.in",
+    "family": "flp",
+    "objective": 1729,
+    "elapsed_s": 4.768268582876772,
+    "native": {
+      "calls": 7,
+      "moves": 338507100,
+      "restarts": 4787,
+      "tie_updates": 23,
+      "best_native_objective": 1729,
+      "binary_sha256": "7f36c6b60a4dbbcc554e2983ff491d036d17a42e4d6842f19a1659a42ee70c20"
+    },
+    "events": [
+      {
+        "seconds": 0.24188095796853304,
+        "objective": 3124
+      },
+      {
+        "seconds": 0.45979845803231,
+        "objective": 1730
+      },
+      {
+        "seconds": 3.8972413330338895,
+        "objective": 1729
+      }
+    ]
+  },
+  {
+    "version": "0.2.17",
+    "instance": "h_8_4_8.in",
+    "family": "social",
+    "objective": 1,
+    "elapsed_s": 4.786727417027578,
+    "native": {
+      "calls": 9,
+      "moves": 65206855,
+      "restarts": 292,
+      "tie_updates": 116,
+      "best_native_objective": 1,
+      "binary_sha256": "7f36c6b60a4dbbcc554e2983ff491d036d17a42e4d6842f19a1659a42ee70c20"
+    },
+    "events": [
+      {
+        "seconds": 0.2527779589872807,
+        "objective": 336
+      },
+      {
+        "seconds": 0.47520637488923967,
+        "objective": 2
+      },
+      {
+        "seconds": 2.118056874955073,
+        "objective": 1
+      }
+    ]
+  }
+]

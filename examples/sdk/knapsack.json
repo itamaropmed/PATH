@@ -1,0 +1,4 @@
+{
+  "capacity": 5,
+  "items": [{"id": "A", "weight": 3, "value": 7}, {"id": "B", "weight": 4, "value": 8}]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "batch-scheduling-problem",
+  "title": "Batch Scheduling Problem",
+  "category": "Scheduling",
+  "reference_url": "https://www.hexaly.com/templates/batch-scheduling-problem",
+  "status": "planned",
+  "builder": null,
+  "scope": "Extension blueprint; no solver implementation claimed",
+  "suggested_decomposition": "job, machine schedule, or activity group",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ]
+}

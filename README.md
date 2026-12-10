@@ -1,3 +1,5 @@
+> **Python SDK:** see [SDK_README.md](SDK_README.md) for the new `pathopt` package, examples, APIs, tests and template coverage. Research code/results below are preserved.
+
 # PATH — Opmed rehab scheduling (Reuth, Beit Loewenstein) and public benchmarks
 
 PATH (pathway hypergraph search) applied to Opmed's production rehab scheduler (CP-SAT, `svc-algo-optimizations`)

@@ -1,0 +1,769 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-11-29",
+  "catalogue_source_snapshot": "2026-11-25",
+  "scope": "Coverage inventory, not a claim of all-template correctness or performance",
+  "native_component": "restricted-bank selector; tested on finite synthetic problems independently",
+  "templates": [
+    {
+      "id": "advertising-campaign-problem",
+      "title": "Advertising Campaign Problem",
+      "reference_url": "https://www.hexaly.com/templates/advertising-campaign-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": true,
+      "public_instance_count": 3,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "aircraft-landing-problem-2",
+      "title": "Aircraft Landing Problem",
+      "reference_url": "https://www.hexaly.com/templates/aircraft-landing-problem-2",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": true,
+      "public_instance_count": 13,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "batch-scheduling-problem",
+      "title": "Batch Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/batch-scheduling-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": true,
+      "public_instance_count": 1,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "bin-packing-problem-bpp",
+      "title": "Bin Packing Problem (BPP)",
+      "reference_url": "https://www.hexaly.com/templates/bin-packing-problem-bpp",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "bin-packing-problem-with-conflicts-bppc",
+      "title": "Bin Packing Problem with Conflicts (BPPC)",
+      "reference_url": "https://www.hexaly.com/templates/bin-packing-problem-with-conflicts-bppc",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "branin-function",
+      "title": "Branin Function",
+      "reference_url": "https://www.hexaly.com/templates/branin-function",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "cantilevered-beam-problem",
+      "title": "Cantilevered Beam Problem",
+      "reference_url": "https://www.hexaly.com/templates/cantilevered-beam-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "capacitated-arc-routing-problem-carp",
+      "title": "Capacitated Arc Routing Problem (CARP)",
+      "reference_url": "https://www.hexaly.com/templates/capacitated-arc-routing-problem-carp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "capacitated-facility-location-problem-cflp",
+      "title": "Capacitated Facility Location Problem (CFLP)",
+      "reference_url": "https://www.hexaly.com/templates/capacitated-facility-location-problem-cflp",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-cvrp",
+      "title": "Capacitated Vehicle Routing Problem (CVRP)",
+      "reference_url": "https://www.hexaly.com/templates/capacitated-vehicle-routing-problem-cvrp",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "capacitated-vehicle-routing-problem-with-time-windows-and-regular-breaks",
+      "title": "Capacitated Vehicle Routing Problem with Time Windows and Regular Breaks",
+      "reference_url": "https://www.hexaly.com/templates/capacitated-vehicle-routing-problem-with-time-windows-and-regular-breaks",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "car-sequencing",
+      "title": "Car Sequencing Problem",
+      "reference_url": "https://www.hexaly.com/templates/car-sequencing",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "car-sequencing-problem-with-colors",
+      "title": "Car Sequencing Problem with Colors",
+      "reference_url": "https://www.hexaly.com/templates/car-sequencing-problem-with-colors",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "clustered-vehicle-routing-cluvrp",
+      "title": "Clustered Vehicle Routing (cluVRP)",
+      "reference_url": "https://www.hexaly.com/templates/clustered-vehicle-routing-cluvrp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "colored-bin-packing-problem-cbpp",
+      "title": "Colored Bin Packing Problem (CBPP)",
+      "reference_url": "https://www.hexaly.com/templates/colored-bin-packing-problem-cbpp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "constrained-pit-limit-cpit",
+      "title": "Constrained Pit Limit Problem (CPIT)",
+      "reference_url": "https://www.hexaly.com/templates/constrained-pit-limit-cpit",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "curve-fitting-problem",
+      "title": "Curve Fitting Problem",
+      "reference_url": "https://www.hexaly.com/templates/curve-fitting-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "cutting-stock-problem",
+      "title": "Cutting Stock Problem",
+      "reference_url": "https://www.hexaly.com/templates/cutting-stock-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "dial-a-ride-problem-darp",
+      "title": "Dial-A-Ride Problem (DARP)",
+      "reference_url": "https://www.hexaly.com/templates/dial-a-ride-problem-darp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "title": "Facility Location Problem (FLP)",
+      "reference_url": "https://www.hexaly.com/templates/facility-location-problem-flp",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "flexible-job-shop-problem-fjsp",
+      "title": "Flexible Job Shop Problem (FJSP)",
+      "reference_url": "https://www.hexaly.com/templates/flexible-job-shop-problem-fjsp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "flexible-job-shop-problem-with-machine-changeover-times",
+      "title": "Flexible Job Shop Problem with Machine Changeover Times",
+      "reference_url": "https://www.hexaly.com/templates/flexible-job-shop-problem-with-machine-changeover-times",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "flexible-job-shop-problem-with-setup-times-fjsp-sdst",
+      "title": "Flexible Job Shop Problem with Setup Times (FJSP-SDST)",
+      "reference_url": "https://www.hexaly.com/templates/flexible-job-shop-problem-with-setup-times-fjsp-sdst",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "flexible-resource-constrained-project-scheduling-problem",
+      "title": "Flexible Resource-Constrained Project Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/flexible-resource-constrained-project-scheduling-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "flexible-resource-constrained-project-scheduling-problem-with-states-frcpsps",
+      "title": "Flexible Resource-Constrained Project Scheduling Problem with States (FRCPSPS)",
+      "reference_url": "https://www.hexaly.com/templates/flexible-resource-constrained-project-scheduling-problem-with-states-frcpsps",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "flow-shop-problem",
+      "title": "Flow Shop Problem",
+      "reference_url": "https://www.hexaly.com/templates/flow-shop-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "group-seat-reservation-knapsack-problem-gsr-kp",
+      "title": "Group Seat Reservation Knapsack Problem (GSR-KP)",
+      "reference_url": "https://www.hexaly.com/templates/group-seat-reservation-knapsack-problem-gsr-kp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "hosaki-function",
+      "title": "Hosaki Function",
+      "reference_url": "https://www.hexaly.com/templates/hosaki-function",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "inventory-routing-problem-irp",
+      "title": "Inventory Routing Problem (IRP)",
+      "reference_url": "https://www.hexaly.com/templates/inventory-routing-problem-irp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "job-shop-scheduling-problem-jssp",
+      "title": "Job Shop Scheduling Problem (JSSP)",
+      "reference_url": "https://www.hexaly.com/templates/job-shop-scheduling-problem-jssp",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "job-shop-scheduling-problem-with-intensity",
+      "title": "Job Shop Scheduling Problem with Intensity",
+      "reference_url": "https://www.hexaly.com/templates/job-shop-scheduling-problem-with-intensity",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "k-means-clustering-problem-mssc",
+      "title": "K-Means Clustering Problem (MSSC)",
+      "reference_url": "https://www.hexaly.com/templates/k-means-clustering-problem-mssc",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "knapsack-problem",
+      "title": "Knapsack Problem",
+      "reference_url": "https://www.hexaly.com/templates/knapsack-problem",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "bounded synthetic knapsack oracle; public benchmark gate pending",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "location-routing-problem-lrp",
+      "title": "Location Routing Problem (LRP)",
+      "reference_url": "https://www.hexaly.com/templates/location-routing-problem-lrp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "max-cut-problem",
+      "title": "Max-Cut Problem",
+      "reference_url": "https://www.hexaly.com/templates/max-cut-problem",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "movie-shoot-scheduling-problem-2",
+      "title": "Movie Shoot Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/movie-shoot-scheduling-problem-2",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "multi-depot-vehicle-routing-problem-mdvrp",
+      "title": "Multi Depot Vehicle Routing Problem (MDVRP)",
+      "reference_url": "https://www.hexaly.com/templates/multi-depot-vehicle-routing-problem-mdvrp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "multi-mode-resource-constrained-project-scheduling-mrcpsp",
+      "title": "Multi-Mode Resource-Constrained Project Scheduling (MRCPSP)",
+      "reference_url": "https://www.hexaly.com/templates/multi-mode-resource-constrained-project-scheduling-mrcpsp",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "multi-trip-capacitated-vehicle-routing-problem-mtcvrp",
+      "title": "Multi-Trip Capacitated Vehicle Routing Problem (MTCVRP)",
+      "reference_url": "https://www.hexaly.com/templates/multi-trip-capacitated-vehicle-routing-problem-mtcvrp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "open-shop-scheduling-problem-ossp",
+      "title": "Open Shop Scheduling Problem (OSSP)",
+      "reference_url": "https://www.hexaly.com/templates/open-shop-scheduling-problem-ossp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "optimal-bucket-problem",
+      "title": "Optimal Bucket Problem",
+      "reference_url": "https://www.hexaly.com/templates/optimal-bucket-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "order-batching-problem",
+      "title": "Order Batching Problem",
+      "reference_url": "https://www.hexaly.com/templates/order-batching-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "order-picking-problem",
+      "title": "Order Picking Problem",
+      "reference_url": "https://www.hexaly.com/templates/order-picking-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "oven-scheduling-problem-osp",
+      "title": "Oven Scheduling Problem (OSP)",
+      "reference_url": "https://www.hexaly.com/templates/oven-scheduling-problem-osp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "parallel-machine-scheduling-problem-pms",
+      "title": "Parallel Machine Scheduling Problem (PMS)",
+      "reference_url": "https://www.hexaly.com/templates/parallel-machine-scheduling-problem-pms",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "pickup-and-delivery-problem-with-time-windows-pdptw",
+      "title": "Pickup and Delivery Problem with Time Windows (PDPTW)",
+      "reference_url": "https://www.hexaly.com/templates/pickup-and-delivery-problem-with-time-windows-pdptw",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "pooling",
+      "title": "Pooling Problem",
+      "reference_url": "https://www.hexaly.com/templates/pooling",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "portfolio-selection-optimization-problem",
+      "title": "Portfolio Selection Optimization Problem",
+      "reference_url": "https://www.hexaly.com/templates/portfolio-selection-optimization-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "preemptive-resource-constrained-project-scheduling-problem-prcpsp",
+      "title": "Preemptive Resource-Constrained Project Scheduling Problem (PRCPSP)",
+      "reference_url": "https://www.hexaly.com/templates/preemptive-resource-constrained-project-scheduling-problem-prcpsp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "prize-collecting-vehicle-routing-problem-pcvrp",
+      "title": "Prize-Collecting Vehicle Routing Problem (PCVRP)",
+      "reference_url": "https://www.hexaly.com/templates/prize-collecting-vehicle-routing-problem-pcvrp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "project-scheduling-with-production-and-consumption-of-resources",
+      "title": "Project Scheduling with Production and Consumption of Resources",
+      "reference_url": "https://www.hexaly.com/templates/project-scheduling-with-production-and-consumption-of-resources",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "title": "Quadratic\u00a0Assignment Problem (QAP)",
+      "reference_url": "https://www.hexaly.com/templates/quadratic-assignment-problem-qap",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "resource-availability-cost-problem-racp",
+      "title": "Resource Availability Cost Problem (RACP)",
+      "reference_url": "https://www.hexaly.com/templates/resource-availability-cost-problem-racp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "resource-constrained-parallel-machine-scheduling",
+      "title": "Resource-Constrained Parallel Machine Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/resource-constrained-parallel-machine-scheduling",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "resource-constrained-project-scheduling-problem-rcpsp",
+      "title": "Resource-Constrained Project Scheduling Problem (RCPSP)",
+      "reference_url": "https://www.hexaly.com/templates/resource-constrained-project-scheduling-problem-rcpsp",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "revenue-management-problem",
+      "title": "Revenue Management Problem",
+      "reference_url": "https://www.hexaly.com/templates/revenue-management-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "shelf-packing-problem",
+      "title": "Shelf Packing Problem",
+      "reference_url": "https://www.hexaly.com/templates/shelf-packing-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "title": "Simple Assembly Line Balancing Problem (SALBP)",
+      "reference_url": "https://www.hexaly.com/templates/simple-assembly-line-balancing-problem-salbp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "smallest-circle-problem",
+      "title": "Smallest Circle Problem",
+      "reference_url": "https://www.hexaly.com/templates/smallest-circle-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "social-golfer-problem",
+      "title": "Social Golfer Problem",
+      "reference_url": "https://www.hexaly.com/templates/social-golfer-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "split-delivery-vehicle-routing-sdvrp",
+      "title": "Split Delivery Vehicle Routing Problem (SDVRP)",
+      "reference_url": "https://www.hexaly.com/templates/split-delivery-vehicle-routing-sdvrp",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "title": "Steel Mill Slab Design Problem",
+      "reference_url": "https://www.hexaly.com/templates/steel-mill-slab-design-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "stochastic-job-shop-scheduling-problem",
+      "title": "Stochastic Job Shop Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/stochastic-job-shop-scheduling-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "stochastic-packing-problem",
+      "title": "Stochastic Packing Problem",
+      "reference_url": "https://www.hexaly.com/templates/stochastic-packing-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "surgery-scheduling-problem",
+      "title": "Surgery Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/surgery-scheduling-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "time-dependent-routing-problem-with-time-windows-tdcvrptw",
+      "title": "Time-Dependent Routing Problem with Time Windows (TDCVRPTW)",
+      "reference_url": "https://www.hexaly.com/templates/time-dependent-routing-problem-with-time-windows-tdcvrptw",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "toy",
+      "title": "Toy",
+      "reference_url": "https://www.hexaly.com/templates/toy",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "traveling-salesman-problem-tsp",
+      "title": "Traveling Salesman Problem (TSP)",
+      "reference_url": "https://www.hexaly.com/templates/traveling-salesman-problem-tsp",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "traveling-salesman-problem-with-draft-limits-tspdl",
+      "title": "Traveling Salesman Problem with Draft Limits (TSPDL)",
+      "reference_url": "https://www.hexaly.com/templates/traveling-salesman-problem-with-draft-limits-tspdl",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "truck-loading-problem",
+      "title": "Truck Loading Problem",
+      "reference_url": "https://www.hexaly.com/templates/truck-loading-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "vehicle-routing-with-backhauls-vrpb",
+      "title": "Vehicle Routing Problem with Backhauls (VRPB)",
+      "reference_url": "https://www.hexaly.com/templates/vehicle-routing-with-backhauls-vrpb",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "vehicle-routing-problem-with-time-windows-cvrptw",
+      "title": "Vehicle Routing Problem with Time Windows (CVRPTW)",
+      "reference_url": "https://www.hexaly.com/templates/vehicle-routing-problem-with-time-windows-cvrptw",
+      "sdk_template_status": "reference",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "vehicle-routing-problem-with-transshipment-facilities-vrptf",
+      "title": "Vehicle Routing Problem with Transshipment Facilities (VRPTF)",
+      "reference_url": "https://www.hexaly.com/templates/vehicle-routing-problem-with-transshipment-facilities-vrptf",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "wind-farm-layout-optimization-problem-wflop",
+      "title": "Wind Farm Layout Optimization Problem (WFLOP)",
+      "reference_url": "https://www.hexaly.com/templates/wind-farm-layout-optimization-problem-wflop",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "workforce-scheduling-problem",
+      "title": "Workforce Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/workforce-scheduling-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    },
+    {
+      "id": "workforce-shift-scheduling-problem",
+      "title": "Workforce Shift Scheduling Problem",
+      "reference_url": "https://www.hexaly.com/templates/workforce-shift-scheduling-problem",
+      "sdk_template_status": "planned",
+      "licensed_pilot_adapter": false,
+      "public_instance_count": 0,
+      "native_domain_validation": "not established",
+      "representative_multiseed_gate": "pending"
+    }
+  ]
+}

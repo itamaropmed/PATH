@@ -1,0 +1,237 @@
+{
+  "source": "docs/sdk/evidence/cross-family-screen-20261201.json",
+  "scope": "One instance/configuration per row; positive gap means PATH trails. No class-wide claim.",
+  "rows": [
+    {
+      "instance": "Mk02.fjs",
+      "family": "Flexible job shop",
+      "direction": "minimize",
+      "state": "behind",
+      "path": 29,
+      "competitors": {
+        "CP-SAT": 27,
+        "Hexaly": 29
+      },
+      "relative_gaps": {
+        "CP-SAT": 0.07407407407407407,
+        "Hexaly": 0.0
+      },
+      "missing_comparisons": [],
+      "caveats": [
+        "PATH: seed-only fallback present",
+        "Hexaly: seed-only fallback present"
+      ]
+    },
+    {
+      "instance": "ft10.json",
+      "family": "Job shop",
+      "direction": "minimize",
+      "state": "behind",
+      "path": 938,
+      "competitors": {
+        "CP-SAT": 930,
+        "Hexaly": 954
+      },
+      "relative_gaps": {
+        "CP-SAT": 0.008602150537634409,
+        "Hexaly": -0.016771488469601678
+      },
+      "missing_comparisons": [],
+      "caveats": []
+    },
+    {
+      "instance": "csBB125_7.txt",
+      "family": "Scalar packing",
+      "direction": "minimize",
+      "state": "behind",
+      "path": 469,
+      "competitors": {
+        "CP-SAT": null,
+        "Hexaly": 468
+      },
+      "relative_gaps": {
+        "CP-SAT": null,
+        "Hexaly": 0.002136752136752137
+      },
+      "missing_comparisons": [
+        "CP-SAT"
+      ],
+      "caveats": [
+        "PATH: seed-only fallback present",
+        "CP-SAT: seed-only fallback present",
+        "Hexaly: seed-only fallback present"
+      ]
+    },
+    {
+      "instance": "5_2-000.nfb",
+      "family": "Batch scheduling",
+      "direction": "minimize",
+      "state": "tie_with_best_competitor",
+      "path": 469,
+      "competitors": {
+        "CP-SAT": 469,
+        "Hexaly": 469
+      },
+      "relative_gaps": {
+        "CP-SAT": 0.0,
+        "Hexaly": 0.0
+      },
+      "missing_comparisons": [],
+      "caveats": [
+        "PATH: seed-only fallback present",
+        "CP-SAT: seed-only fallback present",
+        "Hexaly: seed-only fallback present"
+      ]
+    },
+    {
+      "instance": "model_a2_5_first_fit.txt",
+      "family": "Vector packing",
+      "direction": "minimize",
+      "state": "tie_with_best_competitor",
+      "path": 25,
+      "competitors": {
+        "CP-SAT": 30,
+        "Hexaly": 25
+      },
+      "relative_gaps": {
+        "CP-SAT": -0.16666666666666666,
+        "Hexaly": 0.0
+      },
+      "missing_comparisons": [],
+      "caveats": [
+        "CP-SAT: seed-only fallback present"
+      ]
+    },
+    {
+      "instance": "p_cmax-n120-m3.txt",
+      "family": "Parallel machines",
+      "direction": "minimize",
+      "state": "tie_with_best_competitor",
+      "path": 38447,
+      "competitors": {
+        "CP-SAT": 38447,
+        "Hexaly": 38447
+      },
+      "relative_gaps": {
+        "CP-SAT": 0.0,
+        "Hexaly": 0.0
+      },
+      "missing_comparisons": [],
+      "caveats": [
+        "PATH: seed-only fallback present"
+      ]
+    },
+    {
+      "instance": "tai55_1.txt",
+      "family": "Open shop",
+      "direction": "minimize",
+      "state": "tie_with_best_competitor",
+      "path": 262,
+      "competitors": {
+        "CP-SAT": 262,
+        "Hexaly": 262
+      },
+      "relative_gaps": {
+        "CP-SAT": 0.0,
+        "Hexaly": 0.0
+      },
+      "missing_comparisons": [],
+      "caveats": []
+    },
+    {
+      "instance": "j3019_2.mm",
+      "family": "Multimode RCPSP",
+      "direction": "minimize",
+      "state": "tie_with_best_competitor",
+      "path": 21,
+      "competitors": {
+        "CP-SAT": 21,
+        "Hexaly": 21
+      },
+      "relative_gaps": {
+        "CP-SAT": 0.0,
+        "Hexaly": 0.0
+      },
+      "missing_comparisons": [],
+      "caveats": [
+        "PATH: seed-only fallback present",
+        "CP-SAT: seed-only fallback present",
+        "Hexaly: seed-only fallback present"
+      ]
+    },
+    {
+      "instance": "RG300_77.rcp",
+      "family": "RCPSP",
+      "direction": "minimize",
+      "state": "strictly_ahead_of_tested_competitors",
+      "path": 853,
+      "competitors": {
+        "CP-SAT": 888,
+        "Hexaly": 857
+      },
+      "relative_gaps": {
+        "CP-SAT": -0.039414414414414414,
+        "Hexaly": -0.004667444574095682
+      },
+      "missing_comparisons": [],
+      "caveats": [
+        "PATH: seed-only fallback present"
+      ]
+    },
+    {
+      "instance": "ad_campaign_50x100.txt",
+      "family": "Advertising",
+      "direction": "maximize",
+      "state": "strictly_ahead_of_tested_competitors",
+      "path": 3688.799706259469,
+      "competitors": {
+        "CP-SAT": 3544.885305330512,
+        "Hexaly": 3637.008278185174
+      },
+      "relative_gaps": {
+        "CP-SAT": -0.04059775945713963,
+        "Hexaly": -0.014240118282089419
+      },
+      "missing_comparisons": [],
+      "caveats": [
+        "CP-SAT: seed-only fallback present"
+      ]
+    },
+    {
+      "instance": "tai50_10.txt",
+      "family": "Flow shop",
+      "direction": "minimize",
+      "state": "strictly_ahead_of_tested_competitors",
+      "path": 3025,
+      "competitors": {
+        "CP-SAT": 3731,
+        "Hexaly": 3097
+      },
+      "relative_gaps": {
+        "CP-SAT": -0.18922540873760385,
+        "Hexaly": -0.023248304811107522
+      },
+      "missing_comparisons": [],
+      "caveats": [
+        "CP-SAT: seed-only fallback present"
+      ]
+    },
+    {
+      "instance": "airland9.txt",
+      "family": "Aircraft landing",
+      "direction": "minimize",
+      "state": "strictly_ahead_of_tested_competitors",
+      "path": 6761.01,
+      "competitors": {
+        "CP-SAT": 10281.55,
+        "Hexaly": 7270.13
+      },
+      "relative_gaps": {
+        "CP-SAT": -0.3424133520724015,
+        "Hexaly": -0.07002900910987835
+      },
+      "missing_comparisons": [],
+      "caveats": []
+    }
+  ]
+}

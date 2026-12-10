@@ -1,0 +1,64 @@
+[
+  {
+    "version": "0.2.18",
+    "instance": "pmed15.in",
+    "family": "flp",
+    "objective": 1729,
+    "elapsed_s": 4.770357207860798,
+    "native": {
+      "calls": 5,
+      "moves": 652194800,
+      "restarts": 9277,
+      "tie_updates": 68,
+      "best_native_objective": 1729,
+      "binary_sha256": "7bd27c027f24060a5ae332f3b7ff7defeccb97abf4d46add830117ffd9ae8425",
+      "slice_policy": "budget_fraction",
+      "slice_s": null
+    },
+    "events": [
+      {
+        "seconds": 0.23704329202882946,
+        "objective": 3124
+      },
+      {
+        "seconds": 0.45639474992640316,
+        "objective": 1730
+      },
+      {
+        "seconds": 3.9759722920134664,
+        "objective": 1729
+      }
+    ]
+  },
+  {
+    "version": "0.2.18",
+    "instance": "h_8_4_8.in",
+    "family": "social",
+    "objective": 1,
+    "elapsed_s": 4.79106679209508,
+    "native": {
+      "calls": 6,
+      "moves": 127055902,
+      "restarts": 589,
+      "tie_updates": 315,
+      "best_native_objective": 1,
+      "binary_sha256": "7bd27c027f24060a5ae332f3b7ff7defeccb97abf4d46add830117ffd9ae8425",
+      "slice_policy": "budget_fraction",
+      "slice_s": null
+    },
+    "events": [
+      {
+        "seconds": 0.17819041688926518,
+        "objective": 336
+      },
+      {
+        "seconds": 0.38370737503282726,
+        "objective": 2
+      },
+      {
+        "seconds": 1.430523624876514,
+        "objective": 1
+      }
+    ]
+  }
+]

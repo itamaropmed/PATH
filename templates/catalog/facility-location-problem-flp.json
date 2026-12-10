@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "id": "facility-location-problem-flp",
+  "title": "Facility Location Problem (FLP)",
+  "category": "Location",
+  "reference_url": "https://www.hexaly.com/templates/facility-location-problem-flp",
+  "status": "reference",
+  "builder": "facility_location",
+  "scope": "Public-data algebraic adapter with independent original-rule validation; explicit model size limits, not a performance-win claim",
+  "suggested_decomposition": "facility assignment/configuration",
+  "extension_points": [
+    "ProblemAdapter",
+    "PathGenerator",
+    "BankSelector",
+    "KPIPlugin",
+    "ConstraintPlugin"
+  ],
+  "public_reader": "pathopt.read_discrete",
+  "comparison_runner": "examples.sdk.hexaly_study.discrete_campaign"
+}

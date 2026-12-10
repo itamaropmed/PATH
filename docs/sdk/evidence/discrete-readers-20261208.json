@@ -1,0 +1,2739 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-08",
+  "sdk": "0.2.15",
+  "scope": "Reader/seed audit and fourteen selected compile checks; not all-input solve coverage or performance wins",
+  "coverage": {
+    "previous": 18,
+    "current": 25,
+    "total": 76,
+    "remaining": 51
+  },
+  "files": [
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed1.in",
+      "sha256": "97829dce3e4e3748724b5a96dcaf4e5a71619a9491ccecc975bfb9a8fac88a5d",
+      "parsed": true,
+      "seed_objective": 8322
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed10.in",
+      "sha256": "0aebbb94bd7c6e36f5bb9fde03b8490c167e455e2ca6f12b22361f3b9587d286",
+      "parsed": true,
+      "seed_objective": 2528
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed11.in",
+      "sha256": "501c5b1288cd1bd0cce6e9f4e29e2f4ca50d10df0553c5233dfc762c2bd4fd1a",
+      "parsed": true,
+      "seed_objective": 10566
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed12.in",
+      "sha256": "393dbca6e66f21ec014b3603117d2f0526bdc8ccd7bf63aa2db5bcc54de4d782",
+      "parsed": true,
+      "seed_objective": 9011
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed13.in",
+      "sha256": "c87cb792b7cde1ef4e22ec7ec2c62c96b134794b7a4db2de13bb3a99130ea8b6",
+      "parsed": true,
+      "seed_objective": 6744
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed14.in",
+      "sha256": "4bc10f1359c39838e69b694811dd90536779e32a8200324e6b681e9a279c3b2a",
+      "parsed": true,
+      "seed_objective": 4863
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed15.in",
+      "sha256": "676ab7fda8344a437895df14c84609e0490bb1ff75daf46bc2f45edb695fcb25",
+      "parsed": true,
+      "seed_objective": 3124
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed16.in",
+      "sha256": "4aa6403bc7074cd79ea88997d31a445cd82cdc7b12e2f8dcce7bd4657e0842f3",
+      "parsed": true,
+      "seed_objective": 15827
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed17.in",
+      "sha256": "cc6c2b55e5169ecaf3ebe74412234270146a6d9950c073d258ac86b84aa28db2",
+      "parsed": true,
+      "seed_objective": 9512
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed18.in",
+      "sha256": "d23d351d555643f3712bc79eeda4a2be5257fc651966745757279f4aecf91283",
+      "parsed": true,
+      "seed_objective": 7105
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed19.in",
+      "sha256": "b566b355b6287fab83450739f1cefbca6389605190440daac7eeae55a1a6cbe1",
+      "parsed": true,
+      "seed_objective": 4476
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed2.in",
+      "sha256": "d184c050c3b151c4226f81ddd40aa0f517bc6cad8ab0c9031b445f7c5a946fb0",
+      "parsed": true,
+      "seed_objective": 6718
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed20.in",
+      "sha256": "64edadb454e077b8a722d93631f4b965d67cd344c6e39d1f77883fb739034221",
+      "parsed": true,
+      "seed_objective": 3132
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed21.in",
+      "sha256": "250d25b2324330ecea83e276212e79eca6c35dc0704b666165d98c28e5a374ce",
+      "parsed": true,
+      "seed_objective": 12313
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed22.in",
+      "sha256": "adc4f6b9b80a824c8bc11ae18dae6d0aaee469d2db61bc8a5a481b8decd3fe37",
+      "parsed": true,
+      "seed_objective": 11296
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed23.in",
+      "sha256": "411b34c41cc8fe18059e52fd35de281b093733daae2a93b9a5e52a98e553ec56",
+      "parsed": true,
+      "seed_objective": 6873
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed24.in",
+      "sha256": "62b47c2716fe0fb625ddf5e8c32d7b8d4f3c51c0a0e0ba173bd39d473523415a",
+      "parsed": true,
+      "seed_objective": 4814
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed25.in",
+      "sha256": "30e27fa4844dd4230f9c1a2b490bad02cd7a5f4f98dafb8498afac5ce509a8f4",
+      "parsed": true,
+      "seed_objective": 3223
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed3.in",
+      "sha256": "4ccde28d9289d6f6e9b1217e987789e1f343a4be94fa759d05c81a973b6adc33",
+      "parsed": true,
+      "seed_objective": 8244
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed4.in",
+      "sha256": "2e4717626304c942de0bc51bd39e10096a8a62ebd9872759868e4d3406b39638",
+      "parsed": true,
+      "seed_objective": 5834
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed5.in",
+      "sha256": "a7d11a3c4564ce1da790d8f221e35e20cf08a1c4b9c971540342538f75b15f02",
+      "parsed": true,
+      "seed_objective": 2645
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed6.in",
+      "sha256": "ef7504f80e5af19371decb15abc8d732fd1d0e87a39d62ce8b3b4ea8cb38b73f",
+      "parsed": true,
+      "seed_objective": 12159
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed7.in",
+      "sha256": "d004764780a26cb35307f35f27549d96f52785dd170d8cf426aa83f0706fba9a",
+      "parsed": true,
+      "seed_objective": 7819
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed8.in",
+      "sha256": "fb7f33f79f6aa06af78e6d66cb7ed5eca234322ce5f7fd45cd615be77b1a89d4",
+      "parsed": true,
+      "seed_objective": 7159
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "file": "pmed9.in",
+      "sha256": "f3e6c6a2468e681cea3df523b10f932094f5a482830518152d03f0b0ecba716c",
+      "parsed": true,
+      "seed_objective": 4554
+    },
+    {
+      "id": "capacitated-facility-location-problem-cflp",
+      "family": "cflp",
+      "file": "cap61",
+      "sha256": "b04a0c8fbffdde7ed99b0da3393a288bef3378e5e05a820c553abdc404381cb3",
+      "parsed": true,
+      "seed_objective": 951373.425
+    },
+    {
+      "id": "capacitated-facility-location-problem-cflp",
+      "family": "cflp",
+      "file": "cap62",
+      "sha256": "a8170e8cc30a25c31c6f1c8c50ea201baa68f0e060b42493d2f37c72d31c187a",
+      "parsed": true,
+      "seed_objective": 1067595.0125
+    },
+    {
+      "id": "capacitated-facility-location-problem-cflp",
+      "family": "cflp",
+      "file": "cap63",
+      "sha256": "3256e17995ba581950abe4e96c37acf98e40fa5a158f3dcfa46bbc2abb5bc5e0",
+      "parsed": true,
+      "seed_objective": 1148294.125
+    },
+    {
+      "id": "capacitated-facility-location-problem-cflp",
+      "family": "cflp",
+      "file": "cap64",
+      "sha256": "9c41a29c7140f0d398997d0915641e855da3043c9504e64b11b6ff745e60510b",
+      "parsed": true,
+      "seed_objective": 1268934.55
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "esc32a.dat",
+      "sha256": "52185fb0f9cb61e4fdd1b6722f23a3f9a79fd91a905596696c63b254568e48d4",
+      "parsed": true,
+      "seed_objective": 368
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "esc32b.dat",
+      "sha256": "0e0b494e7af80a25c7a16dd38c51032858ef35babb0929a78b170b7f125f8220",
+      "parsed": true,
+      "seed_objective": 320
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "esc32c.dat",
+      "sha256": "6c1bc2241c85dac403eefc2854bf1ac2f0743ad2aeb75dcd6b6ef0fb3cc3662d",
+      "parsed": true,
+      "seed_objective": 866
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "esc32d.dat",
+      "sha256": "7d7fb2c141a94c08103b032a0c0017163e5cb0b7229d0100c6e8a7de83368869",
+      "parsed": true,
+      "seed_objective": 340
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "esc32e.dat",
+      "sha256": "d67e89575654700ddf894c8902bc89b4dfdd21f69554c0a5bcb2448c99f38c14",
+      "parsed": true,
+      "seed_objective": 30
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "esc32g.dat",
+      "sha256": "6454a5d29bb2b6cce2bdd044d7ea1050e8704764bcc82f360694c4580ca55436",
+      "parsed": true,
+      "seed_objective": 28
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "esc32h.dat",
+      "sha256": "758d932836e817b3b6972c4bd4b3e99729558424bb22a1c4188d4186eb1f0d65",
+      "parsed": true,
+      "seed_objective": 630
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "kra30a.dat",
+      "sha256": "edc54d8bfc77d054dcb88ca45d5d5ce0c4301bb1fdbf12d127dfabfc01009c6e",
+      "parsed": true,
+      "seed_objective": 126620
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "kra30b.dat",
+      "sha256": "e497b762f1253e0840a1c9a7d349952916b10194786e3ad358ef60bb8def2e56",
+      "parsed": true,
+      "seed_objective": 127530
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "kra32.dat",
+      "sha256": "53906e3b511ef108f360da98c3c78969ce50bc8b25c2e044dd49a44c86ccd211",
+      "parsed": true,
+      "seed_objective": 130710
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "lipa30a.dat",
+      "sha256": "c04d6028774a2fe24d911901db2cf0be18fa7ef06087b85dd00eecc4f83776a2",
+      "parsed": true,
+      "seed_objective": 13931
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "lipa30b.dat",
+      "sha256": "dc6ba6f02c6f4e0918352ed3365cf0cf0f6c5142a37fee5afe21b2097f7d9622",
+      "parsed": true,
+      "seed_objective": 151426
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "lipa40a.dat",
+      "sha256": "af7dd326e3b6037e27a0b5554c4420184262459f999cfadfd9a51118826bdc5e",
+      "parsed": true,
+      "seed_objective": 32770
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "lipa40b.dat",
+      "sha256": "da4b86feee53bc815f7b04cf84706ec469f664b08b4530c96fe2328f32eed9ff",
+      "parsed": true,
+      "seed_objective": 476581
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "lipa50a.dat",
+      "sha256": "c4691880bd5a8910a50eb521d631a5c90b58935432af0abc8bdf5a4d20fdeff4",
+      "parsed": true,
+      "seed_objective": 64142
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "lipa50b.dat",
+      "sha256": "d05f42c264866a078c9443fdaaeb8219dd5ab1e2d61d05865a03fafb8fc25125",
+      "parsed": true,
+      "seed_objective": 1210244
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "nug30.dat",
+      "sha256": "7c8e1001b1fb13e93417193707f4975c968bd2ff2d27451b8c4fccbd76645c09",
+      "parsed": true,
+      "seed_objective": 8060
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "sko42.dat",
+      "sha256": "fd3887537642630295bb6d0c24755dcdc39848202ad3065f394645beafba49d0",
+      "parsed": true,
+      "seed_objective": 20566
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "sko49.dat",
+      "sha256": "6b363fb280df946a292830a1bf8335272bb0c8462fdb8fc6928a74837b79b255",
+      "parsed": true,
+      "seed_objective": 28712
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "ste36a.dat",
+      "sha256": "0dc451cb75985a53dd7964860e58fd7ad809316a2c4758d2fe328beaceab50fa",
+      "parsed": true,
+      "seed_objective": 15672
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "ste36b.dat",
+      "sha256": "d3e953a6eb8a7794317375326c3ce56817a51c7f9002a3b9ebe7efb3848086eb",
+      "parsed": true,
+      "seed_objective": 57164
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "ste36c.dat",
+      "sha256": "9071556e17b7461d5bae15d829a2605a2969b440ea6c28d2575f3debd328a2ff",
+      "parsed": true,
+      "seed_objective": 13860386
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "tai30a.dat",
+      "sha256": "45cf69409dfbba614c4908203d47b543ce9880d6874c2d04f4b3f0740123439c",
+      "parsed": true,
+      "seed_objective": 2223712
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "tai30b.dat",
+      "sha256": "1044b3c6fc0d0aa6e435da5b8754df322d27f6587d4ec7b0952a4d1da8d90504",
+      "parsed": true,
+      "seed_objective": 1354588506
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "tai35a.dat",
+      "sha256": "78ac8afe13129e9074a1431e5358ad670d5daacfa944222b7d2f420f94679316",
+      "parsed": true,
+      "seed_objective": 2896892
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "tai35b.dat",
+      "sha256": "7082b75870365c9e313b095f13ff9d6f6b851e6063934fb4b2dcf302d4febeaf",
+      "parsed": true,
+      "seed_objective": 442359892
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "tai40a.dat",
+      "sha256": "4920f20750ebb667cec1963ce0c85b9e55538971de7237d4e370e1c80ab3b3c5",
+      "parsed": true,
+      "seed_objective": 3852726
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "tai40b.dat",
+      "sha256": "79556456114f22843af8e3ffcfd48017f1d529c23066d37635f0d56e3c025f7a",
+      "parsed": true,
+      "seed_objective": 1204324820
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "tai50a.dat",
+      "sha256": "3ff7b0cc5cbc28d0cafbc37fea4ac61d490db81bb20453757fad557ec468bf9c",
+      "parsed": true,
+      "seed_objective": 5941988
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "tai50b.dat",
+      "sha256": "4977aa11a530a0699bf0a91eb3ca1962687782fd317accdf63b054fcaf7df288",
+      "parsed": true,
+      "seed_objective": 711391293
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "tho30.dat",
+      "sha256": "270072ddc0b14bcdd1aaa31e71ba46542b28acb2b03e7cd6ed15e19e702b32c2",
+      "parsed": true,
+      "seed_objective": 206016
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "tho40.dat",
+      "sha256": "2701531cf5f9e03d5ba267f206db6ff94f354fcdd5d8e2112fc5d90571b0c73e",
+      "parsed": true,
+      "seed_objective": 345094
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "file": "wil50.dat",
+      "sha256": "ad67fae8ff5e78aadded6004e101baa252f4eeac5a786a56e353f71b07bcb2f7",
+      "parsed": true,
+      "seed_objective": 55766
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "10_93.in",
+      "sha256": "e0e6c58dffe3ee2750ec0d50bb947d54c6d4e892bbc8fae28eade1d2b5e0384d",
+      "parsed": true,
+      "seed_objective": 267
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "16_81.in",
+      "sha256": "b0dba56d42473dde75adadae177414145d498ea4e619a50a491ce1adf57bf377",
+      "parsed": true,
+      "seed_objective": 267
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "19_71.in",
+      "sha256": "b32efe1aa5bf294c232c78a685e7b282790630d3a6a7d441a301bb8d5f200d94",
+      "parsed": true,
+      "seed_objective": 270
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "21_90.in",
+      "sha256": "dc54aeda0001fce4d0ec88ac1ade492839c4888de196eba1fd65a1b01e0e7e80",
+      "parsed": true,
+      "seed_objective": 249
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "26_82.in",
+      "sha256": "b76968735169f4033276e60c1737ebf34e3808b62ccf438e126ee5939b187299",
+      "parsed": true,
+      "seed_objective": 250
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "36_92.in",
+      "sha256": "25ac503416378143827be4d6da18daf79a0792db490ddf0d314712cf0d9e986f",
+      "parsed": true,
+      "seed_objective": 262
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "41_66.in",
+      "sha256": "a8c8b98e495c305ea2c98589e95d40434e732aaef2deafdd2c0220270f0a3bca",
+      "parsed": true,
+      "seed_objective": 251
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "4_72.in",
+      "sha256": "bc2c29af9c0e018e6f59b0a24ccc1ddc065fa8f47db8a367593af1b0c27a8b10",
+      "parsed": true,
+      "seed_objective": 269
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "6_76.in",
+      "sha256": "b5d95d7321391c808981a0c6a8359e472fd68835e506604ea1b13a32af05c3da",
+      "parsed": true,
+      "seed_objective": 241
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "90_10.in",
+      "sha256": "bbf760db5c31c41f786e99527b5e1e68cd0ce408c05916d53b9ff94a482f2c66",
+      "parsed": true,
+      "seed_objective": 540
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_100_8_20_19.in",
+      "sha256": "cb3d929a64c20b4f383834674ab46c1516b572a416bcfbaf85564ab16a3347f6",
+      "parsed": true,
+      "seed_objective": 375
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_100_8_20_21.in",
+      "sha256": "42cd904060ee11c16418ccbb5cfd09796c602b99ed511045f176b5d6b4e99e52",
+      "parsed": true,
+      "seed_objective": 324
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_100_8_20_60.in",
+      "sha256": "9eeac394df7b013346d85435d539d56a2316def386d0ba7bd99bf040f7dc4b20",
+      "parsed": true,
+      "seed_objective": 348
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_100_8_20_85.in",
+      "sha256": "d44ddd1f507bf10f330b3ada61c9d281d99ee7c58b74fde6744398ed87a057a3",
+      "parsed": true,
+      "seed_objective": 301
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_100_8_20_86.in",
+      "sha256": "13efda73e2633650e2bdef0d06ebaca0ad71b0eb41ed4bf73d69fc0ba81257d3",
+      "parsed": true,
+      "seed_objective": 403
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_100_8_20_99.in",
+      "sha256": "67a7d4bcc033216547b94868472175507c9321ec0f852fe33aaddaf4a6ce0e9e",
+      "parsed": true,
+      "seed_objective": 331
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_300_8_20_08.in",
+      "sha256": "f06430d2786c63cb1bcbaf1728908d83ea991bbac827f6da146db39ac38702a8",
+      "parsed": true,
+      "seed_objective": 995
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_300_8_20_25.in",
+      "sha256": "0085c0a91df7126873b890fb9db3de6a877a4f5bd5e0cca57f751077368fdf3e",
+      "parsed": true,
+      "seed_objective": 1193
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_300_8_20_36.in",
+      "sha256": "a9c7789f56be60bf13f887769ea2fea044f52dfc07f55d9f65cc635b136b7fa3",
+      "parsed": true,
+      "seed_objective": 1085
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_300_8_20_40.in",
+      "sha256": "f1a409c54d2ca0c21b7e8a2c2641eaeabfb7c2c8cf6d99da16126e64fd2e8520",
+      "parsed": true,
+      "seed_objective": 1052
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_300_8_20_45.in",
+      "sha256": "3f00c8e8a66610189074b9f8ea4d21fa454789d3b64507be1f363c63a79ffc02",
+      "parsed": true,
+      "seed_objective": 1178
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_300_8_20_47.in",
+      "sha256": "84a10455004aa4b5c57bc68b5a278209ebc5edee045e70acc30215bacbbbb19c",
+      "parsed": true,
+      "seed_objective": 1158
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_300_8_20_78.in",
+      "sha256": "1896cbf01415f428abe5f07db4708a34e9d6e41e4965f3bf3eb2e382c51409bd",
+      "parsed": true,
+      "seed_objective": 1201
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_300_8_20_81.in",
+      "sha256": "48205dd6d34b53e544fc93989ac8430b1487fa53f67053154cfc1494eaa01682",
+      "parsed": true,
+      "seed_objective": 1264
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_500_8_20_08.in",
+      "sha256": "cfccc3301f1c4c673c3ff933eb2261dfac3b1b778e37eb8d8b74bedbccadd1ff",
+      "parsed": true,
+      "seed_objective": 1815
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_500_8_20_13.in",
+      "sha256": "0a9dec673555b37535eaece6c2461d3daf5622b825405cec3c52ee0967c6de29",
+      "parsed": true,
+      "seed_objective": 2089
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_500_8_20_27.in",
+      "sha256": "b3ae09f15bf39d8a52ed88b6eaad233b28d1014a9944a70f1106fa9086c6b079",
+      "parsed": true,
+      "seed_objective": 2412
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_500_8_20_30.in",
+      "sha256": "6082fd9462116d69d47f172cd0b3cd8dfe70064f474c8edd9436f39ebfea529d",
+      "parsed": true,
+      "seed_objective": 2200
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_500_8_20_34.in",
+      "sha256": "a558cc0c8d8c943e3151761b66a9b1bd772fb2b71c9cf8ffbe8857b9e4ed1e71",
+      "parsed": true,
+      "seed_objective": 2379
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_500_8_20_44.in",
+      "sha256": "361e387b7b662248035aec6b68d1157e5ebd40cac461c8a471e393341434a2a0",
+      "parsed": true,
+      "seed_objective": 1705
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_500_8_20_53.in",
+      "sha256": "cc41975c8d1aaa57d5c64a442024dc9f8c9648434bda6d3080d8e44b0a8c2d21",
+      "parsed": true,
+      "seed_objective": 2020
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_500_8_20_56.in",
+      "sha256": "9375c22ec3e04b8987189198eca237e37ea6e73cba7a2e5165da511d84ec2e79",
+      "parsed": true,
+      "seed_objective": 1715
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_500_8_20_65.in",
+      "sha256": "5a5d61623927bfabff77663cfdfb52b974fcf01cab4703869860a9f5fd4e2e69",
+      "parsed": true,
+      "seed_objective": 2034
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_500_8_20_74.in",
+      "sha256": "5319770503078fa87ee8cfe7570a86b51338aafe2dd8bc0625547c91e5fe8396",
+      "parsed": true,
+      "seed_objective": 1910
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_500_8_20_77.in",
+      "sha256": "4bd7390bb8f5d33a8ab743e047a2849d956b5c0bcddcaabf28e7e710523212dd",
+      "parsed": true,
+      "seed_objective": 1815
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "carseq_500_8_20_88.in",
+      "sha256": "774988a1948c1346a53985c79219ce6f451399c1a020a7d64e1b6c61ffc17d92",
+      "parsed": true,
+      "seed_objective": 1954
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_200_01.in",
+      "sha256": "c9f55ad805f256ea613a2cfbd669674ff0afc1b6d0d5cf8a08928ad843f5ae05",
+      "parsed": true,
+      "seed_objective": 614
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_200_02.in",
+      "sha256": "6c02950ab35ce765f329899afd0be8b0294e70fb2995de378413f9f3b1d4814f",
+      "parsed": true,
+      "seed_objective": 559
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_200_03.in",
+      "sha256": "a10a8e7cd5941bfe8c74ebebea93adc3485324a89cedf0ae3b9ecf6586884ebe",
+      "parsed": true,
+      "seed_objective": 626
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_200_04.in",
+      "sha256": "7ea099a54990ccd153bb340fdc1603a251276ce15c73257e1d2d81beeedddf2d",
+      "parsed": true,
+      "seed_objective": 612
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_200_05.in",
+      "sha256": "9e805348e1747012ef62b43d4b867aaf57d07ebd01d0055ba662fb2accd14f9f",
+      "parsed": true,
+      "seed_objective": 592
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_200_06.in",
+      "sha256": "9c36c63e3d51cf2c20920a9ef49eacae59a5694c144e15b9ac3b3657d8ebff29",
+      "parsed": true,
+      "seed_objective": 604
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_200_07.in",
+      "sha256": "98a70bda1ad0071a873808c5f2942020dfe35fb14d1aeeff3ebd802645d62e6e",
+      "parsed": true,
+      "seed_objective": 598
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_200_08.in",
+      "sha256": "44b0932a5f4b64c06c33ad64636bc1ae37639aeab9cb9a988b03a581eb97db0f",
+      "parsed": true,
+      "seed_objective": 587
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_200_09.in",
+      "sha256": "0eb2b4cbcd036c2881a18ab3e0c6df860719c6909861f704dce46c70ff5ffdfe",
+      "parsed": true,
+      "seed_objective": 586
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_200_10.in",
+      "sha256": "9a8b492ced9f11bba00fda12488598ba1778dbd634137ff046e375549aeee8c6",
+      "parsed": true,
+      "seed_objective": 561
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_300_01.in",
+      "sha256": "b51424725b8339ddb1a9690c0d657b835edae300c8770f30a9684406996f6409",
+      "parsed": true,
+      "seed_objective": 918
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_300_02.in",
+      "sha256": "dc3bbb76f8ad1ed12a5f424cdb70c00979a9f8ceec5911fe3badd2f925c1ba66",
+      "parsed": true,
+      "seed_objective": 943
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_300_03.in",
+      "sha256": "a52d9b36686948325d0017294687967e9c66560fba7e33b7b6c3c39f78179695",
+      "parsed": true,
+      "seed_objective": 967
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_300_04.in",
+      "sha256": "4431807eee9c7286c295274fcf1a9981199ded855d0853ae309bf68051003671",
+      "parsed": true,
+      "seed_objective": 965
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_300_05.in",
+      "sha256": "5c1003f5478cc627d0428605f1285f2cde93556b46f5e1aa6220238ce9b5028c",
+      "parsed": true,
+      "seed_objective": 1028
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_300_06.in",
+      "sha256": "ef00f37de478e1c7cba7379389f54c13df524c9e235392ef31ac2c0b3c2509d8",
+      "parsed": true,
+      "seed_objective": 958
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_300_07.in",
+      "sha256": "268fd1b2dccf2d09f0f2a862e60887ee9540d2957d451ae93ee34fc12dcb5968",
+      "parsed": true,
+      "seed_objective": 966
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_300_08.in",
+      "sha256": "dfa0354a0535448bac1850950482c48996bf43ffe8ebc84616531e1017faa7b6",
+      "parsed": true,
+      "seed_objective": 948
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_300_09.in",
+      "sha256": "6f3e5e1393722e9067bae5e3fa008cc8c1ec6120bfc4f828ab3107105898bc39",
+      "parsed": true,
+      "seed_objective": 974
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_300_10.in",
+      "sha256": "c4c9298673f59838897f1c9e08fa52d560e02961fbd72256bcbeaac3be13d211",
+      "parsed": true,
+      "seed_objective": 985
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_400_01.in",
+      "sha256": "a599406685be45643a9a36c954cb01bf8b2f37141670c7f14ff11281f8415471",
+      "parsed": true,
+      "seed_objective": 1262
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_400_02.in",
+      "sha256": "b83a217f5d5fac126fe47f268c6ec6ee7d86239974ad3edb01ea09a9d2cb5021",
+      "parsed": true,
+      "seed_objective": 1337
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_400_03.in",
+      "sha256": "222ff1912fed36b86ae4ea8435d1857bdf730da3d94c47a6eae66c3b2fc6333a",
+      "parsed": true,
+      "seed_objective": 1208
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_400_04.in",
+      "sha256": "f199e086a297ba7b095c236f372611097cd84bb11a3a7ed76cfc0c96a66d2558",
+      "parsed": true,
+      "seed_objective": 1306
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_400_05.in",
+      "sha256": "0d332c374c8a392a704256b43970fedb15b55a8cbea070877a1d27c539f73474",
+      "parsed": true,
+      "seed_objective": 1283
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_400_06.in",
+      "sha256": "9cd8a9e10cd0ec0007ada805f0bea54bb0565565c8058d9ab5becc3c29839ad7",
+      "parsed": true,
+      "seed_objective": 1270
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_400_07.in",
+      "sha256": "87234ae5d462d53916347286e4fd5c35fe4209ef0f03281f824e09caede6897d",
+      "parsed": true,
+      "seed_objective": 1289
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_400_08.in",
+      "sha256": "cd52459863adbbc213dd7633465d69fae8d6d93e797eb4a0454d2fa365baf1bf",
+      "parsed": true,
+      "seed_objective": 1300
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_400_09.in",
+      "sha256": "9ed110c978b3d44bfdf6b3223888abe6ad0a47964f17afa620b524d654698085",
+      "parsed": true,
+      "seed_objective": 1331
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "file": "pb_400_10.in",
+      "sha256": "fd3a8636a9f7db96f563214a54cdc17b8ee85547397d97549b02181804265a2d",
+      "parsed": true,
+      "seed_objective": 1237
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "family": "salbp",
+      "file": "instance_n20_1.alb",
+      "sha256": "f47d4df09b90cae0c13cfc06a1af909dd732cc0d899660c8fcbd78ba4c7b1bc5",
+      "parsed": true,
+      "seed_objective": 4
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "family": "salbp",
+      "file": "instance_n20_17.alb",
+      "sha256": "964a8c3a6aed6fd3782cfd0a6f81865d58eaef55372a8ccd944835974cc58e2b",
+      "parsed": true,
+      "seed_objective": 12
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "family": "salbp",
+      "file": "instance_n20_26.alb",
+      "sha256": "43d469c62ffc9a299adf1efb4571ff3e5498a0c43739b62bcbb3c2d299f82f25",
+      "parsed": true,
+      "seed_objective": 13
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "family": "salbp",
+      "file": "instance_n20_3.alb",
+      "sha256": "5b396fe48d963b301ead1de38e780b2be89ec1a97393643e377ec8a16e128e91",
+      "parsed": true,
+      "seed_objective": 3
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "family": "salbp",
+      "file": "instance_n20_39.alb",
+      "sha256": "547290e17feae35247b22f8fd458626b6a7444a17a20224a1c55eba0f1a1f53f",
+      "parsed": true,
+      "seed_objective": 15
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "family": "salbp",
+      "file": "instance_n20_52.alb",
+      "sha256": "c7b44e266352ab9cc85aa48b3d6a37a4fbf4097fcb5ba584e28bb1d48e4330bc",
+      "parsed": true,
+      "seed_objective": 5
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "family": "salbp",
+      "file": "instance_n20_54.alb",
+      "sha256": "b5d712a6ada8bf5fc77286ffeb10b8eb986ad0450b2dee8bbc729e3bb7a50c48",
+      "parsed": true,
+      "seed_objective": 5
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "family": "salbp",
+      "file": "instance_n20_60.alb",
+      "sha256": "c7886057e4b7326f9292e029f30f4f4f65798de3e1244f45a5b965fcbff50a92",
+      "parsed": true,
+      "seed_objective": 6
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "family": "salbp",
+      "file": "instance_n20_94.alb",
+      "sha256": "3f16c5548bf523951b4979c2cbe49ed33e21da9e5892eb74e6fa5027c49f9e13",
+      "parsed": true,
+      "seed_objective": 13
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "family": "salbp",
+      "file": "instance_n20_99.alb",
+      "sha256": "2fc8271e010e8b452f532abda2b06be5159e4be423902259da81e4918cd16c4d",
+      "parsed": true,
+      "seed_objective": 14
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "12orderproblem.in",
+      "sha256": "325b9972a21356ed8b8dd8fded14ccb23bb137a0a9350c656461cc798a3a5b8f",
+      "parsed": true,
+      "seed_objective": 78
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "13orderproblem.in",
+      "sha256": "1b69809e5829c5cd9610bcd6ef7b33030b00b1ecaa261872b54e61f6e9f9973b",
+      "parsed": true,
+      "seed_objective": 88
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "14orderproblem.in",
+      "sha256": "b5f56a855503eb6e1a099c715778576a6083c77813c340d752ebb13cde11ef3a",
+      "parsed": true,
+      "seed_objective": 92
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "28-88-111.in",
+      "sha256": "6704785c5ebe1a67e3e6739b99b23dbf1c0623a3c10b6d0977ed9d46a7bca27d",
+      "parsed": true,
+      "seed_objective": 248
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_10_0.in",
+      "sha256": "f50dbcff27f7e2069014b8c34656d4b32774b1de78964c05eced31b694b0f2ec",
+      "parsed": true,
+      "seed_objective": 416
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_10_10.in",
+      "sha256": "93d39613723d28523e84b3e080c7a6ec81698e3b675d2c30e9480c0bfe5ba97c",
+      "parsed": true,
+      "seed_objective": 364
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_10_17.in",
+      "sha256": "013310703206b6ccaa399da499e79ce92b238e57ebe51e098bfff11da19bb357",
+      "parsed": true,
+      "seed_objective": 422
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_11_0.in",
+      "sha256": "a1e99f6cb573dce78adba0a6679a9bdcb5006ea7ed990833bfd27f3502469cb3",
+      "parsed": true,
+      "seed_objective": 306
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_12_0.in",
+      "sha256": "0b0264be7377248a991643dc581b96f74dac0ce7600902651fabccef436484fa",
+      "parsed": true,
+      "seed_objective": 317
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_12_8.in",
+      "sha256": "60cdd25d29978ac3805339ada69943dab44309f4aab7d33d6142ee571b953535",
+      "parsed": true,
+      "seed_objective": 222
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_13_0.in",
+      "sha256": "033f7dbf33a2c81163320a01524a8c26a407656e62b4edfce7f24f0e2dd0dde0",
+      "parsed": true,
+      "seed_objective": 347
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_14_0.in",
+      "sha256": "ee84419ad14cea5f0d024c99fafd62e523c482419ca15ad16d2de7e845db5e7b",
+      "parsed": true,
+      "seed_objective": 191
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_15_0.in",
+      "sha256": "5993f4a0e0590badd1e690c9970100207037ca7c2272b41042cedb92f9d43a2f",
+      "parsed": true,
+      "seed_objective": 334
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_16_0.in",
+      "sha256": "100d20c73f8f1bc034c35bd1f9f75e28f591404732da9e87dd057e88ceb074d1",
+      "parsed": true,
+      "seed_objective": 257
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_17_0.in",
+      "sha256": "bf1e0a3a54d17fb6af94003d4e35b6ef036651ebf028f8f8afbeb8dcce32daa0",
+      "parsed": true,
+      "seed_objective": 308
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_18_0.in",
+      "sha256": "1b82423180c7c388c03841263f1b7da418e0d3e5bbab3b3c3a347e2372421d4b",
+      "parsed": true,
+      "seed_objective": 303
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_19_0.in",
+      "sha256": "f8d2e95885356e3d399a4113f9df557852099110582863db0bb5bde848591f9d",
+      "parsed": true,
+      "seed_objective": 241
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_20_0.in",
+      "sha256": "96606e25691a3c1c00edad1578d1b5d63090c7318d1d616aa9f4bba9e6768cff",
+      "parsed": true,
+      "seed_objective": 275
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_0.in",
+      "sha256": "92f3241831a3ea8b1617243411edd31645b1626097ceeaac25b87cd57a9df7ee",
+      "parsed": true,
+      "seed_objective": 1273
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_1.in",
+      "sha256": "df226f619b639c22629baec80897c83775d84610d2fcc229da69fe4f7e359561",
+      "parsed": true,
+      "seed_objective": 1410
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_10.in",
+      "sha256": "a8ba1ec245414f43aa03e4397a5b0ef1551a8d244f4cfe1c44cdcc1ce45ab853",
+      "parsed": true,
+      "seed_objective": 1437
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_11.in",
+      "sha256": "e2743c6799cf00a762e4c000cb004f55979a23644209fabd6474fc90a91c8190",
+      "parsed": true,
+      "seed_objective": 1702
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_12.in",
+      "sha256": "8db8ce45ba96248acb5589e3fc6a24aa0f11608942cb1e8b206b7bcd821bd4db",
+      "parsed": true,
+      "seed_objective": 1891
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_13.in",
+      "sha256": "4b995d240589c74bd67a2f8c5b91e357c260e2f3c01a54c1e521601f75883d68",
+      "parsed": true,
+      "seed_objective": 1915
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_14.in",
+      "sha256": "83d6d6eb3eebdfdc136019f4e565d26f9b9a18b0c242993a4ff51bd6ff97a623",
+      "parsed": true,
+      "seed_objective": 1747
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_15.in",
+      "sha256": "c90b696c28cdc113a153d15195017d584d91596a013a0270946cf6658f8424de",
+      "parsed": true,
+      "seed_objective": 3112
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_16.in",
+      "sha256": "b59ec7a64d960a9afd9983e923046bdc2d56093c3a7e5f9845ab7f8097dc9b4e",
+      "parsed": true,
+      "seed_objective": 1647
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_17.in",
+      "sha256": "5520d7845ac9555c40363442951b9cbf57d676af051d25a55529fb2b1fc38f42",
+      "parsed": true,
+      "seed_objective": 2779
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_18.in",
+      "sha256": "75c5cc9b0f4d0db0a3a88794636e6a99896239d79cb34fedb7e8f8a3d5a1e428",
+      "parsed": true,
+      "seed_objective": 1390
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_19.in",
+      "sha256": "4ba99a672e35fcc97b500fd25c47abbf6cf1f01f6460f96ad3c0d458bf70adda",
+      "parsed": true,
+      "seed_objective": 995
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_2.in",
+      "sha256": "9f618ecae96acce0f98c06b553e4ae280c2cc2108c4f5f643b7cb334016e9544",
+      "parsed": true,
+      "seed_objective": 2557
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_3.in",
+      "sha256": "d0270c24fe5bd7523a9d97affec14536f2547752f9a15932de91a02a6840170e",
+      "parsed": true,
+      "seed_objective": 2224
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_4.in",
+      "sha256": "f7e164677e7b1b220b9fa76436b7279b70fee401ad24e9fcf879d8579acb7c6b",
+      "parsed": true,
+      "seed_objective": 2002
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_5.in",
+      "sha256": "fd869a9075c7e06cbaa3b2010274909901f90bc9aecc2924dc34dcfc8b420db6",
+      "parsed": true,
+      "seed_objective": 2002
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_6.in",
+      "sha256": "5c8677f2c878d543fa080a85f5526d95ec7a6905b36b8c4c50f3a7acdfc81742",
+      "parsed": true,
+      "seed_objective": 1512
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_7.in",
+      "sha256": "611007e66e7ff2959ca858ca761e6a6375d099c81578f071e7a6883493e42ca3",
+      "parsed": true,
+      "seed_objective": 1132
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_8.in",
+      "sha256": "28109fa749829b9638aecdd536e68511191cab41e98238e028d4213fcb3473e2",
+      "parsed": true,
+      "seed_objective": 3667
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_2_9.in",
+      "sha256": "f5ce62c0ce065ef9fc162c3fd8982832e440be2179388b819c4dc9cafb66ab0d",
+      "parsed": true,
+      "seed_objective": 1220
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_0.in",
+      "sha256": "fdc02d1f92a9534e321e5db66e950e60293f89ce449aa6e17d8fcf9a16ceee07",
+      "parsed": true,
+      "seed_objective": 1237
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_1.in",
+      "sha256": "3a71faade2242f81e9c34dcf0e14a53396f96bddf46bf8a314d5fdc7fd4a90ac",
+      "parsed": true,
+      "seed_objective": 748
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_10.in",
+      "sha256": "7968485588a691eb19126d6e754c457e5cebcef5f887b573e5efaec8212cffc5",
+      "parsed": true,
+      "seed_objective": 636
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_11.in",
+      "sha256": "21361c6f79caac3d764dcc62ac468681f593da5638ee28383e6f34ee11fc307b",
+      "parsed": true,
+      "seed_objective": 1018
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_12.in",
+      "sha256": "c7edc542b54fe77b15072ad14c7cf9b0274a8dcc7e15f36a4bd381e65619de03",
+      "parsed": true,
+      "seed_objective": 1352
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_13.in",
+      "sha256": "13a3dbc5cc2925bba71358f1bf989a4b429ff149e602d9b7fd56d8550b1ce005",
+      "parsed": true,
+      "seed_objective": 1123
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_14.in",
+      "sha256": "f81d80ece2bc377670e214e7867054e01a16161c0a145f4754d5d38bc770c87a",
+      "parsed": true,
+      "seed_objective": 2113
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_15.in",
+      "sha256": "9a9f045ccce99276840b35e00feb72453a8e63feee238615a1a2d2fbfe055b7e",
+      "parsed": true,
+      "seed_objective": 810
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_16.in",
+      "sha256": "aa5a72785a938cdbdbde2d8411683927ac30a82d2e45dd289a2def789d1f1e50",
+      "parsed": true,
+      "seed_objective": 725
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_17.in",
+      "sha256": "cd21a8d4cf56e0a54b5e63fee145ccfd3bffa0282fdc9e75ba5c490305c3f808",
+      "parsed": true,
+      "seed_objective": 1011
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_18.in",
+      "sha256": "9e802723513f47e9a6ff9b8ec9074773ca295520ce4eb2433f61e02cc9f3a080",
+      "parsed": true,
+      "seed_objective": 976
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_19.in",
+      "sha256": "6ed8c9eccd03cea8db12b18aaebc9469ec865c53047fad2fb6fec549bf43847e",
+      "parsed": true,
+      "seed_objective": 1137
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_2.in",
+      "sha256": "22d345ae979dc107058f65b6c0ea451ff705f134955d9b126eb6da904463ac53",
+      "parsed": true,
+      "seed_objective": 1106
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_3.in",
+      "sha256": "5b2ee4db2fea387357ca8f60af7281acec5d67dcd5a68727b0ff17cf96005b73",
+      "parsed": true,
+      "seed_objective": 1114
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_4.in",
+      "sha256": "8000b756ba55e7fabc51b20943003905d889ca81ca088a5dbd7608b00ef195c9",
+      "parsed": true,
+      "seed_objective": 1364
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_5.in",
+      "sha256": "d086cc0d850137c5a857d5ecc5db51081ad05cabf1bc45df911beb90e5078510",
+      "parsed": true,
+      "seed_objective": 1336
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_6.in",
+      "sha256": "3f15371a0ad4d6a6c3272b615ea9535fac8a2de061dd051f824113f9d85eb769",
+      "parsed": true,
+      "seed_objective": 1264
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_7.in",
+      "sha256": "83dfdeccc54eb867bd2ebe7e8330abfd357c09c1a3a83bc4ac0c0182b538e426",
+      "parsed": true,
+      "seed_objective": 1374
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_8.in",
+      "sha256": "4c881d3f16b0e2009645a04e6bee95dabe2d2beb7e638a8e634e7ede08c33301",
+      "parsed": true,
+      "seed_objective": 1866
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_3_9.in",
+      "sha256": "273d3fb61b698f77e54bc008224020b6561d9a8bdae1442cb5584dbc34aee819",
+      "parsed": true,
+      "seed_objective": 2779
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_0.in",
+      "sha256": "0e6d990a5e618ac74c4bc7d78c3062b2235f939eb8b1271ed0b5b2e63f2316ad",
+      "parsed": true,
+      "seed_objective": 570
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_1.in",
+      "sha256": "4187b897fac2d2d6567a608ac212198919aa268ed39490eada1c396ff967f28b",
+      "parsed": true,
+      "seed_objective": 978
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_10.in",
+      "sha256": "d9076fd0b32354a79f4c475002944a314dbaf3a13011b10f855a825d562d9b2c",
+      "parsed": true,
+      "seed_objective": 778
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_11.in",
+      "sha256": "1d7aaf92db69fc2cab524215ea4002a2b7e1decae1d4848e0f5e37e5de19a166",
+      "parsed": true,
+      "seed_objective": 591
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_12.in",
+      "sha256": "2d71eff7b812887b11a6ddaae3f51b193417b52cb005e6fbd303653a8fc540bb",
+      "parsed": true,
+      "seed_objective": 670
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_13.in",
+      "sha256": "2b70f99bd262e331e8c7406ddf2b012e940b2fb01aec13bc78ad2ef51a072a9e",
+      "parsed": true,
+      "seed_objective": 773
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_14.in",
+      "sha256": "0bbbe6c2fb26a81e3b7526c336613887f2d8aead24c3412f9726234ba62e90a9",
+      "parsed": true,
+      "seed_objective": 849
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_15.in",
+      "sha256": "552e37adcc52da197c2fa15043e4ae829b93ec4ec231709983e515b5ad3ad829",
+      "parsed": true,
+      "seed_objective": 888
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_16.in",
+      "sha256": "f285bf32213e7b260fffe337c8d987ba41d44d850c2a7faf14ac87018cbdd641",
+      "parsed": true,
+      "seed_objective": 1521
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_17.in",
+      "sha256": "54e215e8e7ae63318da69758fb55c89770dfdd2649014028977d761d5aa76884",
+      "parsed": true,
+      "seed_objective": 934
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_18.in",
+      "sha256": "3e56bcfb3ad11891c361cab77b2d2b415b6f2eb7f726437e00e5a3c41dc44991",
+      "parsed": true,
+      "seed_objective": 912
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_19.in",
+      "sha256": "21c54b760a4a8285c7954484bf8e5671ed135a3193eff3d50c56b2ae17c1b16f",
+      "parsed": true,
+      "seed_objective": 661
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_2.in",
+      "sha256": "5cee2ac111c23a83a60cb8074d35400cf0ae87ecba47c8bbb328f84925a01e25",
+      "parsed": true,
+      "seed_objective": 1025
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_3.in",
+      "sha256": "dfc7cb9b10f6ee4b432eacdefdd5a07d9532ff00a1fb2ff50d76c7582d40bc28",
+      "parsed": true,
+      "seed_objective": 1149
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_4.in",
+      "sha256": "7cdff9813a04830b50fa052c67f56487a3ad4e128161af7c809e0d7b3cdcf766",
+      "parsed": true,
+      "seed_objective": 1306
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_5.in",
+      "sha256": "8ce3c4503ab3c696830ae13e99920780a25a8b3c98d6c73be62b147b1162061f",
+      "parsed": true,
+      "seed_objective": 852
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_6.in",
+      "sha256": "3dde5ce8da0fb40e01e9b7f3028b25b6a8184988de8b465dc52834a0d3219bdd",
+      "parsed": true,
+      "seed_objective": 1669
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_7.in",
+      "sha256": "ec1bb3ed330a744880e8b45470f84669d10b5868593102f961add5a3d8016770",
+      "parsed": true,
+      "seed_objective": 865
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_8.in",
+      "sha256": "e7659167bf14cbb92895d3335cc337a22c41e60fde96b2abccbe553909d81bf8",
+      "parsed": true,
+      "seed_objective": 837
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_4_9.in",
+      "sha256": "7057a2bde9e69d9e9f4ae956cf452e3510e40e96b293c45dab627100b344a7f9",
+      "parsed": true,
+      "seed_objective": 863
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_0.in",
+      "sha256": "3b64251e805682a4bd4a82d3f429e2fc73f1d7811fa8e81ec317de7e6504bb3f",
+      "parsed": true,
+      "seed_objective": 890
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_1.in",
+      "sha256": "ff540946d1e4d5426d81c248f378ea836e1ec1b6f0bf8dc1a198110929d88639",
+      "parsed": true,
+      "seed_objective": 598
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_10.in",
+      "sha256": "3eb83b2f910468bd22220c49d198f36bc1af2684c1d945f1b0e16c928230d325",
+      "parsed": true,
+      "seed_objective": 571
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_11.in",
+      "sha256": "251bda185489c357b9489c935b82887f2d2a52d2bb9c4061f64d8ce28b10d4b0",
+      "parsed": true,
+      "seed_objective": 698
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_12.in",
+      "sha256": "a520e4d370df8586b168b4d921fb3751a659efdae068cd5f30644675610a0dd4",
+      "parsed": true,
+      "seed_objective": 875
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_13.in",
+      "sha256": "5775b7ac639c8c2dc1f2ced26cffb467e78b700aff67666ea6e577b956fbd188",
+      "parsed": true,
+      "seed_objective": 457
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_14.in",
+      "sha256": "f895c73eb22b63215f178e8aabb681614b2e4ca202e0190a69c3bbd11697afac",
+      "parsed": true,
+      "seed_objective": 595
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_15.in",
+      "sha256": "523951ac2bc677385665737422dc0e4497323e3b189ebec5815285f0e69ece72",
+      "parsed": true,
+      "seed_objective": 731
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_16.in",
+      "sha256": "c5ee95398a21fb808b64e209b95934b34aef473f0b56676da83f612657836b33",
+      "parsed": true,
+      "seed_objective": 534
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_17.in",
+      "sha256": "7f5b7d98a65612665d3f3d7f33e93eacd5f097fedffbd574322190d7324f0225",
+      "parsed": true,
+      "seed_objective": 596
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_18.in",
+      "sha256": "2d10712f7aaf472ef2f91730cd64b2affd342155bed5885102dcc2e1dc29d018",
+      "parsed": true,
+      "seed_objective": 887
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_19.in",
+      "sha256": "317e01d3281992f65fc04d3c08091757245faf1fb7e6a982774ed1f10d8057b6",
+      "parsed": true,
+      "seed_objective": 1186
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_2.in",
+      "sha256": "adbdf6294262f78d11df7cee7a4400574e0e419dcc156400c1cd0727dcc21c0f",
+      "parsed": true,
+      "seed_objective": 628
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_3.in",
+      "sha256": "be496561410e5beb0fdd3734922100e378b88b4aa7f4b70d2778c20d3ba38cbf",
+      "parsed": true,
+      "seed_objective": 404
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_4.in",
+      "sha256": "056df529d1e6f0fd041b11eadb890486a66c509c552cf575ebdd8afbf4d757fd",
+      "parsed": true,
+      "seed_objective": 603
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_5.in",
+      "sha256": "a74c9748bfb139a5cea1d2c8766078738ccd433acc2b9e0a0103907909f24646",
+      "parsed": true,
+      "seed_objective": 487
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_6.in",
+      "sha256": "8ac480c982c0c9d09eef5cc7f1c0fd862115a521553e171df70f680a40c34394",
+      "parsed": true,
+      "seed_objective": 552
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_7.in",
+      "sha256": "885ad4ac3196ed9fb314acdc699bb4bb04b33dd8402f341b617c8889e6b88c62",
+      "parsed": true,
+      "seed_objective": 1135
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_8.in",
+      "sha256": "de259c9a69acd1e16050d9572e7b4159ee865929c07844c6c4ec8f02e56adddf",
+      "parsed": true,
+      "seed_objective": 1265
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_5_9.in",
+      "sha256": "e6db60ed3113bf8a41bfcb19ac7b9d7fb0f9ac5747038f09fa5b16ae6be45cbe",
+      "parsed": true,
+      "seed_objective": 924
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_0.in",
+      "sha256": "8c1f319345639baa5fcb47083619c7fe4d917e6b9e818b9f42fde3437930eee5",
+      "parsed": true,
+      "seed_objective": 469
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_1.in",
+      "sha256": "09040394b1842951001ae4a62e1907d54bd101edbbd3528a4776ec6b8f38ae9f",
+      "parsed": true,
+      "seed_objective": 729
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_10.in",
+      "sha256": "a5940d30a8f71b4937bccd6b455d78aab720aa1cb5505a22e240425cfc4127fb",
+      "parsed": true,
+      "seed_objective": 574
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_11.in",
+      "sha256": "6b94ada017875432192e7264f10e50bfed32a7bf0e038580734b145c4caa2335",
+      "parsed": true,
+      "seed_objective": 787
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_12.in",
+      "sha256": "d4339e6ae678fd273e4df2bed39187b5e3eb7994cec98466685f82f989103463",
+      "parsed": true,
+      "seed_objective": 489
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_13.in",
+      "sha256": "51e1d90b09d800e66253a6f9bf40796c796f93e6a89b0e12834e5cc21e142536",
+      "parsed": true,
+      "seed_objective": 473
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_14.in",
+      "sha256": "f0128aa755373a4812ed88c8cf461ccb46bf6f0b02b4ae88fce735d5168b9021",
+      "parsed": true,
+      "seed_objective": 1410
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_15.in",
+      "sha256": "a85877f3f3b35d5617ed8e86ca807d6f494c6c2f7e1caa1b5a0777d5ec3b0873",
+      "parsed": true,
+      "seed_objective": 524
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_16.in",
+      "sha256": "7f73fc345fa7b3146aa01a06a3172b39d9d6a19db6f69fa6a6068f6e412c1965",
+      "parsed": true,
+      "seed_objective": 668
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_17.in",
+      "sha256": "3713a38200cc79c95d9933bdfd06468bb95ba4d313ab5d2d09103d17758154d4",
+      "parsed": true,
+      "seed_objective": 793
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_18.in",
+      "sha256": "8eee3968fd6221c015818625983b1e5817e400974361b97e106e94126b6a8328",
+      "parsed": true,
+      "seed_objective": 613
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_19.in",
+      "sha256": "f8cb516ffb0e64f39d09f8b7ce29769883355e05f056442c59f8b5cce1b0c063",
+      "parsed": true,
+      "seed_objective": 487
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_2.in",
+      "sha256": "e2a7d64875c1a8325263793da9355bdc39d25efa962dc7e5a597ca1f3b6a3811",
+      "parsed": true,
+      "seed_objective": 908
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_3.in",
+      "sha256": "dd1312fda6550345afa0bb811284919c0f8e73a53e018a99b89b1e4806c520e5",
+      "parsed": true,
+      "seed_objective": 709
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_4.in",
+      "sha256": "2b0c3a933ae6a3afa41fd9b54753a7ba32157075372ed3f869819591e5f8add5",
+      "parsed": true,
+      "seed_objective": 726
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_5.in",
+      "sha256": "e0d77d7d0860517f6383cdf89974f498476ced46ae8117438082af0982496382",
+      "parsed": true,
+      "seed_objective": 790
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_6.in",
+      "sha256": "19f8b5a9089e8ebfbf2c8a2519239954d2547a40bf67ca2a2a95015af149d1ad",
+      "parsed": true,
+      "seed_objective": 473
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_7.in",
+      "sha256": "db5e39411a444147f51a28ac37c0640489551a79706dcee29b23f2ddda9d91cc",
+      "parsed": true,
+      "seed_objective": 824
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_8.in",
+      "sha256": "930115e01d166527ef3462554e1bad7718498cc5cfc27cb10b0f7cda385f639c",
+      "parsed": true,
+      "seed_objective": 547
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_6_9.in",
+      "sha256": "87f77439dac6a0061e61cff496cd363d085e1b033d695633915b92add7d0eb65",
+      "parsed": true,
+      "seed_objective": 648
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_0.in",
+      "sha256": "838a3e54007352171001ecf42f37e940566f72750dd5493a1af95f1244d8a95d",
+      "parsed": true,
+      "seed_objective": 423
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_1.in",
+      "sha256": "607977b8816bb87e4115cf92fd7e0cce6e9b2f2c5b260d03e1ce086c2c02b051",
+      "parsed": true,
+      "seed_objective": 744
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_10.in",
+      "sha256": "6e7a95e0dad6cfa24be658437510a73e1c827a9876249c61dbf3435c3f806ad9",
+      "parsed": true,
+      "seed_objective": 404
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_11.in",
+      "sha256": "c6603f4f59fc2dda815629110626e3db54ca80baad18d10e84245b6fdfb80d20",
+      "parsed": true,
+      "seed_objective": 595
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_12.in",
+      "sha256": "1d16432cb7642cf342dbd6fce59e2a9ed39b9025c6fe44e13af5b6bd6a9c47e1",
+      "parsed": true,
+      "seed_objective": 447
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_13.in",
+      "sha256": "ffe01e01d8521138132dfa1287199508581e88c53c9c4801bafff3615b4fed8b",
+      "parsed": true,
+      "seed_objective": 438
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_14.in",
+      "sha256": "3dd48edce09d6e8cafcb1e687f5bae47e61d591f4ea6a079dcf6d3b3d30414e6",
+      "parsed": true,
+      "seed_objective": 488
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_15.in",
+      "sha256": "5df44e55e1d0a3ae8c97abb4658e99cc98806b1c3466994b8cbcb69da88f7594",
+      "parsed": true,
+      "seed_objective": 705
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_16.in",
+      "sha256": "4367c607745c6d48e734bf79e16b3f4335e319f63510551c6a1a9c5363ae7e44",
+      "parsed": true,
+      "seed_objective": 637
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_17.in",
+      "sha256": "2bb669f7189d24828693f2fa06d4bdf05a8cbac58a57187d0d45bdf152a90f39",
+      "parsed": true,
+      "seed_objective": 606
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_18.in",
+      "sha256": "c6bba04e0cf3fe098471e65555b67cc3713870c568fd3f5727d627ce7d9a3147",
+      "parsed": true,
+      "seed_objective": 596
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_19.in",
+      "sha256": "4054b07bcea407dd6fa64900e71f097319708297106ac4323b2ca17b5f8e8bb6",
+      "parsed": true,
+      "seed_objective": 1669
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_2.in",
+      "sha256": "e7177061bd9373aeb105b0d01e2e0ad970a726b913716bc2559d9d53830b9ba1",
+      "parsed": true,
+      "seed_objective": 688
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_3.in",
+      "sha256": "ddf4cce3d8c3c1f7f5f11e01f60397165fe96498b36e8a8ff7622a1beba8e8d0",
+      "parsed": true,
+      "seed_objective": 793
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_4.in",
+      "sha256": "6fc8e9f6c859f73994bbed89fc78075b8ebe57609cca6e5683c2e6c3a0e96ecc",
+      "parsed": true,
+      "seed_objective": 627
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_5.in",
+      "sha256": "f2eef719acc642d0b5836fefe3ff873ba3acc908b469ac0c55a51bee290a3e8b",
+      "parsed": true,
+      "seed_objective": 372
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_6.in",
+      "sha256": "098497e43ebb587786d0162f5f36f3cb8245178851fa5585348d362f3bef3c8d",
+      "parsed": true,
+      "seed_objective": 814
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_7.in",
+      "sha256": "377242b2da0b6b3a51568ed6bd73fa507c9eec1d1bfd289b7321df2c58c0ce2b",
+      "parsed": true,
+      "seed_objective": 1157
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_8.in",
+      "sha256": "5eca1c04a84b758a8ce171f0d5d6ff5801c780c97962214130a40b55d3a06af0",
+      "parsed": true,
+      "seed_objective": 920
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_7_9.in",
+      "sha256": "d16842786ecf2ec2b475b3b5bcf08b2771efcedd250bead7f99c4e1582d219e8",
+      "parsed": true,
+      "seed_objective": 417
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_8_0.in",
+      "sha256": "07094814e0cd8897bb0dba989998565aa7d98486714f8fa7fc883f2792e7964b",
+      "parsed": true,
+      "seed_objective": 405
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_8_13.in",
+      "sha256": "039f5da534f5333bc5c2f28982ad2821bef6599f10d7b243e46f37fa8bf88738",
+      "parsed": true,
+      "seed_objective": 307
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_9_0.in",
+      "sha256": "1c05de523f882b9f6f29b2de562b20306d0381a67262108d07a30d9917b563af",
+      "parsed": true,
+      "seed_objective": 422
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "file": "bench_9_12.in",
+      "sha256": "d6e6e2b66375956274b9b1f06b50da54f4957f8abd20f04cdc8e39f93d6ae5be",
+      "parsed": true,
+      "seed_objective": 299
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_10_10_3.in",
+      "sha256": "c694ce2f0d305d32aa12764393a4eb92c5246c5d65bb6c95817140c37c46fb0b",
+      "parsed": true,
+      "seed_objective": 900
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_10_4_9.in",
+      "sha256": "f9e9d5e696036de886a0e6e12b6124d9f58b2435a016c671c3f4d705b03b505e",
+      "parsed": true,
+      "seed_objective": 480
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_10_5_7.in",
+      "sha256": "413ad82e30bb7e71fbfa2b1514ecb3013a1710854f0331293d09e11b8d16f47b",
+      "parsed": true,
+      "seed_objective": 600
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_10_6_6.in",
+      "sha256": "73e092bf0d3a49ac8cffdb9ef72b9e894d135c9d0c2d1b0ae30675087e58ef3f",
+      "parsed": true,
+      "seed_objective": 750
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_10_7_5.in",
+      "sha256": "9514cf15550bf0af4beeebe790b1950444c02bdc46319ca62399516595d84d69",
+      "parsed": true,
+      "seed_objective": 840
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_10_8_4.in",
+      "sha256": "400038cdca73bfabe9120c3bc75422cfc3bda03c480c483d57d0b6f0eeaa4ed5",
+      "parsed": true,
+      "seed_objective": 840
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_10_9_3.in",
+      "sha256": "2ca865631464aad58c8921242b4f75013ceeda297e5a22fc803899c6b2c4ec0c",
+      "parsed": true,
+      "seed_objective": 720
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_4_3_3.in",
+      "sha256": "1d6f5c76ca2b5328df3d81d46bd7bcb31a64c96870cab158edcb5e10aca1c6aa",
+      "parsed": true,
+      "seed_objective": 24
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_6_6_3.in",
+      "sha256": "de0583329c553358fab23ef4658e761b2c4d2e9305b649dc870930d13e82d60c",
+      "parsed": true,
+      "seed_objective": 180
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_7_5_5.in",
+      "sha256": "f57ea920ac77eb234e10464d11178edd9e731a5514a772ed0d111cc7cbab7017",
+      "parsed": true,
+      "seed_objective": 280
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_7_6_4.in",
+      "sha256": "393175cc8b0afae5f12fd45e66fda5527eee593cf2879e3ac30561a5a1b19a75",
+      "parsed": true,
+      "seed_objective": 315
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_7_7_3.in",
+      "sha256": "2947e7c70eba0c88df31197a055634dfdb2d399fc2bae4d4b817b47141f25bcf",
+      "parsed": true,
+      "seed_objective": 294
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_8_3_10.in",
+      "sha256": "ef2c4f118353e78ad43560bc4fca72aba976bbf40be522e499be305bbc87adb8",
+      "parsed": true,
+      "seed_objective": 216
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_8_5_6.in",
+      "sha256": "9dfedcbb72505bd75727a8b80a66f12ed69f9a919bfe0611cb58bd9b629e96e1",
+      "parsed": true,
+      "seed_objective": 400
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_8_7_4.in",
+      "sha256": "ad9c2d582da5a9ad9fe21a3d7cff293408c9a56ff6659c1527467d5cefb66ae2",
+      "parsed": true,
+      "seed_objective": 504
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_9_3_11.in",
+      "sha256": "2ff05d89e002a6761e343a352e6c22f48d38d6e44938c5af9779ce1eba574425",
+      "parsed": true,
+      "seed_objective": 270
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_9_4_8.in",
+      "sha256": "ae17d102db0adf944e98e640e438c32de75659c6720b7561c21e45c294bdf88e",
+      "parsed": true,
+      "seed_objective": 378
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_9_5_6.in",
+      "sha256": "e4d8c45ce910c03a34c4eee7c302f7d1f5f135168f1b1ddb68ba758defab03ec",
+      "parsed": true,
+      "seed_objective": 450
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_9_6_5.in",
+      "sha256": "2cb503fd8d3e9f4c2206c7788bef31636e8e8b2ff6176ed379ebbb8633c7de22",
+      "parsed": true,
+      "seed_objective": 540
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_9_7_4.in",
+      "sha256": "4686c52810ef4e222d8cb028983762cb7dec728121db6f7d0cf47a68cca6c0dc",
+      "parsed": true,
+      "seed_objective": 567
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_9_8_3.in",
+      "sha256": "17e0cf5e687824464ecf9a71dd8d3046d6dea6fadafac70f13570979319a9263",
+      "parsed": true,
+      "seed_objective": 504
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "c_9_9_3.in",
+      "sha256": "514246546073faa032b83646038d1582975bd0bea7830ce31d00622ff240e875",
+      "parsed": true,
+      "seed_objective": 648
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "h_10_3_13.in",
+      "sha256": "f23bf5912e04d026a5528ab198193c1439e86404eac7c89b55d589a0ceb88931",
+      "parsed": true,
+      "seed_objective": 360
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "h_6_3_8.in",
+      "sha256": "df9ccafa16ce65854df8a034baf633b632353527433105c16bf8b8a4d6d4a011",
+      "parsed": true,
+      "seed_objective": 126
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "h_6_4_6.in",
+      "sha256": "c3b40e5c0b346ff7588686834e4c2ca808b8d5ef6e31d96f03980ed56481378a",
+      "parsed": true,
+      "seed_objective": 180
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "h_6_5_6.in",
+      "sha256": "bd456e4792dc61a9532ce12d8788ebc0e627dbb305e407ece3fe34a94e071327",
+      "parsed": true,
+      "seed_objective": 300
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "h_7_3_9.in",
+      "sha256": "2ff05eaf37e12f5936ec741fac1e5703219f4540f667cc6f7024afdc50615cca",
+      "parsed": true,
+      "seed_objective": 168
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "h_7_4_7.in",
+      "sha256": "271126839a77369dab1a33fb99aede0740fe104b9b8932f1bc4133de77086cdc",
+      "parsed": true,
+      "seed_objective": 252
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "h_8_4_8.in",
+      "sha256": "260e1a1beed63211755b9e49830aad4ff7266dba706f73522282034d094c3e51",
+      "parsed": true,
+      "seed_objective": 336
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "h_8_6_5.in",
+      "sha256": "8d6fa7821743817f1e4cb3ebad897640a17e50ef4a9f9dab60afeff323db6896",
+      "parsed": true,
+      "seed_objective": 480
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "h_8_8_4.in",
+      "sha256": "f31e2df464699450286d6990caf7e4119ce51e06628d266d13f419d743b73f00",
+      "parsed": true,
+      "seed_objective": 672
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "n_10_5_8.in",
+      "sha256": "76a1847932868df0b705148bd5fe760539e637b0bab95820424dba92a37e9e7f",
+      "parsed": true,
+      "seed_objective": 700
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "n_10_9_4.in",
+      "sha256": "4b601528e2892fb33c0ba2b653eb87f94e033319ec7167c7d680c123562fe9cc",
+      "parsed": true,
+      "seed_objective": 1080
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "n_9_4_9.in",
+      "sha256": "3f8e31e9c78a8d1f40831701f162a49d07cfd7dbe822d452111a047415f036dd",
+      "parsed": true,
+      "seed_objective": 432
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "n_9_5_7.in",
+      "sha256": "99683af119112b8b65d9f834c69926c942f134d737ff1cb0abe382e1a8e52a5b",
+      "parsed": true,
+      "seed_objective": 540
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "n_9_6_6.in",
+      "sha256": "710a2364e2bf1f36512095401fdf8df51caf9538ee5b3a2eac31f31e463651d1",
+      "parsed": true,
+      "seed_objective": 675
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "n_9_7_5.in",
+      "sha256": "11ba8b8bb76fc437cf3a6ef13ff00bcce6f9e5f8eea01b7018f505a1d35d594e",
+      "parsed": true,
+      "seed_objective": 756
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "file": "n_9_8_4.in",
+      "sha256": "7c0313627f9c3486c0013bb31a6c699e2f2e41eb2f119bcdcb4b827a7c8ac82c",
+      "parsed": true,
+      "seed_objective": 756
+    }
+  ],
+  "selected": [
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "path": "data/facility-location-problem-flp/pmed1.in"
+    },
+    {
+      "id": "facility-location-problem-flp",
+      "family": "flp",
+      "path": "data/facility-location-problem-flp/pmed2.in"
+    },
+    {
+      "id": "capacitated-facility-location-problem-cflp",
+      "family": "cflp",
+      "path": "data/capacitated-facility-location-problem-cflp/cap61"
+    },
+    {
+      "id": "capacitated-facility-location-problem-cflp",
+      "family": "cflp",
+      "path": "data/capacitated-facility-location-problem-cflp/cap62"
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "path": "data/quadratic-assignment-problem-qap/esc32e.dat"
+    },
+    {
+      "id": "quadratic-assignment-problem-qap",
+      "family": "qap",
+      "path": "data/quadratic-assignment-problem-qap/esc32g.dat"
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "path": "data/car-sequencing/41_66.in"
+    },
+    {
+      "id": "car-sequencing",
+      "family": "car",
+      "path": "data/car-sequencing/carseq_100_8_20_19.in"
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "family": "salbp",
+      "path": "data/simple-assembly-line-balancing-problem-salbp/instance_n20_1.alb"
+    },
+    {
+      "id": "simple-assembly-line-balancing-problem-salbp",
+      "family": "salbp",
+      "path": "data/simple-assembly-line-balancing-problem-salbp/instance_n20_17.alb"
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "path": "data/steel-mill-slab-design-problem/12orderproblem.in"
+    },
+    {
+      "id": "steel-mill-slab-design-problem",
+      "family": "steel",
+      "path": "data/steel-mill-slab-design-problem/13orderproblem.in"
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "path": "data/social-golfer-problem/c_4_3_3.in"
+    },
+    {
+      "id": "social-golfer-problem",
+      "family": "social",
+      "path": "data/social-golfer-problem/h_6_3_8.in"
+    }
+  ],
+  "preflight": [
+    {
+      "family": "flp",
+      "file": "pmed1.in",
+      "model_variables": 100,
+      "seed_objective": 8322.0,
+      "preflight_seconds": 0.37670666608028114
+    },
+    {
+      "family": "flp",
+      "file": "pmed2.in",
+      "model_variables": 100,
+      "seed_objective": 6718.0,
+      "preflight_seconds": 0.3888021670281887
+    },
+    {
+      "family": "cflp",
+      "file": "cap61",
+      "model_variables": 800,
+      "seed_objective": 951373.425,
+      "preflight_seconds": 0.04090762510895729
+    },
+    {
+      "family": "cflp",
+      "file": "cap62",
+      "model_variables": 800,
+      "seed_objective": 1067595.0125,
+      "preflight_seconds": 0.03371045785024762
+    },
+    {
+      "family": "qap",
+      "file": "esc32e.dat",
+      "model_variables": 32,
+      "seed_objective": 30.0,
+      "preflight_seconds": 0.005914249923080206
+    },
+    {
+      "family": "qap",
+      "file": "esc32g.dat",
+      "model_variables": 32,
+      "seed_objective": 28.0,
+      "preflight_seconds": 0.006905250018462539
+    },
+    {
+      "family": "car",
+      "file": "41_66.in",
+      "model_variables": 100,
+      "seed_objective": 251.0,
+      "preflight_seconds": 0.06855358392931521
+    },
+    {
+      "family": "car",
+      "file": "carseq_100_8_20_19.in",
+      "model_variables": 100,
+      "seed_objective": 375.0,
+      "preflight_seconds": 0.09268791601061821
+    },
+    {
+      "family": "salbp",
+      "file": "instance_n20_1.alb",
+      "model_variables": 400,
+      "seed_objective": 4.0,
+      "preflight_seconds": 0.015272082993760705
+    },
+    {
+      "family": "salbp",
+      "file": "instance_n20_17.alb",
+      "model_variables": 400,
+      "seed_objective": 12.0,
+      "preflight_seconds": 0.01651516603305936
+    },
+    {
+      "family": "steel",
+      "file": "12orderproblem.in",
+      "model_variables": 156,
+      "seed_objective": 78.0,
+      "preflight_seconds": 0.005082957912236452
+    },
+    {
+      "family": "steel",
+      "file": "13orderproblem.in",
+      "model_variables": 182,
+      "seed_objective": 88.0,
+      "preflight_seconds": 0.005441334098577499
+    },
+    {
+      "family": "social",
+      "file": "c_4_3_3.in",
+      "model_variables": 36,
+      "seed_objective": 24.0,
+      "preflight_seconds": 0.011787042021751404
+    },
+    {
+      "family": "social",
+      "file": "h_6_3_8.in",
+      "model_variables": 144,
+      "seed_objective": 126.0,
+      "preflight_seconds": 0.06878420780412853
+    }
+  ],
+  "archive_sha256": {
+    "capacitated-facility-location-problem-cflp": "3682bf0bd8fad8525f13586d2c4dfa177a76bfa06da3656eff9ddba7f594015b",
+    "car-sequencing": "f6a343e0b9184d664f36243c280306d4e8508df2f00db2891a0d24e51b139fcb",
+    "facility-location-problem-flp": "66e485c144ed683e72387f6c23f6fad77bdd96f2b2190b5c3395f73ba9d635c7",
+    "quadratic-assignment-problem-qap": "26e2a35fd475358e5927842fa615360cce365af6504eb90848c0055b2a303d93",
+    "simple-assembly-line-balancing-problem-salbp": "159ccde5a5fd14bcac0eee8e83d90a0ffc52da4b8d3059bb1514f1fbb720f63c",
+    "social-golfer-problem": "9a8405345a58097b837ccf514d612cd100e45d0f5df4d4ba525a20d316c36bf3",
+    "steel-mill-slab-design-problem": "40ece6742c7a7219b2750c5a510034015a3768c050fa25076251bf05f3645278"
+  }
+}

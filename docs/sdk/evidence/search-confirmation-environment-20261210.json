@@ -1,0 +1,20 @@
+{
+  "host": "energy1",
+  "cpu_count": 256,
+  "load_before": [
+    132.28,
+    128.58,
+    176.92
+  ],
+  "workers": 4,
+  "expected_trials": 60,
+  "binary_sha256": "5dc06c53566ff8c5ce4293282c888373996050cccdde166b01f7c584c5e68843",
+  "scope": "Frozen prospective default versus opt-in continuation/algebraic and isolated comparators; shared-host timing",
+  "command": [
+    "/home/math/zarniti/studies/path_scheduling_upgrade_20261129/.venv/bin/python",
+    "-m",
+    "examples.sdk.hexaly_study.discrete_campaign",
+    "/home/math/zarniti/studies/path_behavior_20261210/confirmation/manifest.json",
+    "/home/math/zarniti/studies/path_behavior_20261210/confirmation/results.json"
+  ]
+}
