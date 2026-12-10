@@ -104,8 +104,10 @@ of five seeds at five seconds with four workers; smaller is better.
 * **pmed5:** PATH and Hexaly reach the published optimum 1355 in all five seeds. Median first validated
   optimum observations are 0.319 seconds for PATH and 0.484 seconds for Hexaly. PATH beats both CP-SAT
   cutoff scores. This is a mixed comparison (strict score against CP-SAT, equal optimum against Hexaly).
-  The existing predeclared gate requires either strict score against every comparator or all methods
-  reaching the same optimum; consequently it does **not** qualify this case. Median timing alone must
+  PATH is faster than Hexaly in four of five seeds, but slower in one. The descriptive paired-bootstrap
+  95% lower speed-ratio bound is 0.906, below the required 1.10; the data do not establish a consistent
+  equal-optimum speed win. The existing predeclared gate also requires either strict score against every
+  comparator or all methods reaching the same optimum; consequently it does **not** qualify this case. Median timing alone must
   not be relabeled a predeclared joint win. A future mixed-outcome protocol must be frozen before new
   confirmation data, rather than changed retrospectively to raise the count.
 
@@ -133,3 +135,5 @@ editable checkout and passes a compact-expression solve. Wheel SHA-256: `4b2e543
 Next work should preserve and infer useful structure for additional operators, add bounded persistent
 search state, and improve generic repair neighborhoods with independent original-rule checks. The
 compact operator does not close service deployment/tenant isolation or private BL/Reuth parity gates.
+
+Both GitHub workflows pass for code commit `98ebd55`: **642 Python tests (17 licensed opt-in skips), 42 Rust tests (one manual profile ignored)**, lint, format, Clippy, examples and installation checks. [Push CI](https://github.com/itamaropmed/PATH/actions/runs/48512858498), [PR CI](https://github.com/itamaropmed/PATH/actions/runs/48512850280). [Timing variability audit](evidence/compact-model-timing-20261210.json). The final follow-up changes documentation/evidence only.

@@ -382,3 +382,5 @@ The final screen explicitly disables CP-SAT presolve for both CP methods after o
 ## 0.2.17 compact models
 
 The full local suite passes 641 tests with 17 licensed skips, followed by six passing focused tests including one added checkpoint-compatibility case. All 50 fresh server trials pass independent original-input replay, SHA matching and cutoff-trace verification. The separately imported wheel passes a selected-cost solve. Rust is unchanged. See [results, scope and verification](compact-models.md).
+
+Final code commit `98ebd55` passes both GitHub workflows: **642 Python tests, 17 licensed opt-in skips; 42 Rust tests, one manual profile ignored**, plus lint, formatting, Clippy, examples and wheel installation. [Push CI](https://github.com/itamaropmed/PATH/actions/runs/48512858498), [PR CI](https://github.com/itamaropmed/PATH/actions/runs/48512850280). The pmed5 median timing advantage does not pass the paired speed-confidence gate; all per-seed times and that uncertainty are retained in the report.
