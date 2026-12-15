@@ -16,6 +16,7 @@ The repository copy of this folder holds code, docs and a fully synthetic exampl
 | `docs/03_rules.md` | Every rule: hard/soft, how the input sets it, whether this run has it | yes |
 | `docs/04_baseline.md` | The production engine, its lexicographic objectives, how to reproduce and score | yes |
 | `docs/05_path_plan.md` | PATH model: blocks, paths, hyperedges, generators, comparison protocol | yes |
+| `docs/06_notion.md` | What the Notion requirement pages add (read in the Notion app) | yes |
 | `tools/prod_run.py` | Production engine on a Gen2 input, with time / seed / threads, objective vector and progress trace | yes |
 | `tools/prod_score.py` | Score any Gen2 schedule with the production objective vector, without searching | yes |
 | `tools/validate.py` | Independent hard-rule check and coverage, no Hexaly needed | yes |
