@@ -28,6 +28,10 @@ bl/                    Beit Loewenstein study (Nov 2026)
   docker/              Dockerfile + exact uv.lock pins of production main dbf902e
   results/             per-run tables (no patient data): energy1 = production CP-SAT 16-256 cores and PATH-BL
                        16-core seeds; energy2 = PATH-BL 64-core runs
+mayo_staffing/         Mayo Clinic CT staffing study (Dec 2026): production staff-rostering engine (Hexaly) baseline,
+                       docs 01-05 (sources, problem, rules, baseline, PATH plan), tools/ prod_run.py, prod_score.py
+                       (production objective vector for any schedule), validate.py, make_synthetic.py; synthetic
+                       example only, no staff data
 benchmarks_psplib_mmlib/  PATH vs Hartmann GA, CP-SAT, Chuffed, SA, GNN, priority rules on PSPLIB J30-J120 and
                        MMLIB50/100: code, configs, models, reference optima/BKS, results, all runs (README.md inside)
 benchmarks_vrptw/      PATH vs PyVRP-HGS, PyVRP-ILS, SA, CP-SAT, OR-Tools, GNN, Solomon I1 on Solomon + GH200-GH1000
