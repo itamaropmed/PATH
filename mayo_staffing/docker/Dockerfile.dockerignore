@@ -1,0 +1,6 @@
+data
+runs
+code/yharel-poc
+code/svc-algo-optimizations/.git
+code/*.bundle
+**/__pycache__
