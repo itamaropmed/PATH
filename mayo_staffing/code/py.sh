@@ -10,4 +10,4 @@ exec docker run --rm --user "$(id -u):$(id -g)" --cpus "$CPUS" \
   -v "$LICENSE:/opt/hexaly_15_0/license.dat:ro" \
   -v "$STUDY:/study" -w /study \
   -e HEXALY_PERMIT_DIRECTORY=/tmp/hexaly_permits \
-  "$IMAGE" python "$@"
+  "$IMAGE" sh -c 'umask 077 && exec python "$@"' sh "$@"

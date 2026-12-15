@@ -35,3 +35,4 @@ COPY code/svc-algo-optimizations/shared ./shared
 COPY code/svc-algo-optimizations/utils ./utils
 COPY code/svc-algo-optimizations/otel ./otel
 COPY code/svc-algo-optimizations/bi_observability ./bi_observability
+RUN chmod -R a+rX /app /opt/hexaly_15_0 /tmp/prometheus_multiproc && chmod a+w /tmp/prometheus_multiproc

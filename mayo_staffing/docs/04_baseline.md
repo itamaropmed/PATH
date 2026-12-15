@@ -40,9 +40,21 @@ python3 tools/validate.py --input data/raw/ukg_poc_input_24w.json --schedule run
 - `prod_run.py` writes `output.json` (Gen2), `result.json` (status, wall time, KPIs, the full objective vector),
   `progress.jsonl` (objective vector every 5 s) and `objective_names.json`.
 - `prod_score.py` rebuilds the same model, loads a schedule as the current solution and evaluates it with
-  `iteration_limit=0`, the constraint-checker mode that find-provider uses. It gives the production objective
-  vector for any schedule, from production or from PATH, so both are ranked by the same lexicographic order.
-- **Check:** `prod_score` on a run's own `output.json` must reproduce that run's `result.json` objective.
+`iteration_limit=0` (the constraint-checker mode find-provider uses): it gives the production objective vector for
+any schedule (production or PATH) and lists broken hard-constraint families, so both are ranked by the same
+lexicographic order. Verified on `runs/prod/t30-s0`: 557 of 558 objective terms equal the solver's own values. The
+exception is `preferences`, which depends on auxiliary relation-satisfaction booleans that the evaluation leaves at
+their default (scorer 33264 vs solver 2104), so compare `preferences` only between scored schedules, never against a
+solver's own report.
+
+## First results (seed 0, 16 threads, energy2)
+
+| Schedule | Feasible under main 2591c0c | Uncovered P1 / P2 / P3 shifts | Missing P3 positions | Weekly-hours violation | Wall |
+|---|---|---|---|---|---|
+| Benjy's output (older engine) | no: 6 rest-gap constraints broken | 1 / 22 / 244 | 307 | 755.0 | - |
+| Production, 30 s | yes | 1 / 22 / 270 | 334 | 476.5 | 157 s (about 2 min model build) |
+
+Benjy's output came from an earlier engine version, so the baseline for PATH is a fresh run of main 2591c0c.
 
 ## Protocol
 

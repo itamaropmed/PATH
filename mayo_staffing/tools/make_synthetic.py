@@ -54,7 +54,7 @@ def shift(rng, pattern, day: date, skill: str, heads: int) -> dict:
         'preferred_skills': [],
         'unpreferred_staff': [],
         'mandatory_staff': [],
-        'demands': [],
+        'demands': {},
         'overlap': {'allowed': False, 'exceptions': []},
         'capacity_exempt': {'hours': on_call, 'shifts': on_call, 'days': on_call, 'fairness': False},
         'min_gap_hours': 0.0 if on_call else (11.5 if length >= 12 else 10.0),

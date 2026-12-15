@@ -71,6 +71,10 @@ def patch_solver_params(time_limit: int, seed: int, threads: int, progress_path:
     StaffRosteringModelBuilder._configure_solver_params = configure
 
 
+def skip_compatibility_scoring() -> None:
+    StaffRosteringModelBuilder._compute_compatibility_score = lambda self, optimizer, assigned: {}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--input', required=True, type=Path)
@@ -78,6 +82,8 @@ def main() -> None:
     parser.add_argument('--time', type=int, default=30, help='solver seconds (production default 30)')
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--threads', type=int, default=0, help='0 = Hexaly default')
+    parser.add_argument('--with-compatibility', action='store_true',
+                        help='also compute the per-assignment compatibility scores (slow: ~1.4 s per assignment)')
     parser.add_argument('--no-improve-stop', type=int, default=None, help='override rules.no_improve_stop_seconds')
     args = parser.parse_args()
 
@@ -86,6 +92,8 @@ def main() -> None:
     if args.no_improve_stop is not None:
         raw['rules']['no_improve_stop_seconds'] = args.no_improve_stop
     gen2_input, rostering_input, prepared = prepared_request(raw)
+    if not args.with_compatibility:
+        skip_compatibility_scoring()
     patch_solver_params(args.time, args.seed, args.threads, args.out / 'progress.jsonl')
 
     started = time.perf_counter()
