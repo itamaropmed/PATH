@@ -47,14 +47,36 @@ exception is `preferences`, which depends on auxiliary relation-satisfaction boo
 their default (scorer 33264 vs solver 2104), so compare `preferences` only between scored schedules, never against a
 solver's own report.
 
-## First results (seed 0, 16 threads, energy2)
+## Results (2026-12-15, energy2, 16 threads per run, three runs at a time)
 
-| Schedule | Feasible under main 2591c0c | Uncovered P1 / P2 / P3 shifts | Missing P3 positions | Weekly-hours violation | Wall |
-|---|---|---|---|---|---|
-| Benjy's output (older engine) | no: 6 rest-gap constraints broken | 1 / 22 / 244 | 307 | 755.0 | - |
-| Production, 30 s | yes | 1 / 22 / 270 | 334 | 476.5 | 157 s (about 2 min model build) |
+The server was heavily loaded by other jobs (load about 700 on 128 cores), so wall times are pessimistic. Building
+the model takes about 2 minutes before the solve starts. Every run below is feasible under the production model and
+passes `validate.py`.
 
-Benjy's output came from an earlier engine version, so the baseline for PATH is a fresh run of main 2591c0c.
+| Run | Solver s | Uncovered P1/P2/P3 | Missing P3 positions | Filled / 9024 | Weekly-hours violation | Min-hours shortfall | Max shifts/week violation | 12Hr-weekend fairness | Blue-weekend fairness |
+|---|---|---|---|---|---|---|---|---|---|
+| 30 s seed 0 | 37 | 1/22/270 | 334 | 8667 | 476.5 | 8099 | 123 | 7286 | 1091 |
+| 30 s seed 1 | 44 | 1/22/267 | 330 | 8671 | 624.5 | 8036 | 133 | 6895 | 1534 |
+| 30 s seed 2 | 37 | 1/22/252 | 315 | 8686 | 698.0 | 7958 | 134 | 6177 | 1393 |
+| 300 s seed 0 | 309 | 1/22/226 | 289 | 8712 | 119.0 | 7461 | 89 | 7314 | 800 |
+| 300 s seed 1 | 309 | 1/22/227 | 290 | 8711 | 85.5 | 7470 | 77 | 6573 | 1372 |
+| 300 s seed 2 | 307 | 1/22/226 | 289 | 8712 | 100.0 | 7435 | 82 | 8411 | 717 |
+| 300 s seed 0, no early stop | 309 | 1/22/226 | 289 | 8712 | 159.5 | 7405 | 91 | 7523 | 888 |
+| 1800 s seed 0, no early stop | 1807 | 1/22/226 | 289 | 8712 | 27.0 | 7608 | 40 | 6185 | 1370 |
+| Benjy's output (older engine) | - | 1/22/244 | 307 | 8696 | 755.0 | - | - | - | - |
+
+- **P1 and P2 coverage** is the same in every run (1 and 22 uncovered). These shifts probably cannot be covered at all.
+- **Seed spread at production's 30 s:** P3 uncovered ranges from 252 to 270. All three runs were still improving at
+  the cut-off.
+- **Coverage plateau:** P3 uncovered reaches 226 at about 125 s (seed 2), about 300 s (seed 0), and not by 300 s for
+  seed 1 (227). The 1800 s run reaches 226 at 312 s and never improves on it.
+- **After the plateau,** the 1800 s run only lowers the next term, the weekly-hours violation, from 66 h at 312 s to
+  27 h at 857 s. Nothing changes after 1287 s.
+- **Early stop:** production's 60 s no-improvement stop never fired, because some term kept improving.
+- **Lower-ranked terms** (min-hours shortfall, fairness) are large and noisy across runs. They sit below coverage and
+  weekly hours in the lexicographic order, so PATH has the most room there.
+
+The sums over staff of per-person violations come from `summary.json` (`tools/summarize_runs.py`).
 
 ## Protocol
 
