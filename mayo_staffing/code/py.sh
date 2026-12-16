@@ -9,5 +9,5 @@ CPUS="${CPUS:-16}"
 exec docker run --rm --user "$(id -u):$(id -g)" --cpus "$CPUS" \
   -v "$LICENSE:/opt/hexaly_15_0/license.dat:ro" \
   -v "$STUDY:/study" -w /study \
-  -e HEXALY_PERMIT_DIRECTORY=/tmp/hexaly_permits \
+  -e HEXALY_PERMIT_DIRECTORY=/tmp/hexaly_permits -e HEXALY_CONCURRENT_USES="${HEXALY_USES:-8}" -e HEXALY_PERMIT_WAIT_SECONDS=3600 \
   "$IMAGE" sh -c 'umask 077 && exec python "$@"' sh "$@"
