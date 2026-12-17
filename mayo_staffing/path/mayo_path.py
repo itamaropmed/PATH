@@ -23,7 +23,8 @@ sys.path[:0] = [str(HERE), str(HERE.parent / 'tools')]
 from master import solve  # noqa: E402
 import random  # noqa: E402
 
-from window import build_window, merge, pin_staff  # noqa: E402
+from window import build_window, merge, over_hours_staff, pin_staff, plan_start, week_of  # noqa: E402
+from concurrent.futures import ThreadPoolExecutor  # noqa: E402
 
 PYTHON = sys.executable
 
@@ -70,21 +71,24 @@ def score(window_path: Path, schedule_path: Path, out: Path, log_path: Path) -> 
     return run(*score_command(window_path, schedule_path, out, log_path))
 
 
-def do_window(raw: dict, incumbent: dict, first: int, last: int, args, wdir: Path, log) -> dict:
+def do_window(raw: dict, incumbent: dict, first: int, last: int, args, wdir: Path, log,
+              unstable: set[str] = frozenset()) -> tuple[dict, set[str]] | None:
+    """The accepted window schedule and its free shifts, or None when the incumbent stays."""
     wdir.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
-    window, free, incumbent_local = build_window(raw, incumbent, first, last, args.context)
+    window, free, incumbent_local = build_window(raw, incumbent, first, last, args.context, unstable)
     window_path, inc_path = wdir / 'input.json', wdir / 'incumbent.json'
     window_path.write_text(json.dumps(window))
     inc_path.write_text(json.dumps(incumbent_local))
     commands = [score_command(window_path, inc_path, wdir / 'incumbent_score.json', wdir / 'incumbent_score.log')]
     staff_ids = sorted(m['id'] for m in window['staff'])
+    over = over_hours_staff(window, incumbent_local, free) if args.focus else set()
     for k in range(args.cands):
         seed = args.seed + 101 * (k + 1) + first
         cdir = wdir / f'cand{k}'
         cand_input = window_path
-        if args.subset < 1 and k > 0:
-            movable = set(random.Random(seed).sample(staff_ids, max(1, int(args.subset * len(staff_ids)))))
+        if args.subset < 1 and (k > 0 or args.focus):
+            movable = over | set(random.Random(seed).sample(staff_ids, max(1, int(args.subset * len(staff_ids)))))
             cand_input = wdir / f'cand{k}_input.json'
             cand_input.write_text(json.dumps(pin_staff(window, incumbent_local, free, movable)))
         commands.append(([PYTHON, str(HERE.parent / 'tools/prod_run.py'), '--input', str(cand_input), '--out',
@@ -103,7 +107,7 @@ def do_window(raw: dict, incumbent: dict, first: int, last: int, args, wdir: Pat
         result = json.loads((cdir / 'result.json').read_text())
         candidates.append({'name': f'cand{k}', 'schedule': json.loads((cdir / 'output.json').read_text()),
                            'objective': result['objective']})
-        log(f'  cand{k}: {first_diff(result["objective"], inc_score["objective"], names)}')
+        log(f'  w{first}-{last} cand{k}: {first_diff(result["objective"], inc_score["objective"], names)}')
     chosen = solve(window, free, candidates, names, log=lambda m: log('  ' + m))
     master_local = merge(incumbent_local, chosen['schedule'], free)
     (wdir / 'master.json').write_text(json.dumps(master_local))
@@ -111,7 +115,7 @@ def do_window(raw: dict, incumbent: dict, first: int, last: int, args, wdir: Pat
     m_score = json.loads((wdir / 'master_score.json').read_text())
     verdict = better(lex_key(m_score['objective'], names), lex_key(inc_score['objective'], names))
     accepted = m_score.get('feasible') and verdict < 0
-    log(f'  master vs incumbent: {first_diff(m_score["objective"], inc_score["objective"], names)}; '
+    log(f'  w{first}-{last} master vs incumbent: {first_diff(m_score["objective"], inc_score["objective"], names)}; '
         f'feasible={m_score.get("feasible")} broken={m_score.get("broken_hard_constraints")} '
         f'-> {"ACCEPT" if accepted else "keep incumbent"}; generate {generated:.0f}s, '
         f'total {time.monotonic() - started:.0f}s')
@@ -121,7 +125,12 @@ def do_window(raw: dict, incumbent: dict, first: int, last: int, args, wdir: Pat
                'incumbent_head': {n: inc_score['objective'].get(n) for n in names[:8]},
                'master_head': {n: m_score['objective'].get(n) for n in names[:8]}}
     (wdir / 'summary.json').write_text(json.dumps(summary, indent=1))
-    return merge(incumbent, chosen['schedule'], free) if accepted else incumbent
+    return (chosen['schedule'], free) if accepted else None
+
+
+def interior_ids(raw: dict, first: int, last: int) -> set[str]:
+    start = plan_start(raw)
+    return {s['id'] for s in raw['shifts'] if first <= week_of(s, start) < last}
 
 
 def main() -> None:
@@ -129,7 +138,9 @@ def main() -> None:
     parser.add_argument('--input', required=True, type=Path)
     parser.add_argument('--start', required=True, type=Path)
     parser.add_argument('--out', required=True, type=Path)
-    parser.add_argument('--windows', required=True, help='passes separated by ";", windows by ",", e.g. 0-4,4-8;2-6')
+    parser.add_argument('--windows', required=True,
+                        help='passes separated by ";", rounds by ",", windows solved together by "|", '
+                             'e.g. 0-4|8-12,4-8|12-16;2-6|10-14 (windows of a round need disjoint horizons)')
     parser.add_argument('--context', type=int, default=2)
     parser.add_argument('--cands', type=int, default=4)
     parser.add_argument('--threads', type=int, default=4)
@@ -138,6 +149,8 @@ def main() -> None:
     parser.add_argument('--parallel', type=int, default=1, help='Hexaly instances at once (license tokens)')
     parser.add_argument('--subset', type=float, default=1.0,
                         help='share of staff free to move in candidates after the first (the rest pinned)')
+    parser.add_argument('--focus', action='store_true',
+                        help='every candidate frees the people over their weekly hours plus a --subset share')
     parser.add_argument('--full-score', action='store_true', help='score the full schedule after each pass')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -154,10 +167,20 @@ def main() -> None:
     incumbent = json.loads(args.start.read_text())
     for p, spec in enumerate(args.windows.split(';')):
         for item in spec.split(','):
-            first, last = (int(x) for x in item.split('-'))
-            log(f'pass {p} window {first}-{last}')
-            incumbent = do_window(raw, incumbent, first, last, args, args.out / f'pass{p}' / f'w{first:02d}-{last:02d}',
-                                  log)
+            ranges = [tuple(int(x) for x in w.split('-')) for w in item.split('|')]
+            log(f'pass {p} windows {item}')
+            interiors = {r: interior_ids(raw, *r) for r in ranges}
+
+            def solve_one(r: tuple[int, int]):
+                unstable = set().union(*(ids for other, ids in interiors.items() if other != r))
+                return do_window(raw, incumbent, r[0], r[1], args, args.out / f'pass{p}' / f'w{r[0]:02d}-{r[1]:02d}',
+                                 log, unstable)
+
+            with ThreadPoolExecutor(len(ranges)) as pool:
+                results = list(pool.map(solve_one, ranges))
+            for result in results:
+                if result is not None:
+                    incumbent = merge(incumbent, *result)
             (args.out / 'output.json').write_text(json.dumps(incumbent))
         if args.full_score:
             full = args.out / f'pass{p}_full_score.json'

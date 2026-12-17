@@ -76,7 +76,30 @@ def freeze_shift(shift: dict, owners: dict[str, list[str]], renumber: dict[str, 
     return frozen
 
 
-def build_window(raw: dict, incumbent: dict, first: int, last: int, context: int) -> tuple[dict, set[str], dict]:
+def targets_needed_from_outside(raw: dict, incumbent: dict, in_horizon: list[dict], interior: set[str],
+                                unstable: set[str]) -> set[str]:
+    """Interior target shifts of a dependency that someone works only because of a source they work outside the
+    window's horizon: the window sees no such source, so it would be free to drop the target. Targets in `unstable`
+    shifts (being changed by another window at the same time) don't count as kept."""
+    horizon_ids = {s['id'] for s in in_horizon}
+    worked: dict[str, set[str]] = defaultdict(set)
+    for slot_id, people in owners_by_slot(incumbent).items():
+        for person in people:
+            worked[person].add(slot_id.rpartition('__')[0])
+    needed: set[str] = set()
+    for dep in raw['rules'].get('shift_group_dependencies', []):
+        sources = set(dep.get('source_shift_ids') or [])
+        targets = set(dep.get('target_shift_ids') or [])
+        if dep.get('level') != 'required' or not (targets & interior):
+            continue
+        for shifts in worked.values():
+            if shifts & (sources - horizon_ids) and not shifts & (targets - horizon_ids - unstable):
+                needed |= shifts & targets & interior
+    return needed
+
+
+def build_window(raw: dict, incumbent: dict, first: int, last: int, context: int,
+                 unstable: set[str] = frozenset()) -> tuple[dict, set[str], dict]:
     """Gen2 input for interior weeks [first, last) with `context` frozen weeks on each side; returns it, the ids of
     the interior shifts the window may change, and the incumbent's assignments in the window's slot ids."""
     start = plan_start(raw)
@@ -85,7 +108,7 @@ def build_window(raw: dict, incumbent: dict, first: int, last: int, context: int
     owners = owners_by_slot(incumbent)
     in_horizon = [s for s in raw['shifts'] if lo <= week_of(s, start) < hi]
     interior = {s['id'] for s in in_horizon if first <= week_of(s, start) < last}
-    frozen = frozen_interior(raw, interior)
+    frozen = frozen_interior(raw, interior) | targets_needed_from_outside(raw, incumbent, in_horizon, interior, unstable)
     free = interior - frozen
     shifts = []
     renumber: dict[str, str] = {}
@@ -113,7 +136,7 @@ def build_window(raw: dict, incumbent: dict, first: int, last: int, context: int
     for dep in rules.get('shift_group_dependencies', []):
         trimmed = {k: ([m for m in v if m in kept_ids] if k.endswith('shift_ids') and isinstance(v, list) else v)
                    for k, v in dep.items()}
-        outside_targets = set(dep.get('target_shift_ids') or []) - horizon_shift_ids
+        outside_targets = set(dep.get('target_shift_ids') or []) - horizon_shift_ids - unstable
         if outside_targets and dep.get('applies_to') is None:
             satisfied_outside = {p for p, worked in owner_shifts.items() if worked & outside_targets}
             trimmed['applies_to'] = {'staff_ids': sorted({m['id'] for m in raw['staff']} - satisfied_outside)}
@@ -203,3 +226,32 @@ def pin_staff(window: dict, incumbent_local: dict, free: set[str], movable: set[
         if member.get('availability'):
             member['availability'] = sorted(windows, key=lambda w: w['start_time'])
     return pinned_window
+
+
+def over_hours_staff(window: dict, incumbent_local: dict, free: set[str]) -> set[str]:
+    """People over their paid-hours cap (shift weight) in a pay week that touches the free shifts: with carry-over c the cap is
+    max_hours x (1 + c) for one week and max_hours x 2 for two weeks in a row."""
+    shifts = {s['id']: s for s in window['shifts']}
+    anchor = datetime.fromisoformat(window['rules'].get('cycle_anchor_date', window['metadata']['start_date']))
+    carry = float(window['rules'].get('hours_carry_over') or 0)
+    free_weeks = {(datetime.fromisoformat(shifts[s]['start_time']) - anchor).days // 7 for s in free}
+    hours: dict[tuple[str, int], float] = defaultdict(float)
+    for slots in incumbent_local['assignments_by_day'].values():
+        for staff_id, slot_ids in slots.items():
+            for slot_id in slot_ids:
+                shift = shifts.get(slot_id.rpartition('__')[0])
+                if shift is None or shift['capacity_exempt'].get('hours'):
+                    continue
+                start = datetime.fromisoformat(shift['start_time'])
+                paid = shift.get('weight') or (datetime.fromisoformat(shift['end_time']) - start).total_seconds() / 3600
+                hours[(staff_id, (start - anchor).days // 7)] += paid
+    max_hours = {m['id']: m.get('max_hours') or 0 for m in window['staff']}
+    over = set()
+    for (staff_id, week), h in hours.items():
+        cap = max_hours.get(staff_id)
+        if not cap or week not in free_weeks and week + 1 not in free_weeks:
+            continue
+        two_weeks = h + hours.get((staff_id, week + 1), 0)
+        if h > cap * (1 + carry) + 1e-6 or (carry and two_weeks > 2 * cap + 1e-6):
+            over.add(staff_id)
+    return over

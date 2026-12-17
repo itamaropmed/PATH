@@ -56,13 +56,18 @@ def score(raw_input: dict, schedule: dict) -> dict:
         evaluate_current_solution(optimizer)
         model = optimizer.model
         broken = Counter()
+        examples = []
         for i in range(model.nb_constraints):
             constraint = model.get_constraint(i)
             if not optimizer.solution.get_value(constraint):
-                broken[constraint_family(constraint.name if constraint.is_named() else f'unnamed_{i}')] += 1
+                name = constraint.name if constraint.is_named() else f'unnamed_{i}'
+                broken[constraint_family(name)] += 1
+                if len(examples) < 20:
+                    examples.append(name[:400])
         return {
             'feasible': not broken and not unknown,
             'broken_hard_constraints': dict(broken.most_common()),
+            'broken_examples': examples,
             'pairs_not_in_model': sorted(f'{s}|{h}' for s, h in unknown),
             'objective': {name: optimizer.solution.get_value(o['value']) for name, o in objectives.items()},
             'not_comparable': list(NOT_COMPARABLE),
