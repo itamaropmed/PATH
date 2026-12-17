@@ -112,7 +112,9 @@ def build(raw: dict, level: int):
                 if b_start < a_end:
                     clash = not (a['overlap'].get('allowed') or b['overlap'].get('allowed'))
                 else:
-                    clash = not (a.get('rest_period_exempt') or b.get('rest_period_exempt'))
+                    both_pinned = person_id in (a.get('mandatory_staff') or []) and \
+                        person_id in (b.get('mandatory_staff') or [])
+                    clash = not b.get('rest_period_exempt') and not both_pinned
                 if clash:
                     model.AddBoolOr([works[(person_id, a_id)].Not(), works[(person_id, b_id)].Not()])
 
@@ -208,6 +210,16 @@ def add_hours_caps(model, raw: dict, works: dict, by_person: dict, shifts: dict)
             model.Add(sum(terms) <= fortnight_cap)
 
 
+def write_schedule(raw: dict, x: dict, solver: cp_model.CpSolver, path: Path) -> None:
+    """The solver's assignment in the Gen2 output shape, so the production model can score it."""
+    day_of = {s['id']: s['start_time'][:10] for s in raw['shifts']}
+    by_day: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for (person_id, slot), var in x.items():
+        if solver.Value(var):
+            by_day[day_of[slot.rpartition('__')[0]]][person_id].append(slot)
+    path.write_text(json.dumps({'assignments_by_day': {d: dict(v) for d, v in sorted(by_day.items())}}))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--input', required=True, type=Path)
@@ -245,6 +257,8 @@ def main() -> None:
                                   'wall_s': round(solver.WallTime(), 1)}
         print(name, result['stages'][name], flush=True)
         (args.out / 'result.json').write_text(json.dumps(result, indent=1))
+        if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            write_schedule(raw, x, solver, args.out / 'schedule.json')
         if status != cp_model.OPTIMAL or name == 'uncovered_p3':
             break
         model.Add(expr <= round(best))

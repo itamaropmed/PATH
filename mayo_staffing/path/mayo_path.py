@@ -52,23 +52,31 @@ def run(cmd: list[str], log_path: Path) -> subprocess.Popen:
     return subprocess.Popen(cmd, stdout=log_path.open('w'), stderr=subprocess.STDOUT)
 
 
+NO_TOKEN = 'No token available'
+
+
 def run_all(commands: list[tuple[list[str], Path]], parallel: int) -> None:
-    """Run the commands with at most `parallel` at a time (each holds one Hexaly license token)."""
+    """Run the commands with at most `parallel` at a time (each holds one Hexaly license token); a command that
+    found every token taken is run again a little later."""
     pending, running = list(commands), []
     while pending or running:
         while pending and len(running) < parallel:
-            running.append(run(*pending.pop(0)))
+            command = pending.pop(0)
+            running.append((run(*command), command))
         time.sleep(1)
-        running = [p for p in running if p.poll() is None]
+        still = []
+        for process, command in running:
+            if process.poll() is None:
+                still.append((process, command))
+            elif process.returncode and NO_TOKEN in command[1].read_text(errors='ignore'):
+                time.sleep(random.uniform(5, 15))
+                pending.append(command)
+        running = still
 
 
 def score_command(window_path: Path, schedule_path: Path, out: Path, log_path: Path) -> tuple[list[str], Path]:
     return [PYTHON, str(HERE.parent / 'tools/prod_score.py'), '--input', str(window_path), '--schedule',
             str(schedule_path), '--out', str(out)], log_path
-
-
-def score(window_path: Path, schedule_path: Path, out: Path, log_path: Path) -> subprocess.Popen:
-    return run(*score_command(window_path, schedule_path, out, log_path))
 
 
 def do_window(raw: dict, incumbent: dict, first: int, last: int, args, wdir: Path, log,
@@ -111,7 +119,7 @@ def do_window(raw: dict, incumbent: dict, first: int, last: int, args, wdir: Pat
     chosen = solve(window, free, candidates, names, log=lambda m: log('  ' + m))
     master_local = merge(incumbent_local, chosen['schedule'], free)
     (wdir / 'master.json').write_text(json.dumps(master_local))
-    score(window_path, wdir / 'master.json', wdir / 'master_score.json', wdir / 'master_score.log').wait()
+    run_all([score_command(window_path, wdir / 'master.json', wdir / 'master_score.json', wdir / 'master_score.log')], 1)
     m_score = json.loads((wdir / 'master_score.json').read_text())
     verdict = better(lex_key(m_score['objective'], names), lex_key(inc_score['objective'], names))
     accepted = m_score.get('feasible') and verdict < 0
@@ -184,7 +192,7 @@ def main() -> None:
             (args.out / 'output.json').write_text(json.dumps(incumbent))
         if args.full_score:
             full = args.out / f'pass{p}_full_score.json'
-            score(args.input, args.out / 'output.json', full, args.out / f'pass{p}_full_score.log').wait()
+            run_all([score_command(args.input, args.out / 'output.json', full, args.out / f'pass{p}_full_score.log')], 1)
             log(f'pass {p} full score: {json.loads(full.read_text()).get("feasible")} '
                 + json.dumps({k: v for k, v in list(json.loads(full.read_text())['objective'].items())[:8]}))
     log(f'done in {time.monotonic() - t0:.0f}s')
