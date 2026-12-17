@@ -15,6 +15,7 @@ The repository copy of this folder holds code, docs and a fully synthetic exampl
 | `docs/02_problem.md` | The problem: horizon, shifts, staff, skills, numbers | yes |
 | `docs/03_rules.md` | Every rule: hard/soft, how the input sets it, whether this run has it | yes |
 | `docs/04_baseline.md` | The production engine, its lexicographic objectives, how to reproduce and score | yes |
+| `docs/08_discovery_guide.md` | What the Discovery & Scheduler Guide and the CT workbook change for the model | yes |
 | `docs/05_path_plan.md` | PATH model: blocks, paths, hyperedges, generators, comparison protocol | yes |
 | `docs/06_notion.md` | What the Notion requirement pages add (read in the Notion app) | yes |
 | `tools/prod_run.py` | Production engine on a Gen2 input, with time / seed / threads, objective vector and progress trace | yes |
