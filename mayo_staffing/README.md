@@ -18,10 +18,17 @@ The repository copy of this folder holds code, docs and a fully synthetic exampl
 | `docs/08_discovery_guide.md` | What the Discovery & Scheduler Guide and the CT workbook change for the model | yes |
 | `docs/05_path_plan.md` | PATH model: blocks, paths, hyperedges, generators, comparison protocol | yes |
 | `docs/06_notion.md` | What the Notion requirement pages add (read in the Notion app) | yes |
+| `docs/07_path_results.md` | PATH vs production: results, convergence, method, caveats, how to reproduce | yes |
 | `tools/prod_run.py` | Production engine on a Gen2 input, with time / seed / threads, objective vector and progress trace | yes |
 | `tools/prod_score.py` | Score any Gen2 schedule with the production objective vector, without searching | yes |
 | `tools/validate.py` | Independent hard-rule check and coverage, no Hexaly needed | yes |
 | `tools/make_synthetic.py` | Synthetic Gen2 input with the same schema and rule types | yes |
+| `tools/hx_export.py` | Export production's built Hexaly model as a flat expression graph | yes |
+| `tools/hx_cpsat.py` | Evaluate the exported model; translate a neighbourhood of it to CP-SAT | yes |
+| `tools/hx_lns.py`, `tools/hx_path.py` | PATH on the exported model: parallel CP-SAT neighbourhoods, checked merges | yes |
+| `tools/hx_bound.py`, `tools/coverage_bound.py` | Bounds on unfilled shifts (exact model; hand-written relaxation) | yes |
+| `tools/hx_inspect.py`, `tools/dump_prepared.py` | Inspect production's Hexaly model and prepared input | yes |
+| `path/` | PATH with production-engine candidates: window builder, hypergraph master, driver | yes |
 | `examples/synthetic_2w.json` | Generated synthetic input (2 weeks, 16 staff) | yes |
 | `docker/` | Dockerfile mirroring production main 2591c0c, exact public pins | yes |
 | `code/py.sh` | Run any script inside the production image with this folder at `/study` | yes |
@@ -29,7 +36,7 @@ The repository copy of this folder holds code, docs and a fully synthetic exampl
 | `code/pkgs/` | pkg-models 8.5.0, opmed-utils 1.4.8, service-utils 1.6.2, logging-utils 1.1.2 (uv.lock pins) | no |
 | `code/yharel-poc/` | Yonatan Harel's PoC (Mayo code in `mayo_radio/`; other clients' data removed) | no |
 | `data/raw/` | Benjy's 8 files: Gen2 input/output JSON, readable xlsx, Yonatan's 4 Excels | no |
-| `runs/` | Our runs: `prod/` baseline runs, `path/` PATH runs | no |
+| `runs/` | Our runs: `prod/` baseline, `path/` PATH with engine candidates, `hx/` exported model and CP-SAT PATH | no |
 
 ## Quick start on energy2
 
