@@ -109,3 +109,19 @@ def test_private_runtime_is_optional():
     except ImportError:
         with pytest.raises(ConfigurationError, match="runtime is absent"):
             GreatmixRuntime()
+
+
+def test_greatmix_runtime_logs_each_strict_improvement_and_rising_bound(caplog):
+    runtime = GreatmixRuntime.__new__(GreatmixRuntime)
+    with caplog.at_level("INFO", logger="pathopt.integrations.opmed"):
+        runtime._log_bound(5208.4)
+        runtime._log_best(6000, "full")
+        runtime._log_best(6100, "lns")
+        runtime._log_best(5700, "select")
+        runtime._log_bound(5100)
+
+    lines = [r.getMessage() for r in caplog.records]
+    assert len(lines) == 3
+    assert lines[0].endswith("best:None bound:5208")
+    assert "best:6000 bound:5208 move:full" in lines[1]
+    assert "best:5700 bound:5208 move:select" in lines[2]

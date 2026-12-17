@@ -7,7 +7,9 @@ It therefore does not assume additivity of patient costs or discard newly added 
 from __future__ import annotations
 
 import importlib.metadata
+import logging
 import subprocess
+import time
 from collections import defaultdict
 from pathlib import Path
 from typing import Protocol
@@ -21,6 +23,9 @@ from ..selectors import solve_cp
 
 ENGINE_REVISION = "991e9d27c002f56c2dcf35bc0dc4aecc080299c3"
 MODELS_VERSION = "8.1.0"
+
+
+logger = logging.getLogger(__name__)
 
 
 class ProductionRuntime(Protocol):
@@ -177,6 +182,10 @@ class GreatmixRuntime:
     """
 
     cooperative = True
+    _started = None
+    _best_logged = None
+    _bound_logged = None
+    _improvements = 0
 
     def __init__(self, engine_revision=None):
         try:
@@ -212,6 +221,7 @@ class GreatmixRuntime:
         self._ready = False
         self._costs = {}
         self._valid_paths = set()
+        self._started = time.monotonic()
 
     def clone_for_run(self):
         """Rebuild model/cache state; subclasses with constructor settings must override this hook."""
@@ -378,7 +388,12 @@ class GreatmixRuntime:
                         m.add_forbidden_assignments(variables, [values])
                     break
         solver, status = solve_cp(m, budget.child(budget.remaining * 0.9), context.rng.randrange(2**30))
+        if not context.incumbent:
+            self._log_bound(solver.best_objective_bound)
         if status in (cp_model.FEASIBLE, cp_model.OPTIMAL):
+            self._log_best(
+                solver.value(self._built.weighted_objective), "lns" if context.incumbent else "full"
+            )
             yield from self._extract(solver)
 
     def select(self, context, bank, budget, warm_start):
@@ -403,6 +418,7 @@ class GreatmixRuntime:
         self._costs[tuple(sorted(p.id for p in selected))] = float(
             solver.value(self._built.weighted_objective)
         )
+        self._log_best(solver.value(self._built.weighted_objective), "select")
         return SelectionResult(
             selected=selected,
             status=solver.status_name(status),
@@ -412,6 +428,39 @@ class GreatmixRuntime:
             * context.problem.objective.weights.get("production_cost", 0)
             / context.problem.objective.kpis[0].scale
             + context.problem.objective.constant,
+        )
+
+    def _elapsed(self):
+        if self._started is None:
+            self._started = time.monotonic()
+        return time.monotonic() - self._started
+
+    def _log_bound(self, bound):
+        """Log the global lower bound; only a solve with no fixed incumbent proves one."""
+        bound = round(bound)
+        if self._bound_logged is None or bound > self._bound_logged:
+            self._bound_logged = bound
+            logger.info(
+                "#PATH Bound %.2fs best:%s bound:%s",
+                self._elapsed(),
+                self._best_logged,
+                bound,
+            )
+
+    def _log_best(self, cost, move):
+        """Log a new best production cost, CP-SAT style, once per strict improvement."""
+        cost = round(cost)
+        if self._best_logged is not None and cost >= self._best_logged:
+            return
+        self._best_logged = cost
+        self._improvements += 1
+        logger.info(
+            "#PATH %d %.2fs best:%s bound:%s move:%s",
+            self._improvements,
+            self._elapsed(),
+            cost,
+            self._bound_logged,
+            move,
         )
 
     def check(self, problem, selected, budget):
