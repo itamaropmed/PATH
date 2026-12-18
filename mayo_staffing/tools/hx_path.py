@@ -26,25 +26,36 @@ from window import plan_start, week_of  # noqa: E402
 STATE: dict = {}
 
 
-def free_set(first: int, last: int, share: float, seed: int) -> set[int]:
+def over_hours_staff() -> set[str]:
+    """Staff whose weekly-hours violation term is positive in the current incumbent."""
+    g, vals = STATE['graph'], STATE['vals']
+    prefix, suffix = 'max_hours_per_week:weekly_', '_violation'
+    return {name[len(prefix):-len(suffix)] for name, o in zip(g.objective_names, g.objectives)
+            if name.startswith(prefix) and name.endswith(suffix) and name != prefix[:-1] + suffix and vals[o] > 0}
+
+
+def free_set(first: int, last: int, share: float, seed: int, focus: bool) -> set[int]:
     g, week = STATE['graph'], STATE['week']
     movable = None
-    if share < 1:
+    if share < 1 or focus:
         rng = random.Random(seed)
-        movable = set(rng.sample(STATE['staff'], int(share * len(STATE['staff']))))
+        movable = set(rng.sample(STATE['staff'], int(share * len(STATE['staff'])))) if share < 1 else set()
+        if focus:
+            movable |= over_hours_staff()
     return {d for d, (s, slot) in g.decision_of.items()
             if (w := week.get(slot.rpartition('__')[0])) is not None and first <= w < last
             and (movable is None or s in movable)}
 
 
 def job(task: tuple) -> tuple:
-    first, last, share, seed, seconds, workers = task
-    free = free_set(first, last, share, seed)
+    first, last, share, seed, seconds, workers, focus = task
+    free = free_set(first, last, share, seed, focus)
     t0 = time.monotonic()
     if STATE['deadline'] and time.monotonic() + seconds > STATE['deadline']:
         return first, last, free, None, 0.0, 'past the deadline'
     try:
-        new = solve_lex(STATE['graph'], STATE['vals'], free, STATE['assignment'], seconds, workers, log=lambda m: None)
+        new = solve_lex(STATE['graph'], STATE['vals'], free, STATE['assignment'], seconds, workers, log=lambda m: None,
+                        floors=STATE['floors'])
     except Exception as exc:  # noqa: BLE001 - report and continue with the other neighbourhoods
         return first, last, free, None, time.monotonic() - t0, repr(exc)[:300]
     on = None if new is None else {d for d in free if d in new}
@@ -59,7 +70,8 @@ def main() -> None:
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--rounds', required=True,
                         help='rounds separated by ";", week ranges in a round by "|"; a round may start with '
-                             '"<share>@" to free only that share of the staff, e.g. 0.7@0-1|3-4')
+                             '"<share>@" to free only that share of the staff, e.g. 0.7@0-1|3-4, or "focus<share>@" to '
+                             'free the staff over their weekly hours cap plus that share of the rest')
     parser.add_argument('--sweeps', type=int, default=1)
     parser.add_argument('--jobs', type=int, default=8)
     parser.add_argument('--workers', type=int, default=8)
@@ -67,11 +79,14 @@ def main() -> None:
     parser.add_argument('--share', type=float, default=1.0)
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--deadline', type=float, default=0, help='stop after this many seconds (0: no limit)')
+    parser.add_argument('--floors', default='', help='objective=value pairs known to be optimal, e.g. '
+                                                     'total_uncovered_shifts_priority_1=1,capacity_deviation=0')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     log_file = (args.out / 'path.log').open('a')
     t0 = time.monotonic()
     STATE['deadline'] = t0 + args.deadline if args.deadline else 0
+    STATE['floors'] = {k: float(v) for k, v in (x.split('=') for x in args.floors.split(',') if x)}
 
     def log(message: str) -> None:
         line = f'[{time.monotonic() - t0:7.0f}s] {message}'
@@ -96,18 +111,20 @@ def main() -> None:
     rounds = []
     for spec in args.rounds.split(';'):
         share, _, spec = spec.rpartition('@')
-        rounds.append((float(share) if share else args.share,
+        focus = share.startswith('focus')
+        share = share.removeprefix('focus')
+        rounds.append((float(share) if share else args.share, focus,
                        [tuple(int(x) for x in w.split('-')) for w in spec.split('|')]))
     seed = args.seed
     for sweep in range(args.sweeps):
-        for r, (share, ranges) in enumerate(rounds):
+        for r, (share, focus, ranges) in enumerate(rounds):
             if STATE['deadline'] and time.monotonic() + args.seconds > STATE['deadline']:
                 break
             STATE['vals'], STATE['assignment'] = vals, assignment
             tasks = []
             for first, last in ranges:
                 seed += 1
-                tasks.append((first, last, share, seed, args.seconds, args.workers))
+                tasks.append((first, last, share, seed, args.seconds, args.workers, focus))
             with mp.get_context('fork').Pool(min(args.jobs, len(tasks))) as pool:
                 results = pool.map(job, tasks, chunksize=1)
             accepted = 0

@@ -371,27 +371,39 @@ class Translator:
 
 
 def solve_lex(graph: Graph, vals: list[float], free: set[int], assignment: set[int], seconds: float,
-              workers: int, strict_levels: int = 8, log=print) -> set[int] | None:
+              workers: int, strict_levels: int = 8, log=print, floors: dict[str, float] | None = None) -> set[int] | None:
     """A lexicographically optimized assignment of the free decisions, or None when nothing better was found.
 
     The first `strict_levels` objectives are optimized one at a time; the remaining non-constant objectives together,
-    as an unweighted sum. The caller checks the full objective vector, so this simplification can't accept a worse
-    schedule."""
+    as an unweighted sum. A strict level already at its floor (`floors`, or 0) is only held there, not solved, and
+    time a level doesn't use passes to the next. The caller checks the full objective vector, so the unweighted tail
+    can't accept a worse schedule."""
     t0 = time.monotonic()
+    floors = floors or {}
     nodes = graph.dirty(free)
     tr = Translator(graph, vals, free, assignment)
     tr.translate(nodes)
     built = time.monotonic() - t0
+    deadline = t0 + built + seconds
     levels = [(n, o) for n, o in zip(graph.objective_names, graph.objectives) if o in tr.sym]
     strict, rest = levels[:strict_levels], levels[strict_levels:]
-    budget = seconds / (len(strict) + 1)
+    to_solve = []
+    for name, o in strict:
+        current = vals[o]
+        e = tr.expr(tr.lin_of(o))
+        if current <= floors.get(name, 0) + 1e-9:
+            tr.m.Add(e <= round(current * tr.lin_of(o).scale))
+        else:
+            to_solve.append((name, o))
     solver = cp_model.CpSolver()
     solver.parameters.num_workers = workers
     best = None
-    for name, o in strict:
+    pending = len(to_solve) + (1 if rest else 0)
+    for name, o in to_solve:
         e = tr.expr(tr.lin_of(o))
         tr.m.Minimize(e)
-        solver.parameters.max_time_in_seconds = budget
+        solver.parameters.max_time_in_seconds = max(1.0, (deadline - time.monotonic()) / pending)
+        pending -= 1
         status = solver.Solve(tr.m)
         if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             log(f'    {name}: {solver.StatusName(status)}')
@@ -409,7 +421,7 @@ def solve_lex(graph: Graph, vals: list[float], free: set[int], assignment: set[i
             scale = lcm(scale, tr.lin_of(o).scale)
         total = tr.add_lins([tr.lin_of(o).rescaled(scale) for _, o in rest], [1] * len(rest))
         tr.m.Minimize(tr.expr(total))
-        solver.parameters.max_time_in_seconds = budget
+        solver.parameters.max_time_in_seconds = max(1.0, deadline - time.monotonic())
         status = solver.Solve(tr.m)
         if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             best = {d: solver.Value(v) for d, v in tr.decision_var.items()}
