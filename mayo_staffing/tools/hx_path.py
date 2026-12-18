@@ -41,6 +41,8 @@ def job(task: tuple) -> tuple:
     first, last, share, seed, seconds, workers = task
     free = free_set(first, last, share, seed)
     t0 = time.monotonic()
+    if STATE['deadline'] and time.monotonic() + seconds > STATE['deadline']:
+        return first, last, free, None, 0.0, 'past the deadline'
     try:
         new = solve_lex(STATE['graph'], STATE['vals'], free, STATE['assignment'], seconds, workers, log=lambda m: None)
     except Exception as exc:  # noqa: BLE001 - report and continue with the other neighbourhoods
@@ -55,17 +57,21 @@ def main() -> None:
     parser.add_argument('--input', required=True, type=Path)
     parser.add_argument('--start', required=True, type=Path)
     parser.add_argument('--out', required=True, type=Path)
-    parser.add_argument('--rounds', required=True, help='rounds separated by ";", week ranges in a round by "|"')
+    parser.add_argument('--rounds', required=True,
+                        help='rounds separated by ";", week ranges in a round by "|"; a round may start with '
+                             '"<share>@" to free only that share of the staff, e.g. 0.7@0-1|3-4')
     parser.add_argument('--sweeps', type=int, default=1)
     parser.add_argument('--jobs', type=int, default=8)
     parser.add_argument('--workers', type=int, default=8)
     parser.add_argument('--seconds', type=float, default=60)
     parser.add_argument('--share', type=float, default=1.0)
     parser.add_argument('--seed', type=int, default=0)
+    parser.add_argument('--deadline', type=float, default=0, help='stop after this many seconds (0: no limit)')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     log_file = (args.out / 'path.log').open('a')
     t0 = time.monotonic()
+    STATE['deadline'] = t0 + args.deadline if args.deadline else 0
 
     def log(message: str) -> None:
         line = f'[{time.monotonic() - t0:7.0f}s] {message}'
@@ -87,15 +93,21 @@ def main() -> None:
     log(f'start: violated {len(violated(graph, vals))}, head {vec[:8]}')
     progress = (args.out / 'progress.jsonl').open('a')
     progress.write(json.dumps({'t': round(time.monotonic() - t0, 1), 'head': vec[:8]}) + '\n')
-    rounds = [[tuple(int(x) for x in w.split('-')) for w in r.split('|')] for r in args.rounds.split(';')]
+    rounds = []
+    for spec in args.rounds.split(';'):
+        share, _, spec = spec.rpartition('@')
+        rounds.append((float(share) if share else args.share,
+                       [tuple(int(x) for x in w.split('-')) for w in spec.split('|')]))
     seed = args.seed
     for sweep in range(args.sweeps):
-        for r, ranges in enumerate(rounds):
+        for r, (share, ranges) in enumerate(rounds):
+            if STATE['deadline'] and time.monotonic() + args.seconds > STATE['deadline']:
+                break
             STATE['vals'], STATE['assignment'] = vals, assignment
             tasks = []
             for first, last in ranges:
                 seed += 1
-                tasks.append((first, last, args.share, seed, args.seconds, args.workers))
+                tasks.append((first, last, share, seed, args.seconds, args.workers))
             with mp.get_context('fork').Pool(min(args.jobs, len(tasks))) as pool:
                 results = pool.map(job, tasks, chunksize=1)
             accepted = 0
